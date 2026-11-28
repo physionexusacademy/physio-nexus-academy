@@ -264,7 +264,7 @@ function LessonConversation({
           if (beat.type === "sort") return pick(beat.prompt, lang);
           if (beat.type === "compare") return pick(beat.title, lang);
           if (beat.type === "steps")
-            return `${pick(beat.title, lang)}. ${beat.steps.map((step, index) => `Step ${index + 1}: ${step.title}. ${step.detail}`).join(" ")}`;
+            return `${pick(beat.title, lang)}. ${beat.steps.map((step, index) => lang === "ur" && step.detailUr ? `Qadam ${index + 1}: ${step.titleUr}. ${step.detailUr}` : `Step ${index + 1}: ${step.title}. ${step.detail}`).join(" ")}`;
           if (beat.type === "case") return `${beat.patient} ${beat.assessment} ${beat.treatment} ${beat.reassess}`;
           if (beat.type === "reveal") return pick(beat.question, lang);
           return pick(beat.text, lang);
@@ -477,7 +477,7 @@ function LessonConversation({
                       {stepIndex + 1}
                     </span>
                     <span>
-                      <span className="font-bold text-navy-800">{step.title}.</span> {step.detail}
+                      <span className="font-bold text-navy-800">{lang === "ur" && step.titleUr ? step.titleUr : step.title}.</span> {lang === "ur" && step.detailUr ? step.detailUr : step.detail}
                     </span>
                   </li>
                 ))}

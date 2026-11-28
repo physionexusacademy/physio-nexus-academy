@@ -25,7 +25,7 @@ type Profile = {
 const PROFILES: Record<Kind, Profile> = {
   normal: {
     name: { en: "Normal muscle", ur: "Normal muscle" },
-    idea: { en: "Light, smooth resistance at every speed. No catch.", ur: "Har raftaar par halki, hamwar muzahimat. Koi catch nahi." },
+    idea: { en: "Light, smooth resistance at every speed. No catch.", ur: "Har speed par halki, smooth resistance. Koi catch nahi." },
     r2: 100,
     catchAt: { 1: null, 2: null, 3: null },
     base: 6,
@@ -41,7 +41,7 @@ const PROFILES: Record<Kind, Profile> = {
   },
   rigid: {
     name: { en: "Rigidity (e.g. Parkinson's)", ur: "Rigidity (maslan Parkinson's)" },
-    idea: { en: "The same stiff resistance through the whole range, at ANY speed. No catch.", ur: "Poori range mein, KISI BHI raftaar par, ek jaisi sakht muzahimat. Catch nahi." },
+    idea: { en: "The same stiff resistance through the whole range, at ANY speed. No catch.", ur: "Poori range mein, KISI BHI speed par, ek jaisi sakht resistance. Catch nahi." },
     r2: 100,
     catchAt: { 1: null, 2: null, 3: null },
     base: 52,
@@ -50,7 +50,7 @@ const PROFILES: Record<Kind, Profile> = {
   },
   contracture: {
     name: { en: "Fixed contracture", ur: "Fixed contracture" },
-    idea: { en: "The range is short even when slow, and the end is hard. Speed changes nothing.", ur: "Aahista karne par bhi range chhoti, aur anjaam sakht. Raftaar se kuch nahi badalta." },
+    idea: { en: "The range is short even when slow, and the end is hard. Speed changes nothing.", ur: "Aahista karne par bhi range chhoti, aur anjaam sakht. Speed se kuch nahi badalta." },
     r2: 52,
     catchAt: { 1: null, 2: null, 3: null },
     base: 14,
@@ -68,7 +68,7 @@ const PROFILES: Record<Kind, Profile> = {
 
 const SPEEDS: { id: Speed; label: Bi; note: Bi; ms: number }[] = [
   { id: 1, label: { en: "V1: slowest", ur: "V1: sab se aahista" }, note: { en: "As slow as you can go", ur: "Jitna aahista ho sake" }, ms: 3200 },
-  { id: 2, label: { en: "V2: gravity speed", ur: "V2: gravity ki raftaar" }, note: { en: "The speed the limb would fall under its own weight", ur: "Jis raftaar se limb apne wazan se girta" }, ms: 1300 },
+  { id: 2, label: { en: "V2: gravity speed", ur: "V2: gravity ki speed" }, note: { en: "The speed the limb would fall under its own weight", ur: "Jis speed se limb apne wazan se girta" }, ms: 1300 },
   { id: 3, label: { en: "V3: fastest", ur: "V3: sab se tez" }, note: { en: "Faster than the limb would fall", ur: "Limb ke girne se bhi tez" }, ms: 450 },
 ];
 
@@ -95,8 +95,8 @@ function quality(profile: Profile, kind: Kind, speed: Speed) {
 }
 
 const QUALITY_TEXT: Bi[] = [
-  { en: "0: no resistance through the whole movement", ur: "0: poori harkat mein koi muzahimat nahi" },
-  { en: "1: slight resistance throughout, no clear catch", ur: "1: poori range mein halki muzahimat, saaf catch nahi" },
+  { en: "0: no resistance through the whole movement", ur: "0: poori movement mein koi resistance nahi" },
+  { en: "1: slight resistance throughout, no clear catch", ur: "1: poori range mein halki resistance, saaf catch nahi" },
   { en: "2: a clear catch at one angle, then release", ur: "2: ek angle par saaf catch, phir release" },
   { en: "3: fatigable clonus (under 10 s) at one angle", ur: "3: thakne wala clonus (10 s se kam) ek angle par" },
   { en: "4: unfatigable clonus (over 10 s)", ur: "4: na thakne wala clonus (10 s se zyada)" },
@@ -169,20 +169,20 @@ export function TardieuCatch({ lang }: { lang: TeacherLang }) {
 
   return (
     <WidgetFrame id="tardieu-catch">
-      <p className="text-sm font-bold text-navy-800">{t(lang, "Choose the muscle, then stretch it at three speeds:", "Muscle chunein, phir teen raftaar par stretch karein:")}</p>
+      <p className="text-sm font-bold text-navy-800">{t(lang, "Choose the muscle, then stretch it at three speeds:", "Muscle chunein, phir teen speed par stretch karein:")}</p>
       <div className="mt-2 grid gap-2">
         <Seg value={kind} onChange={(next) => choose(() => setKind(next))} label={t(lang, "Muscle type", "Muscle ki qisam")} options={(Object.keys(PROFILES) as Kind[]).map((id) => ({ id, label: bi(lang, PROFILES[id].name) }))} />
-        <Seg value={String(speed) as "1" | "2" | "3"} onChange={(next) => choose(() => setSpeed(Number(next) as Speed))} label={t(lang, "Stretch speed", "Stretch ki raftaar")} options={SPEEDS.map((s) => ({ id: String(s.id) as "1" | "2" | "3", label: bi(lang, s.label) }))} />
+        <Seg value={String(speed) as "1" | "2" | "3"} onChange={(next) => choose(() => setSpeed(Number(next) as Speed))} label={t(lang, "Stretch speed", "Stretch ki speed")} options={SPEEDS.map((s) => ({ id: String(s.id) as "1" | "2" | "3", label: bi(lang, s.label) }))} />
       </div>
       <p className="mt-2 text-xs leading-5 text-slate-500">{bi(lang, sp.note)}. {bi(lang, profile.idea)}</p>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,330px)_1fr] sm:items-start">
         <div>
-          <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full rounded-xl bg-slate-50" role="img" aria-label={t(lang, "Graph of resistance against joint angle", "Muzahimat bamuqabla joint angle ka graph")}>
+          <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full rounded-xl bg-slate-50" role="img" aria-label={t(lang, "Graph of resistance against joint angle", "Resistance bamuqabla joint angle ka graph")}>
             <line x1="30" y1={gy(0)} x2={W - 14} y2={gy(0)} stroke="#94a3b8" />
             <line x1="30" y1={gy(0)} x2="30" y2={gy(100)} stroke="#94a3b8" />
             <text x={W - 14} y={H - 6} textAnchor="end" fontSize="11" fontWeight="700" fill="#64748b">{t(lang, "stretch (% of normal range) →", "stretch (normal range ka %) →")}</text>
-            <text x="4" y="12" fontSize="11" fontWeight="700" fill="#64748b">{t(lang, "resistance ↑", "muzahimat ↑")}</text>
+            <text x="4" y="12" fontSize="11" fontWeight="700" fill="#64748b">{t(lang, "resistance ↑", "resistance ↑")}</text>
             <polyline points={curve(1)} fill="none" stroke="#cbd5e1" strokeWidth="1.5" />
             {([2, 3] as Speed[]).map((s) => (
               <polyline key={s} points={curve(s)} fill="none" stroke={s === 2 ? "#bfdbfe" : "#fecdd3"} strokeWidth="1.5" />
@@ -229,7 +229,7 @@ export function TardieuCatch({ lang }: { lang: TeacherLang }) {
             </div>
           </div>
           <div className="rounded-xl bg-slate-50 p-3">
-            <p className="text-sm font-extrabold text-navy-800">{t(lang, `Quality of the reaction (X) at this speed: ${x}`, `Is raftaar par reaction ki quality (X): ${x}`)}</p>
+            <p className="text-sm font-extrabold text-navy-800">{t(lang, `Quality of the reaction (X) at this speed: ${x}`, `Is speed par reaction ki quality (X): ${x}`)}</p>
             <p className="mt-1 text-xs leading-5 text-slate-600">{bi(lang, QUALITY_TEXT[x])}</p>
             <details className="mt-1 text-xs text-slate-500">
               <summary className="cursor-pointer font-bold text-teal-700">{t(lang, "The full 0 to 5 scale", "Poora 0 se 5 ka scale")}</summary>
@@ -243,8 +243,8 @@ export function TardieuCatch({ lang }: { lang: TeacherLang }) {
           <div className="rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm leading-6 text-slate-700">
             {kind === "normal" ? t(lang, "Nothing to treat: no catch, full range.", "Ilaaj ki zaroorat nahi: catch nahi, poori range.") : null}
             {kind === "spastic" ? t(lang, "A big R2 − R1 is the NEURAL part (spasticity). The muscle is not short, it is overactive when stretched fast. Tone management, positioning and active strengthening apply.", "Bara R2 − R1 NEURAL hissa (spasticity) hai. Muscle chhota nahi, tez stretch par zyada active hai. Tone management, positioning aur active strengthening laagu hotay hain.") : null}
-            {kind === "rigid" ? t(lang, "No catch and no speed effect: this is rigidity, not spasticity. Think basal ganglia, not corticospinal tract.", "Catch nahi aur raftaar ka asar nahi: yeh rigidity hai, spasticity nahi. Basal ganglia sochein, corticospinal tract nahi.") : null}
-            {kind === "contracture" ? t(lang, "A short R2 with no speed effect is NON-neural: the muscle or joint tissue is short. Stretching, serial casting or surgery are the options, not tone drugs.", "Chhota R2 aur raftaar ka asar nahi: yeh NON-neural hai, muscle ya joint tissue chhota hai. Stretching, serial casting ya surgery options hain, tone ki dawaiyan nahi.") : null}
+            {kind === "rigid" ? t(lang, "No catch and no speed effect: this is rigidity, not spasticity. Think basal ganglia, not corticospinal tract.", "Catch nahi aur speed ka asar nahi: yeh rigidity hai, spasticity nahi. Basal ganglia sochein, corticospinal tract nahi.") : null}
+            {kind === "contracture" ? t(lang, "A short R2 with no speed effect is NON-neural: the muscle or joint tissue is short. Stretching, serial casting or surgery are the options, not tone drugs.", "Chhota R2 aur speed ka asar nahi: yeh NON-neural hai, muscle ya joint tissue chhota hai. Stretching, serial casting ya surgery options hain, tone ki dawaiyan nahi.") : null}
             {kind === "mixed" ? t(lang, "Both problems at once: R2 is short (contracture) and R2 − R1 is large (spasticity). Treating only one leaves the other.", "Dono masail ek saath: R2 chhota (contracture) aur R2 − R1 bara (spasticity). Sirf ek ka ilaaj doosre ko chhor deta hai.") : null}
           </div>
         </div>

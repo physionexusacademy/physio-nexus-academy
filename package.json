@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit",
     "validate:unified-progress": "node --experimental-strip-types scripts/validate-unified-progress.ts",
     "validate:student": "node --experimental-strip-types scripts/validate-student.ts && node scripts/student-local/test-db.mjs && node scripts/student-local/test-leagues.mjs && node scripts/student-local/test-participants.mjs && node --experimental-strip-types scripts/validate-reminders.ts && node --experimental-strip-types scripts/validate-league.ts && node --experimental-strip-types scripts/validate-rehabverse-followup.ts",
-    "validate:teacher": "node --experimental-strip-types scripts/validate-pna-teacher.ts",
+    "validate:teacher": "node --experimental-strip-types scripts/validate-pna-teacher.ts && node scripts/roman-urdu-plain.mjs --check",
     "build:avatar-data": "node scripts/build-avatar-data.mjs",
     "validate:avatar": "node scripts/validate-avatar.mjs",
     "build:manual-therapy-data": "node scripts/build-manual-therapy-data.mjs",

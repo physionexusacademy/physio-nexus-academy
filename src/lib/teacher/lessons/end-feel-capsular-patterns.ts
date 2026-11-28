@@ -20,7 +20,7 @@ export const endFeelCapsularPatterns: TeacherLesson = {
       type: "say",
       text: {
         en: "When you move a joint passively to the end of its range, you feel *how* the movement stops. That sensation is the **end-feel**. Normal joints have a predictable end-feel; a different one — or one at the wrong point in range — tells you something is wrong.",
-        ur: "Jab aap joint ko passively range ke end tak le jate hain, aap mehsoos karte hain ke movement *kaise* rukti hai. Yehi ehsaas **end-feel** hai. Normal joints ka end-feel predictable hota hai; mukhtalif end-feel — ya range ke ghalat point par — batata hai ke kuch ghalat hai.",
+        ur: "Jab aap joint ko passively range ke end tak le jate hain, aap mehsoos karte hain ke movement *kaise* rukti hai. Yehi ehsaas **end-feel** hai. Normal joints ka end-feel predictable hota hai; different end-feel — ya range ke ghalat point par — batata hai ke kuch ghalat hai.",
       },
     },
     {
@@ -29,7 +29,7 @@ export const endFeelCapsularPatterns: TeacherLesson = {
       headers: [
         { en: "End-feel", ur: "End-feel" },
         { en: "What stops the movement", ur: "Movement kya rokta hai" },
-        { en: "Example", ur: "Misaal" },
+        { en: "Example", ur: "Example" },
       ],
       rows: [
         [
@@ -112,7 +112,7 @@ export const endFeelCapsularPatterns: TeacherLesson = {
       },
       simpler: {
         en: "A whole-joint problem steals movements in a fixed order. A single-structure problem doesn't.",
-        ur: "Poore joint ka masla movements ek muqarrar tarteeb se cheenta hai. Ek structure ka masla aisa nahi karta.",
+        ur: "Poore joint ka masla movements ek fixed order se cheenta hai. Ek structure ka masla aisa nahi karta.",
       },
     },
     {
@@ -130,7 +130,7 @@ export const endFeelCapsularPatterns: TeacherLesson = {
       },
       options: [
         { text: { en: "Rotator cuff tear", ur: "Rotator cuff tear" }, feedback: { en: "A cuff tear mainly loses active and resisted movement; passive range is usually near normal.", ur: "Cuff tear mein zyada tar active aur resisted movement kam hoti hai; passive range aksar normal ke qareeb hoti hai." } },
-        { text: { en: "Capsular pattern — adhesive capsulitis or glenohumeral OA", ur: "Capsular pattern — adhesive capsulitis ya glenohumeral OA" }, correct: true, feedback: { en: "Yes — passive loss in the order ER > ABD > IR with early firm end-feel is the shoulder capsular pattern.", ur: "Haan — passive loss ER > ABD > IR ki tarteeb mein, early firm end-feel ke saath, shoulder ka capsular pattern hai." } },
+        { text: { en: "Capsular pattern — adhesive capsulitis or glenohumeral OA", ur: "Capsular pattern — adhesive capsulitis ya glenohumeral OA" }, correct: true, feedback: { en: "Yes — passive loss in the order ER > ABD > IR with early firm end-feel is the shoulder capsular pattern.", ur: "Haan — passive loss ER > ABD > IR ki order mein, early firm end-feel ke saath, shoulder ka capsular pattern hai." } },
         { text: { en: "Normal for age", ur: "Umar ke hisaab se normal" }, feedback: { en: "ER of 10° is far from normal at any age.", ur: "10° ER kisi bhi umar mein normal se bohat door hai." } },
       ],
     },
@@ -147,7 +147,7 @@ export const endFeelCapsularPatterns: TeacherLesson = {
       headers: [
         { en: "Result", ur: "Result" },
         { en: "Most likely meaning", ur: "Aam matlab" },
-        { en: "Example", ur: "Misaal" },
+        { en: "Example", ur: "Example" },
       ],
       rows: [
         [
@@ -190,7 +190,7 @@ export const endFeelCapsularPatterns: TeacherLesson = {
       type: "evidence",
       text: {
         en: "Honest caveat: agreement between clinicians on end-feel is only fair to moderate, and better when combined with the pain–resistance sequence. Use end-feel as one piece of the puzzle with history, active range and resisted tests — never alone.",
-        ur: "Imaandari ki baat: clinicians ke darmiyan end-feel par itifaq sirf fair se moderate hai, aur pain–resistance sequence ke saath behtar hota hai. End-feel ko history, active range aur resisted tests ke saath puzzle ka ek hissa samjhein — akela kabhi nahi.",
+        ur: "Honesty ki baat: clinicians ke darmiyan end-feel par itifaq sirf fair se moderate hai, aur pain–resistance sequence ke saath behtar hota hai. End-feel ko history, active range aur resisted tests ke saath puzzle ka ek hissa samjhein — akela kabhi nahi.",
       },
     },
     {
@@ -226,7 +226,7 @@ export const endFeelCapsularPatterns: TeacherLesson = {
     { en: "Resisted isometric tests separate contractile from inert tissue: strong/weak × painful/painless.", ur: "Resisted isometric tests contractile aur inert tissue alag karte hain: strong/weak × painful/painless." },
   ],
   flashcards: [
-    { id: "ef-1", front: { en: "Three normal end-feels with an example each?", ur: "Teen normal end-feels, har ek ki misaal?" }, back: { en: "Soft (knee flexion), firm (shoulder ER), hard (elbow extension).", ur: "Soft (knee flexion), firm (shoulder ER), hard (elbow extension)." } },
+    { id: "ef-1", front: { en: "Three normal end-feels with an example each?", ur: "Teen normal end-feels, har ek ki example?" }, back: { en: "Soft (knee flexion), firm (shoulder ER), hard (elbow extension).", ur: "Soft (knee flexion), firm (shoulder ER), hard (elbow extension)." } },
     { id: "ef-2", front: { en: "What is an empty end-feel and why does it matter?", ur: "Empty end-feel kya hai aur kyun aham?" }, back: { en: "Pain stops movement before any resistance is felt — suggests acute bursitis or serious pathology; don't force, investigate/refer.", ur: "Kisi resistance se pehle dard movement rok deta hai — acute bursitis ya serious pathology; zor na dein, investigate/refer karein." } },
     { id: "ef-3", front: { en: "Shoulder capsular pattern?", ur: "Shoulder capsular pattern?" }, back: { en: "External rotation > abduction > internal rotation.", ur: "External rotation > abduction > internal rotation." } },
     { id: "ef-4", front: { en: "Knee and hip capsular patterns?", ur: "Knee aur hip capsular patterns?" }, back: { en: "Knee: flexion > extension. Hip: internal rotation most, then flexion and abduction.", ur: "Knee: flexion > extension. Hip: sab se zyada internal rotation, phir flexion aur abduction." } },

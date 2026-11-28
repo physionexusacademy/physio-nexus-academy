@@ -31,21 +31,21 @@ export const balanceFallsAssessment: TeacherLesson = {
       type: "analogy",
       text: {
         en: "Balance is a three-legged stool: vision, vestibular and feet. Lose one leg and you can still sit carefully on the other two. Lose two — say, numb feet in the dark — and you fall. That's why people with neuropathy fall at night.",
-        ur: "Balance teen taangon wala stool hai: vision, vestibular aur pair. Ek taang toot jaye to baqi do par ehtiyat se baith sakte hain. Do toot jayein — maslan andhere mein sunn pair — to aap gir jate hain. Isi liye neuropathy wale log raat ko girte hain.",
+        ur: "Balance teen taangon wala stool hai: vision, vestibular aur pair. Ek taang toot jaye to baqi do par carefully baith sakte hain. Do toot jayein — maslan andhere mein sunn pair — to aap gir jate hain. Isi liye neuropathy wale log raat ko girte hain.",
       },
     },
     {
       type: "say",
       text: {
         en: "**Romberg test:** feet together, arms by the side, first eyes open, then eyes closed (about 30 s). Positive = stable with eyes open but loses balance with eyes **closed**. It means the brain was relying on vision to replace poor **proprioception** (e.g. peripheral neuropathy, B12 deficiency, dorsal column disease). In cerebellar ataxia, balance is poor even with eyes open, so Romberg is not 'positive' in the classic sense.",
-        ur: "**Romberg test:** pair jor kar, haath side par, pehle aankhein khuli, phir band (taqreeban 30 s). Positive = aankhein khuli hon to stable lekin **band** hon to balance kho dena. Matlab dimagh kamzor **proprioception** ki jagah vision par bharosa kar raha tha (maslan peripheral neuropathy, B12 ki kami, dorsal column disease). Cerebellar ataxia mein aankhein khuli hone par bhi balance kharab hota hai, is liye classic maani mein Romberg 'positive' nahi hota.",
+        ur: "**Romberg test:** pair jor kar, haath side par, pehle aankhein khuli, phir band (around 30 s). Positive = aankhein khuli hon to stable lekin **band** hon to balance kho dena. Matlab dimagh kamzor **proprioception** ki jagah vision par bharosa kar raha tha (maslan peripheral neuropathy, B12 ki kami, dorsal column disease). Cerebellar ataxia mein aankhein khuli hone par bhi balance kharab hota hai, is liye classic maani mein Romberg 'positive' nahi hota.",
       },
     },
     {
       type: "check",
       question: {
         en: "A diabetic man stands steadily with eyes open but sways and steps within 5 seconds of closing his eyes. Which system is most likely impaired?",
-        ur: "Diabetic aadmi aankhein khuli hon to mazbooti se khara hai lekin aankhein band karne ke 5 second mein jhoolta aur qadam utha leta hai. Kaun sa system sab se zyada kamzor hone ka imkaan?",
+        ur: "Diabetic aadmi aankhein khuli hon to mazbooti se khara hai lekin aankhein band karne ke 5 second mein jhoolta aur qadam utha leta hai. Kaun sa system sab se zyada kamzor hone ka chance?",
       },
       options: [
         { text: { en: "Somatosensory — peripheral neuropathy", ur: "Somatosensory — peripheral neuropathy" }, correct: true, feedback: { en: "Yes — a positive Romberg with diabetes points to loss of foot proprioception. Check sensation and footwear, and warn about the dark.", ur: "Haan — diabetes ke saath positive Romberg pair ki proprioception ki kami batata hai. Sensation aur jootay check karein, aur andhere se khabardar karein." } },
@@ -90,13 +90,13 @@ export const balanceFallsAssessment: TeacherLesson = {
       rows: [
         [
           { en: "Timed Up and Go (TUG)", ur: "Timed Up and Go (TUG)" },
-          { en: "Stand up from a chair, walk 3 m, turn, walk back, sit — usual pace and aid", ur: "Kursi se uthein, 3 m chalein, murein, wapas aa kar baith jayein — aam raftaar aur aid ke saath" },
+          { en: "Stand up from a chair, walk 3 m, turn, walk back, sit — usual pace and aid", ur: "Kursi se uthein, 3 m chalein, murein, wapas aa kar baith jayein — aam speed aur aid ke saath" },
           { en: "≥ 12–13.5 s in community-dwelling older adults (use with other findings)", ur: "Community mein rehne wale buzurgon mein ≥ 12–13.5 s (doosri findings ke saath)" },
         ],
         [
           { en: "Berg Balance Scale", ur: "Berg Balance Scale" },
           { en: "14 tasks scored 0–4 (max 56)", ur: "14 kaam, har ek 0–4 (zyada se zyada 56)" },
-          { en: "Score below about 45/56", ur: "Score taqreeban 45/56 se kam" },
+          { en: "Score below about 45/56", ur: "Score around 45/56 se kam" },
         ],
         [
           { en: "30-second chair stand", ur: "30-second chair stand" },
@@ -133,7 +133,7 @@ export const balanceFallsAssessment: TeacherLesson = {
       type: "evidence",
       text: {
         en: "Exercise that **challenges balance** reduces the rate of falls in community-dwelling older people by about a quarter, and programmes with a high balance challenge and **more than about 3 hours per week** in total have the biggest effect (Sherrington, Cochrane 2019). Walking alone is not enough; strength plus progressive balance practice is the core. Tai chi is also effective.",
-        ur: "**Balance ko challenge** karne wali exercise community mein rehne wale buzurgon mein falls ki rate taqreeban ek chauthai kam karti hai, aur zyada balance challenge aur kul mila kar **hafte mein taqreeban 3 ghante se zyada** wale programmes ka asar sab se bara hai (Sherrington, Cochrane 2019). Sirf walking kaafi nahi; strength aur progressive balance practice markaz hain. Tai chi bhi effective hai.",
+        ur: "**Balance ko challenge** karne wali exercise community mein rehne wale buzurgon mein falls ki rate around ek chauthai kam karti hai, aur zyada balance challenge aur kul mila kar **hafte mein around 3 ghante se zyada** wale programmes ka asar sab se bara hai (Sherrington, Cochrane 2019). Sirf walking kaafi nahi; strength aur progressive balance practice markaz hain. Tai chi bhi effective hai.",
       },
     },
     {
@@ -158,7 +158,7 @@ export const balanceFallsAssessment: TeacherLesson = {
       type: "safety",
       text: {
         en: "Urgent signs: **sudden** loss of balance with new weakness, facial droop, slurred speech, double vision or severe headache — think **stroke** and call emergency services. A fall with hip pain and inability to bear weight — suspect **hip fracture**. Repeated unexplained falls or blackouts need medical review (heart rhythm, blood pressure). Always teach how to get up from the floor or call for help.",
-        ur: "Urgent nishaniyan: nayi kamzori, chehra latakna, zabaan larkharana, double vision ya shadeed sar dard ke saath **achanak** balance kho dena — **stroke** sochein aur emergency ko call karein. Girne ke baad hip mein dard aur wazan na utha sakna — **hip fracture** ka shak. Baar baar be-wajah girna ya behoshi medical review maangti hai (dil ki dhadkan, blood pressure). Hamesha sikhayein ke zameen se kaise uthein ya madad kaise bulayein.",
+        ur: "Urgent nishaniyan: nayi kamzori, chehra latakna, zabaan larkharana, double vision ya severe sar dard ke saath **achanak** balance kho dena — **stroke** sochein aur emergency ko call karein. Girne ke baad hip mein dard aur wazan na utha sakna — **hip fracture** ka shak. Baar baar be-wajah girna ya behoshi medical review maangti hai (dil ki dhadkan, blood pressure). Hamesha sikhayein ke zameen se kaise uthein ya madad kaise bulayein.",
       },
     },
     {
@@ -169,7 +169,7 @@ export const balanceFallsAssessment: TeacherLesson = {
       },
       options: [
         { text: { en: "A daily 20-minute walk only", ur: "Sirf rozana 20 minute ki walk" }, feedback: { en: "Healthy, but walking alone doesn't reliably reduce falls.", ur: "Sehatmand, lekin sirf walking falls ko yaqeeni tor par kam nahi karti." } },
-        { text: { en: "Progressive balance and leg-strength exercises, about 3+ hours a week in total, continued long-term", ur: "Progressive balance aur taangon ki strength exercises, hafte mein kul taqreeban 3+ ghante, lambe arse tak" }, correct: true, feedback: { en: "Yes — high balance challenge, adequate dose and continuation are what work.", ur: "Haan — zyada balance challenge, munasib dose aur jaari rakhna hi kaam karta hai." } },
+        { text: { en: "Progressive balance and leg-strength exercises, about 3+ hours a week in total, continued long-term", ur: "Progressive balance aur taangon ki strength exercises, hafte mein kul around 3+ ghante, lambe arse tak" }, correct: true, feedback: { en: "Yes — high balance challenge, adequate dose and continuation are what work.", ur: "Haan — zyada balance challenge, sahi dose aur jaari rakhna hi kaam karta hai." } },
         { text: { en: "Seated stretches twice a week", ur: "Hafte mein do dafa baith kar stretches" }, feedback: { en: "No balance challenge and too low a dose.", ur: "Balance challenge nahi aur dose bohat kam." } },
       ],
     },
@@ -177,7 +177,7 @@ export const balanceFallsAssessment: TeacherLesson = {
       type: "clinic",
       text: {
         en: "Match training to the failing system: poor proprioception — standing and stepping on varied surfaces, with vision as a safety net at first; vestibular hypofunction — gaze-stability and head-movement exercises (refer BPPV for repositioning); poor strength — progressive sit-to-stands, step-ups and heel raises. Always progress from stable to less stable, slow to fast, and single-task to dual-task (e.g. walking while counting backwards).",
-        ur: "Training ko fail hone wale system ke mutabiq rakhein: kamzor proprioception — mukhtalif surfaces par khare hona aur qadam rakhna, shuru mein vision ko safety net bana kar; vestibular hypofunction — gaze-stability aur sir hilane ki exercises (BPPV ho to repositioning ke liye); kamzor strength — progressive sit-to-stands, step-ups aur heel raises. Hamesha stable se kam stable, aahista se tez, aur single-task se dual-task tak progress karein (maslan ulti ginti karte hue chalna).",
+        ur: "Training ko fail hone wale system ke hisaab se rakhein: kamzor proprioception — different surfaces par khare hona aur qadam rakhna, shuru mein vision ko safety net bana kar; vestibular hypofunction — gaze-stability aur sir hilane ki exercises (BPPV ho to repositioning ke liye); kamzor strength — progressive sit-to-stands, step-ups aur heel raises. Hamesha stable se kam stable, aahista se tez, aur single-task se dual-task tak progress karein (maslan ulti ginti karte hue chalna).",
       },
     },
     {
@@ -195,24 +195,24 @@ export const balanceFallsAssessment: TeacherLesson = {
       },
       answer: {
         en: "Assess: falls history, lying/standing BP, medicines (sedatives, diuretics), vision, foot sensation and Romberg, strength (30-s chair stand), TUG and a 4-stage balance test. Act: night-light and clear path to the toilet, sit on the bed edge for a moment before standing, footwear review, practise getting up from the floor. Start a progressive strength-and-balance home programme and ask the doctor to review medicines and night-time urination.",
-        ur: "Assess: falls ki history, lait kar/khare ho kar BP, dawaiyan (sedatives, diuretics), nazar, pair ki sensation aur Romberg, strength (30-s chair stand), TUG aur 4-stage balance test. Amal: night-light aur toilet tak saaf raasta, khare hone se pehle thori dair bed ke kinare baithna, jooton ka jaiza, zameen se uthne ki practice. Progressive strength-and-balance home programme shuru karein aur doctor se dawaiyon aur raat ke peshaab ka review karwayein.",
+        ur: "Assess: falls ki history, lait kar/khare ho kar BP, dawaiyan (sedatives, diuretics), nazar, pair ki sensation aur Romberg, strength (30-s chair stand), TUG aur 4-stage balance test. Amal: night-light aur toilet tak saaf raasta, khare hone se pehle thori dair bed ke kinare baithna, jooton ka review, zameen se uthne ki practice. Progressive strength-and-balance home programme shuru karein aur doctor se dawaiyon aur raat ke peshaab ka review karwayein.",
       },
     },
   ],
   summary: [
     { en: "Balance combines vision, vestibular and somatosensory input; a positive Romberg (worse with eyes closed) points to poor proprioception.", ur: "Balance vision, vestibular aur somatosensory input milata hai; positive Romberg (aankhein band par badtar) kamzor proprioception batata hai." },
     { en: "Use TUG, Berg, the 30-s chair stand and the 4-stage balance test within a multifactorial falls assessment.", ur: "TUG, Berg, 30-s chair stand aur 4-stage balance test ko multifactorial falls assessment ke andar istemal karein." },
-    { en: "Falls prevention works with progressive balance and strength training at about 3+ hours a week, continued long-term.", ur: "Falls prevention progressive balance aur strength training se kaam karti hai, hafte mein taqreeban 3+ ghante, lambe arse tak." },
+    { en: "Falls prevention works with progressive balance and strength training at about 3+ hours a week, continued long-term.", ur: "Falls prevention progressive balance aur strength training se kaam karti hai, hafte mein around 3+ ghante, lambe arse tak." },
   ],
   flashcards: [
     { id: "bf-1", front: { en: "Three sensory systems for balance?", ur: "Balance ke teen sensory systems?" }, back: { en: "Visual, vestibular, somatosensory (proprioception).", ur: "Visual, vestibular, somatosensory (proprioception)." } },
     { id: "bf-2", front: { en: "What does a positive Romberg test mean?", ur: "Positive Romberg test ka matlab?" }, back: { en: "Stable with eyes open but not closed — proprioceptive (sensory) loss, not cerebellar.", ur: "Aankhein khuli par stable lekin band par nahi — proprioceptive (sensory) kami, cerebellar nahi." } },
-    { id: "bf-3", front: { en: "Common TUG cut-off for higher falls risk in older adults?", ur: "Buzurgon mein zyada falls risk ke liye aam TUG cut-off?" }, back: { en: "About ≥ 12–13.5 seconds (interpret with other findings).", ur: "Taqreeban ≥ 12–13.5 second (doosri findings ke saath parhein)." } },
-    { id: "bf-4", front: { en: "Berg Balance Scale maximum and common risk cut-off?", ur: "Berg Balance Scale ka maximum aur aam risk cut-off?" }, back: { en: "56; below about 45 suggests higher falls risk.", ur: "56; taqreeban 45 se kam zyada falls risk batata hai." } },
-    { id: "bf-5", front: { en: "Effective falls-prevention exercise dose?", ur: "Effective falls-prevention exercise dose?" }, back: { en: "Progressive, highly challenging balance (+ strength) training, about 3+ hours per week in total, continued.", ur: "Progressive, zyada challenge wali balance (+ strength) training, hafte mein kul taqreeban 3+ ghante, jaari." } },
+    { id: "bf-3", front: { en: "Common TUG cut-off for higher falls risk in older adults?", ur: "Buzurgon mein zyada falls risk ke liye aam TUG cut-off?" }, back: { en: "About ≥ 12–13.5 seconds (interpret with other findings).", ur: "Around ≥ 12–13.5 second (doosri findings ke saath parhein)." } },
+    { id: "bf-4", front: { en: "Berg Balance Scale maximum and common risk cut-off?", ur: "Berg Balance Scale ka maximum aur aam risk cut-off?" }, back: { en: "56; below about 45 suggests higher falls risk.", ur: "56; around 45 se kam zyada falls risk batata hai." } },
+    { id: "bf-5", front: { en: "Effective falls-prevention exercise dose?", ur: "Effective falls-prevention exercise dose?" }, back: { en: "Progressive, highly challenging balance (+ strength) training, about 3+ hours per week in total, continued.", ur: "Progressive, zyada challenge wali balance (+ strength) training, hafte mein kul around 3+ ghante, jaari." } },
   ],
   goDeeper: [
-    { title: "Balance & Functional Tests — Skills Lab", href: "/skills/balance-function", note: { en: "Practise TUG, Berg and more step by step.", ur: "TUG, Berg aur mazeed qadam ba qadam practise karein." } },
+    { title: "Balance & Functional Tests — Skills Lab", href: "/skills/balance-function", note: { en: "Practise TUG, Berg and more step by step.", ur: "TUG, Berg aur aur qadam ba qadam practise karein." } },
     { title: "Vestibular / BPPV — treatment plan", href: "/conditions/vestibular-bppv#clinical", note: { en: "When the vestibular leg of the stool fails.", ur: "Jab stool ki vestibular taang kamzor ho." } },
   ],
   sources: [

@@ -26,7 +26,7 @@ export function PainInputsWidget({ lang }: { lang: TeacherLang }) {
     level >= 65
       ? { label: t(lang, "High protection — more pain", "Zyada protection — zyada dard"), color: "bg-rose-500", text: "text-rose-700" }
       : level >= 40
-        ? { label: t(lang, "Moderate protection", "Darmiyani protection"), color: "bg-amber-500", text: "text-amber-700" }
+        ? { label: t(lang, "Moderate protection", "Moderate protection"), color: "bg-amber-500", text: "text-amber-700" }
         : { label: t(lang, "Low protection — less pain", "Kam protection — kam dard"), color: "bg-emerald-500", text: "text-emerald-700" };
 
   return (
@@ -85,7 +85,7 @@ export function PainInputsWidget({ lang }: { lang: TeacherLang }) {
         </p>
       </div>
       <p className="mt-2 text-xs text-slate-500">
-        {t(lang, "A teaching illustration, not a scoring formula.", "Samjhane ke liye misaal hai, scoring formula nahi.")}
+        {t(lang, "A teaching illustration, not a scoring formula.", "Samjhane ke liye example hai, scoring formula nahi.")}
       </p>
     </div>
   );

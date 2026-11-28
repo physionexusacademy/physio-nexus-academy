@@ -53,7 +53,7 @@ export const dermatomesMyotomesReflexes: TeacherLesson = {
         [
           { en: "L2", ur: "L2" },
           { en: "Hip flexion", ur: "Hip flexion" },
-          { en: "Mid-anterior thigh · no routine reflex", ur: "Thigh ka darmiyani aage wala hissa · routine reflex nahi" },
+          { en: "Mid-anterior thigh · no routine reflex", ur: "Thigh ka moderate aage wala hissa · routine reflex nahi" },
         ],
         [
           { en: "L3", ur: "L3" },
@@ -146,7 +146,7 @@ export const dermatomesMyotomesReflexes: TeacherLesson = {
           text: { en: "S1", ur: "S1" },
           feedback: {
             en: "S1 shows up as weak plantarflexion, lateral-foot sensation change and a reduced ankle jerk.",
-            ur: "S1 mein plantarflexion weak, foot ke bahar wale hisse ki sensation mein tabdeeli aur ankle jerk kam hota hai.",
+            ur: "S1 mein plantarflexion weak, foot ke bahar wale hisse ki sensation mein change aur ankle jerk kam hota hai.",
           },
         },
       ],
@@ -182,11 +182,11 @@ export const dermatomesMyotomesReflexes: TeacherLesson = {
       ],
       items: [
         { text: { en: "Resisted shoulder abduction", ur: "Resisted shoulder abduction" }, answer: 0, why: { en: "Strength of a muscle group → C5 myotome.", ur: "Muscle group ki taqat → C5 myotome." } },
-        { text: { en: "Light touch on the thumb", ur: "Thumb par halka touch" }, answer: 1, why: { en: "Skin sensation → C6 dermatome.", ur: "Jild ki sensation → C6 dermatome." } },
+        { text: { en: "Light touch on the thumb", ur: "Thumb par halka touch" }, answer: 1, why: { en: "Skin sensation → C6 dermatome.", ur: "Skin ki sensation → C6 dermatome." } },
         { text: { en: "Repeated heel raises", ur: "Baar baar heel uthana" }, answer: 0, why: { en: "Plantarflexion strength → S1 myotome.", ur: "Plantarflexion ki taqat → S1 myotome." } },
-        { text: { en: "Pin-prick on the little finger", ur: "Little finger par pin-prick" }, answer: 1, why: { en: "Skin sensation → C8 dermatome.", ur: "Jild ki sensation → C8 dermatome." } },
+        { text: { en: "Pin-prick on the little finger", ur: "Little finger par pin-prick" }, answer: 1, why: { en: "Skin sensation → C8 dermatome.", ur: "Skin ki sensation → C8 dermatome." } },
         { text: { en: "Resisted great-toe extension", ur: "Big toe ki resisted extension" }, answer: 0, why: { en: "Strength → L5 myotome.", ur: "Taqat → L5 myotome." } },
-        { text: { en: "Light touch at the medial malleolus", ur: "Medial malleolus par halka touch" }, answer: 1, why: { en: "Skin sensation → L4 dermatome.", ur: "Jild ki sensation → L4 dermatome." } },
+        { text: { en: "Light touch at the medial malleolus", ur: "Medial malleolus par halka touch" }, answer: 1, why: { en: "Skin sensation → L4 dermatome.", ur: "Skin ki sensation → L4 dermatome." } },
       ],
     },
     {
@@ -207,7 +207,7 @@ export const dermatomesMyotomesReflexes: TeacherLesson = {
       type: "safety",
       text: {
         en: "Stop and refer **the same day** if you find: saddle numbness, new bladder or bowel changes, or symptoms in **both** legs — possible cauda equina syndrome. Rapidly worsening weakness also needs urgent medical review. These are emergencies, not physiotherapy cases.",
-        ur: "Agar yeh milein to **usi din** ruk kar refer karein: saddle area mein numbness, bladder ya bowel mein nayi tabdeeli, ya **dono** legs mein symptoms — cauda equina syndrome ka imkaan. Tezi se barhti weakness ke liye bhi urgent medical review zaroori hai. Yeh emergencies hain, physiotherapy cases nahi.",
+        ur: "Agar yeh milein to **usi din** ruk kar refer karein: saddle area mein numbness, bladder ya bowel mein nayi change, ya **dono** legs mein symptoms — cauda equina syndrome ka chance. Tezi se barhti weakness ke liye bhi urgent medical review zaroori hai. Yeh emergencies hain, physiotherapy cases nahi.",
       },
     },
     {
@@ -229,7 +229,7 @@ export const dermatomesMyotomesReflexes: TeacherLesson = {
           correct: true,
           feedback: {
             en: "Exactly — possible cauda equina syndrome. Same-day emergency referral.",
-            ur: "Bilkul — cauda equina syndrome ka imkaan. Usi din emergency referral.",
+            ur: "Bilkul — cauda equina syndrome ka chance. Usi din emergency referral.",
           },
         },
         {
@@ -249,14 +249,14 @@ export const dermatomesMyotomesReflexes: TeacherLesson = {
       },
       answer: {
         en: "Reflexes depend far less on the patient's effort or interpretation, so they add an objective piece. A reduced reflex supports a lower motor neuron / root problem at that level; brisk reflexes point instead to an upper motor neuron problem (remember UMN = UP).",
-        ur: "Reflexes patient ki koshish ya samajh par bohat kam depend karte hain, is liye yeh objective saboot dete hain. Kam reflex us level par lower motor neuron / root ke masle ki himayat karta hai; tez reflexes upper motor neuron ke masle ki taraf ishara karte hain (yaad rakhein UMN = UP).",
+        ur: "Reflexes patient ki koshish ya samajh par bohat kam depend karte hain, is liye yeh objective evidence dete hain. Kam reflex us level par lower motor neuron / root ke masle ki support karta hai; tez reflexes upper motor neuron ke masle ki taraf ishara karte hain (yaad rakhein UMN = UP).",
       },
     },
   ],
   summary: [
     { en: "Dermatome = sensation, myotome = strength, reflex = automatic loop — look for a matching pattern.", ur: "Dermatome = sensation, myotome = taqat, reflex = automatic loop — milta julta pattern dhoondein." },
     { en: "Know the key levels: L2–S1 and C5–T1, plus the reflex rhyme.", ur: "Key levels yaad rakhein: L2–S1 aur C5–T1, saath reflex ki nazm." },
-    { en: "Always compare sides; saddle numbness or bladder/bowel change = same-day emergency.", ur: "Hamesha dono sides compare karein; saddle numbness ya bladder/bowel tabdeeli = usi din emergency." },
+    { en: "Always compare sides; saddle numbness or bladder/bowel change = same-day emergency.", ur: "Hamesha dono sides compare karein; saddle numbness ya bladder/bowel change = usi din emergency." },
   ],
   flashcards: [
     { id: "dmr-1", front: { en: "L4 myotome, dermatome and reflex?", ur: "L4 myotome, dermatome aur reflex?" }, back: { en: "Ankle dorsiflexion · medial leg/medial malleolus · knee jerk (mainly L4).", ur: "Ankle dorsiflexion · leg ka andar wala hissa/medial malleolus · knee jerk (zyada L4)." } },

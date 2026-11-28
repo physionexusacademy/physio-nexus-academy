@@ -5,7 +5,7 @@ export const tensUltrasoundEvidence: TeacherLesson = {
   title: "TENS & Therapeutic Ultrasound — Parameters, Safety & What the Evidence Really Says",
   hook: {
     en: "Electrotherapy is everywhere in clinics — but what does it actually do? Learn to use TENS well, apply ultrasound safely and explain honestly why exercise must stay at the centre.",
-    ur: "Electrotherapy har clinic mein hai — lekin asal mein karti kya hai? TENS ko sahi istemal karna, ultrasound safely lagana aur imaandari se samjhana seekhein ke exercise markaz mein kyun rehni chahiye.",
+    ur: "Electrotherapy har clinic mein hai — lekin asal mein karti kya hai? TENS ko sahi istemal karna, ultrasound safely lagana aur honesty se samjhana seekhein ke exercise markaz mein kyun rehni chahiye.",
   },
   area: "Electrotherapy",
   level: "Clinical",
@@ -13,7 +13,7 @@ export const tensUltrasoundEvidence: TeacherLesson = {
   minutes: 12,
   goal: {
     en: "By the end, you'll set TENS parameters for a purpose, screen every patient for contraindications, and place electrotherapy correctly as an adjunct to active treatment.",
-    ur: "End tak aap kisi maqsad ke liye TENS parameters set kar sakenge, har patient ko contraindications ke liye screen kar sakenge, aur electrotherapy ko active treatment ke madadgar ke tor par sahi jagah rakh sakenge.",
+    ur: "End tak aap kisi goal ke liye TENS parameters set kar sakenge, har patient ko contraindications ke liye screen kar sakenge, aur electrotherapy ko active treatment ke madadgar ke tor par sahi jagah rakh sakenge.",
   },
   beats: [
     {
@@ -83,7 +83,7 @@ export const tensUltrasoundEvidence: TeacherLesson = {
       type: "say",
       text: {
         en: "**Therapeutic ultrasound** uses high-frequency sound (usually 1 or 3 MHz). **Continuous** mode heats tissue (1 MHz deeper, 3 MHz more superficial); **pulsed** mode aims at non-thermal effects. It has been used for tendon, ligament and soft-tissue problems for decades.",
-        ur: "**Therapeutic ultrasound** high-frequency awaaz istemal karta hai (aam tor par 1 ya 3 MHz). **Continuous** mode tissue ko garam karta hai (1 MHz gehra, 3 MHz upar upar); **pulsed** mode non-thermal asraat ke liye hai. Dahaiyon se tendon, ligament aur soft-tissue maslon mein istemal hota aa raha hai.",
+        ur: "**Therapeutic ultrasound** high-frequency awaaz istemal karta hai (aam tor par 1 ya 3 MHz). **Continuous** mode tissue ko garam karta hai (1 MHz gehra, 3 MHz upar upar); **pulsed** mode non-thermal effects ke liye hai. Dahaiyon se tendon, ligament aur soft-tissue maslon mein istemal hota aa raha hai.",
       },
     },
     {
@@ -97,7 +97,7 @@ export const tensUltrasoundEvidence: TeacherLesson = {
       type: "safety",
       text: {
         en: "**Screen before every electrotherapy treatment.**\nTENS — avoid: demand-type pacemaker or implanted electrical devices (unless cleared by the cardiologist), over the anterior neck/carotid sinus, over the eyes, over the pregnant uterus (labour TENS on the back is the exception), broken or numb skin, and patients who can't understand or report sensations. Caution with epilepsy (not on head/neck).\nUltrasound — avoid: over malignancy, pregnant uterus, eyes, gonads, active infection or DVT, and over open growth plates; caution over metal implants and areas of poor sensation.",
-        ur: "**Har electrotherapy treatment se pehle screen karein.**\nTENS — na lagayein: demand-type pacemaker ya implanted electrical devices (jab tak cardiologist ijazat na de), anterior neck/carotid sinus par, aankhon par, pregnant uterus par (labour TENS kamar par isthna hai), kati phati ya sunn skin par, aur un patients par jo sensations samajh ya bata na sakein. Epilepsy mein ehtiyat (sir/gardan par nahi).\nUltrasound — na lagayein: malignancy par, pregnant uterus, aankhein, gonads, active infection ya DVT, aur khuli growth plates par; metal implants aur kam sensation wale hisson par ehtiyat.",
+        ur: "**Har electrotherapy treatment se pehle screen karein.**\nTENS — na lagayein: demand-type pacemaker ya implanted electrical devices (jab tak cardiologist ijazat na de), anterior neck/carotid sinus par, aankhon par, pregnant uterus par (labour TENS kamar par isthna hai), kati phati ya sunn skin par, aur un patients par jo sensations samajh ya bata na sakein. Epilepsy mein caution (sir/gardan par nahi).\nUltrasound — na lagayein: malignancy par, pregnant uterus, aankhein, gonads, active infection ya DVT, aur khuli growth plates par; metal implants aur kam sensation wale hisson par caution.",
       },
     },
     {
@@ -107,23 +107,23 @@ export const tensUltrasoundEvidence: TeacherLesson = {
         ur: "Kis patient ko bataye gaye hisse par TENS NAHI lagana chahiye?",
       },
       options: [
-        { text: { en: "Chronic low back pain, electrodes on the lower back", ur: "Chronic low back pain, electrodes kamar ke neeche hisse par" }, feedback: { en: "A common, appropriate use if screening is clear.", ur: "Screening theek ho to aam aur munasib istemal." } },
+        { text: { en: "Chronic low back pain, electrodes on the lower back", ur: "Chronic low back pain, electrodes kamar ke neeche hisse par" }, feedback: { en: "A common, appropriate use if screening is clear.", ur: "Screening theek ho to aam aur sahi istemal." } },
         { text: { en: "A patient with a demand pacemaker, electrodes on the chest", ur: "Demand pacemaker wala patient, electrodes chest par" }, correct: true, feedback: { en: "Yes — risk of interference with the pacemaker. Avoid unless specifically cleared by cardiology.", ur: "Haan — pacemaker mein mudakhlat ka khatra. Cardiology ki khaas ijazat ke baghair na lagayein." } },
-        { text: { en: "Knee OA, electrodes around the knee", ur: "Knee OA, electrodes knee ke gird" }, feedback: { en: "Appropriate if sensation and skin are normal.", ur: "Sensation aur skin normal hon to munasib." } },
+        { text: { en: "Knee OA, electrodes around the knee", ur: "Knee OA, electrodes knee ke gird" }, feedback: { en: "Appropriate if sensation and skin are normal.", ur: "Sensation aur skin normal hon to sahi." } },
       ],
     },
     {
       type: "analogy",
       text: {
         en: "Electrotherapy is like painkillers for a broken-down car: it can make the noise quieter for a while so you can drive to the garage. The repair — strength, movement, confidence — still has to happen.",
-        ur: "Electrotherapy kharab gaari ke liye painkiller jaisi hai: thori dair shor kam kar deti hai taake aap garage tak gaari le ja sakein. Marammat — strength, movement, confidence — phir bhi karni parti hai.",
+        ur: "Electrotherapy kharab gaari ke liye painkiller jaisi hai: thori dair shor kam kar deti hai taake aap garage tak gaari le ja sakein. Repair — strength, movement, confidence — phir bhi karni parti hai.",
       },
     },
     {
       type: "clinic",
       text: {
         en: "Using it well: set a goal ('reduce pain so you can do your walking programme'); teach patients to use their own TENS unit at home during painful activities; time-limit passive treatment in your sessions; and measure the outcome — if function isn't improving, change the plan. Explain this honestly: patients in many clinics expect 'machines', but they deserve to know what will make them better.",
-        ur: "Sahi istemal: goal tay karein ('dard kam karna taake aap walking programme kar sakein'); patients ko sikhayein ke dard wale kaamon mein ghar par apna TENS unit istemal karein; sessions mein passive treatment ka waqt mehdood rakhein; aur nateeja naapein — agar function behtar nahi ho raha to plan badlein. Imaandari se samjhayein: bohat se clinics mein patients 'machines' ki tawaqqo rakhte hain, lekin unhein haq hai ke jaanein kya cheez unhein behtar karegi.",
+        ur: "Sahi istemal: goal tay karein ('dard kam karna taake aap walking programme kar sakein'); patients ko sikhayein ke dard wale kaamon mein ghar par apna TENS unit istemal karein; sessions mein passive treatment ka waqt mehdood rakhein; aur nateeja naapein — agar function behtar nahi ho raha to plan badlein. Honesty se samjhayein: bohat se clinics mein patients 'machines' ki tawaqqo rakhte hain, lekin unhein haq hai ke jaanein kya cheez unhein behtar karegi.",
       },
     },
     {
@@ -134,7 +134,7 @@ export const tensUltrasoundEvidence: TeacherLesson = {
       },
       options: [
         { text: { en: "Ten more sessions at a higher dose", ur: "Zyada dose par das aur sessions" }, feedback: { en: "More of an ineffective treatment won't help.", ur: "Be-asar ilaaj ka zyada istemal madad nahi karega." } },
-        { text: { en: "Education plus progressive strengthening and activity, with TENS only if it helps them exercise", ur: "Education aur progressive strengthening aur activity, TENS sirf agar exercise mein madad kare" }, correct: true, feedback: { en: "Yes — exercise and education are first-line for knee OA; modalities are optional adjuncts.", ur: "Haan — knee OA mein exercise aur education pehla qadam hain; modalities ikhtiyari madadgar hain." } },
+        { text: { en: "Education plus progressive strengthening and activity, with TENS only if it helps them exercise", ur: "Education aur progressive strengthening aur activity, TENS sirf agar exercise mein madad kare" }, correct: true, feedback: { en: "Yes — exercise and education are first-line for knee OA; modalities are optional adjuncts.", ur: "Haan — knee OA mein exercise aur education pehla qadam hain; modalities voluntary madadgar hain." } },
         { text: { en: "Refer immediately for knee replacement", ur: "Foran knee replacement ke liye refer karein" }, feedback: { en: "First-line conservative care (exercise) hasn't been tried yet.", ur: "Pehle darje ka conservative ilaaj (exercise) abhi try hi nahi hua." } },
       ],
     },

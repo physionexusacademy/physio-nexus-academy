@@ -182,7 +182,7 @@ export function GaitCycleWidget({ lang }: { lang: TeacherLang }) {
         </dl>
       </div>
       <p className="mt-2 text-xs text-slate-500">
-        {t(lang, "Percentages are typical for comfortable walking speed and change with speed.", "Percentages aaram ki raftaar ke liye aam hain aur raftaar ke saath badalte hain.")}
+        {t(lang, "Percentages are typical for comfortable walking speed and change with speed.", "Percentages aaram ki speed ke liye aam hain aur speed ke saath badalte hain.")}
       </p>
     </div>
   );

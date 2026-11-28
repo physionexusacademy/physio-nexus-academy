@@ -27,11 +27,11 @@ export const gaitCycle: TeacherLesson = {
       type: "say",
       text: {
         en: "One **gait cycle** = from one heel touching the ground to the **same** heel touching again. It has two big parts: **stance** — the foot is on the ground (about **60%**) — and **swing** — the foot is in the air (about **40%**), at normal walking speed.",
-        ur: "Ek **gait cycle** = ek heel zameen ko chhoone se le kar **wohi** heel dobara chhoone tak. Is ke do bare hisse hain: **stance** — foot zameen par (taqreeban **60%**) — aur **swing** — foot hawa mein (taqreeban **40%**), normal raftaar par.",
+        ur: "Ek **gait cycle** = ek heel zameen ko chhoone se le kar **wohi** heel dobara chhoone tak. Is ke do bare hisse hain: **stance** — foot zameen par (around **60%**) — aur **swing** — foot hawa mein (around **40%**), normal speed par.",
       },
       simpler: {
         en: "One cycle = heel down to the same heel down again. About 60% on the ground, 40% in the air.",
-        ur: "Ek cycle = heel neeche se wohi heel dobara neeche. Taqreeban 60% zameen par, 40% hawa mein.",
+        ur: "Ek cycle = heel neeche se wohi heel dobara neeche. Around 60% zameen par, 40% hawa mein.",
       },
     },
     {
@@ -59,7 +59,7 @@ export const gaitCycle: TeacherLesson = {
       ],
       rows: [
         [{ en: "Initial contact", ur: "Initial contact" }, { en: "0%", ur: "0%" }, { en: "Heel meets the ground", ur: "Heel zameen se milti hai" }],
-        [{ en: "Loading response", ur: "Loading response" }, { en: "0–10%", ur: "0–10%" }, { en: "Absorb the shock; accept weight (double support)", ur: "Jhatka jazb; weight qubool (double support)" }],
+        [{ en: "Loading response", ur: "Loading response" }, { en: "0–10%", ur: "0–10%" }, { en: "Absorb the shock; accept weight (double support)", ur: "Jhatka jazb; weight accept (double support)" }],
         [{ en: "Mid stance", ur: "Mid stance" }, { en: "10–30%", ur: "10–30%" }, { en: "Body travels over one stable leg", ur: "Body ek mazboot leg ke upar se guzarta hai" }],
         [{ en: "Terminal stance", ur: "Terminal stance" }, { en: "30–50%", ur: "30–50%" }, { en: "Heel rises; body moves ahead of the foot", ur: "Heel uthti hai; body foot se aage" }],
         [{ en: "Pre-swing", ur: "Pre-swing" }, { en: "50–60%", ur: "50–60%" }, { en: "Toe-off; weight shifts to the other leg (double support)", ur: "Toe-off; weight doosri leg par (double support)" }],
@@ -79,12 +79,12 @@ export const gaitCycle: TeacherLesson = {
       type: "check",
       question: {
         en: "At normal walking speed, roughly what percentage of the cycle is spent in stance?",
-        ur: "Normal raftaar par cycle ka taqreeban kitna hissa stance mein guzarta hai?",
+        ur: "Normal speed par cycle ka around kitna hissa stance mein guzarta hai?",
       },
       options: [
-        { text: { en: "About 40%", ur: "Taqreeban 40%" }, feedback: { en: "40% is the swing phase. Stance is the bigger part.", ur: "40% swing phase hai. Stance bara hissa hai." } },
-        { text: { en: "About 60%", ur: "Taqreeban 60%" }, correct: true, feedback: { en: "Right — about 60% stance, 40% swing.", ur: "Sahi — taqreeban 60% stance, 40% swing." } },
-        { text: { en: "About 80%", ur: "Taqreeban 80%" }, feedback: { en: "Too high for normal walking — that would leave almost no time to swing the leg.", ur: "Normal chalne ke liye bohat zyada — leg jhulane ka waqt hi na bache." } },
+        { text: { en: "About 40%", ur: "Around 40%" }, feedback: { en: "40% is the swing phase. Stance is the bigger part.", ur: "40% swing phase hai. Stance bara hissa hai." } },
+        { text: { en: "About 60%", ur: "Around 60%" }, correct: true, feedback: { en: "Right — about 60% stance, 40% swing.", ur: "Sahi — around 60% stance, 40% swing." } },
+        { text: { en: "About 80%", ur: "Around 80%" }, feedback: { en: "Too high for normal walking — that would leave almost no time to swing the leg.", ur: "Normal chalne ke liye bohat zyada — leg jhulane ka waqt hi na bache." } },
       ],
     },
     {
@@ -115,7 +115,7 @@ export const gaitCycle: TeacherLesson = {
       options: [
         { text: { en: "Right hip abductors (gluteus medius)", ur: "Right hip abductors (gluteus medius)" }, correct: true, feedback: { en: "Correct — a positive Trendelenburg sign points to weakness on the STANCE side. The right abductors should hold the pelvis level.", ur: "Sahi — positive Trendelenburg sign STANCE wali side ki weakness batata hai. Right abductors ko pelvis seedha rakhna chahiye." } },
         { text: { en: "Left hip abductors", ur: "Left hip abductors" }, feedback: { en: "Tempting, because the left side drops — but the muscle that should hold it up is on the standing (right) leg.", ur: "Dil ko lagta hai kyun ke left side girti hai — lekin jo muscle use thamta hai woh khari (right) leg par hai." } },
-        { text: { en: "Right quadriceps", ur: "Right quadriceps" }, feedback: { en: "Quadriceps control the knee, not the level of the pelvis.", ur: "Quadriceps knee ko control karte hain, pelvis ki satah ko nahi." } },
+        { text: { en: "Right quadriceps", ur: "Right quadriceps" }, feedback: { en: "Quadriceps control the knee, not the level of the pelvis.", ur: "Quadriceps knee ko control karte hain, pelvis ka level ko nahi." } },
       ],
     },
     {
@@ -138,7 +138,7 @@ export const gaitCycle: TeacherLesson = {
       type: "mistake",
       text: {
         en: "Common mistakes: watching from one angle only (watch from the front, side and back); fixating on one joint and missing the real cause above or below; and watching for two steps — patients compensate, so watch several cycles, at different speeds, and barefoot when it's safe.",
-        ur: "Aam ghaltiyan: sirf ek angle se dekhna (aage, side aur peeche se dekhein); ek joint par atak jana aur upar ya neeche ki asal wajah miss karna; aur sirf do qadam dekhna — patients compensate karte hain, is liye kai cycles, mukhtalif raftaar par, aur safe ho to barefoot dekhein.",
+        ur: "Aam ghaltiyan: sirf ek angle se dekhna (aage, side aur peeche se dekhein); ek joint par atak jana aur upar ya neeche ki asal wajah miss karna; aur sirf do qadam dekhna — patients compensate karte hain, is liye kai cycles, different speed par, aur safe ho to barefoot dekhein.",
       },
     },
     {
@@ -150,10 +150,10 @@ export const gaitCycle: TeacherLesson = {
     },
     {
       type: "reveal",
-      question: { en: "Why is stance about 60% and not 50%?", ur: "Stance taqreeban 60% kyun hai, 50% kyun nahi?" },
+      question: { en: "Why is stance about 60% and not 50%?", ur: "Stance around 60% kyun hai, 50% kyun nahi?" },
       answer: {
         en: "Because both feet are on the ground at the same time twice in every cycle — double support, roughly 10% at the start and 10% at the end of stance. Walk faster and double support shrinks; in running it disappears and a flight phase appears.",
-        ur: "Kyun ke har cycle mein do baar dono feet ek saath zameen par hote hain — double support, stance ke shuru aur end par taqreeban 10% 10%. Tez chalein to double support kam hota hai; daurne mein khatam ho kar flight phase aa jata hai.",
+        ur: "Kyun ke har cycle mein do baar dono feet ek saath zameen par hote hain — double support, stance ke shuru aur end par around 10% 10%. Tez chalein to double support kam hota hai; daurne mein khatam ho kar flight phase aa jata hai.",
       },
     },
   ],
@@ -163,7 +163,7 @@ export const gaitCycle: TeacherLesson = {
     { en: "Link the deviation to the phase and the muscle: foot slap → dorsiflexors; Trendelenburg → stance-side abductors.", ur: "Deviation ko phase aur muscle se jorein: foot slap → dorsiflexors; Trendelenburg → stance side ke abductors." },
   ],
   flashcards: [
-    { id: "gc-1", front: { en: "Stance vs swing at normal speed?", ur: "Normal raftaar par stance vs swing?" }, back: { en: "About 60% stance, 40% swing.", ur: "Taqreeban 60% stance, 40% swing." } },
+    { id: "gc-1", front: { en: "Stance vs swing at normal speed?", ur: "Normal speed par stance vs swing?" }, back: { en: "About 60% stance, 40% swing.", ur: "Around 60% stance, 40% swing." } },
     { id: "gc-2", front: { en: "Name the 5 stance phases.", ur: "Stance ke 5 phases?" }, back: { en: "Initial contact, loading response, mid stance, terminal stance, pre-swing.", ur: "Initial contact, loading response, mid stance, terminal stance, pre-swing." } },
     { id: "gc-3", front: { en: "Foot slap after heel strike suggests weakness of…?", ur: "Heel ke baad foot slap kis ki weakness batata hai?" }, back: { en: "Dorsiflexors (tibialis anterior) — they lower the foot eccentrically in loading response.", ur: "Dorsiflexors (tibialis anterior) — yeh loading response mein foot ko eccentric tareeqe se neeche laate hain." } },
     { id: "gc-4", front: { en: "Pelvis drops on the left while standing on the right leg → weak…?", ur: "Right leg par khare hone par left pelvis gire → weak…?" }, back: { en: "Right hip abductors (gluteus medius) — positive Trendelenburg.", ur: "Right hip abductors (gluteus medius) — positive Trendelenburg." } },

@@ -27,11 +27,11 @@ export const openVsClosedChain: TeacherLesson = {
       type: "say",
       text: {
         en: "**Open kinetic chain (OKC)**: the distal segment is **free to move** in space. Examples: seated knee extension, kicking a ball, a biceps curl.\n**Closed kinetic chain (CKC)**: the distal segment is **fixed** against something — floor, wall, bar — and the body moves over it. Examples: squat, lunge, push-up.",
-        ur: "**Open kinetic chain (OKC)**: distal hissa hawa mein **azaadi se move** karta hai. Misaalein: baith kar knee extension, ball ko kick, biceps curl.\n**Closed kinetic chain (CKC)**: distal hissa kisi cheez — farsh, deewar, bar — par **fixed** hota hai aur body us ke upar move karta hai. Misaalein: squat, lunge, push-up.",
+        ur: "**Open kinetic chain (OKC)**: distal hissa hawa mein **azaadi se move** karta hai. Misaalein: baith kar knee extension, ball ko kick, biceps curl.\n**Closed kinetic chain (CKC)**: distal hissa kisi cheez — farsh, wall, bar — par **fixed** hota hai aur body us ke upar move karta hai. Misaalein: squat, lunge, push-up.",
       },
       simpler: {
         en: "Hand or foot moving freely in the air = open. Hand or foot stuck on the floor/wall = closed.",
-        ur: "Hand ya foot hawa mein azaad = open. Hand ya foot farsh/deewar par tika hua = closed.",
+        ur: "Hand ya foot hawa mein azaad = open. Hand ya foot farsh/wall par tika hua = closed.",
       },
     },
     {
@@ -80,7 +80,7 @@ export const openVsClosedChain: TeacherLesson = {
         {
           text: { en: "Wall squat", ur: "Wall squat" },
           answer: 1,
-          why: { en: "Feet fixed on the floor, back on the wall.", ur: "Foot farsh par fixed, back deewar par." },
+          why: { en: "Feet fixed on the floor, back on the wall.", ur: "Foot farsh par fixed, back wall par." },
         },
         {
           text: { en: "Pull-up", ur: "Pull-up" },
@@ -162,14 +162,14 @@ export const openVsClosedChain: TeacherLesson = {
       type: "clinic",
       text: {
         en: "After ACL reconstruction, the quadriceps becomes very weak. For years, open-chain knee extension was avoided early because of worry about strain on the graft. Current evidence-based guidance supports using **both**: open-chain knee extension is introduced in a **restricted range** (commonly 90°–45° of knee flexion) and progressed over time — always in line with the surgeon's protocol and graft type.",
-        ur: "ACL reconstruction ke baad quadriceps bohat weak ho jata hai. Saalon tak graft par strain ke dar se shuru mein open-chain knee extension se parhez kiya jata tha. Aaj ki evidence-based guidance **dono** ki himayat karti hai: open-chain knee extension **mehdood range** (aam tor par 90°–45° knee flexion) mein shuru ki jati hai aur waqt ke saath barhayi jati hai — hamesha surgeon ke protocol aur graft type ke mutabiq.",
+        ur: "ACL reconstruction ke baad quadriceps bohat weak ho jata hai. Saalon tak graft par strain ke dar se shuru mein open-chain knee extension se parhez kiya jata tha. Aaj ki evidence-based guidance **dono** ki support karti hai: open-chain knee extension **mehdood range** (aam tor par 90°–45° knee flexion) mein shuru ki jati hai aur waqt ke saath barhayi jati hai — hamesha surgeon ke protocol aur graft type ke hisaab se.",
       },
     },
     {
       type: "mistake",
       text: {
         en: "A common mistake: \"closed chain = safe, open chain = dangerous\". Both are tools. The real questions are: **how much load, through which range, at what stage of healing**?",
-        ur: "Aam ghalti: \"closed chain = mehfooz, open chain = khatarnak\". Dono auzaar hain. Asal sawal yeh hain: **kitna load, kis range mein, healing ke kis marhale par**?",
+        ur: "Aam ghalti: \"closed chain = mehfooz, open chain = khatarnak\". Dono auzaar hain. Asal sawal yeh hain: **kitna load, kis range mein, healing ke kis stage par**?",
       },
     },
     {
@@ -236,7 +236,7 @@ export const openVsClosedChain: TeacherLesson = {
       front: { en: "Open-chain knee extension after ACL reconstruction?", ur: "ACL reconstruction ke baad open-chain knee extension?" },
       back: {
         en: "Can be used — introduced in a restricted range (commonly 90°–45°) and progressed per the surgeon's protocol.",
-        ur: "Use ho sakti hai — mehdood range (aam tor par 90°–45°) mein shuru, surgeon ke protocol ke mutabiq barhayein.",
+        ur: "Use ho sakti hai — mehdood range (aam tor par 90°–45°) mein shuru, surgeon ke protocol ke hisaab se barhayein.",
       },
     },
   ],

@@ -127,9 +127,13 @@ export function parseLesson(text: string, file: string): TeacherLesson {
     } else if (key === "steps") {
       const stepLines = follow(["step", "stepsur"]);
       const items = stepLines.filter((l) => l.key === "step").map((l) => {
-        const [title, detail] = l.value.split(" :: ");
+        const [en, urPart] = l.value.split(" || ");
+        const [title, detail] = en.split(" :: ");
         if (!detail) throw new Error(`${at(l)}: step needs "title :: detail"`);
-        return { title: title.trim(), detail: unescape(detail) };
+        if (urPart === undefined) return { title: title.trim(), detail: unescape(detail) };
+        const [titleUr, detailUr] = urPart.split(" :: ");
+        if (!detailUr || l.value.split(" || ").length !== 2) throw new Error(`${at(l)}: step needs "title :: detail || title UR :: detail UR"`);
+        return { title: title.trim(), detail: unescape(detail), titleUr: titleUr.trim(), detailUr: unescape(detailUr) };
       });
       const ur = stepLines.find((l) => l.key === "stepsur");
       beats.push({ type: "steps", title: pair(value, where), steps: items, ...(ur ? { ur: unescape(ur.value) } : {}) });

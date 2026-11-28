@@ -20,7 +20,7 @@ export const painScienceBasics: TeacherLesson = {
       type: "say",
       text: {
         en: "Let's start with a true story, reported in the BMJ. A builder jumped onto a 15 cm nail. It went straight through his boot. He was in agony and needed strong pain relief. At the hospital they carefully removed the boot… and the nail had passed **between his toes**. No wound at all.",
-        ur: "Ek sachi kahani se shuru karte hain jo BMJ mein report hui. Ek mistri 15 cm ke keel par kooda. Keel seedha boot ke aar paar ho gaya. Woh shadeed dard mein tha aur usay taqatwar dard ki dawa deni pari. Hospital mein ehtiyaat se boot utara gaya… aur keel **fingers ke beech** se guzra tha. Koi zakhm nahi.",
+        ur: "Ek sachi kahani se shuru karte hain jo BMJ mein report hui. Ek mistri 15 cm ke keel par kooda. Keel seedha boot ke aar paar ho gaya. Woh severe dard mein tha aur usay taqatwar dard ki dawa deni pari. Hospital mein ehtiyaat se boot utara gaya… aur keel **fingers ke beech** se guzra tha. Koi zakhm nahi.",
       },
     },
     {
@@ -42,7 +42,7 @@ export const painScienceBasics: TeacherLesson = {
           correct: true,
           feedback: {
             en: "Yes! Real pain, zero damage. The brain produced pain to protect him because everything it saw said 'danger!'",
-            ur: "Haan! Asli dard, zero nuqsan. Dimagh ne us ki hifazat ke liye dard paida kiya kyun ke jo kuch woh dekh raha tha sab 'khatra!' keh raha tha.",
+            ur: "Haan! Asli dard, zero nuqsan. Dimagh ne us ki protection ke liye dard paida kiya kyun ke jo kuch woh dekh raha tha sab 'khatra!' keh raha tha.",
           },
         },
       ],
@@ -51,7 +51,7 @@ export const painScienceBasics: TeacherLesson = {
       type: "say",
       text: {
         en: "The official definition (IASP, revised 2020) calls pain \"an unpleasant sensory and emotional experience **associated with, or resembling** that associated with, **actual or potential** tissue damage.\" Notice **potential** and **resembling**: pain is about **protection**, not just damage.",
-        ur: "Sarkari definition (IASP, 2020 mein revise) dard ko kehti hai \"ek naagawar sensory aur emotional tajurba jo **actual ya potential** tissue damage se **juda hua ho, ya us jaisa** ho.\" **Potential** aur **us jaisa** par ghaur karein: dard **hifazat** ke baare mein hai, sirf nuqsan ke baare mein nahi.",
+        ur: "Sarkari definition (IASP, 2020 mein revise) dard ko kehti hai \"ek naagawar sensory aur emotional tajurba jo **actual ya potential** tissue damage se **juda hua ho, ya us jaisa** ho.\" **Potential** aur **us jaisa** par ghaur karein: dard **protection** ke baare mein hai, sirf nuqsan ke baare mein nahi.",
       },
     },
     {
@@ -69,7 +69,7 @@ export const painScienceBasics: TeacherLesson = {
       type: "say",
       text: {
         en: "Key distinction: **nociception ≠ pain**. Nociception is the danger signal travelling from the tissues to the spinal cord and brain. Pain is what the brain produces after weighing **all** the evidence — that signal plus context, past experience, beliefs, stress, sleep and mood.",
-        ur: "Ahem farq: **nociception ≠ dard**. Nociception woh khatre ka signal hai jo tissues se spinal cord aur dimagh tak jata hai. Dard woh hai jo dimagh **saare** saboot tol kar paida karta hai — woh signal, aur saath mein halaat, purane tajurbe, khayalaat, stress, neend aur mood.",
+        ur: "Ahem farq: **nociception ≠ dard**. Nociception woh khatre ka signal hai jo tissues se spinal cord aur dimagh tak jata hai. Dard woh hai jo dimagh **saare** evidence tol kar paida karta hai — woh signal, aur saath mein halaat, purane tajurbe, khayalaat, stress, neend aur mood.",
       },
       simpler: {
         en: "Nerves send danger messages. The brain decides whether to create pain — and how much.",
@@ -81,14 +81,14 @@ export const painScienceBasics: TeacherLesson = {
       widget: "pain-inputs",
       intro: {
         en: "Same knee, same tissue signal. Switch on what else is going on in this patient's life and watch the brain's 'protection level' change. (A teaching illustration, not a formula.)",
-        ur: "Wohi knee, wohi tissue signal. Patient ki zindagi mein aur kya chal raha hai woh on karein aur dimagh ka 'protection level' badalta dekhein. (Samjhane ke liye misaal hai, formula nahi.)",
+        ur: "Wohi knee, wohi tissue signal. Patient ki zindagi mein aur kya chal raha hai woh on karein aur dimagh ka 'protection level' badalta dekhein. (Samjhane ke liye example hai, formula nahi.)",
       },
     },
     {
       type: "check",
       question: {
         en: "Two patients have the same lumbar MRI findings. One has severe pain, the other has none. What's the best explanation?",
-        ur: "Do patients ki lumbar MRI ek jaisi hai. Ek ko shadeed dard hai, doosre ko bilkul nahi. Behtareen wazahat kya hai?",
+        ur: "Do patients ki lumbar MRI ek jaisi hai. Ek ko severe dard hai, doosre ko bilkul nahi. Behtareen wazahat kya hai?",
       },
       options: [
         {
@@ -119,14 +119,14 @@ export const painScienceBasics: TeacherLesson = {
       type: "mistake",
       text: {
         en: "The biggest mistake: telling a patient \"it's all in your head\". **Never.** Pain is always real. The message is: \"Your pain is real, and your nervous system has become more protective — and we can help it calm down.\"",
-        ur: "Sab se bari ghalti: patient ko kehna \"yeh sab aap ke dimagh mein hai\". **Kabhi nahi.** Dard hamesha asli hai. Paighaam yeh hai: \"Aap ka dard asli hai, aap ka nervous system zyada hifazati ho gaya hai — aur hum usay pur-sukoon karne mein madad kar sakte hain.\"",
+        ur: "Sab se bari ghalti: patient ko kehna \"yeh sab aap ke dimagh mein hai\". **Kabhi nahi.** Dard hamesha asli hai. Paighaam yeh hai: \"Aap ka dard asli hai, aap ka nervous system zyada protective ho gaya hai — aur hum usay pur-sukoon karne mein madad kar sakte hain.\"",
       },
     },
     {
       type: "mistake",
       text: {
         en: "Second mistake: using pain science to ignore the body. You still take a full history, examine properly and **screen for red flags**. Pain science adds to good assessment — it never replaces it.",
-        ur: "Doosri ghalti: pain science ke naam par body ko nazar-andaaz karna. Phir bhi poori history lein, theek se examine karein aur **red flags screen** karein. Pain science achi assessment mein izafa karti hai — us ki jagah kabhi nahi leti.",
+        ur: "Doosri ghalti: pain science ke naam par body ko ignore karna. Phir bhi poori history lein, theek se examine karein aur **red flags screen** karein. Pain science achi assessment mein increase karti hai — us ki jagah kabhi nahi leti.",
       },
     },
     {
@@ -158,7 +158,7 @@ export const painScienceBasics: TeacherLesson = {
           correct: true,
           feedback: {
             en: "Perfect. Validating, reassuring and action-focused. That's how a great clinician talks.",
-            ur: "Behtareen. Tasleem karne wala, tasalli dene wala aur amal par mabni. Acha clinician aise hi baat karta hai.",
+            ur: "Behtareen. Tasleem karne wala, tasalli dene wala aur amal par based. Acha clinician aise hi baat karta hai.",
           },
         },
         {
@@ -175,7 +175,7 @@ export const painScienceBasics: TeacherLesson = {
     { en: "Pain is always real, but it isn't a direct measure of tissue damage.", ur: "Dard hamesha asli hai, lekin tissue damage ka seedha paimana nahi." },
     {
       en: "Nociception is a signal; pain is the brain's protective output, shaped by many factors.",
-      ur: "Nociception ek signal hai; dard dimagh ka hifazati output hai jo bohat se factors se shape hota hai.",
+      ur: "Nociception ek signal hai; dard dimagh ka protective output hai jo bohat se factors se shape hota hai.",
     },
     {
       en: "Validate, reassure ('hurt ≠ harm'), screen red flags and pair education with graded activity.",
@@ -196,13 +196,13 @@ export const painScienceBasics: TeacherLesson = {
       front: { en: "Nociception vs pain?", ur: "Nociception vs dard?" },
       back: {
         en: "Nociception = danger signalling from tissues. Pain = the brain's protective experience; neither guarantees the other.",
-        ur: "Nociception = tissues se khatre ka signal. Dard = dimagh ka hifazati tajurba; aik doosre ki zamanat nahi.",
+        ur: "Nociception = tissues se khatre ka signal. Dard = dimagh ka protective tajurba; aik doosre ki zamanat nahi.",
       },
     },
     {
       id: "ps-3",
       front: { en: "What does the 'nail through the boot' case show?", ur: "'Boot mein keel' wala case kya dikhata hai?" },
-      back: { en: "Severe, real pain can occur with no tissue damage.", ur: "Shadeed, asli dard bina tissue damage ke bhi ho sakta hai." },
+      back: { en: "Severe, real pain can occur with no tissue damage.", ur: "Severe, asli dard bina tissue damage ke bhi ho sakta hai." },
     },
     {
       id: "ps-4",
