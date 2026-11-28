@@ -37,8 +37,8 @@
     mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 75%);
   }
 
-  /* raised surfaces */
-  html[data-theme="light"] .nx-dz :is(.bg-white, .bg-white\/70, .bg-white\/80, .bg-white\/85, .bg-white\/90, .bg-white\/95):is(.rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-\[1\.75rem\]),
+  /* raised surfaces (not inside the PNA Teacher console, which stays dark in both looks, so its light text keeps a dark glass behind it) */
+  html[data-theme="light"] .nx-dz :is(.bg-white, .bg-white\/70, .bg-white\/80, .bg-white\/85, .bg-white\/90, .bg-white\/95):is(.rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-\[1\.75rem\]):not(.pna-console *),
   html[data-theme="light"] .nx-dz .pna-editorial-card,
   html[data-theme="light"] .nx-dz .pna-editorial-intro-item,
   html[data-theme="light"] .nx-dz .pna-editorial-toolbar,
@@ -48,7 +48,7 @@
     border-color: var(--lz-line);
     box-shadow: var(--lz-elev);
   }
-  html[data-theme="light"] .nx-dz :is(.rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-\[1\.75rem\]).border:not(.bg-white) { box-shadow: var(--lz-elev); }
+  html[data-theme="light"] .nx-dz :is(.rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-\[1\.75rem\]).border:not(.bg-white):not(.pna-console *) { box-shadow: var(--lz-elev); }
 
   /* clickable surfaces lift and tilt */
   html[data-theme="light"] .nx-dz :is(a, button):is(.rounded-xl, .rounded-2xl, .rounded-3xl).border,

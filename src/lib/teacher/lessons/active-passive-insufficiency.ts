@@ -13,7 +13,7 @@ export const activePassiveInsufficiency: TeacherLesson = {
   minutes: 8,
   goal: {
     en: "By the end, you'll explain why two-joint muscles 'run out' of force or length — using your own body as proof.",
-    ur: "End tak aap samjha sakenge ke two-joint muscles ki force ya length kyun 'khatam' ho jati hai — apne body ko saboot bana kar.",
+    ur: "End tak aap samjha sakenge ke two-joint muscles ki force ya length kyun 'khatam' ho jati hai — apne body ko evidence bana kar.",
   },
   beats: [
     {
@@ -27,7 +27,7 @@ export const activePassiveInsufficiency: TeacherLesson = {
       type: "say",
       text: {
         en: "First, a key fact: a muscle produces its best force at a **middle length** — not too stretched, not too shortened. This is the **length–tension relationship**.",
-        ur: "Pehle ek zaroori baat: muscle apni sab se achi force **darmiyani length** par paida karta hai — na zyada khincha hua, na zyada chhota. Isay **length–tension relationship** kehte hain.",
+        ur: "Pehle ek zaroori baat: muscle apni sab se achi force **moderate length** par paida karta hai — na zyada khincha hua, na zyada chhota. Isay **length–tension relationship** kehte hain.",
       },
       simpler: {
         en: "A muscle is strongest in the middle. Too short or too long = weaker.",
@@ -61,7 +61,7 @@ export const activePassiveInsufficiency: TeacherLesson = {
           text: { en: "My grip felt weak — I couldn't squeeze fully", ur: "Grip weak laga — poori tarah daba nahi saka" },
           feedback: {
             en: "Exactly! That's **active insufficiency**. Your finger flexors are already shortened across the wrist, so they can't shorten enough to squeeze the fingers tightly as well. (The stretched finger extensors on the back of your forearm are adding a brake too.)",
-            ur: "Bilkul! Yehi **active insufficiency** hai. Aap ke finger flexors wrist par pehle hi chhotay ho chuke hain, is liye fingers ko bhi zor se dabane ke liye mazeed chhotay nahi ho sakte. (Forearm ki pusht par khinche hue finger extensors bhi brake laga rahe hain.)",
+            ur: "Bilkul! Yehi **active insufficiency** hai. Aap ke finger flexors wrist par pehle hi chhotay ho chuke hain, is liye fingers ko bhi zor se dabane ke liye aur chhotay nahi ho sakte. (Forearm ki pusht par khinche hue finger extensors bhi brake laga rahe hain.)",
           },
         },
         {
@@ -93,7 +93,7 @@ export const activePassiveInsufficiency: TeacherLesson = {
           text: { en: "Behind my thigh / knee", ur: "Thigh / knee ke peeche" },
           feedback: {
             en: "That's **passive insufficiency** of the hamstrings: they're being stretched across BOTH joints — hip flexing and knee extended. They run out of length, so they stop further hip flexion. Now bend that knee a little: suddenly you can lean further!",
-            ur: "Yeh hamstrings ki **passive insufficiency** hai: woh DONO joints par kheenche ja rahe hain — hip flexion aur knee extension. Un ki length khatam ho jati hai aur mazeed hip flexion ruk jati hai. Ab knee thora moorein: achanak aap aur aage jhuk sakte hain!",
+            ur: "Yeh hamstrings ki **passive insufficiency** hai: woh DONO joints par kheenche ja rahe hain — hip flexion aur knee extension. Un ki length khatam ho jati hai aur aur hip flexion ruk jati hai. Ab knee thora moorein: achanak aap aur aage jhuk sakte hain!",
           },
         },
         {
@@ -109,7 +109,7 @@ export const activePassiveInsufficiency: TeacherLesson = {
       type: "say",
       text: {
         en: "**Passive insufficiency**: a two-joint muscle is so **stretched** across both joints that it can't lengthen any further — so it **limits movement** in the opposite direction. The **stretched** muscle acts like a brake.",
-        ur: "**Passive insufficiency**: two-joint muscle dono joints par itna **khincha** hua hai ke mazeed lamba nahi ho sakta — is liye ulti direction ki **movement ko rok deta hai**. **Khincha hua** muscle brake ka kaam karta hai.",
+        ur: "**Passive insufficiency**: two-joint muscle dono joints par itna **khincha** hua hai ke aur lamba nahi ho sakta — is liye ulti direction ki **movement ko rok deta hai**. **Khincha hua** muscle brake ka kaam karta hai.",
       },
     },
     {
@@ -158,7 +158,7 @@ export const activePassiveInsufficiency: TeacherLesson = {
       type: "check",
       question: {
         en: "During a passive straight-leg raise, the leg stops at about 60° with tension behind the thigh. Which concept best explains this?",
-        ur: "Passive straight-leg raise mein leg taqreeban 60° par ruk jati hai aur thigh ke peeche tightness hai. Kaun sa concept is ki behtareen wazahat hai?",
+        ur: "Passive straight-leg raise mein leg around 60° par ruk jati hai aur thigh ke peeche tightness hai. Kaun sa concept is ki behtareen wazahat hai?",
       },
       options: [
         {
@@ -180,7 +180,7 @@ export const activePassiveInsufficiency: TeacherLesson = {
           text: { en: "Active insufficiency of the hip flexors", ur: "Hip flexors ki active insufficiency" },
           feedback: {
             en: "In a passive SLR the hip flexors aren't doing the work, and the barrier is at the back of the thigh — the hamstrings.",
-            ur: "Passive SLR mein hip flexors kaam nahi kar rahe, aur rukawat thigh ke peeche hai — hamstrings.",
+            ur: "Passive SLR mein hip flexors kaam nahi kar rahe, aur barrier thigh ke peeche hai — hamstrings.",
           },
         },
       ],
@@ -196,7 +196,7 @@ export const activePassiveInsufficiency: TeacherLesson = {
       type: "check",
       question: {
         en: "A patient lies prone with the hip extended and tries to bend the knee fully. Which muscle is most likely to become ACTIVELY insufficient?",
-        ur: "Patient prone (pait ke bal) hai, hip extended hai aur knee poori tarah moorne ki koshish karta hai. Kaun sa muscle ACTIVELY insufficient hone ka sab se zyada imkaan hai?",
+        ur: "Patient prone (pait ke bal) hai, hip extended hai aur knee poori tarah moorne ki koshish karta hai. Kaun sa muscle ACTIVELY insufficient hone ka sab se zyada chance hai?",
       },
       options: [
         {
@@ -234,7 +234,7 @@ export const activePassiveInsufficiency: TeacherLesson = {
   summary: [
     {
       en: "Muscles are strongest at mid-length (length–tension relationship).",
-      ur: "Muscles darmiyani length par sab se strong hote hain (length–tension relationship).",
+      ur: "Muscles moderate length par sab se strong hote hain (length–tension relationship).",
     },
     {
       en: "Active insufficiency: a two-joint muscle is too short across both joints to produce full force.",
@@ -249,7 +249,7 @@ export const activePassiveInsufficiency: TeacherLesson = {
     {
       id: "api-1",
       front: { en: "Length–tension relationship in one line?", ur: "Length–tension relationship ek line mein?" },
-      back: { en: "Muscle force is greatest near mid-length; it falls when the muscle is very short or very long.", ur: "Muscle ki force darmiyani length par zyada; bohat chhota ya bohat lamba ho to kam." },
+      back: { en: "Muscle force is greatest near mid-length; it falls when the muscle is very short or very long.", ur: "Muscle ki force moderate length par zyada; bohat chhota ya bohat lamba ho to kam." },
     },
     {
       id: "api-2",
@@ -264,7 +264,7 @@ export const activePassiveInsufficiency: TeacherLesson = {
       front: { en: "Define passive insufficiency.", ur: "Passive insufficiency ki definition?" },
       back: {
         en: "A two-joint muscle is so lengthened across both joints that it limits further movement in the opposite direction.",
-        ur: "Two-joint muscle dono joints par itna lamba ke ulti direction mein mazeed movement rok de.",
+        ur: "Two-joint muscle dono joints par itna lamba ke ulti direction mein aur movement rok de.",
       },
     },
     {

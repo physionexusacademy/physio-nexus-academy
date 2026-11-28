@@ -32,7 +32,7 @@ export function labData(lesson: Pick<TeacherLesson, "beats">): LabData {
     else if (beat.type === "case" && !out.caseFlow) out.caseFlow = { patient: beat.patient, assessment: beat.assessment, treatment: beat.treatment, reassess: beat.reassess, ur: beat.ur };
     else if (beat.type === "steps" && !out.steps.length) {
       out.steps = beat.steps;
-      out.stepsUr = beat.ur ? beat.ur.split(/\s*\n\s*|\s+(?=\d{1,2}[.)]\s)/).map((part) => part.replace(/^\d{1,2}[.)]\s*/, "").trim()).filter(Boolean) : [];
+      out.stepsUr = beat.ur ? beat.ur.split(/\s*\n\s*|\s+(?=\d{1,2}[.)]\s)/).map((part) => part.replace(/^\d{1,2}[.)]\s*/, "").trim()).filter(Boolean) : beat.steps.every((step) => step.detailUr) ? beat.steps.map((step) => `${step.titleUr}: ${step.detailUr}`) : [];
     } else if (beat.type === "safety") out.safety.push(beat.text);
     else if (beat.type === "mistake") out.mistakes.push(beat.text);
     else if (beat.type === "compare" && !out.compare) out.compare = { title: beat.title, headers: beat.headers, rows: beat.rows };

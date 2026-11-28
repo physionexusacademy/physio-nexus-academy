@@ -8,14 +8,14 @@ import { t } from "../ui";
 /** Borg 6–20 verbal anchors. */
 const anchors: Record<number, { en: string; ur: string }> = {
   6: { en: "No exertion at all", ur: "Bilkul koi mehnat nahi" },
-  7: { en: "Extremely light", ur: "Intehai halka" },
+  7: { en: "Extremely light", ur: "Extreme halka" },
   9: { en: "Very light", ur: "Bohat halka" },
   11: { en: "Light", ur: "Halka" },
   13: { en: "Somewhat hard", ur: "Kuch mushkil" },
   15: { en: "Hard (heavy)", ur: "Mushkil (bhaari)" },
   17: { en: "Very hard", ur: "Bohat mushkil" },
-  19: { en: "Extremely hard", ur: "Intehai mushkil" },
-  20: { en: "Maximal exertion", ur: "Intehai had tak mehnat" },
+  19: { en: "Extremely hard", ur: "Extreme mushkil" },
+  20: { en: "Maximal exertion", ur: "Extreme had tak mehnat" },
 };
 
 function anchorFor(value: number) {
@@ -34,20 +34,20 @@ function zoneFor(value: number) {
     };
   if (value <= 13)
     return {
-      zone: { en: "Moderate", ur: "Darmiyani" },
+      zone: { en: "Moderate", ur: "Moderate" },
       talk: { en: "Can talk in sentences, but can't sing", ur: "Jumlon mein baat kar sakte hain, gaa nahi sakte" },
       use: { en: "Most health-focused aerobic work", ur: "Sehat ke liye zyada tar aerobic kaam" },
       color: "bg-lime-500",
     };
   if (value <= 16)
     return {
-      zone: { en: "Vigorous", ur: "Shadeed" },
+      zone: { en: "Vigorous", ur: "Severe" },
       talk: { en: "Only a few words at a time", ur: "Ek waqt mein sirf chand alfaaz" },
       use: { en: "Fitness training in people who are ready for it", ur: "Tayyar logon ki fitness training" },
       color: "bg-amber-500",
     };
   return {
-    zone: { en: "Very hard to maximal", ur: "Bohat mushkil se intehai" },
+    zone: { en: "Very hard to maximal", ur: "Bohat mushkil se extreme" },
     talk: { en: "Can't talk", ur: "Baat nahi kar sakte" },
     use: { en: "Short intervals or testing only — rarely in early rehab", ur: "Sirf chhote intervals ya testing — early rehab mein shayad hi" },
     color: "bg-rose-500",

@@ -20,7 +20,7 @@ export const sensitivitySpecificity: TeacherLesson = {
       type: "say",
       text: {
         en: "Quick question before we start: if a special test is positive, does the patient definitely have the condition? Most students say yes. By the end of this lesson you'll know why the honest answer is: **it depends on the test**.",
-        ur: "Shuru karne se pehle ek sawal: agar special test positive aaye to kya patient ko yaqeenan woh condition hai? Zyada tar students kehte hain haan. Is lesson ke end tak aap samajh jayenge ke imaandar jawab hai: **test par depend karta hai**.",
+        ur: "Shuru karne se pehle ek sawal: agar special test positive aaye to kya patient ko yaqeenan woh condition hai? Zyada tar students kehte hain haan. Is lesson ke end tak aap samajh jayenge ke honest jawab hai: **test par depend karta hai**.",
       },
     },
     {
@@ -60,7 +60,7 @@ export const sensitivitySpecificity: TeacherLesson = {
       type: "say",
       text: {
         en: "See what happened? With the **sensitive** test, a **negative** result left almost no injured people behind — that's why a negative rules OUT. With the **specific** test, a **positive** result was almost always a truly injured person — that's why a positive rules IN.",
-        ur: "Dekha kya hua? **Sensitive** test mein **negative** result ke baad shayad hi koi injured patient bacha — is liye negative rule OUT karta hai. **Specific** test mein **positive** result taqreeban hamesha asli injured patient tha — is liye positive rule IN karta hai.",
+        ur: "Dekha kya hua? **Sensitive** test mein **negative** result ke baad shayad hi koi injured patient bacha — is liye negative rule OUT karta hai. **Specific** test mein **positive** result around hamesha asli injured patient tha — is liye positive rule IN karta hai.",
       },
     },
     {
@@ -71,11 +71,11 @@ export const sensitivitySpecificity: TeacherLesson = {
       },
       options: [
         {
-          text: { en: "The condition is now unlikely", ur: "Ab condition ka imkaan kam hai" },
+          text: { en: "The condition is now unlikely", ur: "Ab condition ka chance kam hai" },
           correct: true,
           feedback: {
             en: "That's SnNout in action! A sensitive test rarely misses the condition, so a negative result makes it unlikely.",
-            ur: "Yehi SnNout hai! Sensitive test condition ko kam hi miss karta hai, is liye negative result se condition ka imkaan kam ho jata hai.",
+            ur: "Yehi SnNout hai! Sensitive test condition ko kam hi miss karta hai, is liye negative result se condition ka chance kam ho jata hai.",
           },
         },
         {
@@ -102,7 +102,7 @@ export const sensitivitySpecificity: TeacherLesson = {
       },
       options: [
         {
-          text: { en: "The condition becomes much more likely", ur: "Condition ka imkaan kaafi barh jata hai" },
+          text: { en: "The condition becomes much more likely", ur: "Condition ka chance kaafi barh jata hai" },
           correct: true,
           feedback: {
             en: "SpPin! A specific test rarely fires in healthy people, so a positive result helps rule the condition **in**.",
@@ -136,14 +136,14 @@ export const sensitivitySpecificity: TeacherLesson = {
       type: "clinic",
       text: {
         en: "How this changes your assessment: use **sensitive** tests early to screen (so you don't miss something serious), then **specific** tests to confirm. And never decide on one test alone — combine the history, a **cluster** of tests, and how likely the condition was **before** you tested (pre-test probability).",
-        ur: "Is se aap ki assessment kaise badalti hai: shuru mein screening ke liye **sensitive** tests (taake koi serious cheez miss na ho), phir confirm karne ke liye **specific** tests. Aur kabhi sirf ek test par faisla na karein — history, tests ka **cluster**, aur test se **pehle** condition ka imkaan (pre-test probability) mila kar sochein.",
+        ur: "Is se aap ki assessment kaise badalti hai: shuru mein screening ke liye **sensitive** tests (taake koi serious cheez miss na ho), phir confirm karne ke liye **specific** tests. Aur kabhi sirf ek test par faisla na karein — history, tests ka **cluster**, aur test se **pehle** condition ka chance (pre-test probability) mila kar sochein.",
       },
     },
     {
       type: "say",
       text: {
         en: "Bonus for top students: SnNout and SpPin are shortcuts, not laws. A test also needs reasonable performance on the other measure to really change your thinking. That's why researchers use **likelihood ratios (LR)**, which combine both. As a rough guide, a **positive LR above 10** or a **negative LR below 0.1** usually causes a large, often decisive, shift.",
-        ur: "Top students ke liye bonus: SnNout aur SpPin shortcuts hain, qanoon nahi. Test ko doosre measure par bhi theek hona chahiye tab hi woh soch badalta hai. Isi liye researchers **likelihood ratios (LR)** use karte hain jo dono ko mila dete hain. Andaazan, **positive LR 10 se upar** ya **negative LR 0.1 se neeche** aam tor par bari aur aksar faisla kun tabdeeli lata hai.",
+        ur: "Top students ke liye bonus: SnNout aur SpPin shortcuts hain, qanoon nahi. Test ko doosre measure par bhi theek hona chahiye tab hi woh soch badalta hai. Isi liye researchers **likelihood ratios (LR)** use karte hain jo dono ko mila dete hain. Andaazan, **positive LR 10 se upar** ya **negative LR 0.1 se neeche** aam tor par bari aur aksar faisla kun change lata hai.",
       },
       simpler: {
         en: "Likelihood ratios combine sensitivity and specificity into one number. LR+ above 10 = strong for ruling in. LR− below 0.1 = strong for ruling out.",
@@ -170,7 +170,7 @@ export const sensitivitySpecificity: TeacherLesson = {
         {
           text: {
             en: "A negative result on a highly sensitive test makes the condition unlikely",
-            ur: "Highly sensitive test ka negative result condition ka imkaan kam kar deta hai",
+            ur: "Highly sensitive test ka negative result condition ka chance kam kar deta hai",
           },
           correct: true,
           feedback: {

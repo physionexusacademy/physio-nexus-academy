@@ -27,7 +27,7 @@ export const maitlandGrades: TeacherLesson = {
       type: "analogy",
       text: {
         en: "Think of the joint's range as a road that ends at a wall. The start of the road is smooth. Near the end it gets bumpy — that's **resistance**, tissue starting to tighten. Then there's the wall — the **limit** of available range. Each grade tells you which part of the road you drive on, and whether you take long or short trips.",
-        ur: "Joint ki range ko ek sarak samjhein jo deewar par khatam hoti hai. Shuru mein sarak hamwar hai. Aakhir ke qareeb jhatke shuru hote hain — yeh **resistance** hai, tissue tight hona shuru hota hai. Phir deewar — available range ki **limit**. Har grade batata hai ke aap sarak ke kis hisse par chal rahe hain, aur safar lamba hai ya chhota.",
+        ur: "Joint ki range ko ek sarak samjhein jo wall par khatam hoti hai. Shuru mein sarak smooth hai. Aakhir ke qareeb jhatke shuru hote hain — yeh **resistance** hai, tissue tight hona shuru hota hai. Phir wall — available range ki **limit**. Har grade batata hai ke aap sarak ke kis hisse par chal rahe hain, aur safar lamba hai ya chhota.",
       },
     },
     {
@@ -102,7 +102,7 @@ export const maitlandGrades: TeacherLesson = {
       type: "clinic",
       text: {
         en: "Example: a few days after an ankle sprain, the ankle is painful even at rest. After you've screened for fracture, gentle Grade I–II mobilization can help with pain. Six weeks later the ankle is stiff but not very painful → Grade III–IV to work on the stiffness. The grade follows the patient's **irritability**, not the name of the diagnosis.",
-        ur: "Misaal: ankle sprain ke kuch din baad ankle aaraam mein bhi dard karta hai. Fracture screen karne ke baad naram Grade I–II mobilization dard mein madad kar sakti hai. Chhe hafte baad ankle stiff hai lekin zyada dard nahi → stiffness ke liye Grade III–IV. Grade diagnosis ke naam se nahi, patient ki **irritability** se tay hota hai.",
+        ur: "Example: ankle sprain ke kuch din baad ankle aaraam mein bhi dard karta hai. Fracture screen karne ke baad naram Grade I–II mobilization dard mein madad kar sakti hai. Chhe hafte baad ankle stiff hai lekin zyada dard nahi → stiffness ke liye Grade III–IV. Grade diagnosis ke naam se nahi, patient ki **irritability** se tay hota hai.",
       },
     },
     {
@@ -173,10 +173,10 @@ export const maitlandGrades: TeacherLesson = {
           },
         },
         {
-          text: { en: "The speed of the movement", ur: "Movement ki raftaar" },
+          text: { en: "The speed of the movement", ur: "Movement ki speed" },
           feedback: {
             en: "Speed defines Grade V (the thrust), not the difference between II and III.",
-            ur: "Raftaar Grade V (thrust) ko define karti hai, II aur III ka farq nahi.",
+            ur: "Speed Grade V (thrust) ko define karti hai, II aur III ka farq nahi.",
           },
         },
       ],

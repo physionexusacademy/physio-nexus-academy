@@ -27,7 +27,7 @@ export const umnVsLmn: TeacherLesson = {
       type: "say",
       text: {
         en: "The picture: a movement command travels through **two neurons**. The **upper motor neuron (UMN)** starts in the brain (motor cortex) and travels down through the brainstem and spinal cord. The **lower motor neuron (LMN)** starts in the anterior horn of the spinal cord (or a cranial nerve nucleus) and travels out in the peripheral nerve to the muscle.",
-        ur: "Tasveer yeh hai: movement ka hukm **do neurons** se guzarta hai. **Upper motor neuron (UMN)** dimagh (motor cortex) se shuru ho kar brainstem aur spinal cord mein neeche aata hai. **Lower motor neuron (LMN)** spinal cord ke anterior horn (ya cranial nerve nucleus) se shuru ho kar peripheral nerve ke zariye muscle tak jata hai.",
+        ur: "Tasveer yeh hai: movement ka hukm **do neurons** se guzarta hai. **Upper motor neuron (UMN)** dimagh (motor cortex) se shuru ho kar brainstem aur spinal cord mein neeche aata hai. **Lower motor neuron (LMN)** spinal cord ke anterior horn (ya cranial nerve nucleus) se shuru ho kar peripheral nerve ke through muscle tak jata hai.",
       },
       simpler: {
         en: "UMN = brain and spinal cord pathway. LMN = the final nerve from the spinal cord to the muscle.",
@@ -38,7 +38,7 @@ export const umnVsLmn: TeacherLesson = {
       type: "analogy",
       text: {
         en: "Think of a company. The UMN is the **manager** in head office who sends instructions and keeps the team calm. The LMN is the **worker** who actually does the job.\nLose the **worker** → the job simply doesn't get done: the muscle goes limp, floppy and wastes away.\nLose the **manager** → the workers are still there, but nobody controls them: they become over-reactive and stiff.",
-        ur: "Ek company sochein. UMN head office ka **manager** hai jo hidayat bhejta hai aur team ko qaabu mein rakhta hai. LMN woh **worker** hai jo asal kaam karta hai.\n**Worker** chala jaye → kaam hota hi nahi: muscle dheeli, naram aur weak ho kar sookh jati hai.\n**Manager** chala jaye → workers maujood hain lekin un par koi control nahi: woh zyada react karte hain aur akar jaate hain.",
+        ur: "Ek company sochein. UMN head office ka **manager** hai jo instructions bhejta hai aur team ko qaabu mein rakhta hai. LMN woh **worker** hai jo asal kaam karta hai.\n**Worker** chala jaye → kaam hota hi nahi: muscle dheeli, naram aur weak ho kar sookh jati hai.\n**Manager** chala jaye → workers maujood hain lekin un par koi control nahi: woh zyada react karte hain aur akar jaate hain.",
       },
     },
     {
@@ -175,11 +175,11 @@ export const umnVsLmn: TeacherLesson = {
       type: "say",
       text: {
         en: "A favourite viva question — **spasticity vs rigidity**. **Spasticity** (UMN) is **velocity-dependent**: the faster you stretch, the more it resists, sometimes with a sudden 'clasp-knife' give. **Rigidity** (e.g. Parkinson's) resists through the whole range **regardless of speed** — 'lead-pipe', or 'cogwheel' when tremor is added.",
-        ur: "Viva ka pasandeeda sawal — **spasticity vs rigidity**. **Spasticity** (UMN) **velocity-dependent** hai: jitna tez stretch karein utni zyada resistance, kabhi achanak 'clasp-knife' jaisa chhorna. **Rigidity** (maslan Parkinson's) poori range mein **raftaar se farq pare baghair** resistance deti hai — 'lead-pipe', ya tremor ke saath 'cogwheel'.",
+        ur: "Viva ka pasandeeda sawal — **spasticity vs rigidity**. **Spasticity** (UMN) **velocity-dependent** hai: jitna tez stretch karein utni zyada resistance, kabhi achanak 'clasp-knife' jaisa chhorna. **Rigidity** (maslan Parkinson's) poori range mein **speed se farq pare baghair** resistance deti hai — 'lead-pipe', ya tremor ke saath 'cogwheel'.",
       },
       simpler: {
         en: "Spasticity cares about speed. Rigidity doesn't.",
-        ur: "Spasticity ko raftaar se farq parta hai. Rigidity ko nahi.",
+        ur: "Spasticity ko speed se farq parta hai. Rigidity ko nahi.",
       },
     },
     {
@@ -201,7 +201,7 @@ export const umnVsLmn: TeacherLesson = {
           text: { en: "Rigidity", ur: "Rigidity" },
           feedback: {
             en: "Rigidity resists the same at any speed. Here speed changed everything — that's spasticity.",
-            ur: "Rigidity har raftaar par ek jaisi resistance deti hai. Yahan raftaar ne sab badal diya — yeh spasticity hai.",
+            ur: "Rigidity har speed par ek jaisi resistance deti hai. Yahan speed ne sab badal diya — yeh spasticity hai.",
           },
         },
         {
@@ -217,7 +217,7 @@ export const umnVsLmn: TeacherLesson = {
       type: "clinic",
       text: {
         en: "Why it matters for treatment: in UMN lesions you work on tone management, positioning, task-specific training and motor control. In LMN lesions you protect weak or denervated muscle, prevent contracture and deformity, use orthoses (e.g. an AFO for foot drop) and strengthen as reinnervation allows. Same word 'weakness' — completely different plan.",
-        ur: "Treatment ke liye kyun zaroori hai: UMN lesion mein tone management, positioning, task-specific training aur motor control par kaam. LMN lesion mein weak ya denervated muscle ki hifazat, contracture aur deformity se bachao, orthoses (maslan foot drop ke liye AFO) aur reinnervation ke saath strengthening. Lafz ek hi 'weakness' — plan bilkul alag.",
+        ur: "Treatment ke liye kyun zaroori hai: UMN lesion mein tone management, positioning, task-specific training aur motor control par kaam. LMN lesion mein weak ya denervated muscle ki protection, contracture aur deformity se bachao, orthoses (maslan foot drop ke liye AFO) aur reinnervation ke saath strengthening. Lafz ek hi 'weakness' — plan bilkul alag.",
       },
     },
     {
@@ -266,7 +266,7 @@ export const umnVsLmn: TeacherLesson = {
       front: { en: "Spasticity vs rigidity — the key difference?", ur: "Spasticity vs rigidity — asal farq?" },
       back: {
         en: "Spasticity is velocity-dependent (clasp-knife); rigidity is independent of speed (lead-pipe/cogwheel).",
-        ur: "Spasticity velocity-dependent (clasp-knife); rigidity raftaar se azad (lead-pipe/cogwheel).",
+        ur: "Spasticity velocity-dependent (clasp-knife); rigidity speed se azad (lead-pipe/cogwheel).",
       },
     },
     {

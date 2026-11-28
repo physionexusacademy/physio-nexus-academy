@@ -76,22 +76,22 @@ export function BppvEpley({ lang }: { lang: TeacherLang }) {
 
   const text: { title: string; what: string; feel: string }[] = [
     {
-      title: t(lang, `Sit up, head turned 45° toward the ${side} (affected) ear`, `Baithein, sar 45° ${side} (mutasir) kaan ki taraf`),
+      title: t(lang, `Sit up, head turned 45° toward the ${side} (affected) ear`, `Baithein, sar 45° ${side} (affected) kaan ki taraf`),
       what: t(lang, "Sit across the bed so that when the patient lies back their head will hang over the end. The loose crystals rest at the low point of the posterior canal.", "Bed par aise baithayein ke lete hue sar bed ke kinare se bahar latke. Dheelay crystals posterior canal ke sab se neechay hissay mein rehte hain."),
-      feel: t(lang, "Nothing yet. Warn them: they may feel dizzy and that is expected.", "Abhi kuch nahi. Pehle bata dein: chakkar aa sakta hai aur yeh umeed ke mutabiq hai."),
+      feel: t(lang, "Nothing yet. Warn them: they may feel dizzy and that is expected.", "Abhi kuch nahi. Pehle bata dein: chakkar aa sakta hai aur yeh expected hai."),
     },
     {
-      title: t(lang, `Lie back quickly, head hanging about 20°, still turned toward the ${side} ear`, `Jaldi se lete, sar taqreeban 20° latka hua, ab bhi ${side} kaan ki taraf`),
+      title: t(lang, `Lie back quickly, head hanging about 20°, still turned toward the ${side} ear`, `Jaldi se lete, sar around 20° latka hua, ab bhi ${side} kaan ki taraf`),
       what: t(lang, "This is the Dix-Hallpike position and the first step of the Epley. Gravity pulls the crystals toward the ampulla, they drag the fluid and push the sensor.", "Yeh Dix-Hallpike position hai aur Epley ka pehla qadam. Gravity crystals ko ampulla ki taraf kheenchti hai, woh fluid ko kheenchte hain aur sensor ko dhakelte hain."),
       feel: t(lang, "Spinning vertigo after a short delay and up-beating, twisting (torsional) nystagmus. It builds, then fades in under a minute. Hold until it settles (usually 30–60 s).", "Thori der baad ghoomta chakkar aur upar ki taraf jhatkay lene wala, ghoomta hua (torsional) nystagmus. Barhta hai phir ek minute se kam mein khatam. Settle hone tak (aam taur par 30–60 s) rokein."),
     },
     {
       title: t(lang, `Turn the head 90° to the ${other}, still hanging`, `Sar 90° ${other} ki taraf ghumayein, ab bhi latka hua`),
-      what: t(lang, "The head is now about 45° toward the unaffected side. The crystals travel along the canal toward the common opening. Hold 30–60 s, or until the dizziness settles.", "Ab sar taqreeban 45° theek side ki taraf hai. Crystals canal mein common opening ki taraf safar karte hain. 30–60 s ya chakkar settle hone tak rokein."),
+      what: t(lang, "The head is now about 45° toward the unaffected side. The crystals travel along the canal toward the common opening. Hold 30–60 s, or until the dizziness settles.", "Ab sar around 45° theek side ki taraf hai. Crystals canal mein common opening ki taraf safar karte hain. 30–60 s ya chakkar settle hone tak rokein."),
       feel: t(lang, "A second, usually weaker wave of dizziness.", "Chakkar ki doosri, aam taur par kamzor lehr."),
     },
     {
-      title: t(lang, `Roll the head and body another 90° to the ${other}: nose pointing down about 45°`, `Sar aur jism ko mazeed 90° ${other} ki taraf ghumayein: naak taqreeban 45° neechay`),
+      title: t(lang, `Roll the head and body another 90° to the ${other}: nose pointing down about 45°`, `Sar aur jism ko aur 90° ${other} ki taraf ghumayein: naak around 45° neechay`),
       what: t(lang, "The crystals reach the end of the canal, the common crus. Hold 30–60 s.", "Crystals canal ke aakhir, common crus, tak pohanch jate hain. 30–60 s rokein."),
       feel: t(lang, "Often a mild or no dizziness now.", "Ab aksar halka ya koi chakkar nahi."),
     },
@@ -108,8 +108,8 @@ export function BppvEpley({ lang }: { lang: TeacherLang }) {
   return (
     <WidgetFrame id="bppv-epley">
       <div className="flex flex-wrap items-center gap-3">
-        <p className="text-sm font-bold text-navy-800">{t(lang, "Affected ear (from the Dix-Hallpike test):", "Mutasir kaan (Dix-Hallpike test se):")}</p>
-        <Seg value={ear} onChange={(next) => setEar(next)} label={t(lang, "Affected ear", "Mutasir kaan")} options={[{ id: "R", label: t(lang, "Right ear", "Right kaan") }, { id: "L", label: t(lang, "Left ear", "Left kaan") }]} />
+        <p className="text-sm font-bold text-navy-800">{t(lang, "Affected ear (from the Dix-Hallpike test):", "Affected kaan (Dix-Hallpike test se):")}</p>
+        <Seg value={ear} onChange={(next) => setEar(next)} label={t(lang, "Affected ear", "Affected kaan")} options={[{ id: "R", label: t(lang, "Right ear", "Right kaan") }, { id: "L", label: t(lang, "Left ear", "Left kaan") }]} />
       </div>
 
       <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label={t(lang, "Epley steps", "Epley ke qadam")}>
@@ -179,7 +179,7 @@ export function BppvEpley({ lang }: { lang: TeacherLang }) {
             {t(
               lang,
               "the nystagmus beats DOWN, has no delay, does not fade, or comes with new weakness, double vision, slurred speech, severe headache or neck pain, or gait ataxia. These point to a central cause. Take extra care with a painful or unstable neck, severe back problems or unstable heart disease.",
-              "nystagmus NEECHAY ki taraf ho, koi delay na ho, khatam na ho, ya saath naye kamzori, double vision, lukhnat, shadeed sar dard ya gardan dard, ya chaal ki ataxia ho. Yeh central wajah dikhate hain. Dard wali ya ghair mustahkam gardan, shadeed kamar ke masail ya ghair mustahkam dil ki bimari mein khaas ehtiyat.",
+              "nystagmus NEECHAY ki taraf ho, koi delay na ho, khatam na ho, ya saath naye kamzori, double vision, lukhnat, severe sar dard ya gardan dard, ya chaal ki ataxia ho. Yeh central wajah dikhate hain. Dard wali ya unstable gardan, severe kamar ke masail ya unstable dil ki bimari mein khaas caution.",
             )}
           </div>
         </div>

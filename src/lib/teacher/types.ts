@@ -78,7 +78,7 @@ export type TeacherBeat =
   /** What the research does and does not support. */
   | { type: "evidence"; text: BiText }
   /** Ordered procedure. `ur`, when present, replaces the whole list in Roman Urdu. */
-  | { type: "steps"; title: BiText; steps: { title: string; detail: string }[]; ur?: string }
+  | { type: "steps"; title: BiText; steps: { title: string; detail: string; titleUr?: string; detailUr?: string }[]; ur?: string }
   /** One patient followed from assessment to reassessment. */
   | {
       type: "case";
@@ -115,6 +115,7 @@ export type TeacherArea =
   | "Manual Therapy · World Approaches"
   | "Anatomy"
   | "Physiology"
+  | "Biochemistry"
   | "Exercise Prescription"
   | "Movement Science"
   | "Manual Therapy"

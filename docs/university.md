@@ -21,3 +21,14 @@ fits, and shows "In preparation" where none exists yet.
 Edit `content/university/curriculum.json` (a topic is `{ "t": "title" }` or `{ "t": "title", "lesson": "<PNA Teacher slug>" }`), then run
 `npm run build:university-data`. `npm run validate:university` (in the deploy workflow) checks the codes, semesters, units and that every lesson link
 exists, and that no page imports the curriculum.
+
+## Writing a lecture: language rules (owner's instructions)
+
+- **English stays English.** Every bilingual field is `English || Roman Urdu`. A `step:` line is `title :: detail || title UR :: detail UR`; the English
+  view shows only the English half. `validate:teacher` fails if a raw `||`, ` :: ` or ` ;; ` reaches the reader.
+- **Roman Urdu is the everyday English-Urdu mix**, the way students and patients speak: keep medical and common words in English
+  ("Har lung pleura ki double layer mein wrapped hota hai"), never bookish Urdu ("Har phephra pleura ki dohri teh mein lipta hai").
+  Use lung, chest, wall, layer, fluid, change, movement, evidence, symptoms, severe, consent, diagnosis, speed, around, etc.
+- `scripts/roman-urdu-plain.mjs` lists the heavy words with their plain form. `node scripts/roman-urdu-plain.mjs` rewrites lesson sources;
+  `--check` (part of `validate:teacher`) fails on any of them. Add new heavy words to its list when you meet them.
+- The lesson chat ("Mission Console") stays dark in both looks; light-mode surface rules skip `.pna-console` so its light text keeps a dark background.

@@ -5,7 +5,7 @@ export const tissueHealingPhases: TeacherLesson = {
   title: "Tissue Healing Phases — What to Do and When",
   hook: {
     en: "Protect, then repair, then rebuild. Match your treatment to the biology.",
-    ur: "Pehle hifazat, phir marammat, phir mazbooti. Treatment ko biology ke mutabiq rakhein.",
+    ur: "Pehle protection, phir repair, phir mazbooti. Treatment ko biology ke hisaab se rakhein.",
   },
   area: "Tissue Healing",
   level: "Foundation",
@@ -20,14 +20,14 @@ export const tissueHealingPhases: TeacherLesson = {
       type: "say",
       text: {
         en: "When a patient asks \"When can I go back to the gym?\", the honest answer starts with biology. Soft tissue heals in **three overlapping phases** — and each one tells you what to do.",
-        ur: "Jab patient poochta hai \"Main gym kab wapas ja sakta hoon?\", to imaandar jawab biology se shuru hota hai. Soft tissue **teen overlapping phases** mein theek hota hai — aur har phase batata hai ke kya karna hai.",
+        ur: "Jab patient poochta hai \"Main gym kab wapas ja sakta hoon?\", to honest jawab biology se shuru hota hai. Soft tissue **teen overlapping phases** mein theek hota hai — aur har phase batata hai ke kya karna hai.",
       },
     },
     {
       type: "analogy",
       text: {
         en: "Think of a building after an earthquake. First the **emergency crew** arrives and clears the debris — that's **inflammation**. Then the **builders** put up quick, messy scaffolding and new walls — **proliferation (repair)**. Finally the **architects** spend months reshaping everything so it's strong and neat — **remodelling**.",
-        ur: "Zalzalay ke baad ek imarat sochein. Pehle **emergency crew** aa kar malba saaf karti hai — yeh **inflammation** hai. Phir **mistri** jaldi jaldi kachi scaffolding aur nayi deewarein khari karte hain — **proliferation (repair)**. Aakhir mein **architect** mahinon tak sab kuch dobara shape dete hain taake mazboot aur saaf ho — **remodelling**.",
+        ur: "Zalzalay ke baad ek imarat sochein. Pehle **emergency crew** aa kar malba saaf karti hai — yeh **inflammation** hai. Phir **mistri** jaldi jaldi kachi scaffolding aur nayi walls khari karte hain — **proliferation (repair)**. Aakhir mein **architect** mahinon tak sab kuch dobara shape dete hain taake mazboot aur saaf ho — **remodelling**.",
       },
     },
     {
@@ -49,7 +49,7 @@ export const tissueHealingPhases: TeacherLesson = {
       type: "check",
       question: {
         en: "Day 10 after a moderate ankle sprain. Swelling is reducing; pain only with stress. Most likely phase, and what should treatment emphasise?",
-        ur: "Darmiyani ankle sprain ka 10wan din. Sojan kam ho rahi hai; dard sirf stress par. Kaun sa phase, aur treatment kis cheez par zor de?",
+        ur: "Moderate ankle sprain ka 10wan din. Sojan kam ho rahi hai; dard sirf stress par. Kaun sa phase, aur treatment kis cheez par zor de?",
       },
       options: [
         {
@@ -71,7 +71,7 @@ export const tissueHealingPhases: TeacherLesson = {
           text: { en: "Remodelling — full sport training", ur: "Remodelling — poori sport training" },
           feedback: {
             en: "Too early! The new collagen is still weak and disorganised. Sport-specific training comes later, guided by criteria.",
-            ur: "Bohat jaldi! Naya collagen abhi weak aur be-tarteeb hai. Sport-specific training baad mein, criteria ke mutabiq.",
+            ur: "Bohat jaldi! Naya collagen abhi weak aur be-tarteeb hai. Sport-specific training baad mein, criteria ke hisaab se.",
           },
         },
       ],
@@ -80,7 +80,7 @@ export const tissueHealingPhases: TeacherLesson = {
       type: "say",
       text: {
         en: "The big principle: **tissue adapts to the load you give it**. Too little load → a weak, disorganised scar. Too much too soon → re-injury. The physio's art is **the right load at the right time**.",
-        ur: "Bara usool: **tissue usi load ke mutabiq dhalta hai jo aap usay dete hain**. Bohat kam load → weak, be-tarteeb scar. Bohat zyada, bohat jaldi → dobara injury. Physio ka hunar hai **sahi waqt par sahi load**.",
+        ur: "Bara principle: **tissue usi load ke hisaab se dhalta hai jo aap usay dete hain**. Bohat kam load → weak, be-tarteeb scar. Bohat zyada, bohat jaldi → dobara injury. Physio ka hunar hai **sahi waqt par sahi load**.",
       },
       simpler: {
         en: "Healing tissue needs the right amount of work — not zero, not too much.",
@@ -91,7 +91,7 @@ export const tissueHealingPhases: TeacherLesson = {
       type: "memory",
       text: {
         en: "**P → R → R**: **P**rotect (inflammation) → **R**epair with gentle load (proliferation) → **R**ebuild strength (remodelling).",
-        ur: "**P → R → R**: **P**rotect / hifazat (inflammation) → **R**epair / naram load se marammat (proliferation) → **R**ebuild / mazbooti (remodelling).",
+        ur: "**P → R → R**: **P**rotect / protection (inflammation) → **R**epair / naram load se repair (proliferation) → **R**ebuild / mazbooti (remodelling).",
       },
     },
     {
@@ -129,7 +129,7 @@ export const tissueHealingPhases: TeacherLesson = {
       type: "clinic",
       text: {
         en: "A modern framework for soft-tissue injuries is **PEACE & LOVE** (Dubois & Esculier, 2020). Early on: **P**rotect, **E**levate, **A**void anti-inflammatory modalities, **C**ompress, **E**ducate. Then: **L**oad, **O**ptimism, **V**ascularisation (pain-free cardio), **E**xercise. (Decisions about medication belong with the prescriber.)",
-        ur: "Soft-tissue injuries ka ek jadeed framework **PEACE & LOVE** hai (Dubois & Esculier, 2020). Shuru mein: **P**rotect, **E**levate, **A**void anti-inflammatory modalities, **C**ompress, **E**ducate. Phir: **L**oad, **O**ptimism, **V**ascularisation (bina dard cardio), **E**xercise. (Dawai ke faislay prescriber ke paas hain.)",
+        ur: "Soft-tissue injuries ka ek modern framework **PEACE & LOVE** hai (Dubois & Esculier, 2020). Shuru mein: **P**rotect, **E**levate, **A**void anti-inflammatory modalities, **C**ompress, **E**ducate. Phir: **L**oad, **O**ptimism, **V**ascularisation (bina dard cardio), **E**xercise. (Dawai ke faislay prescriber ke paas hain.)",
       },
     },
     {
@@ -161,14 +161,14 @@ export const tissueHealingPhases: TeacherLesson = {
           correct: true,
           feedback: {
             en: "Exactly — criteria-based return to sport protects him far better than the calendar or pain alone.",
-            ur: "Bilkul — criteria-based return to sport us ki hifazat sirf calendar ya dard se kahin behtar karta hai.",
+            ur: "Bilkul — criteria-based return to sport us ki protection sirf calendar ya dard se kahin behtar karta hai.",
           },
         },
         {
-          text: { en: "Rest completely for 3 more months", ur: "Mazeed 3 mahine mukammal aaraam" },
+          text: { en: "Rest completely for 3 more months", ur: "Aur 3 mahine mukammal aaraam" },
           feedback: {
             en: "Over-protection weakens tissue too. Keep loading progressively — just don't skip the criteria.",
-            ur: "Zaroorat se zyada hifazat bhi tissue ko weak karti hai. Load aahista aahista barhate rahein — bas criteria skip na karein.",
+            ur: "Zaroorat se zyada protection bhi tissue ko weak karti hai. Load aahista aahista barhate rahein — bas criteria skip na karein.",
           },
         },
       ],
@@ -188,7 +188,7 @@ export const tissueHealingPhases: TeacherLesson = {
     },
     {
       en: "Tissue adapts to load: protect early, then load progressively.",
-      ur: "Tissue load ke mutabiq dhalta hai: shuru mein hifazat, phir aahista aahista load.",
+      ur: "Tissue load ke hisaab se dhalta hai: shuru mein protection, phir aahista aahista load.",
     },
     {
       en: "Return to activity by criteria, not by pain alone — and screen red flags first.",

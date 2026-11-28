@@ -26,17 +26,17 @@ const phases: Phase[] = [
     color: "bg-rose-400",
     inside: {
       en: "Bleeding stops, a clot forms and immune cells clear damaged tissue. Chemical signals call in the repair crew.",
-      ur: "Khoon rukta hai, clot banta hai aur immune cells kharab tissue saaf karte hain. Chemical signals marammat wali team ko bulate hain.",
+      ur: "Khoon rukta hai, clot banta hai aur immune cells kharab tissue saaf karte hain. Chemical signals repair wali team ko bulate hain.",
     },
     see: { en: "Swelling, warmth, redness, pain even at rest.", ur: "Sojan, garmi, surkhi, aaraam mein bhi dard." },
     physio: {
       en: "Protect (not total rest), elevate, compress, gentle pain-free movement, reassurance — and screen for red flags.",
-      ur: "Hifazat (mukammal aaraam nahi), elevate, compress, bina dard naram movement, tasalli — aur red flags screen karein.",
+      ur: "Protection (mukammal aaraam nahi), elevate, compress, bina dard naram movement, tasalli — aur red flags screen karein.",
     },
   },
   {
     id: "proliferation",
-    name: { en: "Proliferation (repair)", ur: "Proliferation (marammat)" },
+    name: { en: "Proliferation (repair)", ur: "Proliferation (repair)" },
     start: 3,
     end: 42,
     color: "bg-amber-400",
@@ -63,7 +63,7 @@ const phases: Phase[] = [
     see: { en: "Little or no pain — but the tissue is not yet at full strength.", ur: "Dard kam ya bilkul nahi — lekin tissue abhi poori taqat par nahi." },
     physio: {
       en: "Progressive heavy loading, sport- or work-specific training, and criteria-based return to activity.",
-      ur: "Barhta hua bhaari load, sport ya kaam ke mutabiq training, aur criteria ke mutabiq activity mein wapsi.",
+      ur: "Barhta hua bhaari load, sport ya kaam ke hisaab se training, aur criteria ke hisaab se activity mein wapsi.",
     },
   },
 ];
@@ -155,7 +155,7 @@ export function HealingTimelineWidget({ lang }: { lang: TeacherLang }) {
         </dl>
       </div>
       <p className="mt-2 text-xs text-slate-500">
-        {t(lang, "Timings are approximate and vary by tissue, injury size, age and health.", "Waqt andaazan hai aur tissue, injury, umar aur sehat ke mutabiq badalta hai.")}
+        {t(lang, "Timings are approximate and vary by tissue, injury size, age and health.", "Waqt andaazan hai aur tissue, injury, umar aur sehat ke hisaab se badalta hai.")}
       </p>
     </div>
   );

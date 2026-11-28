@@ -27,7 +27,7 @@ export const subjectiveAssessmentSin: TeacherLesson = {
       type: "say",
       text: {
         en: "**Severity** — how intense the symptoms are and how much they stop the person doing things.\n**Irritability** — how *little* activity provokes symptoms, how *bad* they get, and how *long* they take to settle.\n**Nature** — what kind of problem this is: the likely diagnosis, pain mechanism, stage of healing, red or yellow flags.",
-        ur: "**Severity** — symptoms kitne shadeed hain aur insaan ko kaamon se kitna rokte hain.\n**Irritability** — *kitni kam* activity se symptoms bharakte hain, *kitne zyada* hote hain, aur settle hone mein *kitna* waqt lagta hai.\n**Nature** — yeh kis qism ka problem hai: likely diagnosis, pain mechanism, healing ka stage, red ya yellow flags.",
+        ur: "**Severity** — symptoms kitne severe hain aur insaan ko kaamon se kitna rokte hain.\n**Irritability** — *kitni kam* activity se symptoms bharakte hain, *kitne zyada* hote hain, aur settle hone mein *kitna* waqt lagta hai.\n**Nature** — yeh kis qism ka problem hai: likely diagnosis, pain mechanism, healing ka stage, red ya yellow flags.",
       },
       simpler: {
         en: "How bad is it, how easily does it flare and how long does the flare last, and what is it?",
@@ -59,7 +59,7 @@ export const subjectiveAssessmentSin: TeacherLesson = {
       },
       options: [
         { text: { en: "Low", ur: "Low" }, feedback: { en: "Little activity, high pain and a long settling time — that's the opposite of low.", ur: "Kam activity, zyada dard aur lamba settling time — yeh low ka ulat hai." } },
-        { text: { en: "High", ur: "High" }, correct: true, feedback: { en: "Yes. Easy to provoke, severe, slow to settle = highly irritable. Plan a short, gentle examination.", ur: "Haan. Asaani se bharakta hai, shadeed hai, dair se settle hota hai = highly irritable. Chota aur gentle examination plan karein." } },
+        { text: { en: "High", ur: "High" }, correct: true, feedback: { en: "Yes. Easy to provoke, severe, slow to settle = highly irritable. Plan a short, gentle examination.", ur: "Haan. Asaani se bharakta hai, severe hai, dair se settle hota hai = highly irritable. Chota aur gentle examination plan karein." } },
         { text: { en: "Can't tell without an MRI", ur: "MRI ke baghair nahi bata sakte" }, feedback: { en: "Irritability comes from the history, not from imaging.", ur: "Irritability history se aati hai, imaging se nahi." } },
       ],
     },
@@ -74,7 +74,7 @@ export const subjectiveAssessmentSin: TeacherLesson = {
       type: "say",
       text: {
         en: "Ask about the **24-hour pattern** — it often tells you the *nature*:\n**Mechanical** pain changes with movement and position, and eases with rest.\n**Inflammatory** pain is worse in the morning with stiffness lasting **more than about 30 minutes**, and eases with movement.\n**Constant, unrelenting night pain** that no position eases is a warning sign — screen for serious pathology.",
-        ur: "**24-hour pattern** zaroor poochein — yeh aksar *nature* batata hai:\n**Mechanical** pain movement aur position se badalta hai, aur rest se kam hota hai.\n**Inflammatory** pain subah zyada hota hai, stiffness **taqreeban 30 minute se zyada** rehti hai, aur movement se behtar hota hai.\n**Constant, na rukne wala night pain** jo kisi position mein kam na ho — warning sign hai, serious pathology screen karein.",
+        ur: "**24-hour pattern** zaroor poochein — yeh aksar *nature* batata hai:\n**Mechanical** pain movement aur position se badalta hai, aur rest se kam hota hai.\n**Inflammatory** pain subah zyada hota hai, stiffness **around 30 minute se zyada** rehti hai, aur movement se behtar hota hai.\n**Constant, na rukne wala night pain** jo kisi position mein kam na ho — warning sign hai, serious pathology screen karein.",
       },
     },
     {
@@ -98,7 +98,7 @@ export const subjectiveAssessmentSin: TeacherLesson = {
       type: "safety",
       text: {
         en: "**Special questions** belong in every subjective, not just when you're worried: general health, unexplained weight loss, history of cancer, fever, night pain, saddle anaesthesia or bladder/bowel change, progressive neurological symptoms, steroid use, recent trauma. One yes doesn't diagnose anything — but it changes your plan and may mean urgent referral.",
-        ur: "**Special questions** har subjective mein shamil hon, sirf pareshani ke waqt nahi: general health, be-wajah weight loss, cancer ki history, bukhar, night pain, saddle anaesthesia ya bladder/bowel mein tabdeeli, barhte neuro symptoms, steroid use, recent trauma. Ek \"haan\" diagnosis nahi karta — lekin plan badal deta hai aur urgent referral ka matlab ho sakta hai.",
+        ur: "**Special questions** har subjective mein shamil hon, sirf pareshani ke waqt nahi: general health, be-wajah weight loss, cancer ki history, bukhar, night pain, saddle anaesthesia ya bladder/bowel mein change, barhte neuro symptoms, steroid use, recent trauma. Ek \"haan\" diagnosis nahi karta — lekin plan badal deta hai aur urgent referral ka matlab ho sakta hai.",
       },
     },
     {
@@ -110,7 +110,7 @@ export const subjectiveAssessmentSin: TeacherLesson = {
       options: [
         { text: { en: "Pain worse after gardening", ur: "Gardening ke baad dard zyada" }, feedback: { en: "That's a normal mechanical pattern.", ur: "Yeh aam mechanical pattern hai." } },
         { text: { en: "Past breast cancer, new thoracic pain, weight loss", ur: "Purana breast cancer, naya thoracic pain, weight loss" }, correct: true, feedback: { en: "Yes — possible metastatic disease. The nature is now 'serious pathology until proven otherwise'; refer promptly.", ur: "Haan — mumkin metastatic disease. Ab nature hai 'jab tak ghalat sabit na ho, serious pathology'; jaldi refer karein." } },
-        { text: { en: "Pain 4/10 in the evening", ur: "Shaam ko 4/10 dard" }, feedback: { en: "This describes severity and timing, not a change in nature.", ur: "Yeh severity aur timing hai, nature ki tabdeeli nahi." } },
+        { text: { en: "Pain 4/10 in the evening", ur: "Shaam ko 4/10 dard" }, feedback: { en: "This describes severity and timing, not a change in nature.", ur: "Yeh severity aur timing hai, nature ki change nahi." } },
       ],
     },
     {
@@ -135,7 +135,7 @@ export const subjectiveAssessmentSin: TeacherLesson = {
         [
           { en: "Behaviour (SIN, 24 h)", ur: "Behaviour (SIN, 24 h)" },
           { en: "Aggravating and easing factors, night and morning", ur: "Kya barhata aur kya kam karta hai, raat aur subah" },
-          { en: "Sets examination vigour; suggests mechanical vs inflammatory", ur: "Examination ki shiddat tay karta hai; mechanical vs inflammatory" },
+          { en: "Sets examination vigour; suggests mechanical vs inflammatory", ur: "Examination ki intensity tay karta hai; mechanical vs inflammatory" },
         ],
         [
           { en: "PMH, drugs, social", ur: "PMH, dawaiyan, social" },
@@ -163,7 +163,7 @@ export const subjectiveAssessmentSin: TeacherLesson = {
         ur: "Footballer ki knee sirf 60 minute match ke baad dukhti hai (4/10) aur 10 minute mein settle ho jati hai. Kaise examine karein?",
       },
       options: [
-        { text: { en: "Gently, stopping at the first pain", ur: "Gently, pehle dard par ruk kar" }, feedback: { en: "Too cautious — this is low irritability. You may not reproduce the problem at all.", ur: "Bohat zyada ehtiyat — yeh low irritability hai. Shayad masla reproduce hi na ho." } },
+        { text: { en: "Gently, stopping at the first pain", ur: "Gently, pehle dard par ruk kar" }, feedback: { en: "Too cautious — this is low irritability. You may not reproduce the problem at all.", ur: "Bohat zyada caution — yeh low irritability hai. Shayad masla reproduce hi na ho." } },
         { text: { en: "Fully: end-range, overpressure, hopping and sport-specific tests", ur: "Poora: end-range, overpressure, hopping aur sport-specific tests" }, correct: true, feedback: { en: "Right — low irritability. You need high-load tests to find the problem.", ur: "Sahi — low irritability. Masla dhoondhne ke liye high-load tests chahiye." } },
         { text: { en: "Don't examine — send for an MRI first", ur: "Examine na karein — pehle MRI" }, feedback: { en: "Nothing in this history suggests imaging first.", ur: "Is history mein pehle imaging ki koi wajah nahi." } },
       ],
@@ -188,19 +188,19 @@ export const subjectiveAssessmentSin: TeacherLesson = {
     },
   ],
   summary: [
-    { en: "Severity, Irritability and Nature (SIN) come from the history and set how vigorously you examine.", ur: "Severity, Irritability aur Nature (SIN) history se aate hain aur tay karte hain ke kitni shiddat se examine karna hai." },
+    { en: "Severity, Irritability and Nature (SIN) come from the history and set how vigorously you examine.", ur: "Severity, Irritability aur Nature (SIN) history se aate hain aur tay karte hain ke kitni intensity se examine karna hai." },
     { en: "Irritability = how little activity provokes symptoms, how bad they get and how long they take to settle.", ur: "Irritability = kitni kam activity symptoms laati hai, kitne bure hote hain aur settle hone mein kitna waqt." },
     { en: "The 24-hour pattern and special questions reveal the nature — mechanical, inflammatory or serious.", ur: "24-hour pattern aur special questions nature batate hain — mechanical, inflammatory ya serious." },
   ],
   flashcards: [
     { id: "sin-1", front: { en: "What does SIN stand for?", ur: "SIN ka matlab?" }, back: { en: "Severity, Irritability, Nature.", ur: "Severity, Irritability, Nature." } },
-    { id: "sin-2", front: { en: "Three parts of irritability?", ur: "Irritability ke teen hisse?" }, back: { en: "How little activity provokes it, how severe it gets, how long it takes to settle.", ur: "Kitni kam activity se bharakta hai, kitna shadeed hota hai, settle hone mein kitna waqt." } },
-    { id: "sin-3", front: { en: "Morning stiffness suggesting inflammatory pain?", ur: "Kitni morning stiffness inflammatory pain ki taraf ishara karti hai?" }, back: { en: "More than about 30 minutes, easing with movement.", ur: "Taqreeban 30 minute se zyada, movement se behtar." } },
+    { id: "sin-2", front: { en: "Three parts of irritability?", ur: "Irritability ke teen hisse?" }, back: { en: "How little activity provokes it, how severe it gets, how long it takes to settle.", ur: "Kitni kam activity se bharakta hai, kitna severe hota hai, settle hone mein kitna waqt." } },
+    { id: "sin-3", front: { en: "Morning stiffness suggesting inflammatory pain?", ur: "Kitni morning stiffness inflammatory pain ki taraf ishara karti hai?" }, back: { en: "More than about 30 minutes, easing with movement.", ur: "Around 30 minute se zyada, movement se behtar." } },
     { id: "sin-4", front: { en: "How do you examine a highly irritable patient?", ur: "Highly irritable patient ko kaise examine karein?" }, back: { en: "Only essential tests, stop at first pain (P1), few repetitions, no overpressure; re-test after gentle treatment.", ur: "Sirf zaroori tests, pehle dard (P1) par rukein, kam repetitions, overpressure nahi; gentle treatment ke baad re-test." } },
     { id: "sin-5", front: { en: "Name four special-question red flags.", ur: "Chaar special-question red flags batayein." }, back: { en: "Any four of: history of cancer, unexplained weight loss, fever, unrelenting night pain, saddle anaesthesia/bladder or bowel change, progressive neuro deficit, major trauma, long-term steroids.", ur: "Koi bhi chaar: cancer history, be-wajah weight loss, bukhar, na rukne wala night pain, saddle anaesthesia/bladder ya bowel change, barhta neuro deficit, bara trauma, lambe arse tak steroids." } },
   ],
   goDeeper: [
-    { title: "Red Flag Screening", href: "/learn/red-flags-screening", note: { en: "The serious-pathology questions in depth.", ur: "Serious-pathology sawal tafseel se." } },
+    { title: "Red Flag Screening", href: "/learn/red-flags-screening", note: { en: "The serious-pathology questions in depth.", ur: "Serious-pathology sawal detail se." } },
     { title: "Virtual Patient", href: "/virtual-patient", note: { en: "Practise history taking on a 3D patient and get scored.", ur: "3D patient par history lena practise karein aur score payein." } },
   ],
   sources: [
