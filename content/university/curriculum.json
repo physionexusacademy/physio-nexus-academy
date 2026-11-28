@@ -875,14 +875,16 @@
        "title": "Sensation and pain",
        "topics": [
         {
-         "t": "Receptors and sensory pathways"
+         "t": "Receptors and sensory pathways",
+         "lesson": "receptors-and-sensory-pathways"
         },
         {
          "t": "Pain science basics",
          "lesson": "pain-science-basics"
         },
         {
-         "t": "Proprioception"
+         "t": "Proprioception",
+         "lesson": "proprioception"
         }
        ]
       },
@@ -890,14 +892,16 @@
        "title": "Motor control",
        "topics": [
         {
-         "t": "Reflexes and muscle tone"
+         "t": "Reflexes and muscle tone",
+         "lesson": "reflexes-and-muscle-tone"
         },
         {
          "t": "Upper vs lower motor neuron",
          "lesson": "umn-vs-lmn"
         },
         {
-         "t": "Cerebellum and basal ganglia in movement"
+         "t": "Cerebellum and basal ganglia in movement",
+         "lesson": "basal-ganglia-and-cerebellum"
         },
         {
          "t": "Motor learning and neuroplasticity",
@@ -909,7 +913,8 @@
        "title": "Balance",
        "topics": [
         {
-         "t": "Vestibular system"
+         "t": "Vestibular system",
+         "lesson": "vestibular-system"
         },
         {
          "t": "BPPV: Dix-Hallpike and Epley",
@@ -921,10 +926,12 @@
        "title": "Endocrine",
        "topics": [
         {
-         "t": "Pituitary and growth"
+         "t": "Pituitary and growth",
+         "lesson": "pituitary-and-growth"
         },
         {
-         "t": "Stress hormones"
+         "t": "Stress hormones",
+         "lesson": "stress-hormones"
         },
         {
          "t": "Hormones and bone",
@@ -1028,10 +1035,12 @@
          "lesson": "energy-systems-during-exercise"
         },
         {
-         "t": "Oxygen uptake and VO2max"
+         "t": "Oxygen uptake and VO2max",
+         "lesson": "oxygen-uptake-and-vo2max"
         },
         {
-         "t": "Fatigue"
+         "t": "Fatigue",
+         "lesson": "exercise-fatigue"
         }
        ]
       },
@@ -1039,10 +1048,12 @@
        "title": "Training adaptations",
        "topics": [
         {
-         "t": "Strength training adaptations"
+         "t": "Strength training adaptations",
+         "lesson": "strength-training-adaptations"
         },
         {
-         "t": "Endurance adaptations"
+         "t": "Endurance adaptations",
+         "lesson": "endurance-training-adaptations"
         },
         {
          "t": "Sarcopenia, frailty and strength",
