@@ -1,0 +1,260 @@
+/*
+ * PNA University (/university): an academic look, deep navy and gold with each year's own colour (--hall).
+ * The dark-zone generator skips this file (SKIP in scripts/build-dark-zone-sections.mjs): it carries its own dark and light colours.
+ * Dark is the default; html[data-theme="light"] gives an ivory and navy look.
+ */
+.uni {
+  --u-bg: #070f1f;
+  --u-bg2: #0c1a33;
+  --u-card: linear-gradient(180deg, #13284a 0%, #0d1c35 100%);
+  --u-line: rgba(212, 175, 55, 0.22);
+  --u-line-soft: rgba(148, 180, 220, 0.14);
+  --u-text: #eef3fb;
+  --u-dim: rgba(205, 219, 240, 0.76);
+  --u-gold: #d4af37;
+  --u-gold-soft: #f1dc9a;
+  --u-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  color: var(--u-text);
+  background:
+    radial-gradient(1200px 500px at 50% -10%, rgba(212, 175, 55, 0.10), transparent 60%),
+    linear-gradient(180deg, var(--u-bg) 0%, var(--u-bg2) 100%);
+}
+html[data-theme="light"] .uni {
+  --u-bg: #fbf8f1;
+  --u-bg2: #f3efe4;
+  --u-card: linear-gradient(180deg, #ffffff 0%, #fbf9f4 100%);
+  --u-line: rgba(168, 132, 42, 0.32);
+  --u-line-soft: rgba(10, 31, 61, 0.10);
+  --u-text: #0b1f3d;
+  --u-dim: #4a5d75;
+  --u-gold: #a8842a;
+  --u-gold-soft: #8a6a1c;
+  --u-shadow: 0 18px 36px -26px rgba(40, 30, 10, 0.45);
+}
+
+.uni-wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+.uni-section { padding-block: 44px; }
+.uni-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--u-gold); }
+.uni-display {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  background: linear-gradient(180deg, #fff8e1 0%, var(--u-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="light"] .uni-display { background: linear-gradient(180deg, #0b1f3d 0%, #26446e 100%); -webkit-background-clip: text; background-clip: text; }
+.uni-display-sm { font-size: clamp(2rem, 5vw, 3.2rem); }
+.uni-h2 { margin-top: 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 700; line-height: 1.2; color: var(--u-text); }
+.uni-h3 { font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 700; color: var(--u-text); margin-bottom: 14px; }
+.uni-h4 { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 800; color: var(--u-gold-soft); margin-bottom: 10px; }
+
+/* hero */
+.uni-hero { position: relative; overflow: hidden; padding: 56px 0 120px; border-bottom: 1px solid var(--u-line); }
+.uni-hero-sky {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(2px 2px at 12% 22%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 32% 12%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(2px 2px at 68% 18%, rgba(241, 220, 154, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 84% 30%, rgba(255, 255, 255, 0.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 52% 8%, rgba(255, 255, 255, 0.35), transparent 60%),
+    radial-gradient(600px 300px at 80% 20%, rgba(46, 230, 214, 0.10), transparent 60%);
+}
+html[data-theme="light"] .uni-hero-sky { background: radial-gradient(700px 320px at 80% 10%, rgba(212, 175, 55, 0.16), transparent 60%); }
+.uni-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.uni-hero-crest { filter: drop-shadow(0 10px 30px rgba(212, 175, 55, 0.35)); margin-bottom: 14px; }
+.uni-hero-school { margin-top: 10px; font-size: 1.05rem; font-weight: 700; color: var(--u-gold-soft); }
+.uni-hero-lead { margin-top: 14px; max-width: 56ch; font-size: 1.02rem; line-height: 1.7; color: var(--u-dim); }
+.uni-hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.uni-hero-stats div { min-width: 96px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--u-line); background: rgba(212, 175, 55, 0.06); }
+.uni-hero-stats dt { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--u-dim); }
+.uni-hero-stats dd { font-family: Georgia, serif; font-size: 1.7rem; font-weight: 700; color: var(--u-text); }
+.uni-arches { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 2.2%; height: 88px; opacity: 0.5; pointer-events: none; }
+.uni-arches span { width: 8%; max-width: 92px; border: 1px solid var(--u-line); border-bottom: 0; border-radius: 999px 999px 0 0; background: linear-gradient(180deg, rgba(212, 175, 55, 0.10), transparent); }
+
+/* admission and student card */
+.uni-admit, .uni-idcard {
+  position: relative; padding: 22px; border-radius: 22px; border: 1px solid var(--u-line);
+  background: var(--u-card); box-shadow: var(--u-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.uni-admit-kicker { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--u-gold); }
+.uni-admit-title { margin: 6px 0 12px; font-family: Georgia, serif; font-size: 1.4rem; font-weight: 700; color: var(--u-text); }
+.uni-field { display: grid; gap: 6px; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--u-dim); }
+.uni-field input, .uni-field select {
+  min-height: 46px; padding: 0 12px; border-radius: 12px; font-size: 16px; color: var(--u-text);
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--u-line-soft);
+}
+html[data-theme="light"] .uni-field input, html[data-theme="light"] .uni-field select { background: #fff; }
+.uni-field select option { color: #0b1f3d; }
+.uni-admit .uni-btn { margin-top: 16px; width: 100%; justify-content: center; }
+.uni-admit-note { margin-top: 8px; font-size: 12px; color: var(--u-dim); text-align: center; }
+.uni-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px;
+  font-size: 14px; font-weight: 800; cursor: pointer; border: 1px solid transparent; transition: transform 0.2s ease, filter 0.2s ease;
+}
+.uni-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.uni-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.uni-btn-gold { color: #1b1404; background: linear-gradient(135deg, #f6e7b0, #d4af37 55%, #b8902e); box-shadow: 0 10px 24px -10px rgba(212, 175, 55, 0.7); }
+.uni-btn-ghost { color: var(--u-text); background: transparent; border-color: var(--u-line); }
+.uni-idcard { background: linear-gradient(135deg, #0f2a52 0%, #0a1a33 60%, #1d1608 140%); color: #eef3fb; }
+html[data-theme="light"] .uni-idcard { background: linear-gradient(135deg, #0f2a52 0%, #0a1a33 70%); color: #eef3fb; }
+.uni-idcard::after { content: ""; position: absolute; inset: 0; border-radius: 22px; pointer-events: none; background: linear-gradient(115deg, transparent 40%, rgba(241, 220, 154, 0.12) 50%, transparent 60%); }
+.uni-idcard-top { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(212, 175, 55, 0.3); }
+.uni-idcard-school { font-family: Georgia, serif; font-size: 1.15rem; font-weight: 700; color: #f1dc9a; }
+.uni-idcard-sub { font-size: 12px; color: rgba(205, 219, 240, 0.8); }
+.uni-idcard-name { margin-top: 14px; font-family: Georgia, serif; font-size: 1.6rem; font-weight: 700; }
+.uni-idcard-line { margin-top: 2px; font-size: 13px; color: rgba(205, 219, 240, 0.85); }
+.uni-idcard-no { margin-top: 10px; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13px; letter-spacing: 0.12em; color: #2ee6d6; }
+.uni-idcard-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.uni-idcard .uni-btn-ghost { color: #eef3fb; border-color: rgba(212, 175, 55, 0.4); }
+
+/* halls (years) */
+.uni-halls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.uni-hall {
+  --hall: #2ee6d6;
+  position: relative; display: flex; flex-direction: column; gap: 6px; padding: 0 16px 16px; overflow: hidden;
+  border-radius: 120px 120px 20px 20px; border: 1px solid var(--u-line); background: var(--u-card);
+  box-shadow: var(--u-shadow); color: inherit; text-decoration: none; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.uni-hall:hover, .uni-hall:focus-visible {
+  transform: translateY(-5px); border-color: color-mix(in srgb, var(--hall) 70%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hall) 35%, transparent), 0 26px 44px -22px color-mix(in srgb, var(--hall) 55%, rgba(0, 0, 0, 0.8));
+}
+.uni-hall-arch {
+  display: grid; place-items: center; height: 120px; margin: 0 -16px 8px;
+  background: radial-gradient(80% 100% at 50% 100%, color-mix(in srgb, var(--hall) 34%, transparent), transparent 70%);
+  border-bottom: 1px solid var(--u-line-soft);
+}
+.uni-hall-num { font-family: Georgia, serif; font-size: 3rem; font-weight: 700; color: var(--hall); text-shadow: 0 0 30px color-mix(in srgb, var(--hall) 60%, transparent); }
+html[data-theme="light"] .uni-hall-num { color: color-mix(in srgb, var(--hall) 70%, #0b1f3d); text-shadow: none; }
+.uni-hall-year { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--u-gold); }
+.uni-hall-name { font-family: Georgia, serif; font-size: 1.2rem; line-height: 1.2; color: var(--u-text); }
+.uni-hall-tag { font-size: 13px; line-height: 1.45; color: var(--u-dim); }
+.uni-hall-meta { font-size: 12px; font-weight: 700; color: var(--u-dim); }
+.uni-hall-enter { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 800; color: var(--hall); }
+html[data-theme="light"] .uni-hall-enter { color: color-mix(in srgb, var(--hall) 60%, #0b1f3d); }
+
+/* progress */
+.uni-prog { display: grid; gap: 5px; }
+.uni-prog-bar { display: block; height: 6px; border-radius: 99px; background: rgba(148, 180, 220, 0.16); overflow: hidden; }
+.uni-prog-bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--hall, #2ee6d6), var(--u-gold)); transition: width 0.6s ease; }
+.uni-prog-n { font-size: 12px; color: var(--u-dim); }
+.uni-prog-lg { max-width: 420px; margin-top: 16px; }
+.uni-prog-lg .uni-prog-bar { height: 8px; }
+
+/* ways of study */
+.uni-ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.uni-way { display: grid; gap: 6px; padding: 18px; border-radius: 18px; border: 1px solid var(--u-line-soft); background: var(--u-card); color: inherit; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+.uni-way:hover { border-color: var(--u-line); transform: translateY(-2px); }
+.uni-way-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; color: #1b1404; background: linear-gradient(135deg, #f6e7b0, #d4af37); }
+.uni-way strong { font-family: Georgia, serif; font-size: 1.1rem; color: var(--u-text); }
+.uni-way span:last-child { font-size: 13px; line-height: 1.5; color: var(--u-dim); }
+.uni-basis { margin-top: 22px; font-size: 12px; line-height: 1.6; color: var(--u-dim); }
+
+/* year and course headers */
+.uni-year-head { padding: 34px 0 30px; border-bottom: 1px solid var(--u-line); background: radial-gradient(700px 260px at 15% 0%, color-mix(in srgb, var(--hall, #2ee6d6) 18%, transparent), transparent 70%); }
+.uni-crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--u-dim); margin-bottom: 18px; }
+.uni-crumbs a { color: var(--u-gold-soft); font-weight: 700; }
+.uni-year-title { display: flex; align-items: center; gap: 22px; }
+.uni-year-roman { display: grid; place-items: center; flex: none; width: 96px; height: 116px; border-radius: 60px 60px 16px 16px; font-family: Georgia, serif; font-size: 2.6rem; font-weight: 700; color: var(--hall); border: 1px solid color-mix(in srgb, var(--hall) 45%, transparent); background: color-mix(in srgb, var(--hall) 10%, transparent); }
+html[data-theme="light"] .uni-year-roman { color: color-mix(in srgb, var(--hall) 65%, #0b1f3d); }
+.uni-year-tag { margin-top: 6px; font-size: 1.05rem; color: var(--u-dim); }
+.uni-year-meta { margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--u-gold-soft); }
+
+.uni-sem + .uni-sem { margin-top: 36px; }
+.uni-sem-title { display: flex; align-items: center; gap: 14px; font-family: Georgia, serif; font-size: 1.25rem; color: var(--u-text); }
+.uni-sem-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--u-line), transparent); }
+.uni-courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+.uni-course {
+  display: flex; flex-direction: column; gap: 7px; padding: 18px; border-radius: 18px; border: 1px solid var(--u-line-soft);
+  background: var(--u-card); box-shadow: var(--u-shadow); color: inherit; text-decoration: none; position: relative; overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+.uni-course::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--hall, #2ee6d6), var(--u-gold)); }
+.uni-course:hover, .uni-course:focus-visible { transform: translateY(-3px); border-color: color-mix(in srgb, var(--hall, #2ee6d6) 55%, transparent); }
+.uni-course-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.uni-code { display: inline-block; padding: 3px 9px; border-radius: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--u-gold-soft); border: 1px solid var(--u-line); background: rgba(212, 175, 55, 0.08); }
+.uni-code-lg { font-size: 14px; padding: 5px 12px; margin-bottom: 10px; }
+.uni-cr { font-size: 12px; color: var(--u-dim); }
+.uni-course-title { font-family: Georgia, serif; font-size: 1.15rem; line-height: 1.25; color: var(--u-text); }
+.uni-course-kind { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hall, #2ee6d6); }
+html[data-theme="light"] .uni-course-kind { color: color-mix(in srgb, var(--hall, #2ee6d6) 60%, #0b1f3d); }
+.uni-course-sum { font-size: 13px; line-height: 1.5; color: var(--u-dim); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.uni-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 26px 0 50px; }
+.uni-pager a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--u-line); font-size: 13px; font-weight: 700; color: var(--u-text); }
+.uni-pager a:hover { border-color: var(--u-gold); }
+
+/* each course: a full section of its year's page (/university/year/<n>#dpt-101) */
+.uni-coursesec { padding: 40px 0; border-top: 1px solid var(--u-line); scroll-margin-top: 76px; }
+.uni-coursesec:nth-of-type(even) { background: rgba(212, 175, 55, 0.03); }
+.uni-coursesec:target { background: radial-gradient(700px 240px at 10% 0%, color-mix(in srgb, var(--hall, #2ee6d6) 14%, transparent), transparent 70%); }
+.uni-coursesec-title { margin-top: 10px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 700; line-height: 1.15; color: var(--u-text); }
+.uni-coursesec .uni-course-grid { margin-top: 24px; }
+.uni-backtop { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 13px; font-weight: 700; color: var(--u-gold-soft); }
+/* course page */
+.uni-course-head { max-width: 860px; }
+.uni-course-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.uni-course-facts span { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--u-dim); border: 1px solid var(--u-line-soft); }
+.uni-course-lead { margin-top: 14px; font-size: 1.05rem; line-height: 1.65; color: var(--u-dim); }
+.uni-course-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+.uni-units { display: grid; gap: 16px; list-style: none; padding: 0; }
+.uni-unit { padding: 16px; border-radius: 18px; border: 1px solid var(--u-line-soft); background: var(--u-card); box-shadow: var(--u-shadow); }
+.uni-unit-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.uni-unit-n { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--u-gold); }
+.uni-unit-head strong { font-family: Georgia, serif; font-size: 1.12rem; color: var(--u-text); }
+.uni-topics { display: grid; gap: 6px; list-style: none; padding: 0; }
+.uni-topic-link {
+  display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 12px; border-radius: 12px;
+  border: 1px solid transparent; background: rgba(255, 255, 255, 0.03); color: var(--u-text); text-decoration: none;
+}
+html[data-theme="light"] .uni-topic-link { background: rgba(10, 31, 61, 0.03); }
+a.uni-topic-link:hover { border-color: color-mix(in srgb, var(--hall, #2ee6d6) 50%, transparent); background: color-mix(in srgb, var(--hall, #2ee6d6) 8%, transparent); }
+.uni-topic-icon { display: grid; place-items: center; flex: none; color: var(--hall, #2ee6d6); }
+html[data-theme="light"] .uni-topic-icon { color: color-mix(in srgb, var(--hall, #2ee6d6) 60%, #0b1f3d); }
+.uni-ic-done { display: none; }
+.uni-topic[data-done] .uni-ic-play { display: none; }
+.uni-topic[data-done] .uni-ic-done { display: block; color: #34d399; }
+.uni-topic-t { flex: 1; font-size: 14px; line-height: 1.4; }
+.uni-topic-state { display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: 12px; font-weight: 800; color: var(--hall, #2ee6d6); }
+html[data-theme="light"] .uni-topic-state { color: color-mix(in srgb, var(--hall, #2ee6d6) 60%, #0b1f3d); }
+.uni-topic[data-done] .uni-topic-state { color: #34d399; }
+.is-soon { color: var(--u-dim); }
+.is-soon .uni-topic-icon, .is-soon .uni-topic-state { color: var(--u-dim); font-weight: 600; }
+.uni-aside { display: grid; gap: 14px; position: sticky; top: 90px; }
+.uni-panel { padding: 16px; border-radius: 18px; border: 1px solid var(--u-line); background: var(--u-card); }
+.uni-panel ul { display: grid; gap: 8px; padding-left: 18px; list-style: disc; font-size: 13px; line-height: 1.5; color: var(--u-dim); }
+.uni-panel-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.uni-panel-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--u-text); border: 1px solid var(--u-line-soft); }
+.uni-panel-links a:hover { border-color: var(--u-gold); }
+
+@media (max-width: 1000px) {
+  .uni-hero-grid { grid-template-columns: 1fr; }
+  .uni-halls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uni-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uni-course-grid { grid-template-columns: 1fr; }
+  .uni-aside { position: static; }
+}
+@media (max-width: 560px) {
+  .uni-hero { padding: 36px 0 100px; }
+  .uni-halls { gap: 10px; }
+  .uni-hall { padding: 0 12px 14px; border-radius: 90px 90px 18px 18px; }
+  .uni-hall-arch { height: 92px; margin: 0 -12px 6px; }
+  .uni-hall-num { font-size: 2.3rem; }
+  .uni-hall-name { font-size: 1.05rem; }
+  .uni-hall-tag { display: none; }
+  .uni-ways { grid-template-columns: 1fr; }
+  .uni-year-title { gap: 14px; }
+  .uni-year-roman { width: 70px; height: 86px; font-size: 1.9rem; }
+  .uni-section { padding-block: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uni-hall, .uni-course, .uni-way, .uni-btn, .uni-prog-bar i { transition: none; }
+  .uni-hall:hover, .uni-course:hover, .uni-way:hover, .uni-btn:hover { transform: none; }
+}
+html[data-theme="light"] .is-soon .uni-topic-state,
+html[data-theme="light"] .is-soon .uni-topic-icon { color: var(--u-dim); }

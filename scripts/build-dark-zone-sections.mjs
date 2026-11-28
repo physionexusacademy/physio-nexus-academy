@@ -10,7 +10,7 @@ import { execSync } from "node:child_process";
 import postcss from "postcss";
 
 // pathway-tiles.css carries its own dark and light colours (homepage pathway tiles), so it is not converted
-const SKIP = /dark-zone|light-zone|motion\.css$|easy-touch\.css$|pathway-tiles\.css$/;
+const SKIP = /dark-zone|light-zone|motion\.css$|easy-touch\.css$|pathway-tiles\.css$|university\.css$/;
 const files = execSync("find src -name '*.css'").toString().split("\n").filter((f) => f && !SKIP.test(f)).sort();
 
 const NAMED = { white: [255, 255, 255, 1], black: [0, 0, 0, 1], transparent: [0, 0, 0, 0] };
