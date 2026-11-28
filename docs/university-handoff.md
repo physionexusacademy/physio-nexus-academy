@@ -29,24 +29,26 @@ Year 1 to Year 5, every core subject, every topic taught as a proper lecture.
 | Areas / categories / subjects | `src/lib/teacher/types.ts` (`TeacherArea`), `categories.ts`, `subjects.ts` |
 | Built lesson data (generated, committed) | `public/teacher-data/` (`index.json`, `flashcards.json`, `lessons/<slug>.json`) |
 
-The **last lesson file is `189-blood-groups.pna`**. The next new file is `190-...`.
+Lesson files are numbered; check the highest number with `ls src/lib/teacher/lessons/authored | sort -V | tail -1` (244 after Year 1) and use the next one.
 
 ## 3. Progress so far
 
 - Phase 1 (done): campus, years, courses, syllabus, admission card, progress from PNA Teacher.
-- **DPT-101 Human Anatomy I: 17/17 topics taught. DPT-102 Human Physiology I: 14/14.** (Lessons 165–189, PR #312, live.)
-- 239 of 394 topics now have a lecture. Coverage per course: run
+- **Year 1 is complete: all 8 courses fully taught** (PRs #312, #315–#320). Areas added: Anatomy, Physiology, Biochemistry.
+- 294 of 394 topics now have a lecture; 100 remain, all in Years 2–5. Coverage per course:
   `node -e 'const d=require("./content/university/curriculum.json");for(const y of d.years)for(const c of y.courses){const t=c.units.flatMap(u=>u.topics);console.log(c.code,c.title,t.filter(x=>x.lesson).length+"/"+t.length)}'`
 
-### Next: the rest of Year 1 (55 topics)
+### Next, in this order
 
-Work course by course, in this order. Each topic becomes one lecture.
+1. **Year 2** (52): DPT-201 Anatomy III (11), DPT-202 Physiology III (8), DPT-204 Exercise Physiology (5), DPT-203 Biomechanics (7),
+   DPT-207 Electrotherapy I (5), DPT-206 Pathology and Microbiology (8), DPT-205 Behavioural Sciences (5), DPT-208 Health and Wellness (3).
+2. **Year 3** (32): Pathology and Pharmacology (9), Medicine I (6), Surgery I (5), Community Medicine (6), and smaller gaps.
+3. **Years 4–5** (16): Prosthetics and Orthotics (5), Integumentary (3), and smaller gaps.
 
-- **DPT-105 Human Anatomy II** (12): Pelvic girdle and hip joint; Gluteal muscles and their roles; Femoral triangle and adductor canal; Compartments of the thigh; Knee joint: ligaments and menisci; Compartments of the leg; Ankle and subtalar joints; Arches of the foot; Muscles and retinacula of the foot; Anterior abdominal wall and core muscles; Pelvic floor muscles; Lumbosacral plexus
-- **DPT-106 Human Physiology II** (10): Cardiac muscle and conduction; Cardiac output and its control; Blood pressure regulation; Mechanics of breathing; Lung volumes and capacities; Gas exchange and transport; Kidney function; Fluid balance; Acid-base balance; Heart and lung responses to exercise
-- **DPT-103 Kinesiology I** (7): Planes, axes and degrees of freedom; Osteokinematics and arthrokinematics; Close-packed and loose-packed positions; Agonist, antagonist and synergist roles; Length-tension and force-velocity relationships; Centre of gravity and base of support; Stability and equilibrium
-- **DPT-107 Kinesiology II** (9): Shoulder complex; Elbow and forearm; Wrist and hand; Hip; Knee and patellofemoral joint; Ankle and foot; Cervical, thoracic and lumbar spine; Muscle activity during gait; Common gait deviations
-- **DPT-104 Biochemistry I** (11) and **DPT-108 Biochemistry II** (6): see the curriculum file.
+**Roman Urdu style (owner's rule, enforced):** plain spoken English-Urdu mix, not bookish Urdu: "Har lung pleura ki double layer mein wrapped hota
+hai", not "Har phephra pleura ki dohri teh mein lipta hai". Medical and common words stay in English. `npm run validate:teacher` runs
+`node scripts/roman-urdu-plain.mjs --check`; `node scripts/roman-urdu-plain.mjs` rewrites heavy words in place. Copy the style of
+`238-energy-systems-during-exercise.pna` or `244-bone-and-calcium-metabolism.pna`.
 
 **Before writing a topic, check whether a PNA Teacher lesson already covers it.** List the slugs with
 `node -e 'console.log(require("./public/teacher-data/index.json").map(l=>l.slug).join("\n"))'`. If one fits well, just add `"lesson": "<slug>"`
