@@ -70,7 +70,7 @@ export function SensitivitySpecificityWidget({ lang }: { lang: TeacherLang }) {
     }
     if (filter === "neg") {
       return test === "A"
-        ? t(lang, `${falseNeg + trueNeg} people tested NEGATIVE — only ${falseNeg} of them is actually injured. A negative on a sensitive test makes injury unlikely → SnNout ✅`, `${falseNeg + trueNeg} log NEGATIVE aaye — un mein se sirf ${falseNeg} asal mein injured hai. Sensitive test ka negative injury ka imkaan kam karta hai → SnNout ✅`)
+        ? t(lang, `${falseNeg + trueNeg} people tested NEGATIVE — only ${falseNeg} of them is actually injured. A negative on a sensitive test makes injury unlikely → SnNout ✅`, `${falseNeg + trueNeg} log NEGATIVE aaye — un mein se sirf ${falseNeg} asal mein injured hai. Sensitive test ka negative injury ka chance kam karta hai → SnNout ✅`)
         : t(lang, `${falseNeg + trueNeg} people tested NEGATIVE — but ${falseNeg} of them ARE injured. With this test, a negative can't rule the injury out ❌`, `${falseNeg + trueNeg} log NEGATIVE aaye — lekin un mein se ${falseNeg} injured HAIN. Is test ka negative injury rule out nahi kar sakta ❌`);
     }
     return test === "A"

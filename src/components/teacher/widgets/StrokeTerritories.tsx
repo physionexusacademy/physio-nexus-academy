@@ -37,12 +37,12 @@ const TERRITORIES: Territory[] = [
       { text: { en: "Opposite-side sensory loss, same pattern", ur: "Ulti side sensation ki kami, wahi pattern" }, tone: "sky" },
       { text: { en: "Opposite-side visual field loss (homonymous hemianopia) and eyes drawn toward the lesion", ur: "Ulti side nazar ke field ki kami (homonymous hemianopia) aur aankhein lesion ki taraf" }, tone: "amber" },
       { text: { en: "Aphasia (speaking or understanding) and apraxia: the language hemisphere", ur: "Aphasia (bolna ya samajhna) aur apraxia: language wala hemisphere" }, tone: "violet", only: "L" },
-      { text: { en: "Neglect of the opposite (left) side, poor insight, spatial problems", ur: "Ulti (left) side ko nazar-andaz karna, apni kami ka ehsaas na hona, spatial masail" }, tone: "violet", only: "R" },
+      { text: { en: "Neglect of the opposite (left) side, poor insight, spatial problems", ur: "Ulti (left) side ko ignore karna, apni kami ka ehsaas na hona, spatial masail" }, tone: "violet", only: "R" },
     ],
     physio: [
       { en: "Protect the weak shoulder: support it, never pull on the arm.", ur: "Kamzor kandhe ko sahara dein, bazoo kabhi na kheenchein." },
       { en: "Arm and hand need early, task-specific practice.", ur: "Bazoo aur haath ko jaldi, task-specific mashq chahiye." },
-      { en: "Neglect: cue from the affected side, scanning drills, place things on the neglected side step by step.", ur: "Neglect: mutasir side se cue dein, scanning drills, cheezein dheere dheere neglected side par rakhein." },
+      { en: "Neglect: cue from the affected side, scanning drills, place things on the neglected side step by step.", ur: "Neglect: affected side se cue dein, scanning drills, cheezein dheere dheere neglected side par rakhein." },
       { en: "Aphasia: short sentences, gestures, demonstrate, never assume they do not understand.", ur: "Aphasia: chhote jumlay, ishaare, demonstration; yeh na samjhein ke woh samajhte nahi." },
     ],
   },
@@ -56,13 +56,13 @@ const TERRITORIES: Territory[] = [
     findings: [
       { text: { en: "Opposite-side weakness: LEG (and foot) worse than arm", ur: "Ulti side ki kamzori: TAANG (aur paaon) bazoo se zyada" }, tone: "red" },
       { text: { en: "Opposite-side leg sensory loss", ur: "Ulti side taang mein sensation ki kami" }, tone: "sky" },
-      { text: { en: "Apathy or slowness to start (abulia), personality change", ur: "Bedili ya shuru karne mein susti (abulia), shakhsiyat mein tabdeeli" }, tone: "violet" },
+      { text: { en: "Apathy or slowness to start (abulia), personality change", ur: "Bedili ya shuru karne mein susti (abulia), shakhsiyat mein change" }, tone: "violet" },
       { text: { en: "Urinary incontinence; grasp reflex", ur: "Peshab ka na rukna; grasp reflex" }, tone: "amber" },
-      { text: { en: "Both ACAs: severe apathy, even akinetic mutism", ur: "Dono ACA: shadeed bedili, yahan tak ke akinetic mutism" }, tone: "red" },
+      { text: { en: "Both ACAs: severe apathy, even akinetic mutism", ur: "Dono ACA: severe bedili, yahan tak ke akinetic mutism" }, tone: "red" },
     ],
     physio: [
       { en: "Lower-limb work first: foot clearance, stance, gait re-education.", ur: "Pehle taang par kaam: foot clearance, stance, gait re-education." },
-      { en: "The problem can be starting, not moving: use clear cues, routines, rhythm.", ur: "Masla shuru karne ka ho sakta hai, harkat ka nahi: saaf cue, routine, rhythm istemal karein." },
+      { en: "The problem can be starting, not moving: use clear cues, routines, rhythm.", ur: "Masla shuru karne ka ho sakta hai, movement ka nahi: saaf cue, routine, rhythm istemal karein." },
       { en: "Ask about bladder and pass it on; do not label it as laziness.", ur: "Bladder ke bare mein poochein aur aagay batayein; ise susti na samjhein." },
     ],
   },
@@ -76,7 +76,7 @@ const TERRITORIES: Territory[] = [
     findings: [
       { text: { en: "Opposite-side field loss (homonymous hemianopia), often sparing the centre", ur: "Ulti side field ki kami (homonymous hemianopia), aksar markaz bach jata hai" }, tone: "amber" },
       { text: { en: "Strength is usually normal", ur: "Taqat aksar normal hoti hai" }, tone: "teal" },
-      { text: { en: "If the thalamus is hit: opposite-side sensory loss and later burning (central post-stroke) pain", ur: "Thalamus mutasir ho to: ulti side sensation ki kami aur baad mein jalan wala (central post-stroke) dard" }, tone: "sky" },
+      { text: { en: "If the thalamus is hit: opposite-side sensory loss and later burning (central post-stroke) pain", ur: "Thalamus affect ho to: ulti side sensation ki kami aur baad mein jalan wala (central post-stroke) dard" }, tone: "sky" },
       { text: { en: "Reading problems without writing problems; trouble recognising objects or faces", ur: "Parhne mein masla magar likhne mein nahi; cheezein ya chehre pehchanne mein mushkil" }, tone: "violet", only: "L" },
     ],
     physio: [
@@ -89,7 +89,7 @@ const TERRITORIES: Territory[] = [
     id: "med",
     short: { en: "Lateral medulla", ur: "Lateral medulla" },
     name: { en: "Lateral medullary (Wallenberg) syndrome: PICA / vertebral artery", ur: "Lateral medullary (Wallenberg) syndrome: PICA / vertebral artery" },
-    vessel: { en: "The brainstem. It crosses the rules: FACE on the lesion side, BODY on the opposite side.", ur: "Brainstem. Yahan usool badal jate hain: chehra lesion ki SAME side, jism ULTI side." },
+    vessel: { en: "The brainstem. It crosses the rules: FACE on the lesion side, BODY on the opposite side.", ur: "Brainstem. Yahan principle badal jate hain: chehra lesion ki SAME side, jism ULTI side." },
     motor: NO,
     sens: { face: 2, arm: 2, leg: 2 },
     findings: [
@@ -100,7 +100,7 @@ const TERRITORIES: Territory[] = [
       { text: { en: "Strength is usually NOT much weakened", ur: "Taqat aksar zyada kamzor NAHI hoti" }, tone: "teal" },
     ],
     physio: [
-      { en: "Do not call it 'just vertigo': new vertigo with face or swallowing signs needs urgent medical review.", ur: "Ise 'sirf chakkar' na kahein: naye chakkar ke saath chehre ya nigalne ki alamat ho to foran doctor ko dikhayein." },
+      { en: "Do not call it 'just vertigo': new vertigo with face or swallowing signs needs urgent medical review.", ur: "Ise 'sirf chakkar' na kahein: naye chakkar ke saath chehre ya nigalne ki sign ho to foran doctor ko dikhayein." },
       { en: "Swallowing is the early danger: no food or drink until screened.", ur: "Nigalna pehla khatra hai: screening tak khana ya paani nahi." },
       { en: "Balance and falls work comes first; guard on the lesion side.", ur: "Balance aur falls par kaam pehle; lesion ki side se guard karein." },
       { en: "Temperature safety: the body cannot feel hot or cold on the opposite side.", ur: "Temperature safety: ulti side ka jism garmi sardi mehsoos nahi karta." },
@@ -110,17 +110,17 @@ const TERRITORIES: Territory[] = [
     id: "lac",
     short: { en: "Lacunar", ur: "Lacunar" },
     name: { en: "Lacunar stroke (internal capsule or pons)", ur: "Lacunar stroke (internal capsule ya pons)" },
-    vessel: { en: "A tiny deep vessel: one small pocket where all the fibres run close together.", ur: "Ek chhoti gehri nali: ek chhoti jagah jahan sab fibres qareeb guzarte hain." },
+    vessel: { en: "A tiny deep vessel: one small pocket where all the fibres run close together.", ur: "Ek chhoti gehri tube: ek chhoti jagah jahan sab fibres qareeb guzarte hain." },
     motor: { face: 3, arm: 3, leg: 3 },
     sens: NO,
     findings: [
       { text: { en: "'Pure motor': face, arm AND leg equally weak on the opposite side", ur: "'Pure motor': ulti side chehra, bazoo AUR taang barabar kamzor" }, tone: "red" },
-      { text: { en: "NO cortical signs: no aphasia, no neglect, no field loss", ur: "Cortical alamaat NAHI: na aphasia, na neglect, na field ki kami" }, tone: "teal" },
+      { text: { en: "NO cortical signs: no aphasia, no neglect, no field loss", ur: "Cortical symptoms NAHI: na aphasia, na neglect, na field ki kami" }, tone: "teal" },
       { text: { en: "Other lacunar patterns: pure sensory (thalamus), ataxic hemiparesis, clumsy hand with slurred speech", ur: "Doosre lacunar patterns: pure sensory (thalamus), ataxic hemiparesis, clumsy hand ke saath lukhnat" }, tone: "violet" },
     ],
     physio: [
       { en: "Equal face-arm-leg weakness with a clear mind points deep, not cortical.", ur: "Chehra-bazoo-taang barabar kamzor aur zehn saaf ho to maamla gehra hai, cortical nahi." },
-      { en: "Often responds well to intensive, repeated task practice.", ur: "Aksar shadeed, baar baar task practice se behtar hota hai." },
+      { en: "Often responds well to intensive, repeated task practice.", ur: "Aksar severe, baar baar task practice se behtar hota hai." },
       { en: "Blood pressure and vascular risk work sits behind every one of these strokes.", ur: "Har stroke ke peechay blood pressure aur vascular risk ka kaam hota hai." },
     ],
   },
@@ -215,7 +215,7 @@ export function StrokeTerritories({ lang }: { lang: TeacherLang }) {
 
   return (
     <WidgetFrame id="stroke-territories">
-      <p className="text-sm font-bold text-navy-800">{t(lang, "Pick the blocked artery and the side of the lesion:", "Band nali aur lesion ki side chunein:")}</p>
+      <p className="text-sm font-bold text-navy-800">{t(lang, "Pick the blocked artery and the side of the lesion:", "Band tube aur lesion ki side chunein:")}</p>
       <div className="mt-2 grid gap-2">
         <Seg value={id} onChange={setId} label={t(lang, "Stroke territory", "Stroke territory")} options={TERRITORIES.map((x) => ({ id: x.id, label: bi(lang, x.short) }))} />
         <Seg
@@ -245,8 +245,8 @@ export function StrokeTerritories({ lang }: { lang: TeacherLang }) {
           <p className="mt-1 text-xs leading-5 text-slate-600">{bi(lang, terr.vessel)}</p>
           <p className="mt-2 text-xs font-bold text-slate-700">
             {id === "med"
-              ? t(lang, `Lesion on the ${side === "R" ? "RIGHT" : "LEFT"}: face signs on the ${side === "R" ? "RIGHT" : "LEFT"}, body signs on the ${contra === "R" ? "RIGHT" : "LEFT"}.`, `Lesion ${side === "R" ? "RIGHT" : "LEFT"} par: chehre ki alamat ${side === "R" ? "RIGHT" : "LEFT"}, jism ki alamat ${contra === "R" ? "RIGHT" : "LEFT"} par.`)
-              : t(lang, `${side === "R" ? "Right" : "Left"} hemisphere lesion: the ${contra === "R" ? "RIGHT" : "LEFT"} side of the body is affected.`, `${side === "R" ? "Right" : "Left"} hemisphere lesion: jism ki ${contra === "R" ? "RIGHT" : "LEFT"} side mutasir.`)}
+              ? t(lang, `Lesion on the ${side === "R" ? "RIGHT" : "LEFT"}: face signs on the ${side === "R" ? "RIGHT" : "LEFT"}, body signs on the ${contra === "R" ? "RIGHT" : "LEFT"}.`, `Lesion ${side === "R" ? "RIGHT" : "LEFT"} par: chehre ki sign ${side === "R" ? "RIGHT" : "LEFT"}, jism ki sign ${contra === "R" ? "RIGHT" : "LEFT"} par.`)
+              : t(lang, `${side === "R" ? "Right" : "Left"} hemisphere lesion: the ${contra === "R" ? "RIGHT" : "LEFT"} side of the body is affected.`, `${side === "R" ? "Right" : "Left"} hemisphere lesion: jism ki ${contra === "R" ? "RIGHT" : "LEFT"} side affected.`)}
           </p>
           <ul className="mt-2 grid gap-1.5">
             {findings.map((finding) => (
@@ -268,7 +268,7 @@ export function StrokeTerritories({ lang }: { lang: TeacherLang }) {
         </ul>
       </div>
       <p className="mt-2 text-xs leading-5 text-rose-700">
-        {t(lang, "Sudden face droop, arm weakness, speech change, loss of balance or vision = emergency, call for help at once (time is brain).", "Achanak chehra latakna, bazoo ki kamzori, bolne mein tabdeeli, balance ya nazar jana = emergency, foran madad bulayein (waqt dimagh hai).")}
+        {t(lang, "Sudden face droop, arm weakness, speech change, loss of balance or vision = emergency, call for help at once (time is brain).", "Achanak chehra latakna, bazoo ki kamzori, bolne mein change, balance ya nazar jana = emergency, foran madad bulayein (waqt dimagh hai).")}
       </p>
     </WidgetFrame>
   );

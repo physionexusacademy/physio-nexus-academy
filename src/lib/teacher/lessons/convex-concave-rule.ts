@@ -193,7 +193,7 @@ export const convexConcaveRule: TeacherLesson = {
       type: "clinic",
       text: {
         en: "An honest note from the evidence: real joints aren't perfect balls and bowls. A review of the glenohumeral joint found the rule doesn't always hold, and one trial in adhesive capsulitis found **posterior** glides improved external rotation more than the anterior glides the rule predicts. So use the rule as your **starting point** — then let reassessment (did range and pain improve?) make the final decision.",
-        ur: "Evidence ki imaandar baat: asal joints perfect ball aur bowl nahi hote. Glenohumeral joint par ek review ne dekha ke yeh rule hamesha sahi nahi baithta, aur adhesive capsulitis ki ek trial mein **posterior** glide ne external rotation zyada behtar ki — halaanke rule anterior glide predict karta hai. Is liye rule ko **starting point** samjhein — aakhri faisla reassessment kare (kya range aur dard behtar hua?).",
+        ur: "Evidence ki honest baat: asal joints perfect ball aur bowl nahi hote. Glenohumeral joint par ek review ne dekha ke yeh rule hamesha sahi nahi baithta, aur adhesive capsulitis ki ek trial mein **posterior** glide ne external rotation zyada behtar ki — halaanke rule anterior glide predict karta hai. Is liye rule ko **starting point** samjhein — aakhri faisla reassessment kare (kya range aur dard behtar hua?).",
       },
     },
   ],
@@ -254,7 +254,7 @@ export const convexConcaveRule: TeacherLesson = {
       id: "ccr-5",
       front: {
         en: "Mobilization to gain shoulder abduction, based on the convex–concave rule?",
-        ur: "Convex–concave rule ke mutabiq shoulder abduction barhane ke liye mobilization?",
+        ur: "Convex–concave rule ke hisaab se shoulder abduction barhane ke liye mobilization?",
       },
       back: {
         en: "Inferior glide of the humerus — then reassess range and pain.",

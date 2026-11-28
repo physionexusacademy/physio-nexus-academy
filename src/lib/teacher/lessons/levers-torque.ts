@@ -31,7 +31,7 @@ export const leversTorque: TeacherLesson = {
       type: "analogy",
       text: {
         en: "Push a door near its hinges and it barely moves. Push at the handle with the same force and it swings open. Same force, longer moment arm, more torque. Your muscles and your patients' limbs obey exactly the same rule.",
-        ur: "Darwaze ko hinges ke paas dhakelein to mushkil se hilta hai. Wohi zor handle par lagayein to khul jata hai. Wohi force, lamba moment arm, zyada torque. Aap ki muscles aur patients ke limbs bilkul isi usool par chalte hain.",
+        ur: "Darwaze ko hinges ke paas dhakelein to mushkil se hilta hai. Wohi zor handle par lagayein to khul jata hai. Wohi force, lamba moment arm, zyada torque. Aap ki muscles aur patients ke limbs bilkul isi principle par chalte hain.",
       },
     },
     {
@@ -39,8 +39,8 @@ export const leversTorque: TeacherLesson = {
       title: { en: "The three lever classes", ur: "Teen lever classes" },
       headers: [
         { en: "Class", ur: "Class" },
-        { en: "Arrangement", ur: "Tarteeb" },
-        { en: "Body example", ur: "Jism mein misaal" },
+        { en: "Arrangement", ur: "Order" },
+        { en: "Body example", ur: "Jism mein example" },
       ],
       rows: [
         [
@@ -78,7 +78,7 @@ export const leversTorque: TeacherLesson = {
       type: "check",
       question: {
         en: "A 2 kg weight is held in the hand 30 cm from the elbow axis, forearm horizontal. Roughly what torque does it create? (Use 10 N per kg.)",
-        ur: "2 kg weight haath mein elbow axis se 30 cm door hai, forearm horizontal. Taqreeban kitna torque banata hai? (1 kg = 10 N.)",
+        ur: "2 kg weight haath mein elbow axis se 30 cm door hai, forearm horizontal. Around kitna torque banata hai? (1 kg = 10 N.)",
       },
       options: [
         { text: { en: "0.6 Nm", ur: "0.6 Nm" }, feedback: { en: "Check the units: 30 cm is 0.3 m, and 2 kg is 20 N.", ur: "Units check karein: 30 cm = 0.3 m, aur 2 kg = 20 N." } },
@@ -110,7 +110,7 @@ export const leversTorque: TeacherLesson = {
       type: "say",
       text: {
         en: "Joint protection uses the same idea. In single-leg stance, the hip abductors must balance body weight acting far from the hip — so joint compression at the hip can reach about 2–3 × body weight. A **cane in the opposite hand** creates an extra counter-torque far from the hip, so the abductors (and the joint) need much less force.",
-        ur: "Joint protection bhi isi usool par hai. Ek taang par khare hone mein hip abductors ko jism ke wazan ko balance karna parta hai jo hip se door kaam karta hai — is liye hip par joint compression taqreeban 2–3 × body weight tak pohanch sakta hai. **Opposite haath mein cane** hip se door ek extra counter-torque banata hai, to abductors (aur joint) ko kaafi kam force chahiye.",
+        ur: "Joint protection bhi isi principle par hai. Ek taang par khare hone mein hip abductors ko jism ke wazan ko balance karna parta hai jo hip se door kaam karta hai — is liye hip par joint compression around 2–3 × body weight tak pohanch sakta hai. **Opposite haath mein cane** hip se door ek extra counter-torque banata hai, to abductors (aur joint) ko kaafi kam force chahiye.",
       },
     },
     {
@@ -129,7 +129,7 @@ export const leversTorque: TeacherLesson = {
       type: "sort",
       prompt: {
         en: "Does each change make the exercise harder or easier for the target muscle?",
-        ur: "Har tabdeeli target muscle ke liye exercise ko mushkil karti hai ya asaan?",
+        ur: "Har change target muscle ke liye exercise ko mushkil karti hai ya asaan?",
       },
       categories: [
         { en: "Harder (longer moment arm)", ur: "Mushkil (lamba moment arm)" },
@@ -158,7 +158,7 @@ export const leversTorque: TeacherLesson = {
       type: "mistake",
       text: {
         en: "Common mistakes: thinking only weight matters (the moment arm matters just as much); applying MMT resistance mid-segment on one side and at the wrist on the other, then comparing; and teaching back-care 'lift with your legs' without the simplest rule — keep the load close.",
-        ur: "Aam ghaltiyan: sirf wazan ko aham samajhna (moment arm utna hi aham hai); MMT mein ek side segment ke beech aur doosri side wrist par resistance de kar compare karna; aur back-care mein 'legs se uthayein' sikhana lekin sab se seedha usool bhool jana — load ko qareeb rakhein.",
+        ur: "Aam ghaltiyan: sirf wazan ko aham samajhna (moment arm utna hi aham hai); MMT mein ek side segment ke beech aur doosri side wrist par resistance de kar compare karna; aur back-care mein 'legs se uthayein' sikhana lekin sab se seedha principle bhool jana — load ko qareeb rakhein.",
       },
     },
     {

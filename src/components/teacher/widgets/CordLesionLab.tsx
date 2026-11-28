@@ -70,14 +70,14 @@ const TRACT_INFO: Record<Tract, { label: { en: string; ur: string }; carries: { 
   },
   cst: {
     label: { en: "Lateral corticospinal tract", ur: "Lateral corticospinal tract" },
-    carries: { en: "voluntary strength", ur: "iradi taqat" },
+    carries: { en: "voluntary strength", ur: "voluntary taqat" },
     side: { en: "crossed already in the medulla, so a cord lesion weakens the SAME side", ur: "medulla mein pehle hi cross ho chuka, is liye cord lesion USI side ko kamzor karta hai" },
     color: "#f87171",
   },
   st: {
     label: { en: "Spinothalamic tract", ur: "Spinothalamic tract" },
     carries: { en: "pain and temperature", ur: "dard aur temperature" },
-    side: { en: "crosses within 1–2 segments of entering, so a lesion affects the OPPOSITE side", ur: "dakhil hone ke 1–2 segments ke andar cross karta hai, is liye lesion ULTI side ko mutasir karta hai" },
+    side: { en: "crosses within 1–2 segments of entering, so a lesion affects the OPPOSITE side", ur: "dakhil hone ke 1–2 segments ke andar cross karta hai, is liye lesion ULTI side ko affected karta hai" },
     color: "#38bdf8",
   },
 };

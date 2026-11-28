@@ -38,7 +38,7 @@ export const exerciseDosage: TeacherLesson = {
       type: "analogy",
       text: {
         en: "Exercise is medicine. Too little does nothing, too much causes side effects, and the right dose depends on the person. You'd never write \"some tablets, sometimes\" on a prescription — so never write \"some exercises, sometimes\".",
-        ur: "Exercise dawai hai. Bohat kam ka koi asar nahi, bohat zyada ke side effects, aur sahi dose insaan ke mutabiq hoti hai. Aap kabhi prescription par \"kuch goliyan, kabhi kabhi\" nahi likhenge — to \"kuch exercises, kabhi kabhi\" bhi kabhi na likhein.",
+        ur: "Exercise dawai hai. Bohat kam ka koi asar nahi, bohat zyada ke side effects, aur sahi dose insaan ke hisaab se hoti hai. Aap kabhi prescription par \"kuch goliyan, kabhi kabhi\" nahi likhenge — to \"kuch exercises, kabhi kabhi\" bhi kabhi na likhein.",
       },
     },
     {
@@ -60,17 +60,17 @@ export const exerciseDosage: TeacherLesson = {
       type: "check",
       question: {
         en: "Your patient finishes a set of squats and says they could have done about 2 more reps with good form. What's their RIR?",
-        ur: "Patient squats ka set khatam kar ke kehta hai ke achi form ke saath taqreeban 2 aur reps kar sakta tha. RIR kya hai?",
+        ur: "Patient squats ka set khatam kar ke kehta hai ke achi form ke saath around 2 aur reps kar sakta tha. RIR kya hai?",
       },
       options: [
         { text: { en: "0", ur: "0" }, feedback: { en: "RIR 0 means they couldn't have done a single extra rep — true failure.", ur: "RIR 0 ka matlab ek bhi extra rep mumkin nahi tha — mukammal failure." } },
-        { text: { en: "2", ur: "2" }, correct: true, feedback: { en: "Yes — 2 reps in reserve. For most strength goals, ending sets at about 1–3 RIR is a good, safe target.", ur: "Haan — 2 reps in reserve. Zyada tar strength goals ke liye sets ko taqreeban 1–3 RIR par khatam karna acha aur safe target hai." } },
+        { text: { en: "2", ur: "2" }, correct: true, feedback: { en: "Yes — 2 reps in reserve. For most strength goals, ending sets at about 1–3 RIR is a good, safe target.", ur: "Haan — 2 reps in reserve. Zyada tar strength goals ke liye sets ko around 1–3 RIR par khatam karna acha aur safe target hai." } },
         { text: { en: "12", ur: "12" }, feedback: { en: "That would be the reps they did, not the reps they had left.", ur: "Yeh jo reps kiye woh hote, bache hue reps nahi." } },
       ],
     },
     {
       type: "compare",
-      title: { en: "Typical starting doses (then adjust to the person)", ur: "Aam shuruati doses (phir insaan ke mutabiq adjust karein)" },
+      title: { en: "Typical starting doses (then adjust to the person)", ur: "Aam shuruati doses (phir insaan ke hisaab se adjust karein)" },
       headers: [
         { en: "Goal", ur: "Goal" },
         { en: "Typical dose", ur: "Aam dose" },
@@ -80,7 +80,7 @@ export const exerciseDosage: TeacherLesson = {
         [
           { en: "Strength (novice)", ur: "Strength (naya)" },
           { en: "2–3 days/week · 1–3 sets of 8–12 reps · ~60–70% 1RM", ur: "Hafte mein 2–3 din · 1–3 sets, 8–12 reps · ~60–70% 1RM" },
-          { en: "Last reps are hard; about 1–3 reps in reserve", ur: "Aakhri reps mushkil; taqreeban 1–3 reps in reserve" },
+          { en: "Last reps are hard; about 1–3 reps in reserve", ur: "Aakhri reps mushkil; around 1–3 reps in reserve" },
         ],
         [
           { en: "Muscular endurance", ur: "Muscular endurance" },
@@ -89,8 +89,8 @@ export const exerciseDosage: TeacherLesson = {
         ],
         [
           { en: "Aerobic (adult health)", ur: "Aerobic (adult sehat)" },
-          { en: "150–300 min/week moderate, or 75–150 min vigorous", ur: "Hafte mein 150–300 min darmiyani, ya 75–150 min shadeed" },
-          { en: "Moderate: can talk, can't sing (RPE ~12–13)", ur: "Darmiyani: baat kar sakte hain, gaa nahi sakte (RPE ~12–13)" },
+          { en: "150–300 min/week moderate, or 75–150 min vigorous", ur: "Hafte mein 150–300 min moderate, ya 75–150 min severe" },
+          { en: "Moderate: can talk, can't sing (RPE ~12–13)", ur: "Moderate: baat kar sakte hain, gaa nahi sakte (RPE ~12–13)" },
         ],
         [
           { en: "Balance (older adults)", ur: "Balance (armrg)" },
@@ -103,7 +103,7 @@ export const exerciseDosage: TeacherLesson = {
       type: "check",
       question: {
         en: "Your COPD patient is walking on a treadmill for aerobic training. Which response tells you they're at a MODERATE intensity?",
-        ur: "Aap ka COPD patient aerobic training ke liye treadmill par chal raha hai. Kaun sa response batata hai ke woh DARMIYANI intensity par hai?",
+        ur: "Aap ka COPD patient aerobic training ke liye treadmill par chal raha hai. Kaun sa response batata hai ke woh Moderate intensity par hai?",
       },
       options: [
         {
@@ -113,11 +113,11 @@ export const exerciseDosage: TeacherLesson = {
         {
           text: { en: "\"I can talk in sentences, but I couldn't sing.\"", ur: "\"Main jumlon mein baat kar sakta hoon, lekin gaa nahi sakta.\"" },
           correct: true,
-          feedback: { en: "Exactly — the talk test's moderate zone, about RPE 12–13. (In lung disease, also watch breathlessness and SpO₂ as your service protocol directs.)", ur: "Bilkul — talk test ka darmiyani zone, taqreeban RPE 12–13. (Lung disease mein service protocol ke mutabiq saans phoolna aur SpO₂ bhi dekhein.)" },
+          feedback: { en: "Exactly — the talk test's moderate zone, about RPE 12–13. (In lung disease, also watch breathlessness and SpO₂ as your service protocol directs.)", ur: "Bilkul — talk test ka moderate zone, around RPE 12–13. (Lung disease mein service protocol ke hisaab se saans phoolna aur SpO₂ bhi dekhein.)" },
         },
         {
           text: { en: "\"I can only manage a word or two.\"", ur: "\"Main sirf ek do lafz bol pa raha hoon.\"" },
-          feedback: { en: "That's vigorous to very hard — too high for most patients early in rehab.", ur: "Yeh shadeed se bohat mushkil hai — early rehab mein zyada tar patients ke liye bohat zyada." },
+          feedback: { en: "That's vigorous to very hard — too high for most patients early in rehab.", ur: "Yeh severe se bohat mushkil hai — early rehab mein zyada tar patients ke liye bohat zyada." },
         },
       ],
     },
@@ -125,7 +125,7 @@ export const exerciseDosage: TeacherLesson = {
       type: "clinic",
       text: {
         en: "Progression rules: change **one variable at a time** (load, reps, sets, frequency or difficulty). Progress when the target reps feel easy with good form; hold or regress if pain flares. In tendon rehab, a common pain-monitoring rule: pain during exercise up to about 5/10 is acceptable if it settles by the next morning and doesn't build week to week.",
-        ur: "Progression ke usool: **ek waqt mein ek cheez** badlein (load, reps, sets, frequency ya mushkil). Jab target reps achi form ke saath asaan lagein to progress karein; dard bharke to rokein ya kam karein. Tendon rehab mein aam pain-monitoring rule: exercise ke dauraan taqreeban 5/10 tak dard qabil-e-qubool hai agar agli subah tak theek ho jaye aur hafta ba hafta na barhe.",
+        ur: "Progression ke principle: **ek waqt mein ek cheez** badlein (load, reps, sets, frequency ya mushkil). Jab target reps achi form ke saath asaan lagein to progress karein; dard bharke to rokein ya kam karein. Tendon rehab mein aam pain-monitoring rule: exercise ke dauraan around 5/10 tak dard acceptable hai agar agli subah tak theek ho jaye aur hafta ba hafta na barhe.",
       },
     },
     {
@@ -136,8 +136,8 @@ export const exerciseDosage: TeacherLesson = {
       },
       options: [
         { text: { en: "Keep the same dose for three more months", ur: "Agle teen mahine wohi dose rakhein" }, feedback: { en: "RPE 9 is \"very light\" — too easy to drive adaptation. Time to progress.", ur: "RPE 9 \"bohat halka\" hai — adaptation ke liye bohat asaan. Progress ka waqt hai." } },
-        { text: { en: "Progress one variable — e.g. a lower chair or holding a weight", ur: "Ek variable progress karein — maslan neechi kursi ya hand mein weight" }, correct: true, feedback: { en: "Exactly — one change, then see how the knee responds over the next 24 hours.", ur: "Bilkul — ek tabdeeli, phir agle 24 ghante mein knee ka response dekhein." } },
-        { text: { en: "Increase sets, reps and load all at once", ur: "Sets, reps aur load sab ek saath barhayein" }, feedback: { en: "Too many changes at once — if it flares, you won't know which change caused it.", ur: "Ek saath bohat tabdeeliyan — agar bharka to pata nahi chalega kis tabdeeli se." } },
+        { text: { en: "Progress one variable — e.g. a lower chair or holding a weight", ur: "Ek variable progress karein — maslan neechi kursi ya hand mein weight" }, correct: true, feedback: { en: "Exactly — one change, then see how the knee responds over the next 24 hours.", ur: "Bilkul — ek change, phir agle 24 ghante mein knee ka response dekhein." } },
+        { text: { en: "Increase sets, reps and load all at once", ur: "Sets, reps aur load sab ek saath barhayein" }, feedback: { en: "Too many changes at once — if it flares, you won't know which change caused it.", ur: "Ek saath bohat changes — agar bharka to pata nahi chalega kis change se." } },
       ],
     },
     {
@@ -151,11 +151,11 @@ export const exerciseDosage: TeacherLesson = {
         { en: "Resistance (strength)", ur: "Resistance (strength)" },
       ],
       items: [
-        { text: { en: "Brisk walking", ur: "Tez chalna" }, answer: 0, why: { en: "Continuous, rhythmic, large muscles — aerobic.", ur: "Musalsal, rhythm wala, bare muscles — aerobic." } },
+        { text: { en: "Brisk walking", ur: "Tez chalna" }, answer: 0, why: { en: "Continuous, rhythmic, large muscles — aerobic.", ur: "Lagataar, rhythm wala, bare muscles — aerobic." } },
         { text: { en: "Leg press", ur: "Leg press" }, answer: 1, why: { en: "Moves a load for sets of reps — strength.", ur: "Sets aur reps mein weight — strength." } },
-        { text: { en: "Stationary cycling", ur: "Stationary cycling" }, answer: 0, why: { en: "Continuous rhythmic work — aerobic.", ur: "Musalsal rhythm wala kaam — aerobic." } },
+        { text: { en: "Stationary cycling", ur: "Stationary cycling" }, answer: 0, why: { en: "Continuous rhythmic work — aerobic.", ur: "Lagataar rhythm wala kaam — aerobic." } },
         { text: { en: "Dumbbell squats", ur: "Dumbbell squats" }, answer: 1, why: { en: "Loaded sets — strength.", ur: "Weight ke saath sets — strength." } },
-        { text: { en: "Swimming laps", ur: "Swimming laps" }, answer: 0, why: { en: "Continuous whole-body work — aerobic.", ur: "Musalsal poore body ka kaam — aerobic." } },
+        { text: { en: "Swimming laps", ur: "Swimming laps" }, answer: 0, why: { en: "Continuous whole-body work — aerobic.", ur: "Lagataar poore body ka kaam — aerobic." } },
         { text: { en: "Resistance-band rows", ur: "Resistance-band rows" }, answer: 1, why: { en: "Resistance for sets of reps — strength.", ur: "Sets aur reps mein resistance — strength." } },
       ],
     },
@@ -174,7 +174,7 @@ export const exerciseDosage: TeacherLesson = {
       },
       answer: {
         en: "Example: sit-to-stand from a standard chair · 2–3 days/week · 2 sets of 10–12 reps · last 2–3 reps feel hard (about 2 RIR, RPE ~13–15) · 1–2 min rest between sets. Progress by lowering the chair or holding a weight once all reps feel easy; reduce if knee pain is worse the next morning.",
-        ur: "Misaal: aam kursi se sit-to-stand · hafte mein 2–3 din · 2 sets, 10–12 reps · aakhri 2–3 reps mushkil (taqreeban 2 RIR, RPE ~13–15) · sets ke beech 1–2 min aaram. Jab saare reps asaan lagein to kursi neechi karein ya weight pakrayein; agli subah knee ka dard barha ho to kam karein.",
+        ur: "Example: aam kursi se sit-to-stand · hafte mein 2–3 din · 2 sets, 10–12 reps · aakhri 2–3 reps mushkil (around 2 RIR, RPE ~13–15) · sets ke beech 1–2 min aaram. Jab saare reps asaan lagein to kursi neechi karein ya weight pakrayein; agli subah knee ka dard barha ho to kam karein.",
       },
     },
     {
@@ -192,10 +192,10 @@ export const exerciseDosage: TeacherLesson = {
   ],
   flashcards: [
     { id: "ed-1", front: { en: "What does FITT-VP stand for?", ur: "FITT-VP ka matlab?" }, back: { en: "Frequency, Intensity, Time, Type, Volume, Progression.", ur: "Frequency, Intensity, Time, Type, Volume, Progression." } },
-    { id: "ed-2", front: { en: "Moderate aerobic intensity on the Borg 6–20 scale and talk test?", ur: "Borg 6–20 aur talk test par darmiyani aerobic intensity?" }, back: { en: "About RPE 12–13: can talk in sentences but can't sing.", ur: "Taqreeban RPE 12–13: jumlon mein baat kar sakte hain, gaa nahi sakte." } },
+    { id: "ed-2", front: { en: "Moderate aerobic intensity on the Borg 6–20 scale and talk test?", ur: "Borg 6–20 aur talk test par moderate aerobic intensity?" }, back: { en: "About RPE 12–13: can talk in sentences but can't sing.", ur: "Around RPE 12–13: jumlon mein baat kar sakte hain, gaa nahi sakte." } },
     { id: "ed-3", front: { en: "What is \"reps in reserve\" (RIR)?", ur: "\"Reps in reserve\" (RIR) kya hai?" }, back: { en: "How many more good-form reps could have been done at the end of the set.", ur: "Set ke end par achi form ke saath kitne aur reps ho sakte thay." } },
     { id: "ed-4", front: { en: "Typical novice strength dose?", ur: "Naye insaan ki aam strength dose?" }, back: { en: "2–3 days/week, 1–3 sets of 8–12 reps at ~60–70% 1RM, ending ~1–3 RIR.", ur: "Hafte mein 2–3 din, 1–3 sets, 8–12 reps, ~60–70% 1RM, end par ~1–3 RIR." } },
-    { id: "ed-5", front: { en: "WHO 2020 aerobic activity for adults?", ur: "WHO 2020 adults ke liye aerobic activity?" }, back: { en: "150–300 min/week moderate or 75–150 min vigorous (or a combination), plus strengthening 2+ days/week.", ur: "Hafte mein 150–300 min darmiyani ya 75–150 min shadeed (ya dono mila kar), saath 2+ din strengthening." } },
+    { id: "ed-5", front: { en: "WHO 2020 aerobic activity for adults?", ur: "WHO 2020 adults ke liye aerobic activity?" }, back: { en: "150–300 min/week moderate or 75–150 min vigorous (or a combination), plus strengthening 2+ days/week.", ur: "Hafte mein 150–300 min moderate ya 75–150 min severe (ya dono mila kar), saath 2+ din strengthening." } },
   ],
   goDeeper: [
     { title: "Knee Osteoarthritis — treatment plan", href: "/conditions/knee-osteoarthritis#clinical", note: { en: "Apply FITT to a real condition.", ur: "FITT ko asli condition par apply karein." } },

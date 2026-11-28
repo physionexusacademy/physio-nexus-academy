@@ -251,6 +251,9 @@ for (const [file, content] of Object.entries(expectedFiles)) {
 const lessonDataDir = path.join(root, "public/teacher-data/lessons");
 for (const file of fs.existsSync(lessonDataDir) ? fs.readdirSync(lessonDataDir) : []) {
   check(`public/teacher-data/lessons/${file}` in expectedFiles, `orphaned lesson data file: public/teacher-data/lessons/${file}`);
+  // A separator left in a shown text means a line was split wrongly (an English step showed "|| Roman Urdu" to readers).
+  const leak = /\|\||\s::\s|\s;;\s/.exec(fs.readFileSync(path.join(lessonDataDir, file), "utf8"));
+  check(!leak, `public/teacher-data/lessons/${file}: a raw "${leak?.[0].trim()}" separator is shown to readers`);
 }
 const appSource = [...walk(path.join(root, "src/app")), ...walk(path.join(root, "src/components"))].filter((file) => /\.(ts|tsx)$/.test(file));
 appSource.push(path.join(root, "src/lib/physio-nexus-ai-index.ts"));

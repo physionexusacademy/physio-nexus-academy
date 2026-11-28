@@ -20,30 +20,30 @@ export const scapulohumeralRhythm: TeacherLesson = {
       type: "say",
       text: {
         en: "The 'shoulder' is really four joints: the **glenohumeral** joint, the **scapulothoracic** articulation, and the **acromioclavicular** and **sternoclavicular** joints. Full elevation (about 180°) needs all of them working together.",
-        ur: "'Shoulder' asal mein chaar joints hain: **glenohumeral** joint, **scapulothoracic** articulation, aur **acromioclavicular** aur **sternoclavicular** joints. Poori elevation (taqreeban 180°) ke liye sab ko mil kar kaam karna parta hai.",
+        ur: "'Shoulder' asal mein chaar joints hain: **glenohumeral** joint, **scapulothoracic** articulation, aur **acromioclavicular** aur **sternoclavicular** joints. Poori elevation (around 180°) ke liye sab ko mil kar kaam karna parta hai.",
       },
     },
     {
       type: "say",
       text: {
         en: "**Scapulohumeral rhythm:** over full elevation, the glenohumeral joint contributes roughly twice as much as the scapula — about **2:1**, i.e. ~120° glenohumeral and ~60° scapular upward rotation. The ratio varies between people, planes and loads; the first ~30° of abduction is a 'setting phase' where the scapula moves little and variably.",
-        ur: "**Scapulohumeral rhythm:** poori elevation mein glenohumeral joint scapula se taqreeban do guna hissa daalta hai — takreeban **2:1**, yani ~120° glenohumeral aur ~60° scapular upward rotation. Yeh ratio logon, planes aur loads ke saath badalta hai; abduction ke pehle ~30° 'setting phase' hain jahan scapula kam aur mukhtalif tareeqe se hilti hai.",
+        ur: "**Scapulohumeral rhythm:** poori elevation mein glenohumeral joint scapula se around do guna hissa daalta hai — around **2:1**, yani ~120° glenohumeral aur ~60° scapular upward rotation. Yeh ratio logon, planes aur loads ke saath badalta hai; abduction ke pehle ~30° 'setting phase' hain jahan scapula kam aur different tareeqe se hilti hai.",
       },
       simpler: {
         en: "For every 3° the arm goes up, about 2° happen at the ball-and-socket and 1° from the shoulder blade turning upward.",
-        ur: "Haath ke har 3° upar jane mein taqreeban 2° ball-and-socket se aur 1° shoulder blade ke upar ghoomne se aate hain.",
+        ur: "Haath ke har 3° upar jane mein around 2° ball-and-socket se aur 1° shoulder blade ke upar ghoomne se aate hain.",
       },
     },
     {
       type: "check",
       question: {
         en: "A patient elevates the arm to 150°. Using the classic 2:1 rhythm, roughly how much came from scapular upward rotation?",
-        ur: "Patient haath 150° tak uthata hai. Classic 2:1 rhythm ke hisaab se taqreeban kitna scapular upward rotation se aaya?",
+        ur: "Patient haath 150° tak uthata hai. Classic 2:1 rhythm ke hisaab se around kitna scapular upward rotation se aaya?",
       },
       options: [
-        { text: { en: "About 50°", ur: "Taqreeban 50°" }, correct: true, feedback: { en: "Yes — one-third of 150° is 50° scapular, 100° glenohumeral (as a rough guide).", ur: "Haan — 150° ka ek tihai 50° scapular, 100° glenohumeral (mota andaza)." } },
-        { text: { en: "About 100°", ur: "Taqreeban 100°" }, feedback: { en: "That's the glenohumeral share — the bigger part.", ur: "Yeh glenohumeral ka hissa hai — bara hissa." } },
-        { text: { en: "None — the scapula stays still", ur: "Bilkul nahi — scapula ruki rehti hai" }, feedback: { en: "Without scapular rotation you couldn't elevate much beyond about 120°.", ur: "Scapular rotation ke baghair taqreeban 120° se zyada elevate nahi kar sakte." } },
+        { text: { en: "About 50°", ur: "Around 50°" }, correct: true, feedback: { en: "Yes — one-third of 150° is 50° scapular, 100° glenohumeral (as a rough guide).", ur: "Haan — 150° ka ek tihai 50° scapular, 100° glenohumeral (mota andaza)." } },
+        { text: { en: "About 100°", ur: "Around 100°" }, feedback: { en: "That's the glenohumeral share — the bigger part.", ur: "Yeh glenohumeral ka hissa hai — bara hissa." } },
+        { text: { en: "None — the scapula stays still", ur: "Bilkul nahi — scapula ruki rehti hai" }, feedback: { en: "Without scapular rotation you couldn't elevate much beyond about 120°.", ur: "Scapular rotation ke baghair around 120° se zyada elevate nahi kar sakte." } },
       ],
     },
     {
@@ -90,21 +90,21 @@ export const scapulohumeralRhythm: TeacherLesson = {
       type: "say",
       text: {
         en: "**Scapular dyskinesis** is any altered position or movement of the scapula — e.g. medial border 'winging', early elevation (shrugging) or poor upward rotation. Observe the patient lifting and lowering the arms 3–5 times, ideally holding a light weight; the lowering phase often shows it best.",
-        ur: "**Scapular dyskinesis** scapula ki position ya movement mein koi bhi tabdeeli hai — maslan medial border ka 'winging', jaldi elevation (kandhe uchakna) ya kamzor upward rotation. Patient ko 3–5 dafa haath uthate aur neeche laate dekhein, behtar hai halka weight pakar kar; aksar neeche laane wala phase isay sab se wazeh dikhata hai.",
+        ur: "**Scapular dyskinesis** scapula ki position ya movement mein koi bhi change hai — maslan medial border ka 'winging', jaldi elevation (kandhe uchakna) ya kamzor upward rotation. Patient ko 3–5 dafa haath uthate aur neeche laate dekhein, behtar hai halka weight pakar kar; aksar neeche laane wala phase isay sab se wazeh dikhata hai.",
       },
     },
     {
       type: "safety",
       text: {
         en: "Marked **medial winging** at rest or when pushing against a wall may mean a **long thoracic nerve palsy** (serratus anterior); **lateral winging** with shoulder drooping may mean **spinal accessory nerve** injury (trapezius) — e.g. after neck surgery or lymph node biopsy. These are neurological, not 'bad posture': check strength and refer for assessment.",
-        ur: "Aaram ki halat mein ya deewar par push karte waqt wazeh **medial winging** **long thoracic nerve palsy** (serratus anterior) ho sakti hai; kandha latakne ke saath **lateral winging** **spinal accessory nerve** injury (trapezius) ho sakti hai — maslan neck surgery ya lymph node biopsy ke baad. Yeh neurological hain, 'buri posture' nahi: strength check karein aur assessment ke liye refer karein.",
+        ur: "Aaram ki halat mein ya wall par push karte waqt wazeh **medial winging** **long thoracic nerve palsy** (serratus anterior) ho sakti hai; kandha latakne ke saath **lateral winging** **spinal accessory nerve** injury (trapezius) ho sakti hai — maslan neck surgery ya lymph node biopsy ke baad. Yeh neurological hain, 'buri posture' nahi: strength check karein aur assessment ke liye refer karein.",
       },
     },
     {
       type: "check",
       question: {
         en: "During a wall push-up, the whole medial border of the right scapula lifts off the ribs. Which muscle is most likely weak?",
-        ur: "Wall push-up mein right scapula ka poora medial border pasliyon se uth jata hai. Kaun si muscle sab se zyada kamzor hone ka imkaan hai?",
+        ur: "Wall push-up mein right scapula ka poora medial border pasliyon se uth jata hai. Kaun si muscle sab se zyada kamzor hone ka chance hai?",
       },
       options: [
         { text: { en: "Upper trapezius", ur: "Upper trapezius" }, feedback: { en: "Trapezius weakness causes a drooping shoulder and lateral winging.", ur: "Trapezius ki kamzori se kandha latakta hai aur lateral winging hoti hai." } },
@@ -126,7 +126,7 @@ export const scapulohumeralRhythm: TeacherLesson = {
       type: "evidence",
       text: {
         en: "The 2013 'Scapular Summit' consensus: dyskinesis is common in shoulder pain but also in people **without** pain, so it is a possible contributor — not proof of a cause. Use correction tests to see whether changing the scapula changes the symptoms, and combine scapular exercise with rotator cuff loading.",
-        ur: "2013 'Scapular Summit' consensus: dyskinesis shoulder pain mein aam hai lekin **bina dard** logon mein bhi, is liye yeh ek mumkin wajah hai — sabit shuda wajah nahi. Correction tests se dekhein ke scapula badalne se symptoms badalte hain ya nahi, aur scapular exercise ko rotator cuff loading ke saath milayein.",
+        ur: "2013 'Scapular Summit' consensus: dyskinesis shoulder pain mein aam hai lekin **bina dard** logon mein bhi, is liye yeh ek mumkin wajah hai — proven wajah nahi. Correction tests se dekhein ke scapula badalne se symptoms badalte hain ya nahi, aur scapular exercise ko rotator cuff loading ke saath milayein.",
       },
     },
     {
@@ -164,12 +164,12 @@ export const scapulohumeralRhythm: TeacherLesson = {
     },
   ],
   summary: [
-    { en: "Arm elevation needs four joints; overall about 2:1 glenohumeral to scapular motion.", ur: "Arm elevation ke liye chaar joints chahiye; majmui tor par taqreeban 2:1 glenohumeral to scapular motion." },
+    { en: "Arm elevation needs four joints; overall about 2:1 glenohumeral to scapular motion.", ur: "Arm elevation ke liye chaar joints chahiye; majmui tor par around 2:1 glenohumeral to scapular motion." },
     { en: "Trapezius–serratus and deltoid–cuff force couples rotate the scapula and keep the humeral head centred.", ur: "Trapezius–serratus aur deltoid–cuff force couples scapula ko ghumate aur humeral head ko center mein rakhte hain." },
     { en: "Dyskinesis is common even without pain — test whether correcting it changes symptoms; marked winging with weakness may be a nerve palsy.", ur: "Dyskinesis bina dard bhi aam hai — test karein ke correction se symptoms badalte hain ya nahi; kamzori ke saath wazeh winging nerve palsy ho sakti hai." },
   ],
   flashcards: [
-    { id: "shr-1", front: { en: "Classic scapulohumeral rhythm ratio?", ur: "Classic scapulohumeral rhythm ratio?" }, back: { en: "About 2:1 glenohumeral to scapulothoracic (≈120°:60° over full elevation).", ur: "Taqreeban 2:1 glenohumeral to scapulothoracic (poori elevation par ≈120°:60°)." } },
+    { id: "shr-1", front: { en: "Classic scapulohumeral rhythm ratio?", ur: "Classic scapulohumeral rhythm ratio?" }, back: { en: "About 2:1 glenohumeral to scapulothoracic (≈120°:60° over full elevation).", ur: "Around 2:1 glenohumeral to scapulothoracic (poori elevation par ≈120°:60°)." } },
     { id: "shr-2", front: { en: "Three scapular motions during arm elevation?", ur: "Arm elevation mein scapula ki teen movements?" }, back: { en: "Upward rotation, posterior tilt, external rotation.", ur: "Upward rotation, posterior tilt, external rotation." } },
     { id: "shr-3", front: { en: "Muscles of the scapular upward rotation force couple?", ur: "Scapular upward rotation force couple ki muscles?" }, back: { en: "Upper trapezius, lower trapezius, serratus anterior.", ur: "Upper trapezius, lower trapezius, serratus anterior." } },
     { id: "shr-4", front: { en: "Medial winging on pushing — which nerve?", ur: "Push karte waqt medial winging — kaun si nerve?" }, back: { en: "Long thoracic nerve (serratus anterior).", ur: "Long thoracic nerve (serratus anterior)." } },

@@ -31,7 +31,7 @@ export const muscleContractionTypes: TeacherLesson = {
       type: "analogy",
       text: {
         en: "Think of a rope and a bucket of water in a well. Pulling the bucket up is concentric. Letting it down slowly — rope sliding through your hands while you still grip — is eccentric. Holding it halfway is isometric. The same hands, three very different jobs.",
-        ur: "Kunwein mein rassi aur paani ki balti sochein. Balti upar khenchna concentric hai. Usay aahista neeche jane dena — rassi haathon se phisal rahi ho aur aap pakre hue hon — eccentric hai. Beech mein rok kar rakhna isometric hai. Wohi haath, teen bilkul mukhtalif kaam.",
+        ur: "Kunwein mein rassi aur paani ki balti sochein. Balti upar khenchna concentric hai. Usay aahista neeche jane dena — rassi haathon se phisal rahi ho aur aap pakre hue hon — eccentric hai. Beech mein rok kar rakhna isometric hai. Wohi haath, teen bilkul different kaam.",
       },
     },
     {
@@ -82,7 +82,7 @@ export const muscleContractionTypes: TeacherLesson = {
       type: "memory",
       text: {
         en: "Strength order: **E > I > C** — \"Every Injury Counts\": Eccentric > Isometric > Concentric.",
-        ur: "Strength ki tarteeb: **E > I > C** — \"Every Injury Counts\": Eccentric > Isometric > Concentric.",
+        ur: "Strength ki order: **E > I > C** — \"Every Injury Counts\": Eccentric > Isometric > Concentric.",
       },
     },
     {
@@ -138,19 +138,19 @@ export const muscleContractionTypes: TeacherLesson = {
       },
       answer: {
         en: "Going down, the quadriceps must work eccentrically to brake body weight as the knee bends, with high joint loading and a control demand. Add slow, controlled eccentric work: e.g. step-downs from a low step (lowering over 3 seconds), progressing step height as control and pain allow.",
-        ur: "Neeche jate waqt knee murti hai aur quadriceps ko jism ke wazan ko brake karne ke liye eccentric kaam karna parta hai — joint loading bhi zyada, control ki demand bhi. Aahista, controlled eccentric kaam add karein: maslan neechi step se step-downs (3 second mein neeche aana), control aur dard ke mutabiq step ki unchai barhayein.",
+        ur: "Neeche jate waqt knee murti hai aur quadriceps ko jism ke wazan ko brake karne ke liye eccentric kaam karna parta hai — joint loading bhi zyada, control ki demand bhi. Aahista, controlled eccentric kaam add karein: maslan neechi step se step-downs (3 second mein neeche aana), control aur dard ke hisaab se step ki unchai barhayein.",
       },
     },
   ],
   summary: [
-    { en: "Concentric = shortening, eccentric = lengthening under load (braking), isometric = no length change.", ur: "Concentric = chhota hona, eccentric = load ke neeche lamba hona (brake), isometric = length mein tabdeeli nahi." },
+    { en: "Concentric = shortening, eccentric = lengthening under load (braking), isometric = no length change.", ur: "Concentric = chhota hona, eccentric = load ke neeche lamba hona (brake), isometric = length mein change nahi." },
     { en: "Force–velocity: eccentric > isometric > concentric; faster shortening = less force.", ur: "Force–velocity: eccentric > isometric > concentric; tez chhota hona = kam force." },
     { en: "Length–tension: active force peaks near mid-range; very short or long muscles are weaker.", ur: "Length–tension: active force mid-range ke qareeb sab se zyada; bohat chhoti ya lambi muscle kamzor." },
   ],
   flashcards: [
     { id: "mc-1", front: { en: "Define an eccentric contraction.", ur: "Eccentric contraction ki tareef?" }, back: { en: "The muscle lengthens while producing force — it controls (brakes) a movement.", ur: "Muscle force banate hue lambi hoti hai — movement ko control (brake) karti hai." } },
     { id: "mc-2", front: { en: "Lowering a dumbbell in a curl: which muscle, which contraction?", ur: "Curl mein dumbbell neeche lana: kaun si muscle, kaun sa contraction?" }, back: { en: "Elbow flexors (biceps), eccentric.", ur: "Elbow flexors (biceps), eccentric." } },
-    { id: "mc-3", front: { en: "Order of maximal force by contraction type?", ur: "Contraction type ke hisaab se maximal force ki tarteeb?" }, back: { en: "Eccentric > isometric > concentric.", ur: "Eccentric > isometric > concentric." } },
+    { id: "mc-3", front: { en: "Order of maximal force by contraction type?", ur: "Contraction type ke hisaab se maximal force ki order?" }, back: { en: "Eccentric > isometric > concentric.", ur: "Eccentric > isometric > concentric." } },
     { id: "mc-4", front: { en: "Where on the length–tension curve is active force greatest?", ur: "Length–tension curve par active force kahan sab se zyada?" }, back: { en: "Near resting (mid-range) length, with optimal actin–myosin overlap.", ur: "Resting (mid-range) length ke qareeb, behtareen actin–myosin overlap par." } },
     { id: "mc-5", front: { en: "When is the sprinting hamstring most at risk, and how?", ur: "Sprint mein hamstring kab sab se zyada risk mein hota hai, aur kaise?" }, back: { en: "Late swing — high-force eccentric braking at long length.", ur: "Late swing — lambi length par high-force eccentric braking." } },
   ],

@@ -29,7 +29,7 @@ const CHECKPOINTS: Checkpoint[] = [
       mv("Opens the hands for a moment", "Haath thori der ke liye kholta hai"),
       tk("Makes sounds other than crying; reacts to a loud sound", "Rone ke ilawa awaazein nikalta hai; zorse awaaz par chounkta hai"),
       so("Smiles when you talk or smile; looks at your face", "Aap ke bolne ya muskurane par muskurata hai; chehre ko dekhta hai"),
-      th("Watches you move; looks at a toy for a few seconds", "Aap ko harkat karte dekhta hai; khilone ko kuch seconds dekhta hai"),
+      th("Watches you move; looks at a toy for a few seconds", "Aap ko movement karte dekhta hai; khilone ko kuch seconds dekhta hai"),
     ],
     flag: { en: "Moves one side much less than the other, or does not react to sound or faces.", ur: "Ek side doosri se bohat kam hilti hai, ya awaaz aur chehre par rad-e-amal nahi." },
   },
@@ -100,7 +100,7 @@ const CHECKPOINTS: Checkpoint[] = [
     items: [
       mv("Walks without holding on", "Bina pakray chalta hai"),
       mv("Scribbles; climbs on and off a couch alone; tries a spoon", "Lakeerein banata hai; sofa par khud chadhta utarta hai; chamach try karta hai"),
-      tk("Says three or more words; follows a one-step instruction without gestures", "Teen ya zyada alfaaz; ishaaray ke baghair ek qadam wali hidayat par amal"),
+      tk("Says three or more words; follows a one-step instruction without gestures", "Teen ya zyada alfaaz; ishaaray ke baghair ek qadam wali instructions par amal"),
       so("Points to show you something interesting; checks you are near", "Dilchasp cheez dikhane ko ishara karta hai; dekhta hai aap qareeb hain"),
       th("Copies chores like sweeping; plays simply with toys such as pushing a car", "Jharoo jaisay kaam ki naqal; khilone saday tareeqe se, jaise gaari dhakelna"),
     ],
@@ -124,9 +124,9 @@ const CHECKPOINTS: Checkpoint[] = [
     items: [
       mv("Jumps off the ground with both feet", "Dono paaon se zameen se uchhalta hai"),
       mv("Twists a doorknob or lid; takes off loose clothes; turns book pages one at a time", "Doorknob ya dhakkan ghumata hai; dheelay kapray utarta hai; kitab ka ek ek safha palatta hai"),
-      tk("Says about 50 words; says two or more words with an action word ('doggie run')", "Taqreeban 50 alfaaz; action lafz ke saath do ya zyada alfaaz ('doggie run')"),
+      tk("Says about 50 words; says two or more words with an action word ('doggie run')", "Around 50 alfaaz; action lafz ke saath do ya zyada alfaaz ('doggie run')"),
       so("Plays next to other children and sometimes with them; 'look at me!'", "Doosray bachon ke qareeb aur kabhi un ke saath khelta hai; 'mujhe dekho!'"),
-      th("Pretends with objects; follows two-step instructions; knows at least one colour", "Cheezon se pretend play; do qadam wali hidayat; kam az kam ek rang jaanta hai"),
+      th("Pretends with objects; follows two-step instructions; knows at least one colour", "Cheezon se pretend play; do qadam wali instructions; kam az kam ek rang jaanta hai"),
     ],
     flag: { en: "Cannot jump, very few words, no pretend play, or clear regression.", ur: "Uchhal nahi sakta, bohat kam alfaaz, pretend play nahi, ya saaf regression." },
   },
@@ -136,7 +136,7 @@ const CHECKPOINTS: Checkpoint[] = [
     items: [
       mv("Strings large beads; puts on loose clothes; uses a fork", "Bare moti pirota hai; dheelay kapray pehanta hai; kanta istemal karta hai"),
       tk("Holds a back-and-forth conversation; asks who/what/where/why; strangers mostly understand", "Do tarfa baat cheet; kaun/kya/kahan/kyun poochta hai; ajnabi aksar samajh lete hain"),
-      so("Calms within about 10 minutes after you leave; joins other children to play", "Aap ke jane ke taqreeban 10 minute mein shaant; doosray bachon ke saath khelta hai"),
+      so("Calms within about 10 minutes after you leave; joins other children to play", "Aap ke jane ke around 10 minute mein shaant; doosray bachon ke saath khelta hai"),
       th("Draws a circle when shown; avoids touching hot things when warned", "Dikhane par gol banata hai; tanbeeh par garam cheezon se door rehta hai"),
     ],
     flag: { en: "Falls often, cannot climb stairs, speech hard to understand, no play with others.", ur: "Aksar girta hai, seerhi nahi chadhta, bolna samajhna mushkil, doosron ke saath nahi khelta." },
@@ -159,15 +159,15 @@ const CHECKPOINTS: Checkpoint[] = [
     items: [
       mv("Hops on one foot; buttons some buttons", "Ek paaon par hop karta hai; kuch button lagata hai"),
       tk("Tells a short story with two events; keeps a conversation going; uses simple rhymes", "Do waqiaat wali chhoti kahani; baat cheet jaari rakhta hai; saday rhymes"),
-      so("Follows rules and takes turns in games; does simple chores", "Khel mein usool aur bari ka khayal; saday ghar ke kaam"),
+      so("Follows rules and takes turns in games; does simple chores", "Khel mein principle aur bari ka khayal; saday ghar ke kaam"),
       th("Counts to 10; uses words like yesterday and tomorrow; writes some letters of his name", "10 tak ginti; kal aur parson jaisay alfaaz; apne naam ke kuch harf likhta hai"),
     ],
-    flag: { en: "Cannot hop, very untidy pencil grip, cannot take turns or follow rules, any regression.", ur: "Hop nahi, pencil ki pakar bohat kharab, bari ya usool nahi, koi regression." },
+    flag: { en: "Cannot hop, very untidy pencil grip, cannot take turns or follow rules, any regression.", ur: "Hop nahi, pencil ki pakar bohat kharab, bari ya principle nahi, koi regression." },
   },
 ];
 
 const DOMAINS: { id: Domain; label: Bi; tone: "teal" | "violet" | "amber" | "sky" }[] = [
-  { id: "move", label: { en: "Movement", ur: "Harkat" }, tone: "teal" },
+  { id: "move", label: { en: "Movement", ur: "Movement" }, tone: "teal" },
   { id: "talk", label: { en: "Language", ur: "Zubaan" }, tone: "violet" },
   { id: "social", label: { en: "Social", ur: "Samaji" }, tone: "amber" },
   { id: "think", label: { en: "Thinking", ur: "Sochna" }, tone: "sky" },
@@ -219,7 +219,7 @@ export function MilestoneTimeline({ lang }: { lang: TeacherLang }) {
 
       <div className="mt-3 rounded-xl bg-slate-50 p-3" aria-live="polite">
         <p className="text-sm font-extrabold text-navy-800">
-          {useCorrected ? t(lang, `Corrected age ≈ ${corrected.toFixed(1)} months: use this, not ${age}.`, `Corrected age ≈ ${corrected.toFixed(1)} mahine: ${age} nahi, yeh istemal karein.`) : t(lang, "Use the age in the calendar (corrected age only matters under 24 months for babies born early).", "Calendar ki umar istemal karein (corrected age sirf 24 mahine se kam umar ke qabl-az-waqt paida bachon ke liye).")}
+          {useCorrected ? t(lang, `Corrected age ≈ ${corrected.toFixed(1)} months: use this, not ${age}.`, `Corrected age ≈ ${corrected.toFixed(1)} mahine: ${age} nahi, yeh istemal karein.`) : t(lang, "Use the age in the calendar (corrected age only matters under 24 months for babies born early).", "Calendar ki umar istemal karein (corrected age sirf 24 mahine se kam umar ke premature paida bachon ke liye).")}
         </p>
         <p className="mt-1 text-sm text-slate-600">
           {current
@@ -252,7 +252,7 @@ export function MilestoneTimeline({ lang }: { lang: TeacherLang }) {
         {t(
           lang,
           "Summarised in our own words from the CDC 2022 'Learn the Signs. Act Early' milestones (skills most children show by that age). These are screening prompts, not a diagnosis. Use the official CDC checklist with families.",
-          "CDC 2022 'Learn the Signs. Act Early' milestones se apne alfaaz mein khulasa (jo hunar aksar bachay us umar tak dikhate hain). Yeh screening ke ishaaray hain, tashkhees nahi. Families ke saath official CDC checklist istemal karein.",
+          "CDC 2022 'Learn the Signs. Act Early' milestones se apne alfaaz mein summary (jo hunar aksar bachay us umar tak dikhate hain). Yeh screening ke ishaaray hain, diagnosis nahi. Families ke saath official CDC checklist istemal karein.",
         )}
       </p>
     </WidgetFrame>
