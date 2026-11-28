@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import {
   ArrowRight, BookOpen, BrainCircuit, CalendarDays, ChevronRight,
-  ClipboardList, Eye, FileBadge2, FlaskConical, GraduationCap, Hand, HeartPulse,
-  Home, LibraryBig, PersonStanding, Ruler, ShieldCheck, Stethoscope, Trophy, Users } from "lucide-react";
+  Calculator, ClipboardList, Eye, FileBadge2, FileText, FlaskConical, GraduationCap, Hand, HeartPulse,
+  Home, Layers, LibraryBig, MapPin, PersonStanding, Ruler, ScanLine, ShieldCheck, Smile, Sparkles, Star, Stethoscope, TestTube2, Trophy, Users } from "lucide-react";
 import { PnaPathwayArtwork } from "./PnaPathwayArtwork";
 import { motionReduced } from "@/lib/motion";
 
@@ -13,6 +13,8 @@ const icons = {
   book: BookOpen, brain: BrainCircuit, trophy: Trophy, calendar: CalendarDays,
   research: FlaskConical, people: Users, care: HeartPulse, shield: ShieldCheck,
   symptoms: Stethoscope, home: Home, certificate: FileBadge2, teacher: GraduationCap, skills: Ruler, patient: PersonStanding,
+  cards: Layers, tests: TestTube2, laugh: Smile, calculator: Calculator, handout: FileText, scan: ScanLine, pin: MapPin,
+  star: Star, rehab: Sparkles,
 } as const;
 
 type IconKey = keyof typeof icons;
@@ -29,6 +31,12 @@ const pathwayBackgrounds: Record<GroupId, string> = {
 // Approved WebP banners are already optimized; serve their original bytes.
 // All images are 192px high. Keep each native width to avoid distortion.
 const featureVisuals: Record<string, { file: string; width: number }> = {
+  // pictures of the features themselves: the PNA Teacher, and the live 3D clinic, patient and guide (384 x 192 like the others)
+  "/learn": { file: "pna-teacher", width: 384 },
+  "/skills": { file: "skills-lab", width: 384 },
+  "/virtual-patient": { file: "virtual-patient", width: 384 },
+  "/rehabverse": { file: "rehabverse", width: 384 },
+  "/handouts": { file: "handouts", width: 384 },
   "/clinical-visual-atlas": { file: "clinical-visual-atlas", width: 384 },
   "/manual-therapy": { file: "manual-therapy", width: 384 },
   "/conditions": { file: "treatment-plans", width: 384 },
@@ -77,6 +85,10 @@ const groups: Group[] = [
       { title: "Conditions & Treatment", description: "Find a condition, choose your depth, follow a staged plan.", href: "/conditions", icon: "clipboard" },
       { title: "Books & Resources", description: "Practical physiotherapy books, PDFs and study materials.", href: "/resources", icon: "book" },
       { title: "Daily Clinical Challenge", description: "Practice with five clinical questions every day.", href: "/daily-challenge", icon: "trophy" },
+      { title: "Weekly Leagues", description: "Earn XP from lessons and challenges and climb from Bronze to Diamond.", href: "/leagues", icon: "star" },
+      { title: "Flashcard Review", description: "Spaced repetition for every lesson, so it stays in memory.", href: "/learn/review", icon: "cards" },
+      { title: "MSK Special Tests", description: "How to perform and interpret every key special test.", href: "/msk-special-tests", icon: "tests" },
+      { title: "Stupid Intern Diaries", description: "Funny clinical mistakes, serious lessons.", href: "/stupid-intern-diaries", icon: "laugh" },
     ],
   },
   {
@@ -90,6 +102,11 @@ const groups: Group[] = [
       { title: "Clinical Skills Lab", description: "Sharpen assessment skills — MMT, ROM, neuro exam, balance and outcome measures.", href: "/skills", icon: "skills" },
       { title: "Virtual Patient", description: "Work up 3D patients with hidden diagnoses — red flags included.", href: "/virtual-patient", icon: "patient" },
       { title: "Daily Clinical Challenge", description: "Five questions daily, points and public leaderboards.", href: "/daily-challenge", icon: "trophy" },
+      { title: "RehabVerse for Your Patients", description: "Approve a home programme your patients follow with a 3D guide.", href: "/rehabverse", icon: "rehab" },
+      { title: "Patient Handouts", description: "Printable exercise and warning-sign sheets in English and Roman Urdu.", href: "/handouts", icon: "handout" },
+      { title: "Clinical Calculators", description: "Heart rate zones, one-rep max, outcome change and more.", href: "/health-calculators/clinical", icon: "calculator" },
+      { title: "MSK Special Tests", description: "Technique, interpretation and accuracy for each test.", href: "/msk-special-tests", icon: "tests" },
+      { title: "Research & Evidence Lessons", description: "Appraise papers, statistics and study designs in short lessons.", href: "/learn/subjects/research", icon: "research" },
     ],
   },
   {
@@ -103,6 +120,8 @@ const groups: Group[] = [
       { title: "Research Support", description: "Study research methods and evidence-informed practice.", href: "/research", icon: "research" },
       { title: "Meet PNA Faculty", description: "Learn about the academy's clinical educators.", href: "/faculty", icon: "people" },
       { title: "Verify Certificate", description: "Verify your PNA workshop or training certificate.", href: "/verify", icon: "certificate" },
+      { title: "About PNA", description: "Our mission, approach and approved CPD status.", href: "/about", icon: "shield" },
+      { title: "Reviews", description: "Read and share experiences of PNA workshops and care.", href: "/reviews", icon: "star" },
     ],
   },
   {
@@ -115,7 +134,11 @@ const groups: Group[] = [
       { title: "Patient Care", description: "Explore physiotherapy services and appointment options.", href: "/patient-services", icon: "care" },
       { title: "Book an Appointment", description: "Request a physiotherapy consultation.", href: "/appointment", icon: "calendar" },
       { title: "Request a Home Visit", description: "Ask about physiotherapy where service is available.", href: "/home-visit", icon: "home" },
-
+      { title: "RehabVerse Home Rehab", description: "A physiotherapist-approved programme with a 3D guide, day by day.", href: "/rehabverse", icon: "rehab" },
+      { title: "Patient Handouts", description: "Free printable exercises and warning signs, English and Roman Urdu.", href: "/handouts", icon: "handout" },
+      { title: "Full Posture Scan", description: "Check your posture from four sides with your phone camera.", href: "/health-calculators/posture/scan", icon: "scan" },
+      { title: "Health Calculators", description: "BMI, heart rate zones, posture screen and more.", href: "/health-calculators", icon: "calculator" },
+      { title: "Home-Visit Cities", description: "See the 34 cities where you can ask for a home visit.", href: "/locations", icon: "pin" },
     ],
   },
 ];
@@ -204,16 +227,14 @@ export function PremiumPathwayBrowser({ showAtlas = true }: { showAtlas?: boolea
             </div>
             <PnaPathwayArtwork kind={active.id} className="pna-sig-detail-art" />
           </div>
-          <div className="pna-sig-detail-grid">
+          <div className="pna-tile-grid">
             {active.links.filter(link => showAtlas || link.href !== "/clinical-visual-atlas").map(link => {
               const Icon = icons[link.icon];
               const visual = featureVisuals[link.href];
               return (
-                <a key={link.href} className={"pna-sig-link" + (link.featured ? " pna-sig-link-featured" : "")} href={link.href}>
-                  <span className="pna-sig-link-icon"><Icon size={22} aria-hidden="true"/></span>
-                  <span className="pna-sig-link-copy"><strong>{link.title}{link.featured && <em className="pna-sig-featured-tag">Featured</em>}</strong><span>{link.description}</span></span>
-                  {visual && (
-                    <span className="pna-sig-link-art" aria-hidden="true">
+                <a key={link.href} className={"pna-sig-link pna-tile" + (link.featured ? " is-featured" : "")} href={link.href}>
+                  <span className="pna-tile-media" aria-hidden="true">
+                    {visual ? (
                       <img
                         className="pna-sig-feature-image"
                         src={`/images/pathway-features/${visual.file}.webp`}
@@ -223,9 +244,16 @@ export function PremiumPathwayBrowser({ showAtlas = true }: { showAtlas?: boolea
                         loading="lazy"
                         decoding="async"
                       />
-                    </span>
-                  )}
-                  <ArrowRight className="pna-sig-link-arrow" size={19} aria-hidden="true"/>
+                    ) : (
+                      <span className="pna-tile-glyph"><Icon size={34} /></span>
+                    )}
+                    {link.featured && <em className="pna-tile-ribbon">Featured</em>}
+                  </span>
+                  <span className="pna-tile-body">
+                    <span className="pna-tile-icon" aria-hidden="true"><Icon size={18} /></span>
+                    <strong className="pna-tile-title">{link.title}<ArrowRight className="pna-tile-arrow" size={15} aria-hidden="true" /></strong>
+                    <span className="pna-tile-desc">{link.description}</span>
+                  </span>
                 </a>
               );
             })}

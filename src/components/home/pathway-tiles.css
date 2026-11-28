@@ -1,0 +1,188 @@
+/*
+ * Homepage "Selected pathway" tiles (PremiumPathwayBrowser): each destination is a tile with a picture (or a large icon), a title, a short line and an
+ * "Open" button in the pathway's own colour (students teal, physiotherapists violet, professional growth amber, patients green).
+ *
+ * The dark-zone generator skips this file (SKIP in scripts/build-dark-zone-sections.mjs) and the name has no "dark-zone" in it, so the PostCSS step does
+ * not limit it to dark mode: it carries its own colours for both looks. Dark is the default; html[data-theme="light"] gives the light look.
+ */
+.pna-sig-detail-learn { --tile-accent: #2ee6d6; --tile-accent-2: #5ab8ff; }
+.pna-sig-detail-practice { --tile-accent: #a78bfa; --tile-accent-2: #f0abfc; }
+.pna-sig-detail-professional { --tile-accent: #fbbf24; --tile-accent-2: #fb923c; }
+.pna-sig-detail-care { --tile-accent: #34d399; --tile-accent-2: #2ee6d6; }
+
+.pna-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+.pna-tile {
+  --pt-a: var(--tile-accent, #2ee6d6);
+  --pt-a2: var(--tile-accent-2, #5ab8ff);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(180deg, #172741 0%, #0f1b2e 100%);
+  border: 1px solid rgba(148, 180, 220, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 28px -20px rgba(0, 0, 0, 0.75);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+/* a thin bar in the pathway colour along the top */
+.pna-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  height: 3px;
+  background-image: linear-gradient(90deg, var(--pt-a), var(--pt-a2));
+}
+.pna-tile:hover,
+.pna-tile:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--pt-a) 60%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px color-mix(in srgb, var(--pt-a) 35%, transparent), 0 20px 36px -18px color-mix(in srgb, var(--pt-a) 45%, rgba(0, 0, 0, 0.8));
+}
+.pna-tile:focus-visible { outline: 3px solid var(--pt-a); outline-offset: 3px; }
+
+.pna-tile-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background-color: #0b1626;
+  background-image:
+    radial-gradient(120% 90% at 20% 10%, color-mix(in srgb, var(--pt-a) 32%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 90% 100%, color-mix(in srgb, var(--pt-a2) 22%, transparent), transparent 60%);
+}
+.pna-tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.pna-tile:hover .pna-tile-media img { transform: scale(1.05); }
+.pna-tile-glyph {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  color: #04121f;
+  background-color: var(--pt-a);
+  background-image: linear-gradient(135deg, var(--pt-a), var(--pt-a2));
+  box-shadow: 0 10px 26px -8px color-mix(in srgb, var(--pt-a) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.3s ease;
+}
+.pna-tile:hover .pna-tile-glyph { transform: translateY(-3px) rotate(-4deg); }
+.pna-tile-ribbon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 850;
+  color: #04121f;
+  background-color: var(--pt-a);
+  background-image: linear-gradient(90deg, var(--pt-a), var(--pt-a2));
+}
+.pna-tile.is-featured {
+  border-color: color-mix(in srgb, var(--pt-a) 55%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 24px -8px color-mix(in srgb, var(--pt-a) 55%, transparent), 0 14px 28px -20px rgba(0, 0, 0, 0.75);
+}
+
+.pna-tile-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 12px 12px;
+}
+.pna-tile-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: 10px;
+  color: var(--pt-a);
+  background-color: #10203a;
+  border: 1px solid color-mix(in srgb, var(--pt-a) 45%, transparent);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.8);
+}
+.pna-tile-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #f4f8ff;
+}
+.pna-tile-arrow {
+  flex: none;
+  margin-top: 2px;
+  color: var(--pt-a);
+  transition: transform 0.2s ease;
+}
+.pna-tile:hover .pna-tile-arrow { transform: translateX(3px); }
+.pna-tile-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: rgba(210, 225, 245, 0.76);
+}
+
+/* light look */
+html[data-theme="light"] .pna-tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f6fafc 100%);
+  border-color: #dbe7f0;
+  box-shadow: inset 0 1px 0 #fff, 0 14px 26px -22px rgba(10, 60, 90, 0.45);
+}
+html[data-theme="light"] .pna-tile:hover,
+html[data-theme="light"] .pna-tile:focus-visible {
+  border-color: color-mix(in srgb, var(--pt-a) 70%, #0a1f3d);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pt-a) 40%, transparent), 0 20px 32px -20px color-mix(in srgb, var(--pt-a) 55%, rgba(10, 60, 90, 0.5));
+}
+html[data-theme="light"] .pna-tile-media { background-color: #eef6f9; }
+html[data-theme="light"] .pna-tile-icon {
+  color: color-mix(in srgb, var(--pt-a) 55%, #0a1f3d);
+  background-color: #fff;
+  border-color: color-mix(in srgb, var(--pt-a) 50%, #dbe7f0);
+  box-shadow: 0 6px 14px -8px rgba(10, 60, 90, 0.5);
+}
+html[data-theme="light"] .pna-tile-title { color: #0a1f3d; }
+html[data-theme="light"] .pna-tile-arrow { color: color-mix(in srgb, var(--pt-a) 55%, #0a1f3d); }
+html[data-theme="light"] .pna-tile-desc { color: #4b6276; }
+
+/* phones: two small tiles a row, picture and title only */
+@media (max-width: 560px) {
+  .pna-tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 10px; }
+  .pna-tile { border-radius: 15px; }
+  .pna-tile-body { padding: 0 9px 10px; gap: 3px; }
+  .pna-tile-icon { width: 28px; height: 28px; margin-top: -14px; border-radius: 9px; }
+  .pna-tile-title { font-size: 0.82rem; }
+  .pna-tile-desc { display: none; }
+  .pna-tile-glyph { width: 44px; height: 44px; border-radius: 14px; }
+  .pna-tile-ribbon { top: 6px; right: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pna-tile, .pna-tile-media img, .pna-tile-glyph, .pna-tile-arrow { transition: none; }
+  .pna-tile:hover, .pna-tile:focus-visible { transform: none; }
+  .pna-tile:hover .pna-tile-media img, .pna-tile:hover .pna-tile-glyph, .pna-tile:hover .pna-tile-arrow { transform: none; }
+}
