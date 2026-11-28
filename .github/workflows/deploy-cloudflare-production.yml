@@ -116,6 +116,9 @@ jobs:
         if: steps.auth.outputs.ready == 'true'
         run: npm run validate:skills
 
+      - name: Validate Virtual Patient book patients (fresh data from the Conditions & Treatment chapters, every chapter has a case)
+        run: node scripts/build-vp-book.mjs --check
+
       - name: Validate Virtual Patient cases, anatomy mapping, scoring and model
         if: steps.auth.outputs.ready == 'true'
         run: npm run validate:virtual-patient
@@ -262,6 +265,10 @@ jobs:
         if: steps.auth.outputs.ready == 'true'
         run: npm run validate:edge-cache
 
+      - name: Validate the dark / light switch (the dark 3D zone is limited to dark mode in the source CSS itself)
+        if: steps.auth.outputs.ready == 'true'
+        run: node scripts/build-dark-zone-scoped.mjs --check
+
       - name: Validate the language switch (every menu place and Skills Lab concept has Roman Urdu)
         if: steps.auth.outputs.ready == 'true'
         run: npm run validate:language
@@ -349,7 +356,7 @@ jobs:
             echo "::warning::SUPABASE_SERVICE_ROLE_KEY is not configured; reminder e-mails will be skipped."
           fi
 
-          # Members-only mode: the deploy's own live checks pass the gate with this token, derived from the server key (scripts/ci-members-pass.sh), so no extra secret is needed.
+          # Members-only mode: the deploy's own live checks pass the gate with this token, derived from the Cloudflare deploy token (scripts/ci-members-pass.sh), so no extra secret is needed.
           members_pass="$(bash scripts/ci-members-pass.sh)"
           if [ -n "$members_pass" ]; then
             printf '%s' "$members_pass" | npx wrangler secret put MEMBERS_CI_TOKEN
@@ -495,10 +502,11 @@ jobs:
         shell: bash
         env:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           set -euo pipefail
           token="$(bash scripts/ci-members-pass.sh)"
-          if [ -z "$token" ]; then echo "::warning::No server key: the live checks will fail while members-only mode is on."; exit 0; fi
+          if [ -z "$token" ]; then echo "::warning::No deploy token: the live checks will fail while members-only mode is on."; exit 0; fi
           echo "::add-mask::$token"
           echo "PNA_CI_TOKEN=$token" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/pna-curl"
@@ -546,6 +554,10 @@ jobs:
               fi
 
               echo "Smoke test attempt $attempt failed for $url"
+              # Say what came back (status, where it ended, whether it was the members sign-in page) so a gate problem is visible in the log.
+              curl -sS -o /dev/null --max-time 20 -w "  first response: %{http_code} -> %{redirect_url}\n" "$url?deploy=${GITHUB_SHA}" || true
+              if [ -s "$html" ]; then grep -o '<title>[^<]*</title>' "$html" | head -1 | sed 's/^/  page: /' || true; fi
+              if [ -n "${CURL_HOME:-}" ] && [ -f "$CURL_HOME/.curlrc" ]; then echo "  members pass: configured"; else echo "  members pass: NOT configured"; fi
               # Gradually back off after transient Worker 503s without masking persistent failure.
               sleep "$((attempt * 3 + 2))"
             done
@@ -680,6 +692,7 @@ jobs:
         shell: bash
         env:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           token="$(bash scripts/ci-members-pass.sh)"
           if [ -n "$token" ]; then echo "::add-mask::$token"; echo "PNA_CI_TOKEN=$token" >> "$GITHUB_ENV"; fi
@@ -708,6 +721,7 @@ jobs:
         shell: bash
         env:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           token="$(bash scripts/ci-members-pass.sh)"
           if [ -n "$token" ]; then echo "::add-mask::$token"; echo "PNA_CI_TOKEN=$token" >> "$GITHUB_ENV"; fi
@@ -736,6 +750,7 @@ jobs:
         shell: bash
         env:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           token="$(bash scripts/ci-members-pass.sh)"
           if [ -n "$token" ]; then echo "::add-mask::$token"; echo "PNA_CI_TOKEN=$token" >> "$GITHUB_ENV"; fi

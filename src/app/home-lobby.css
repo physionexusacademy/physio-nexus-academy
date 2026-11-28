@@ -1188,3 +1188,32 @@
   .hbm { contain-intrinsic-size: auto 900px; }
   .home-books { contain-intrinsic-size: auto 640px; }
 }
+
+/* Equipment partner (Darman Technology) in the hero: a glowing card under the actions. */
+.hero-partner {
+  position: relative; margin-top: 18px; padding: 14px 16px; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 198, 92, 0.14), rgba(46, 230, 214, 0.10));
+  border: 1px solid rgba(255, 198, 92, 0.45);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04) inset, 0 12px 32px rgba(0, 0, 0, 0.28), 0 0 28px rgba(255, 198, 92, 0.14);
+}
+.hero-partner-head { display: flex; gap: 12px; align-items: flex-start; }
+.hero-partner-icon {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(135deg, #ffc65c, #ff9f43); color: #1a1205; box-shadow: 0 0 18px rgba(255, 198, 92, 0.45);
+}
+.hero-partner-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #ffd68a; }
+.hero-partner-name { margin-top: 2px; font-size: 20px; font-weight: 800; line-height: 1.2; color: #fff; }
+.hero-partner-text { margin-top: 4px; font-size: 14px; line-height: 1.5; color: rgba(226, 236, 255, 0.82); }
+.hero-partner-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.hero-partner-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px;
+  font-size: 14px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.hero-partner-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 198, 92, 0.6); transform: translateY(-1px); }
+.hero-partner-btn-main { background: linear-gradient(135deg, #ffc65c, #ff9f43); color: #1a1205; border-color: transparent; }
+.hero-partner-btn-main:hover { background: linear-gradient(135deg, #ffd27a, #ffb064); }
+.hero-partner-url { font-weight: 600; opacity: 0.75; font-size: 12px; }
+.hero-partner-btn-wa { border-color: rgba(37, 211, 102, 0.55); }
+@media (prefers-reduced-motion: reduce) { .hero-partner-btn { transition: none; } .hero-partner-btn:hover { transform: none; } }
+html[data-theme="light"] .hero-partner-text { color: rgba(226, 236, 255, 0.86); }

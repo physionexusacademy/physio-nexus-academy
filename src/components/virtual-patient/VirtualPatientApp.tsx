@@ -11,6 +11,10 @@ import { ExamContext, type ExamApi, type ExamMode, type Lang, type OverlayState 
 import { Overlays, SpeechBubble } from "./Overlays";
 import { TOOLS, ToolPanel, type PickHandler, type ToolId } from "./ExamTools";
 import { CasePicker, DiagnosePanel, HistoryPanel, ResultPanel } from "./Panels";
+import { TreatPanel, type TreatResult } from "./TreatPanel";
+import { BookCasePanel } from "./BookCasePanel";
+import { PLANS } from "@/lib/virtual-patient/treatments";
+import { CASE_BOOK, loadBookChapter, setupFromBook, setupFromPlan, type BookChapter, type TreatSetup } from "@/lib/virtual-patient/treat-setup";
 
 const POSITIONS: { id: PatientPosition; label: string; icon: typeof BedDouble }[] = [
   { id: "standing", label: "Standing", icon: PersonStanding },
@@ -20,7 +24,7 @@ const POSITIONS: { id: PatientPosition; label: string; icon: typeof BedDouble }[
   { id: "sidelying", label: "Side-lying", icon: BedDouble },
 ];
 const OSCE_MINUTES = 12;
-type Stage = "pick" | "exam" | "decide" | "result";
+type Stage = "pick" | "exam" | "decide" | "result" | "treat" | "treated" | "book";
 type Tab = "patient" | "examine" | "findings";
 
 /** Recorded findings only (tests performed without a recorded result aren't listed). */
@@ -44,6 +48,10 @@ export function VirtualPatientApp() {
   const [progress, setProgress] = useState(0);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
+  /** The 3D room is built only once wanted (browser idle after the page is usable, or the student reaches for it), so the page never waits for 3D. */
+  const [want3d, setWant3d] = useState(false);
+  /** A patient chosen before the room was ready: opened as soon as it is. */
+  const [pending, setPending] = useState<{ kind: "case"; c: VirtualCase; m: ExamMode } | { kind: "book"; slug: string } | null>(null);
   const [position, setPosition] = useState<PatientPosition>("standing");
 
   const [stage, setStage] = useState<Stage>("pick");
@@ -59,6 +67,11 @@ export function VirtualPatientApp() {
   const [startedAt, setStartedAt] = useState(0);
   const [now, setNow] = useState(0);
   const [result, setResult] = useState<SessionResult | null>(null);
+  const [treatResult, setTreatResult] = useState<TreatResult | null>(null);
+  const [treatSetup, setTreatSetup] = useState<TreatSetup | null>(null);
+  const [bookCh, setBookCh] = useState<BookChapter | null>(null);
+  const [caption, setCaption] = useState<{ text: string | null; timer: string | null }>({ text: null, timer: null });
+  const onCaption = useCallback((text: string | null, timer?: string | null) => setCaption((c) => (c.text === text && c.timer === (timer ?? null) ? c : { text, timer: timer ?? null })), []);
   const pickRef = useRef<PickHandler>(null);
   /** The toolbar over the 3D view: the camera frames the patient below it. */
   const toolbarRef = useRef<HTMLDivElement>(null);
@@ -69,10 +82,25 @@ export function VirtualPatientApp() {
   }, []);
   const speechTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
+  /* Build the room when the browser is idle after the page is usable (the waiting room works without it). */
+  useEffect(() => {
+    if (want3d) return;
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    let idle = 0;
+    const timer = window.setTimeout(() => {
+      if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setWant3d(true), { timeout: 4000 });
+      else setWant3d(true);
+    }, 1200);
+    return () => {
+      window.clearTimeout(timer);
+      if (idle) w.cancelIdleCallback?.(idle);
+    };
+  }, [want3d]);
+
   /* 3D room */
   useEffect(() => {
     const mount = mountRef.current;
-    if (!mount) return;
+    if (!mount || !want3d) return;
     if (!webglAvailable()) {
       setFailed("This device or browser can't show 3D graphics. Try Chrome or Edge on a recent phone or computer.");
       return;
@@ -83,13 +111,17 @@ export function VirtualPatientApp() {
     if (process.env.NODE_ENV !== "production") (window as unknown as { __pnaExamRoom?: ExamRoom }).__pnaExamRoom = exam;
     exam
       .load("/virtual-patient/patient.glb", setProgress)
-      .then(() => setReady(true))
+      .then(() => {
+        // PNA's own clinic around the plinth (sign, equipment, exercise corner)
+        void exam.setClinic(true);
+        setReady(true);
+      })
       .catch(() => setFailed("The patient model could not be loaded. Check your connection and refresh the page."));
     return () => {
       exam.dispose();
       setRoom(null);
     };
-  }, []);
+  }, [want3d]);
 
   useEffect(() => {
     if (stage !== "exam" && stage !== "decide") return;
@@ -108,11 +140,16 @@ export function VirtualPatientApp() {
   }, []);
 
   const start = (c: VirtualCase, m: ExamMode) => {
-    if (!room) return;
+    if (!room || !ready) {
+      setPending({ kind: "case", c, m });
+      setWant3d(true);
+      return;
+    }
     setCaseData(c);
     setMode(m);
     setEvents([]);
     setResult(null);
+    setTreatResult(null);
     setOverlay({});
     setIdentify(null);
     setTab("patient");
@@ -191,11 +228,85 @@ export function VirtualPatientApp() {
     setStage("result");
   };
 
+  /** A patient from the book: the chapter's case, tests, diagnosis and plan (BookCasePanel), then its treatment. */
+  const startBook = async (slug: string) => {
+    if (!room || !ready) {
+      setPending({ kind: "book", slug });
+      setWant3d(true);
+      return;
+    }
+    const book = await loadBookChapter(slug);
+    const FEMALE = ["Ayesha Khan", "Sana Malik", "Fatima Raza", "Hina Shah", "Maryam Ali", "Nida Hussain", "Zainab Qureshi", "Rabia Iqbal"];
+    const MALE = ["Ahmed Khan", "Usman Ali", "Hamza Raza", "Bilal Shah", "Faisal Malik", "Omar Qureshi", "Saad Iqbal", "Kashif Hussain"];
+    let h = 0;
+    for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const name = (book.female ? FEMALE : MALE)[h % 8];
+    const pseudo = {
+      id: `book:${slug}`, diagnosis: book.working, patient: { name, age: book.age ?? 40, job: book.title }, referral: book.case[0] ?? "", level: "Intermediate", area: book.area,
+      start: "standing", history: {}, findings: {}, key: { history: [], exam: [] }, teaching: book.qa,
+      questions: { diagnosis: { options: [book.working], answer: 0, why: "" }, plan: { options: [book.plan], answer: 0, why: "" } },
+    } as unknown as VirtualCase;
+    setBookCh(book);
+    setCaseData(pseudo);
+    setEvents([]);
+    setResult(null);
+    setTreatResult(null);
+    setOverlay({});
+    room.clearMarkers();
+    room.clearTape();
+    room.setCasePosture(undefined);
+    room.setPosition("standing");
+    setPosition("standing");
+    setStartedAt(Date.now());
+    setNow(Date.now());
+    setStage("book");
+  };
+
+  useEffect(() => {
+    if (!ready || !room || !pending) return;
+    const next = pending;
+    setPending(null);
+    if (next.kind === "case") start(next.c, next.m);
+    else void startBook(next.slug);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, room, pending]);
+
+  const startTreatment = async () => {
+    if (!room || !caseData) return;
+    room.clearMarkers();
+    room.clearTape();
+    setOverlay({});
+    // Treatment comes from the book chapter of this condition (word for word); emergencies stay "stop and refer".
+    const plan = PLANS[caseData.id];
+    const emergency = plan?.best.includes("refer") ?? false;
+    const slug = bookCh && caseData.id === `book:${bookCh.slug}` ? bookCh.slug : CASE_BOOK[caseData.id];
+    let setup: TreatSetup | null = null;
+    if (slug && !emergency) {
+      try {
+        setup = setupFromBook(await loadBookChapter(slug), caseData.start, plan?.side);
+      } catch {
+        setup = null;
+      }
+    }
+    setTreatSetup(setup ?? setupFromPlan(caseData.id, caseData.start));
+    setStage("treat");
+  };
+  const finishTreatment = (r: TreatResult) => {
+    setTreatResult(r);
+    setCaption({ text: null, timer: null });
+    if (room && caseData) {
+      room.setCasePosture(caseData.findings.posture);
+      room.setPosition(caseData.start);
+      room.frameCamera();
+    }
+    setStage("treated");
+  };
+
   const findings = events.map(describe).filter(Boolean) as string[];
   const practice = caseData?.id === "practice";
 
   return (
-    <div className="vp-shell relative overflow-hidden rounded-[28px] border border-[#1d3a5f] bg-[#0a1f3d] shadow-[0_40px_90px_-50px_rgba(5,20,45,0.9)]">
+    <div onPointerEnter={() => setWant3d(true)} onFocusCapture={() => setWant3d(true)} className="vp-shell relative overflow-hidden rounded-[28px] border border-[#1d3a5f] bg-[#0a1f3d] shadow-[0_40px_90px_-50px_rgba(5,20,45,0.9)]">
       <div className="grid lg:grid-cols-[minmax(0,1fr)_400px]">
         {/* 3D exam room */}
         <div className="relative h-[56vh] min-h-[380px] lg:h-[78vh]">
@@ -209,10 +320,16 @@ export function VirtualPatientApp() {
           />
           {room && ready ? <Overlays room={room} state={overlay} /> : null}
           {room && ready ? <SpeechBubble room={room} text={speech} /> : null}
-          {!ready && !failed ? (
+          {stage === "treat" && (caption.text || caption.timer) ? (
+            <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-end gap-2" aria-live="polite">
+              {caption.text ? <p className="min-w-0 flex-1 rounded-2xl bg-[#0a1f3d]/92 px-4 py-2.5 text-[13px] leading-5 text-white shadow-lg"><span className="mr-1.5 font-extrabold text-[#2ee6d6]">PNA Teacher:</span>{caption.text}</p> : <span className="flex-1" />}
+              {caption.timer ? <span className="flex-none rounded-2xl bg-[#2ee6d6] px-3 py-2 text-sm font-extrabold text-[#04263a] shadow-lg">⏱ {caption.timer}</span> : null}
+            </div>
+          ) : null}
+          {!ready && !failed && (stage !== "pick" || pending) ? (
             <div className="absolute inset-0 grid place-items-center bg-[#0a1f3d]/85 text-white">
               <div className="w-64 text-center">
-                <p className="text-sm font-semibold">Bringing the patient in…</p>
+                <p className="text-sm font-semibold">{pending ? "Bringing your patient in…" : "Bringing the patient in…"}</p>
                 <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
                   <div className="h-full rounded-full bg-gradient-to-r from-[#2ee6d6] to-[#3cc8ff]" style={{ width: `${Math.max(8, progress * 100)}%` }} />
                 </div>
@@ -318,7 +435,23 @@ export function VirtualPatientApp() {
                 ) : null}
                 {stage === "decide" ? <DiagnosePanel onSubmit={submit} /> : null}
                 {stage === "result" && result ? (
-                  <ResultPanel result={result} caseData={caseData} minutes={elapsedMin} onRetry={() => start(caseData, mode)} onNext={() => setStage("pick")} />
+                  <ResultPanel result={result} caseData={caseData} minutes={elapsedMin} onRetry={() => start(caseData, mode)} onNext={() => setStage("pick")} onTreat={PLANS[caseData.id] || CASE_BOOK[caseData.id] ? () => void startTreatment() : undefined} />
+                ) : null}
+                {stage === "book" && room && bookCh ? <BookCasePanel room={room} book={bookCh} name={caseData.patient.name} onTreat={() => void startTreatment()} onNext={() => setStage("pick")} /> : null}
+                {stage === "treat" && room ? <TreatPanel room={room} caseData={caseData} setup={treatSetup} lang={lang} onCaption={onCaption} onFinish={finishTreatment} /> : null}
+                {stage === "treated" && treatResult ? (
+                  <div data-pna-vp-treat-result={treatResult.total}>
+                    <div className={"rounded-3xl p-5 text-white " + (treatResult.passed ? "bg-[#06402f]" : "bg-[#0a1f3d]")}>
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/70">Treatment score</p>
+                      <p className="mt-1 text-4xl font-extrabold">{treatResult.total}%</p>
+                      <p className="mt-1 text-sm text-white/80">{treatResult.passed ? "Safe, well-chosen treatment — section complete." : "Review the feedback and treat again."}</p>
+                    </div>
+                    <ul className="mt-3 space-y-1 text-[13px] leading-5 text-slate-700">{treatResult.detail.map((d) => <li key={d}>{d}</li>)}</ul>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <button type="button" onClick={() => void startTreatment()} className="nx-btn nx-btn-light">Treat again</button>
+                      <button type="button" onClick={() => setStage("pick")} className="nx-btn nx-btn-primary">Next patient</button>
+                    </div>
+                  </div>
                 ) : null}
               </div>
               {stage === "exam" ? (
@@ -334,9 +467,9 @@ export function VirtualPatientApp() {
           )}
         </aside>
       </div>
-      {stage === "pick" && ready ? (
+      {stage === "pick" && !pending ? (
         <div className="absolute inset-0 z-20 overflow-y-auto bg-[#0a1f3d]/95">
-          <CasePicker onStart={start} suggested={suggested} />
+          <CasePicker onStart={start} suggested={suggested} onStartBook={(slug) => void startBook(slug)} />
         </div>
       ) : null}
     </div>

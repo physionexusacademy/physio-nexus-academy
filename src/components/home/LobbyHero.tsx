@@ -2,8 +2,9 @@ import { Fragment, type CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { lessonCounts } from "@/lib/teacher/counts";
 import { conditionCatalog } from "@/lib/conditions/catalog";
-import { VP_CASE_COUNT } from "@/lib/virtual-patient/links";
+import { VP_TOTAL_PATIENTS as VP_CASE_COUNT } from "@/lib/virtual-patient/links";
 import { LobbySearch } from "./LobbySearch";
+import { HeroPartner } from "./HeroPartner";
 import { HeroSlideshow, type HeroSlide } from "./HeroSlideshow";
 import { sceneConditions, sceneDaily, sceneLeagues, sceneManual, sceneRehab, sceneSkills, sceneSymptom, sceneTeacher, sceneVirtual } from "./hero-scenes";
 import "./home-hero.css";
@@ -224,6 +225,8 @@ export function LobbyHero({ atlasPublished }: { atlasPublished: boolean }) {
               I need physiotherapy <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
+
+          <HeroPartner />
         </div>
       </div>
     </section>
