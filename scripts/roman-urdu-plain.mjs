@@ -155,6 +155,16 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const LESSON_SOURCE_DIRS = ["src/lib/teacher/lessons", "src/lib/teacher/lessons/authored", "src/components/teacher/widgets"];
 /** Roman Urdu of the manual therapy lessons (the file holds only Roman Urdu). */
 export const LESSON_SOURCE_FILES = ["src/lib/manual-therapy-urdu-content.ts"];
+/** Strings the PNA Teacher speaks from recorded audio (public/voice): rewording them would orphan the recording, so they keep their wording
+ *  until they are re-recorded. A string is protected when it contains one of these markers. */
+const RECORDED = ["Comparable sign choose aur record karein", "Aam teaching range takreeban"];
+const RECORDED_STRING = new RegExp(`"(?:[^"\\\\]|\\\\.)*(?:${RECORDED.map(escape).join("|")})(?:[^"\\\\]|\\\\.)*"`, "g");
+const protect = (text, fn) => {
+  const kept = [];
+  const masked = text.replace(RECORDED_STRING, (m) => `\u0000${kept.push(m) - 1}\u0000`);
+  const out = fn(masked);
+  return typeof out === "string" ? out.replace(/\u0000(\d+)\u0000/g, (_, n) => kept[+n]) : out;
+};
 
 export function lessonSourceFiles() {
   return LESSON_SOURCE_DIRS.flatMap((dir) =>
@@ -169,11 +179,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   for (const file of lessonSourceFiles()) {
     const text = fs.readFileSync(file, "utf8");
     if (check) {
-      const words = heavyWords(text);
+      const words = protect(text, heavyWords);
       if (words.length) left.push(`${path.relative(root, file)}: ${words.join(", ")}`);
       continue;
     }
-    const next = plainRomanUrdu(text);
+    const next = protect(text, plainRomanUrdu);
     if (next !== text) {
       fs.writeFileSync(file, next);
       changed++;
