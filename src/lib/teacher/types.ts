@@ -115,6 +115,7 @@ export type TeacherArea =
   | "Manual Therapy · World Approaches"
   | "Anatomy"
   | "Physiology"
+  | "Biochemistry"
   | "Exercise Prescription"
   | "Movement Science"
   | "Manual Therapy"

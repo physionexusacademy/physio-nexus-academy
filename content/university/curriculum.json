@@ -328,16 +328,20 @@
        "title": "Molecules of life",
        "topics": [
         {
-         "t": "Carbohydrates"
+         "t": "Carbohydrates",
+         "lesson": "carbohydrates"
         },
         {
-         "t": "Lipids and cell membranes"
+         "t": "Lipids and cell membranes",
+         "lesson": "lipids-and-cell-membranes"
         },
         {
-         "t": "Amino acids and proteins"
+         "t": "Amino acids and proteins",
+         "lesson": "amino-acids-and-proteins"
         },
         {
-         "t": "Nucleic acids"
+         "t": "Nucleic acids",
+         "lesson": "nucleic-acids"
         }
        ]
       },
@@ -345,13 +349,16 @@
        "title": "Enzymes",
        "topics": [
         {
-         "t": "Enzyme structure and kinetics"
+         "t": "Enzyme structure and kinetics",
+         "lesson": "enzyme-structure-and-kinetics"
         },
         {
-         "t": "Factors that affect enzyme activity"
+         "t": "Factors that affect enzyme activity",
+         "lesson": "factors-affecting-enzyme-activity"
         },
         {
-         "t": "Clinical enzymes"
+         "t": "Clinical enzymes",
+         "lesson": "clinical-enzymes"
         }
        ]
       },
@@ -359,16 +366,20 @@
        "title": "Energy metabolism",
        "topics": [
         {
-         "t": "ATP and high-energy compounds"
+         "t": "ATP and high-energy compounds",
+         "lesson": "atp-and-high-energy-compounds"
         },
         {
-         "t": "Glycolysis and the Krebs cycle"
+         "t": "Glycolysis and the Krebs cycle",
+         "lesson": "glycolysis-and-the-krebs-cycle"
         },
         {
-         "t": "Oxidative phosphorylation"
+         "t": "Oxidative phosphorylation",
+         "lesson": "oxidative-phosphorylation"
         },
         {
-         "t": "Energy systems during exercise"
+         "t": "Energy systems during exercise",
+         "lesson": "energy-systems-during-exercise"
         }
        ]
       }
