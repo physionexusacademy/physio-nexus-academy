@@ -486,17 +486,20 @@
        "title": "Cardiovascular physiology",
        "topics": [
         {
-         "t": "Cardiac muscle and conduction"
+         "t": "Cardiac muscle and conduction",
+         "lesson": "cardiac-muscle-and-conduction"
         },
         {
          "t": "The ECG for physiotherapists",
          "lesson": "ecg-basics-for-physiotherapists"
         },
         {
-         "t": "Cardiac output and its control"
+         "t": "Cardiac output and its control",
+         "lesson": "cardiac-output-and-its-control"
         },
         {
-         "t": "Blood pressure regulation"
+         "t": "Blood pressure regulation",
+         "lesson": "blood-pressure-regulation"
         }
        ]
       },
@@ -504,17 +507,20 @@
        "title": "Respiratory physiology",
        "topics": [
         {
-         "t": "Mechanics of breathing"
+         "t": "Mechanics of breathing",
+         "lesson": "mechanics-of-breathing"
         },
         {
-         "t": "Lung volumes and capacities"
+         "t": "Lung volumes and capacities",
+         "lesson": "lung-volumes-and-capacities"
         },
         {
          "t": "Spirometry and lung function tests",
          "lesson": "spirometry-lung-function-tests"
         },
         {
-         "t": "Gas exchange and transport"
+         "t": "Gas exchange and transport",
+         "lesson": "gas-exchange-and-transport"
         },
         {
          "t": "Arterial blood gases",
@@ -526,13 +532,16 @@
        "title": "Renal and acid-base",
        "topics": [
         {
-         "t": "Kidney function"
+         "t": "Kidney function",
+         "lesson": "kidney-function"
         },
         {
-         "t": "Fluid balance"
+         "t": "Fluid balance",
+         "lesson": "fluid-balance"
         },
         {
-         "t": "Acid-base balance"
+         "t": "Acid-base balance",
+         "lesson": "acid-base-balance"
         }
        ]
       },
@@ -540,7 +549,8 @@
        "title": "Exercise responses",
        "topics": [
         {
-         "t": "Heart and lung responses to exercise"
+         "t": "Heart and lung responses to exercise",
+         "lesson": "heart-and-lung-responses-to-exercise"
         },
         {
          "t": "Exercise intensity: Borg scale and talk test",
