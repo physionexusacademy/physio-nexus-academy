@@ -1,0 +1,2863 @@
+{
+ "version": 1,
+ "school": "PNA University · School of Physiotherapy",
+ "basis": "Doctor of Physical Therapy (DPT), five years, following the usual HEC course outline. Universities differ in names, order and credit hours.",
+ "years": [
+  {
+   "n": 1,
+   "name": "Foundations",
+   "tagline": "The body and how it moves",
+   "colour": "#2ee6d6",
+   "courses": [
+    {
+     "code": "DPT-101",
+     "title": "Human Anatomy I",
+     "sem": 1,
+     "cr": "4(3-1)",
+     "kind": "Basic sciences",
+     "summary": "The upper limb and the thorax: bones, joints, muscles, nerves and vessels, learned for movement and for the clinic.",
+     "outcomes": [
+      "Name and palpate the bony landmarks of the upper limb and thorax",
+      "Describe each muscle's attachments, nerve supply and action",
+      "Trace the brachial plexus and predict the effect of a nerve injury",
+      "Relate anatomy to common upper-limb injuries"
+     ],
+     "texts": [
+      "Gray's Anatomy for Students",
+      "Snell's Clinical Anatomy by Regions",
+      "B.D. Chaurasia's Human Anatomy"
+     ],
+     "units": [
+      {
+       "title": "Introduction to anatomy",
+       "topics": [
+        {
+         "t": "Anatomical position, planes and axes"
+        },
+        {
+         "t": "Tissues: bone, cartilage, muscle and connective tissue"
+        },
+        {
+         "t": "Types of joints and their movements"
+        }
+       ]
+      },
+      {
+       "title": "Shoulder region",
+       "topics": [
+        {
+         "t": "Bones of the shoulder girdle"
+        },
+        {
+         "t": "Surface landmarks of the upper body",
+         "lesson": "palpation-upper-body-landmarks"
+        },
+        {
+         "t": "Muscles of the shoulder and the rotator cuff"
+        },
+        {
+         "t": "Scapulohumeral rhythm",
+         "lesson": "scapulohumeral-rhythm"
+        },
+        {
+         "t": "Axilla and brachial plexus"
+        }
+       ]
+      },
+      {
+       "title": "Arm, forearm and hand",
+       "topics": [
+        {
+         "t": "Elbow and radioulnar joints"
+        },
+        {
+         "t": "Flexor and extensor compartments"
+        },
+        {
+         "t": "Wrist and hand: carpal bones, arches and grips"
+        },
+        {
+         "t": "Nerves of the arm and their injuries",
+         "lesson": "arm-nerve-injuries"
+        },
+        {
+         "t": "Blood supply and lymphatics of the upper limb"
+        }
+       ]
+      },
+      {
+       "title": "Thorax",
+       "topics": [
+        {
+         "t": "Thoracic wall, ribs and intercostal muscles"
+        },
+        {
+         "t": "Muscles of respiration and the diaphragm"
+        },
+        {
+         "t": "Pleura and lungs"
+        },
+        {
+         "t": "Heart and great vessels (overview)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-102",
+     "title": "Human Physiology I",
+     "sem": 1,
+     "cr": "3(2-1)",
+     "kind": "Basic sciences",
+     "summary": "How the body works, starting from the cell: membranes, blood, nerve and muscle, the basis of every treatment.",
+     "outcomes": [
+      "Explain membrane potentials and nerve conduction",
+      "Describe skeletal muscle contraction from signal to force",
+      "Explain the composition and functions of blood",
+      "Link physiology to exercise and rehabilitation"
+     ],
+     "texts": [
+      "Guyton and Hall Textbook of Medical Physiology",
+      "Ganong's Review of Medical Physiology"
+     ],
+     "units": [
+      {
+       "title": "Cell physiology",
+       "topics": [
+        {
+         "t": "Cell membrane and transport"
+        },
+        {
+         "t": "Homeostasis and feedback control"
+        },
+        {
+         "t": "Body fluids and electrolytes"
+        }
+       ]
+      },
+      {
+       "title": "Nerve and muscle",
+       "topics": [
+        {
+         "t": "Resting and action potentials"
+        },
+        {
+         "t": "Neuromuscular junction"
+        },
+        {
+         "t": "Skeletal muscle contraction and its types",
+         "lesson": "muscle-contraction-types"
+        },
+        {
+         "t": "Smooth muscle"
+        },
+        {
+         "t": "Motor units and grading of force"
+        }
+       ]
+      },
+      {
+       "title": "Blood",
+       "topics": [
+        {
+         "t": "Plasma and blood cells"
+        },
+        {
+         "t": "Haemoglobin and oxygen transport"
+        },
+        {
+         "t": "Haemostasis and clotting"
+        },
+        {
+         "t": "Blood groups"
+        }
+       ]
+      },
+      {
+       "title": "Physiology at the bedside",
+       "topics": [
+        {
+         "t": "Pulse, blood pressure and respiration",
+         "lesson": "pulse-blood-pressure-respiration"
+        },
+        {
+         "t": "Oximetry, temperature and capillary refill",
+         "lesson": "oximetry-temperature-capillary-refill"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-103",
+     "title": "Kinesiology I",
+     "sem": 1,
+     "cr": "3(2-1)",
+     "kind": "Movement science",
+     "summary": "The science of movement: how joints move, how muscles produce and control motion, and how forces act on the body.",
+     "outcomes": [
+      "Describe osteokinematics and arthrokinematics",
+      "Apply the convex-concave rule to mobilisation",
+      "Analyse muscle roles in a movement",
+      "Explain levers and torque in the human body"
+     ],
+     "texts": [
+      "Neumann: Kinesiology of the Musculoskeletal System",
+      "Levangie and Norkin: Joint Structure and Function"
+     ],
+     "units": [
+      {
+       "title": "Foundations of movement",
+       "topics": [
+        {
+         "t": "Planes, axes and degrees of freedom"
+        },
+        {
+         "t": "Osteokinematics and arthrokinematics"
+        },
+        {
+         "t": "The convex-concave rule",
+         "lesson": "convex-concave-rule"
+        },
+        {
+         "t": "Close-packed and loose-packed positions"
+        }
+       ]
+      },
+      {
+       "title": "Muscles in action",
+       "topics": [
+        {
+         "t": "Agonist, antagonist and synergist roles"
+        },
+        {
+         "t": "Active and passive insufficiency",
+         "lesson": "active-passive-insufficiency"
+        },
+        {
+         "t": "Length-tension and force-velocity relationships"
+        },
+        {
+         "t": "Types of muscle contraction",
+         "lesson": "muscle-contraction-types"
+        }
+       ]
+      },
+      {
+       "title": "Forces and levers",
+       "topics": [
+        {
+         "t": "Levers and torque",
+         "lesson": "levers-torque"
+        },
+        {
+         "t": "Centre of gravity and base of support"
+        },
+        {
+         "t": "Stability and equilibrium"
+        }
+       ]
+      },
+      {
+       "title": "Measuring movement",
+       "topics": [
+        {
+         "t": "Goniometry: the foundations",
+         "lesson": "goniometry-foundations"
+        },
+        {
+         "t": "Manual muscle testing: grades 0 to 5",
+         "lesson": "mmt-grading-0-to-5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-104",
+     "title": "Biochemistry I",
+     "sem": 1,
+     "cr": "3(2-1)",
+     "kind": "Basic sciences",
+     "summary": "The chemistry of life: the molecules of the body and how energy is made and used, with a focus on muscle and exercise.",
+     "outcomes": [
+      "Describe carbohydrates, lipids, proteins and nucleic acids",
+      "Explain enzyme action",
+      "Describe how ATP is produced",
+      "Relate metabolism to exercise and nutrition"
+     ],
+     "texts": [
+      "Lippincott Illustrated Reviews: Biochemistry",
+      "Harper's Illustrated Biochemistry"
+     ],
+     "units": [
+      {
+       "title": "Molecules of life",
+       "topics": [
+        {
+         "t": "Carbohydrates"
+        },
+        {
+         "t": "Lipids and cell membranes"
+        },
+        {
+         "t": "Amino acids and proteins"
+        },
+        {
+         "t": "Nucleic acids"
+        }
+       ]
+      },
+      {
+       "title": "Enzymes",
+       "topics": [
+        {
+         "t": "Enzyme structure and kinetics"
+        },
+        {
+         "t": "Factors that affect enzyme activity"
+        },
+        {
+         "t": "Clinical enzymes"
+        }
+       ]
+      },
+      {
+       "title": "Energy metabolism",
+       "topics": [
+        {
+         "t": "ATP and high-energy compounds"
+        },
+        {
+         "t": "Glycolysis and the Krebs cycle"
+        },
+        {
+         "t": "Oxidative phosphorylation"
+        },
+        {
+         "t": "Energy systems during exercise"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-105",
+     "title": "Human Anatomy II",
+     "sem": 2,
+     "cr": "4(3-1)",
+     "kind": "Basic sciences",
+     "summary": "The lower limb, the abdomen and the pelvis, with the anatomy behind gait, balance and the most common lower-limb problems.",
+     "outcomes": [
+      "Palpate the landmarks of the lower limb",
+      "Describe the muscles and nerves of the hip, knee, ankle and foot",
+      "Trace the lumbosacral plexus",
+      "Relate anatomy to gait and lower-limb injuries"
+     ],
+     "texts": [
+      "Gray's Anatomy for Students",
+      "Snell's Clinical Anatomy by Regions",
+      "B.D. Chaurasia's Human Anatomy"
+     ],
+     "units": [
+      {
+       "title": "Hip and gluteal region",
+       "topics": [
+        {
+         "t": "Pelvic girdle and hip joint"
+        },
+        {
+         "t": "Gluteal muscles and their roles"
+        },
+        {
+         "t": "Femoral triangle and adductor canal"
+        }
+       ]
+      },
+      {
+       "title": "Thigh, knee and leg",
+       "topics": [
+        {
+         "t": "Compartments of the thigh"
+        },
+        {
+         "t": "Knee joint: ligaments and menisci"
+        },
+        {
+         "t": "Compartments of the leg"
+        },
+        {
+         "t": "Nerves of the leg and their injuries",
+         "lesson": "leg-nerve-injuries"
+        }
+       ]
+      },
+      {
+       "title": "Ankle and foot",
+       "topics": [
+        {
+         "t": "Ankle and subtalar joints"
+        },
+        {
+         "t": "Arches of the foot"
+        },
+        {
+         "t": "Muscles and retinacula of the foot"
+        },
+        {
+         "t": "Palpation of the lower limb and the Ottawa rules",
+         "lesson": "palpation-lower-limb-ottawa-rules"
+        }
+       ]
+      },
+      {
+       "title": "Abdomen and pelvis",
+       "topics": [
+        {
+         "t": "Anterior abdominal wall and core muscles"
+        },
+        {
+         "t": "Pelvic floor muscles"
+        },
+        {
+         "t": "Lumbosacral plexus"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-106",
+     "title": "Human Physiology II",
+     "sem": 2,
+     "cr": "3(2-1)",
+     "kind": "Basic sciences",
+     "summary": "The heart, the circulation, the lungs and the kidneys, and how each responds to exercise and illness.",
+     "outcomes": [
+      "Explain the cardiac cycle and its ECG",
+      "Describe the regulation of blood pressure",
+      "Explain ventilation and gas exchange",
+      "Describe the acute responses to exercise"
+     ],
+     "texts": [
+      "Guyton and Hall Textbook of Medical Physiology",
+      "Ganong's Review of Medical Physiology"
+     ],
+     "units": [
+      {
+       "title": "Cardiovascular physiology",
+       "topics": [
+        {
+         "t": "Cardiac muscle and conduction"
+        },
+        {
+         "t": "The ECG for physiotherapists",
+         "lesson": "ecg-basics-for-physiotherapists"
+        },
+        {
+         "t": "Cardiac output and its control"
+        },
+        {
+         "t": "Blood pressure regulation"
+        }
+       ]
+      },
+      {
+       "title": "Respiratory physiology",
+       "topics": [
+        {
+         "t": "Mechanics of breathing"
+        },
+        {
+         "t": "Lung volumes and capacities"
+        },
+        {
+         "t": "Spirometry and lung function tests",
+         "lesson": "spirometry-lung-function-tests"
+        },
+        {
+         "t": "Gas exchange and transport"
+        },
+        {
+         "t": "Arterial blood gases",
+         "lesson": "arterial-blood-gases-basics"
+        }
+       ]
+      },
+      {
+       "title": "Renal and acid-base",
+       "topics": [
+        {
+         "t": "Kidney function"
+        },
+        {
+         "t": "Fluid balance"
+        },
+        {
+         "t": "Acid-base balance"
+        }
+       ]
+      },
+      {
+       "title": "Exercise responses",
+       "topics": [
+        {
+         "t": "Heart and lung responses to exercise"
+        },
+        {
+         "t": "Exercise intensity: Borg scale and talk test",
+         "lesson": "exercise-intensity-borg-talk-test"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-107",
+     "title": "Kinesiology II",
+     "sem": 2,
+     "cr": "3(2-1)",
+     "kind": "Movement science",
+     "summary": "Regional kinesiology: how each joint and the spine move, and how they work together in posture and gait.",
+     "outcomes": [
+      "Analyse movement at each major joint",
+      "Describe normal posture and its common deviations",
+      "Describe the phases and muscle work of normal gait",
+      "Recognise common gait deviations"
+     ],
+     "texts": [
+      "Neumann: Kinesiology of the Musculoskeletal System",
+      "Perry and Burnfield: Gait Analysis"
+     ],
+     "units": [
+      {
+       "title": "Upper limb",
+       "topics": [
+        {
+         "t": "Shoulder complex"
+        },
+        {
+         "t": "Scapulohumeral rhythm",
+         "lesson": "scapulohumeral-rhythm"
+        },
+        {
+         "t": "Elbow and forearm"
+        },
+        {
+         "t": "Wrist and hand"
+        }
+       ]
+      },
+      {
+       "title": "Lower limb",
+       "topics": [
+        {
+         "t": "Hip"
+        },
+        {
+         "t": "Knee and patellofemoral joint"
+        },
+        {
+         "t": "Ankle and foot"
+        },
+        {
+         "t": "Open and closed kinetic chain",
+         "lesson": "open-vs-closed-chain"
+        }
+       ]
+      },
+      {
+       "title": "Spine and posture",
+       "topics": [
+        {
+         "t": "Cervical, thoracic and lumbar spine"
+        },
+        {
+         "t": "Posture: the plumb-line analysis",
+         "lesson": "posture-plumb-line-analysis"
+        },
+        {
+         "t": "Upper and lower crossed syndromes",
+         "lesson": "janda-crossed-syndromes"
+        },
+        {
+         "t": "Scoliosis and limb alignment",
+         "lesson": "scoliosis-and-limb-alignment"
+        }
+       ]
+      },
+      {
+       "title": "Gait",
+       "topics": [
+        {
+         "t": "The gait cycle",
+         "lesson": "gait-cycle"
+        },
+        {
+         "t": "Muscle activity during gait"
+        },
+        {
+         "t": "Common gait deviations"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-108",
+     "title": "Biochemistry II",
+     "sem": 2,
+     "cr": "3(2-1)",
+     "kind": "Basic sciences",
+     "summary": "Metabolism in health and disease: hormones, nutrition, and the laboratory tests a physiotherapist reads.",
+     "outcomes": [
+      "Describe hormonal control of metabolism",
+      "Explain diabetes and its effect on exercise",
+      "Read common laboratory reports",
+      "Describe the nutrition behind recovery"
+     ],
+     "texts": [
+      "Lippincott Illustrated Reviews: Biochemistry",
+      "Harper's Illustrated Biochemistry"
+     ],
+     "units": [
+      {
+       "title": "Hormones and metabolism",
+       "topics": [
+        {
+         "t": "Insulin, glucagon and blood glucose"
+        },
+        {
+         "t": "Thyroid and adrenal hormones"
+        },
+        {
+         "t": "Diabetes mellitus"
+        }
+       ]
+      },
+      {
+       "title": "Nutrition",
+       "topics": [
+        {
+         "t": "Vitamins and minerals"
+        },
+        {
+         "t": "Protein needs in rehabilitation"
+        },
+        {
+         "t": "Bone and calcium metabolism"
+        }
+       ]
+      },
+      {
+       "title": "Clinical biochemistry",
+       "topics": [
+        {
+         "t": "Lab reports for physiotherapists",
+         "lesson": "lab-reports-for-physiotherapists"
+        },
+        {
+         "t": "Glucose and exercise safety",
+         "lesson": "abpi-and-glucose-exercise-safety"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Movement Science",
+   "tagline": "How movement is made, measured and loaded",
+   "colour": "#5ab8ff",
+   "courses": [
+    {
+     "code": "DPT-201",
+     "title": "Human Anatomy III: Head, Neck and Neuroanatomy",
+     "sem": 3,
+     "cr": "4(3-1)",
+     "kind": "Basic sciences",
+     "summary": "The head, the neck and the nervous system: the anatomy behind neurological assessment and rehabilitation.",
+     "outcomes": [
+      "Describe the anatomy of the neck and the cervical spine",
+      "Trace the major sensory and motor pathways",
+      "Describe the blood supply of the brain",
+      "Relate lesions to their signs"
+     ],
+     "texts": [
+      "Snell's Clinical Neuroanatomy",
+      "Gray's Anatomy for Students"
+     ],
+     "units": [
+      {
+       "title": "Head and neck",
+       "topics": [
+        {
+         "t": "Cervical vertebrae and joints"
+        },
+        {
+         "t": "Muscles of the neck"
+        },
+        {
+         "t": "Temporomandibular joint"
+        },
+        {
+         "t": "Cranial nerves"
+        }
+       ]
+      },
+      {
+       "title": "Spinal cord",
+       "topics": [
+        {
+         "t": "External and internal structure"
+        },
+        {
+         "t": "Ascending and descending tracts"
+        },
+        {
+         "t": "Dermatomes, myotomes and reflexes",
+         "lesson": "dermatomes-myotomes-reflexes"
+        },
+        {
+         "t": "Spinal cord syndromes",
+         "lesson": "spinal-cord-syndromes-brown-sequard"
+        }
+       ]
+      },
+      {
+       "title": "Brain",
+       "topics": [
+        {
+         "t": "Cerebral cortex and functional areas"
+        },
+        {
+         "t": "Basal ganglia and cerebellum"
+        },
+        {
+         "t": "Brainstem"
+        },
+        {
+         "t": "Blood supply of the brain"
+        },
+        {
+         "t": "Stroke syndromes by artery",
+         "lesson": "stroke-syndromes-by-territory"
+        }
+       ]
+      },
+      {
+       "title": "Peripheral nerves",
+       "topics": [
+        {
+         "t": "Plexuses and peripheral nerves"
+        },
+        {
+         "t": "Radiculopathy, myelopathy or neuropathy",
+         "lesson": "radiculopathy-myelopathy-neuropathy"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-202",
+     "title": "Human Physiology III: Neuro and Endocrine",
+     "sem": 3,
+     "cr": "3(2-1)",
+     "kind": "Basic sciences",
+     "summary": "Sensation, motor control and the hormones: how the nervous system plans and controls movement.",
+     "outcomes": [
+      "Explain somatic sensation and pain",
+      "Describe the motor control hierarchy",
+      "Explain balance and the vestibular system",
+      "Describe the endocrine control of growth and stress"
+     ],
+     "texts": [
+      "Guyton and Hall Textbook of Medical Physiology",
+      "Shumway-Cook and Woollacott: Motor Control"
+     ],
+     "units": [
+      {
+       "title": "Sensation and pain",
+       "topics": [
+        {
+         "t": "Receptors and sensory pathways"
+        },
+        {
+         "t": "Pain science basics",
+         "lesson": "pain-science-basics"
+        },
+        {
+         "t": "Proprioception"
+        }
+       ]
+      },
+      {
+       "title": "Motor control",
+       "topics": [
+        {
+         "t": "Reflexes and muscle tone"
+        },
+        {
+         "t": "Upper vs lower motor neuron",
+         "lesson": "umn-vs-lmn"
+        },
+        {
+         "t": "Cerebellum and basal ganglia in movement"
+        },
+        {
+         "t": "Motor learning and neuroplasticity",
+         "lesson": "motor-learning-neuroplasticity"
+        }
+       ]
+      },
+      {
+       "title": "Balance",
+       "topics": [
+        {
+         "t": "Vestibular system"
+        },
+        {
+         "t": "BPPV: Dix-Hallpike and Epley",
+         "lesson": "bppv-dix-hallpike-epley"
+        }
+       ]
+      },
+      {
+       "title": "Endocrine",
+       "topics": [
+        {
+         "t": "Pituitary and growth"
+        },
+        {
+         "t": "Stress hormones"
+        },
+        {
+         "t": "Hormones and bone"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-203",
+     "title": "Biomechanics and Ergonomics",
+     "sem": 3,
+     "cr": "3(2-1)",
+     "kind": "Movement science",
+     "summary": "Forces in and on the body: tissue mechanics, joint loading, lifting and the design of safe work.",
+     "outcomes": [
+      "Describe stress, strain and tissue properties",
+      "Calculate joint forces in simple tasks",
+      "Analyse lifting and sitting",
+      "Design ergonomic changes for work"
+     ],
+     "texts": [
+      "Hall: Basic Biomechanics",
+      "Nordin and Frankel: Basic Biomechanics of the Musculoskeletal System"
+     ],
+     "units": [
+      {
+       "title": "Tissue mechanics",
+       "topics": [
+        {
+         "t": "Stress, strain and stiffness"
+        },
+        {
+         "t": "Bone, cartilage, tendon and ligament under load"
+        },
+        {
+         "t": "Tissue healing phases",
+         "lesson": "tissue-healing-phases"
+        }
+       ]
+      },
+      {
+       "title": "Joint mechanics",
+       "topics": [
+        {
+         "t": "Levers and torque",
+         "lesson": "levers-torque"
+        },
+        {
+         "t": "Joint reaction forces"
+        },
+        {
+         "t": "Friction and lubrication"
+        }
+       ]
+      },
+      {
+       "title": "Ergonomics",
+       "topics": [
+        {
+         "t": "Lifting and manual handling"
+        },
+        {
+         "t": "Sitting, desks and screens"
+        },
+        {
+         "t": "Prayer positions and rehabilitation",
+         "lesson": "prayer-salah-positions-and-rehab"
+        },
+        {
+         "t": "Workplace assessment"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-204",
+     "title": "Exercise Physiology",
+     "sem": 3,
+     "cr": "3(2-1)",
+     "kind": "Movement science",
+     "summary": "How the body adapts to training: energy systems, strength, endurance and the safe dosing of exercise.",
+     "outcomes": [
+      "Describe the energy systems and their use",
+      "Explain adaptations to strength and endurance training",
+      "Prescribe exercise with the FITT principle",
+      "Monitor intensity safely"
+     ],
+     "texts": [
+      "McArdle, Katch and Katch: Exercise Physiology",
+      "ACSM's Guidelines for Exercise Testing and Prescription"
+     ],
+     "units": [
+      {
+       "title": "Energy for exercise",
+       "topics": [
+        {
+         "t": "Energy systems"
+        },
+        {
+         "t": "Oxygen uptake and VO2max"
+        },
+        {
+         "t": "Fatigue"
+        }
+       ]
+      },
+      {
+       "title": "Training adaptations",
+       "topics": [
+        {
+         "t": "Strength training adaptations"
+        },
+        {
+         "t": "Endurance adaptations"
+        },
+        {
+         "t": "Sarcopenia, frailty and strength",
+         "lesson": "sarcopenia-frailty-strength"
+        }
+       ]
+      },
+      {
+       "title": "Dosing exercise",
+       "topics": [
+        {
+         "t": "Exercise dosage: FITT, RPE and reps in reserve",
+         "lesson": "exercise-dosage"
+        },
+        {
+         "t": "Aerobic exercise prescription",
+         "lesson": "aerobic-exercise-prescription"
+        },
+        {
+         "t": "Strength training progression",
+         "lesson": "strength-training-progression-rpe-rir"
+        }
+       ]
+      },
+      {
+       "title": "Testing",
+       "topics": [
+        {
+         "t": "The six-minute walk test",
+         "lesson": "six-minute-walk-test-breathlessness"
+        },
+        {
+         "t": "Exercise stop signs and ward mobilisation",
+         "lesson": "exercise-stop-signs-and-ward-mobilisation"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-205",
+     "title": "Behavioural Sciences and Ethics",
+     "sem": 3,
+     "cr": "2(2-0)",
+     "kind": "Professional",
+     "summary": "The person behind the patient: communication, behaviour change, ethics and culture in physiotherapy.",
+     "outcomes": [
+      "Communicate clearly with patients and families",
+      "Apply behaviour-change methods",
+      "Recognise ethical problems in practice",
+      "Respect culture and belief in care"
+     ],
+     "texts": [
+      "Ogden: Health Psychology"
+     ],
+     "units": [
+      {
+       "title": "Communication",
+       "topics": [
+        {
+         "t": "Listening and explaining"
+        },
+        {
+         "t": "Subjective assessment",
+         "lesson": "subjective-assessment-sin"
+        },
+        {
+         "t": "Breaking bad news"
+        }
+       ]
+      },
+      {
+       "title": "Behaviour change",
+       "topics": [
+        {
+         "t": "Motivation and adherence"
+        },
+        {
+         "t": "Pacing and graded activity",
+         "lesson": "chronic-pain-pacing-graded-activity"
+        }
+       ]
+      },
+      {
+       "title": "Ethics and culture",
+       "topics": [
+        {
+         "t": "Consent and confidentiality"
+        },
+        {
+         "t": "Professional boundaries"
+        },
+        {
+         "t": "Prayer positions and rehabilitation",
+         "lesson": "prayer-salah-positions-and-rehab"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-206",
+     "title": "Pathology and Microbiology",
+     "sem": 4,
+     "cr": "3(2-1)",
+     "kind": "Clinical sciences",
+     "summary": "How disease happens: inflammation, healing, infection and the tissue changes a physiotherapist treats.",
+     "outcomes": [
+      "Describe inflammation and repair",
+      "Explain how bone, tendon and muscle heal",
+      "Describe infection and infection control",
+      "Recognise tumours and their red flags"
+     ],
+     "texts": [
+      "Robbins Basic Pathology"
+     ],
+     "units": [
+      {
+       "title": "General pathology",
+       "topics": [
+        {
+         "t": "Cell injury and death"
+        },
+        {
+         "t": "Acute and chronic inflammation"
+        },
+        {
+         "t": "Tissue healing phases",
+         "lesson": "tissue-healing-phases"
+        },
+        {
+         "t": "Oedema, thrombosis and embolism"
+        }
+       ]
+      },
+      {
+       "title": "Musculoskeletal pathology",
+       "topics": [
+        {
+         "t": "Bone healing and fracture rehabilitation",
+         "lesson": "bone-healing-fracture-rehab"
+        },
+        {
+         "t": "Tendinopathy and load",
+         "lesson": "tendinopathy-load-management"
+        },
+        {
+         "t": "Arthritis: osteoarthritis and rheumatoid"
+        }
+       ]
+      },
+      {
+       "title": "Microbiology",
+       "topics": [
+        {
+         "t": "Bacteria, viruses and fungi"
+        },
+        {
+         "t": "Infection control in the clinic"
+        },
+        {
+         "t": "Infections of bone and joint"
+        }
+       ]
+      },
+      {
+       "title": "Neoplasia",
+       "topics": [
+        {
+         "t": "Benign and malignant tumours"
+        },
+        {
+         "t": "Serious pathology that looks like MSK pain",
+         "lesson": "serious-pathology-masquerading-msk-pain"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-207",
+     "title": "Physical Agents and Electrotherapy I",
+     "sem": 4,
+     "cr": "3(2-1)",
+     "kind": "Physiotherapy",
+     "summary": "Heat, cold, light and low-frequency currents: what they do, the evidence, the doses and the dangers.",
+     "outcomes": [
+      "Explain the physics of each agent",
+      "Choose an agent for a goal with the evidence",
+      "Apply each safely, with contraindications",
+      "Document dosage"
+     ],
+     "texts": [
+      "Watson: Electrotherapy: Evidence-Based Practice",
+      "Cameron: Physical Agents in Rehabilitation"
+     ],
+     "units": [
+      {
+       "title": "Thermal agents",
+       "topics": [
+        {
+         "t": "Heat and cold therapy: the evidence",
+         "lesson": "heat-and-cold-therapy-evidence"
+        },
+        {
+         "t": "Hot packs, paraffin and infrared"
+        },
+        {
+         "t": "Cryotherapy and contrast"
+        }
+       ]
+      },
+      {
+       "title": "Low-frequency currents",
+       "topics": [
+        {
+         "t": "Electrical principles"
+        },
+        {
+         "t": "TENS and ultrasound: the evidence",
+         "lesson": "tens-ultrasound-evidence"
+        },
+        {
+         "t": "NMES for muscle weakness",
+         "lesson": "nmes-muscle-weakness-after-surgery"
+        }
+       ]
+      },
+      {
+       "title": "Safety",
+       "topics": [
+        {
+         "t": "Contraindications and precautions"
+        },
+        {
+         "t": "Electrical safety and documentation"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-208",
+     "title": "Health and Wellness",
+     "sem": 4,
+     "cr": "2(2-0)",
+     "kind": "Professional",
+     "summary": "Prevention and healthy living: activity, posture, bone health and falls, across the lifespan.",
+     "outcomes": [
+      "Promote physical activity for every age",
+      "Screen for falls risk",
+      "Advise on bone health",
+      "Teach posture and self-management"
+     ],
+     "texts": [
+      "ACSM's Guidelines for Exercise Testing and Prescription"
+     ],
+     "units": [
+      {
+       "title": "Activity for health",
+       "topics": [
+        {
+         "t": "Activity guidelines"
+        },
+        {
+         "t": "Exercise in pregnancy",
+         "lesson": "exercise-in-pregnancy"
+        },
+        {
+         "t": "Breathlessness self-management",
+         "lesson": "breathlessness-self-management"
+        }
+       ]
+      },
+      {
+       "title": "Bones and falls",
+       "topics": [
+        {
+         "t": "Osteoporosis: exercise and bone health",
+         "lesson": "osteoporosis-exercise-bone-health"
+        },
+        {
+         "t": "Preventing falls in older adults",
+         "lesson": "falls-prevention-older-adults"
+        }
+       ]
+      },
+      {
+       "title": "Lifestyle",
+       "topics": [
+        {
+         "t": "Sleep, stress and pain"
+        },
+        {
+         "t": "Weight and joint health"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Clinical Sciences",
+   "tagline": "Disease, medicines and the tools of treatment",
+   "colour": "#a78bfa",
+   "courses": [
+    {
+     "code": "DPT-301",
+     "title": "Pathology and Pharmacology",
+     "sem": 5,
+     "cr": "3(3-0)",
+     "kind": "Clinical sciences",
+     "summary": "Medicines a physiotherapist meets every day: what they do, their side effects and how they change a rehab plan.",
+     "outcomes": [
+      "Describe the main drug groups",
+      "Recognise side effects that matter in rehabilitation",
+      "Time exercise around medicines",
+      "Know when to refer"
+     ],
+     "texts": [
+      "Ciccone: Pharmacology in Rehabilitation",
+      "Katzung: Basic and Clinical Pharmacology"
+     ],
+     "units": [
+      {
+       "title": "Principles",
+       "topics": [
+        {
+         "t": "Pharmacokinetics and pharmacodynamics"
+        },
+        {
+         "t": "Routes and timing of drugs"
+        }
+       ]
+      },
+      {
+       "title": "Medicines in rehabilitation",
+       "topics": [
+        {
+         "t": "Medicines that change your rehab plan",
+         "lesson": "medicines-that-change-your-rehab-plan"
+        },
+        {
+         "t": "Painkillers and NSAIDs"
+        },
+        {
+         "t": "Steroids and injections"
+        },
+        {
+         "t": "Heart and blood pressure drugs"
+        },
+        {
+         "t": "Diabetes drugs and exercise"
+        }
+       ]
+      },
+      {
+       "title": "Neuro and mental health drugs",
+       "topics": [
+        {
+         "t": "Drugs for Parkinson's disease"
+        },
+        {
+         "t": "Antispasticity drugs"
+        },
+        {
+         "t": "Antidepressants and sedatives"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-302",
+     "title": "Medicine I",
+     "sem": 5,
+     "cr": "3(3-0)",
+     "kind": "Clinical sciences",
+     "summary": "Internal medicine for physiotherapists: heart, lungs, metabolism and the patient on the ward.",
+     "outcomes": [
+      "Describe common medical conditions",
+      "Read the observations and charts",
+      "Recognise deterioration",
+      "Plan safe mobilisation"
+     ],
+     "texts": [
+      "Davidson's Principles and Practice of Medicine"
+     ],
+     "units": [
+      {
+       "title": "Cardiovascular",
+       "topics": [
+        {
+         "t": "Hypertension"
+        },
+        {
+         "t": "Coronary artery disease"
+        },
+        {
+         "t": "Heart failure and the echocardiogram",
+         "lesson": "echocardiography-heart-failure-basics"
+        }
+       ]
+      },
+      {
+       "title": "Respiratory",
+       "topics": [
+        {
+         "t": "Asthma and COPD"
+        },
+        {
+         "t": "Pneumonia"
+        },
+        {
+         "t": "Chest X-ray for physiotherapists",
+         "lesson": "chest-xray-for-physiotherapists"
+        }
+       ]
+      },
+      {
+       "title": "Metabolic",
+       "topics": [
+        {
+         "t": "Diabetes and its complications"
+        },
+        {
+         "t": "Obesity"
+        },
+        {
+         "t": "Orthostatic hypotension screen",
+         "lesson": "orthostatic-hypotension-screen"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-303",
+     "title": "Surgery I",
+     "sem": 5,
+     "cr": "3(3-0)",
+     "kind": "Clinical sciences",
+     "summary": "Surgical care and the physiotherapist: the operations, the precautions and the first days after surgery.",
+     "outcomes": [
+      "Describe common general and orthopaedic operations",
+      "Apply post-operative precautions",
+      "Prevent post-operative complications",
+      "Mobilise surgical patients safely"
+     ],
+     "texts": [
+      "Bailey and Love's Short Practice of Surgery"
+     ],
+     "units": [
+      {
+       "title": "General surgery",
+       "topics": [
+        {
+         "t": "Wounds and healing"
+        },
+        {
+         "t": "Abdominal surgery"
+        },
+        {
+         "t": "Post-operative complications"
+        }
+       ]
+      },
+      {
+       "title": "Orthopaedic surgery",
+       "topics": [
+        {
+         "t": "Fractures and fixation"
+        },
+        {
+         "t": "Total knee replacement rehabilitation",
+         "lesson": "total-knee-replacement-rehab"
+        },
+        {
+         "t": "Total hip replacement rehabilitation",
+         "lesson": "total-hip-replacement-rehab"
+        }
+       ]
+      },
+      {
+       "title": "After surgery",
+       "topics": [
+        {
+         "t": "Deep vein thrombosis prevention"
+        },
+        {
+         "t": "Exercise stop signs and ward mobilisation",
+         "lesson": "exercise-stop-signs-and-ward-mobilisation"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-304",
+     "title": "Radiology and Diagnostic Imaging",
+     "sem": 5,
+     "cr": "2(1-1)",
+     "kind": "Clinical sciences",
+     "summary": "Reading imaging and reports: X-ray, CT, MRI, ultrasound and the tests behind them.",
+     "outcomes": [
+      "Read an X-ray systematically",
+      "Understand CT and MRI reports",
+      "Know when imaging is needed",
+      "Explain results to patients"
+     ],
+     "texts": [
+      "McKinnis: Fundamentals of Musculoskeletal Imaging"
+     ],
+     "units": [
+      {
+       "title": "X-ray",
+       "topics": [
+        {
+         "t": "Reading X-rays: fractures and joints",
+         "lesson": "reading-xray-fractures-joints"
+        },
+        {
+         "t": "Chest X-ray",
+         "lesson": "chest-xray-for-physiotherapists"
+        },
+        {
+         "t": "Radiation safety and pregnancy",
+         "lesson": "radiation-safety-imaging-pregnancy"
+        }
+       ]
+      },
+      {
+       "title": "CT, MRI and ultrasound",
+       "topics": [
+        {
+         "t": "CT basics",
+         "lesson": "ct-scan-basics-for-physiotherapists"
+        },
+        {
+         "t": "Reading MRI reports",
+         "lesson": "reading-mri-reports-spine-joints"
+        },
+        {
+         "t": "Ultrasound of muscles, tendons and veins",
+         "lesson": "ultrasound-imaging-muscles-tendons-veins"
+        }
+       ]
+      },
+      {
+       "title": "Other tests",
+       "topics": [
+        {
+         "t": "Bone density (DEXA)",
+         "lesson": "bone-density-dexa-scans"
+        },
+        {
+         "t": "Nerve conduction and EMG",
+         "lesson": "nerve-conduction-emg-reports"
+        },
+        {
+         "t": "When to image: decision rules",
+         "lesson": "when-to-image-decision-rules"
+        },
+        {
+         "t": "Choosing the right test",
+         "lesson": "choosing-the-right-test-five-patients"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-305",
+     "title": "Physical Agents and Electrotherapy II",
+     "sem": 6,
+     "cr": "3(2-1)",
+     "kind": "Physiotherapy",
+     "summary": "Medium-frequency currents, ultrasound, laser, shockwave and traction: the evidence and the claims.",
+     "outcomes": [
+      "Explain the physics of each modality",
+      "Judge the evidence for each",
+      "Choose parameters safely",
+      "Explain realistic expectations to patients"
+     ],
+     "texts": [
+      "Watson: Electrotherapy: Evidence-Based Practice"
+     ],
+     "units": [
+      {
+       "title": "Currents",
+       "topics": [
+        {
+         "t": "Interferential therapy"
+        },
+        {
+         "t": "Muscle stimulation protocols"
+        }
+       ]
+      },
+      {
+       "title": "Other modalities",
+       "topics": [
+        {
+         "t": "Shockwave, laser, TECAR and PEMF",
+         "lesson": "shockwave-laser-tecar-pemf-evidence"
+        },
+        {
+         "t": "Traction: cervical and lumbar",
+         "lesson": "traction-cervical-lumbar-evidence"
+        }
+       ]
+      },
+      {
+       "title": "Adjuncts",
+       "topics": [
+        {
+         "t": "Taping and kinesiology tape",
+         "lesson": "taping-and-kinesiology-tape-evidence"
+        },
+        {
+         "t": "Dry needling",
+         "lesson": "dry-needling-mechanisms-evidence-safety"
+        },
+        {
+         "t": "Cupping, IASTM and myofascial claims",
+         "lesson": "cupping-iastm-myofascial-release-claims-audit"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-306",
+     "title": "Therapeutic Exercises and Techniques",
+     "sem": 6,
+     "cr": "3(2-1)",
+     "kind": "Physiotherapy",
+     "summary": "Exercise as treatment: range, strength, endurance, balance and control, planned and progressed for each patient.",
+     "outcomes": [
+      "Plan an exercise programme from an assessment",
+      "Progress and regress exercises",
+      "Train balance and function",
+      "Teach exercises clearly"
+     ],
+     "texts": [
+      "Kisner and Colby: Therapeutic Exercise"
+     ],
+     "units": [
+      {
+       "title": "Mobility",
+       "topics": [
+        {
+         "t": "Range of motion exercise"
+        },
+        {
+         "t": "Muscle length testing",
+         "lesson": "muscle-length-testing"
+        },
+        {
+         "t": "Stretching methods"
+        },
+        {
+         "t": "PNF techniques",
+         "lesson": "pnf-manual-techniques"
+        }
+       ]
+      },
+      {
+       "title": "Strength and endurance",
+       "topics": [
+        {
+         "t": "Exercise dosage",
+         "lesson": "exercise-dosage"
+        },
+        {
+         "t": "Strength progression",
+         "lesson": "strength-training-progression-rpe-rir"
+        },
+        {
+         "t": "Aerobic prescription",
+         "lesson": "aerobic-exercise-prescription"
+        }
+       ]
+      },
+      {
+       "title": "Balance and function",
+       "topics": [
+        {
+         "t": "Choosing balance tests",
+         "lesson": "choosing-balance-tests"
+        },
+        {
+         "t": "Timed Up and Go and gait speed",
+         "lesson": "timed-up-and-go-gait-speed"
+        },
+        {
+         "t": "Sit-to-stand tests",
+         "lesson": "sit-to-stand-tests"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-307",
+     "title": "Manual Therapy",
+     "sem": 6,
+     "cr": "3(2-1)",
+     "kind": "Physiotherapy",
+     "summary": "Hands-on treatment of joints, nerves and soft tissue, with clinical reasoning and safety.",
+     "outcomes": [
+      "Grade and apply joint mobilisation",
+      "Choose a manual therapy concept for the patient",
+      "Screen for safety before manipulation",
+      "Combine manual therapy with exercise"
+     ],
+     "texts": [
+      "Maitland's Vertebral Manipulation",
+      "Kaltenborn: Manual Mobilization of the Joints"
+     ],
+     "units": [
+      {
+       "title": "Joint mobilisation",
+       "topics": [
+        {
+         "t": "Maitland grades",
+         "lesson": "maitland-grades"
+        },
+        {
+         "t": "Maitland joint mobilisation",
+         "lesson": "maitland-joint-mobilization"
+        },
+        {
+         "t": "Kaltenborn-Evjenth mobilisation",
+         "lesson": "kaltenborn-evjenth-mobilization"
+        },
+        {
+         "t": "Mulligan mobilisation with movement",
+         "lesson": "mulligan-mobilization-with-movement"
+        }
+       ]
+      },
+      {
+       "title": "Spine",
+       "topics": [
+        {
+         "t": "PAIVM and PPIVM assessment",
+         "lesson": "paivm-ppivm-spinal-assessment"
+        },
+        {
+         "t": "Mulligan SNAGs and NAGs",
+         "lesson": "mulligan-snags-nags"
+        },
+        {
+         "t": "Cervical manipulation safety screening",
+         "lesson": "cervical-manipulation-safety-screening"
+        },
+        {
+         "t": "HVLA thrust",
+         "lesson": "high-velocity-low-amplitude-thrust"
+        }
+       ]
+      },
+      {
+       "title": "Nerves",
+       "topics": [
+        {
+         "t": "Neurodynamics",
+         "lesson": "neural-mobilisation-neurodynamics"
+        },
+        {
+         "t": "Neurodynamic mobilisation",
+         "lesson": "neurodynamic-mobilization"
+        }
+       ]
+      },
+      {
+       "title": "Soft tissue",
+       "topics": [
+        {
+         "t": "Soft-tissue mobilisation",
+         "lesson": "soft-tissue-mobilization"
+        },
+        {
+         "t": "Muscle energy technique",
+         "lesson": "muscle-energy-technique"
+        },
+        {
+         "t": "Myofascial release",
+         "lesson": "myofascial-release"
+        },
+        {
+         "t": "Trigger point compression",
+         "lesson": "trigger-point-compression"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-308",
+     "title": "Community Medicine and Rehabilitation",
+     "sem": 6,
+     "cr": "2(2-0)",
+     "kind": "Professional",
+     "summary": "Health in the community: disability, prevention and rehabilitation outside the hospital.",
+     "outcomes": [
+      "Describe disability and the ICF model",
+      "Plan community-based rehabilitation",
+      "Promote prevention",
+      "Work with families and carers"
+     ],
+     "texts": [
+      "Park's Textbook of Preventive and Social Medicine"
+     ],
+     "units": [
+      {
+       "title": "Public health",
+       "topics": [
+        {
+         "t": "Epidemiology basics"
+        },
+        {
+         "t": "Prevention levels"
+        }
+       ]
+      },
+      {
+       "title": "Disability",
+       "topics": [
+        {
+         "t": "The ICF model"
+        },
+        {
+         "t": "Community-based rehabilitation"
+        },
+        {
+         "t": "Home visits and the home environment"
+        }
+       ]
+      },
+      {
+       "title": "Programmes",
+       "topics": [
+        {
+         "t": "Falls prevention",
+         "lesson": "falls-prevention-older-adults"
+        },
+        {
+         "t": "Health education"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-309",
+     "title": "Biostatistics",
+     "sem": 6,
+     "cr": "2(2-0)",
+     "kind": "Research",
+     "summary": "Numbers you can trust: describing data, testing ideas and reading the statistics in papers.",
+     "outcomes": [
+      "Describe data correctly",
+      "Interpret effect sizes and confidence intervals",
+      "Choose a basic statistical test",
+      "Spot misleading statistics"
+     ],
+     "texts": [
+      "Petrie and Sabin: Medical Statistics at a Glance"
+     ],
+     "units": [
+      {
+       "title": "Describing data",
+       "topics": [
+        {
+         "t": "Types of data"
+        },
+        {
+         "t": "Averages and spread"
+        },
+        {
+         "t": "Honest graphs",
+         "lesson": "honest-graphs-for-therapists"
+        }
+       ]
+      },
+      {
+       "title": "Inference",
+       "topics": [
+        {
+         "t": "Effect sizes, confidence intervals and p-values",
+         "lesson": "effect-sizes-confidence-intervals-p-values"
+        },
+        {
+         "t": "Sample size and power",
+         "lesson": "sample-size-and-power-intuition"
+        },
+        {
+         "t": "Choosing a statistical test",
+         "lesson": "choosing-a-statistical-test"
+        }
+       ]
+      },
+      {
+       "title": "Clinical numbers",
+       "topics": [
+        {
+         "t": "Absolute and relative risk, NNT",
+         "lesson": "absolute-relative-risk-nnt-nnh"
+        },
+        {
+         "t": "Sensitivity and specificity",
+         "lesson": "sensitivity-specificity"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Clinical Physiotherapy",
+   "tagline": "Assess, reason and treat",
+   "colour": "#fbbf24",
+   "courses": [
+    {
+     "code": "DPT-401",
+     "title": "Musculoskeletal Physiotherapy",
+     "sem": 7,
+     "cr": "4(2-2)",
+     "kind": "Physiotherapy",
+     "summary": "Assessment and treatment of the spine and the limbs, from the first question to return to activity.",
+     "outcomes": [
+      "Run a full musculoskeletal assessment",
+      "Choose and interpret special tests",
+      "Build a staged rehab plan",
+      "Screen for serious pathology"
+     ],
+     "texts": [
+      "Magee: Orthopedic Physical Assessment",
+      "Dutton's Orthopaedic Examination, Evaluation and Intervention"
+     ],
+     "units": [
+      {
+       "title": "Assessment",
+       "topics": [
+        {
+         "t": "Subjective assessment",
+         "lesson": "subjective-assessment-sin"
+        },
+        {
+         "t": "End-feel and capsular patterns",
+         "lesson": "end-feel-capsular-patterns"
+        },
+        {
+         "t": "Special tests and clusters",
+         "lesson": "special-tests-sensitivity-clusters"
+        },
+        {
+         "t": "Red flags screening",
+         "lesson": "red-flags-screening"
+        }
+       ]
+      },
+      {
+       "title": "Upper quarter",
+       "topics": [
+        {
+         "t": "Shoulder: cuff tests and lag signs",
+         "lesson": "shoulder-cuff-tests-lag-signs"
+        },
+        {
+         "t": "Rotator cuff repair rehab",
+         "lesson": "rotator-cuff-repair-rehab"
+        },
+        {
+         "t": "Carpal tunnel and the hand",
+         "lesson": "carpal-tunnel-hand-nerve-examination"
+        },
+        {
+         "t": "Thoracic manipulation for neck pain",
+         "lesson": "thoracic-manipulation-neck-pain"
+        }
+       ]
+      },
+      {
+       "title": "Lower quarter",
+       "topics": [
+        {
+         "t": "Hip and groin examination",
+         "lesson": "hip-groin-pain-examination"
+        },
+        {
+         "t": "Knee ligament and meniscus exam",
+         "lesson": "knee-ligament-meniscus-exam"
+        },
+        {
+         "t": "ACL reconstruction: early rehab",
+         "lesson": "acl-reconstruction-early-rehab"
+        },
+        {
+         "t": "Ankle sprain, Ottawa rules and syndesmosis",
+         "lesson": "ankle-sprain-ottawa-syndesmosis"
+        }
+       ]
+      },
+      {
+       "title": "Spine",
+       "topics": [
+        {
+         "t": "Palpating spinal levels",
+         "lesson": "palpation-spinal-levels"
+        },
+        {
+         "t": "McKenzie (MDT)",
+         "lesson": "mckenzie-mdt"
+        },
+        {
+         "t": "Clinical rules: Canadian C-spine",
+         "lesson": "clinical-rules-canadian-c-spine-nexus-wells"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-402",
+     "title": "Neurological Physiotherapy",
+     "sem": 7,
+     "cr": "4(2-2)",
+     "kind": "Physiotherapy",
+     "summary": "Rehabilitation after stroke, spinal cord injury and in progressive neurological disease.",
+     "outcomes": [
+      "Assess tone, sensation, coordination and balance",
+      "Plan task-specific neuro rehabilitation",
+      "Manage spasticity",
+      "Set goals with patients and families"
+     ],
+     "texts": [
+      "O'Sullivan: Physical Rehabilitation",
+      "Umphred's Neurological Rehabilitation"
+     ],
+     "units": [
+      {
+       "title": "Neuro assessment",
+       "topics": [
+        {
+         "t": "Sensory exam",
+         "lesson": "sensory-exam-dermatomes"
+        },
+        {
+         "t": "Myotome screening",
+         "lesson": "myotome-screening-root-levels"
+        },
+        {
+         "t": "Deep tendon reflexes",
+         "lesson": "deep-tendon-reflexes-technique"
+        },
+        {
+         "t": "UMN signs at the bedside",
+         "lesson": "upper-motor-neuron-signs-bedside"
+        },
+        {
+         "t": "Tone, spasticity and rigidity",
+         "lesson": "tone-spasticity-rigidity-ashworth"
+        },
+        {
+         "t": "Cerebellar exam",
+         "lesson": "cerebellar-exam-coordination"
+        }
+       ]
+      },
+      {
+       "title": "Stroke",
+       "topics": [
+        {
+         "t": "Stroke syndromes by artery",
+         "lesson": "stroke-syndromes-by-territory"
+        },
+        {
+         "t": "Motor learning and neuroplasticity",
+         "lesson": "motor-learning-neuroplasticity"
+        },
+        {
+         "t": "Spasticity: the Tardieu catch",
+         "lesson": "spasticity-tardieu-catch-lab"
+        }
+       ]
+      },
+      {
+       "title": "Spinal cord and nerves",
+       "topics": [
+        {
+         "t": "Spinal cord syndromes",
+         "lesson": "spinal-cord-syndromes-brown-sequard"
+        },
+        {
+         "t": "Peripheral nerve injuries of the arm",
+         "lesson": "arm-nerve-injuries"
+        },
+        {
+         "t": "Peripheral nerve injuries of the leg",
+         "lesson": "leg-nerve-injuries"
+        }
+       ]
+      },
+      {
+       "title": "Balance and vestibular",
+       "topics": [
+        {
+         "t": "Balance and falls assessment",
+         "lesson": "balance-falls-assessment"
+        },
+        {
+         "t": "Romberg, tandem and pronator drift",
+         "lesson": "romberg-tandem-pronator-drift"
+        },
+        {
+         "t": "BPPV",
+         "lesson": "bppv-dix-hallpike-epley"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-403",
+     "title": "Cardiopulmonary Physiotherapy",
+     "sem": 7,
+     "cr": "4(2-2)",
+     "kind": "Physiotherapy",
+     "summary": "Physiotherapy for the heart and lungs: airway clearance, rehabilitation and care in the ward and ICU.",
+     "outcomes": [
+      "Assess a respiratory patient",
+      "Choose airway clearance techniques",
+      "Run cardiac and pulmonary rehabilitation",
+      "Monitor safely during exercise"
+     ],
+     "texts": [
+      "Pryor and Prasad: Physiotherapy for Respiratory and Cardiac Problems"
+     ],
+     "units": [
+      {
+       "title": "Respiratory",
+       "topics": [
+        {
+         "t": "Airway clearance: ACBT",
+         "lesson": "airway-clearance-acbt"
+        },
+        {
+         "t": "Pulmonary rehabilitation in COPD",
+         "lesson": "pulmonary-rehabilitation-copd"
+        },
+        {
+         "t": "Breathlessness self-management",
+         "lesson": "breathlessness-self-management"
+        }
+       ]
+      },
+      {
+       "title": "Cardiac",
+       "topics": [
+        {
+         "t": "Cardiac rehabilitation phases",
+         "lesson": "cardiac-rehabilitation-phases"
+        },
+        {
+         "t": "The ECG",
+         "lesson": "ecg-basics-for-physiotherapists"
+        }
+       ]
+      },
+      {
+       "title": "Monitoring",
+       "topics": [
+        {
+         "t": "Six-minute walk test",
+         "lesson": "six-minute-walk-test-breathlessness"
+        },
+        {
+         "t": "Exercise stop signs",
+         "lesson": "exercise-stop-signs-and-ward-mobilisation"
+        },
+        {
+         "t": "Arterial blood gases",
+         "lesson": "arterial-blood-gases-basics"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-404",
+     "title": "Prosthetics and Orthotics",
+     "sem": 8,
+     "cr": "2(1-1)",
+     "kind": "Physiotherapy",
+     "summary": "Limbs and braces: amputation rehabilitation, prosthetic training and orthoses for every region.",
+     "outcomes": [
+      "Describe levels of amputation and stump care",
+      "Train gait with a prosthesis",
+      "Choose an orthosis for a problem",
+      "Check fit and skin"
+     ],
+     "texts": [
+      "Lusardi: Orthotics and Prosthetics in Rehabilitation"
+     ],
+     "units": [
+      {
+       "title": "Prosthetics",
+       "topics": [
+        {
+         "t": "Amputation levels and stump care"
+        },
+        {
+         "t": "Prosthetic components"
+        },
+        {
+         "t": "Gait training with a prosthesis",
+         "lesson": "gait-cycle"
+        }
+       ]
+      },
+      {
+       "title": "Orthotics",
+       "topics": [
+        {
+         "t": "Spinal orthoses"
+        },
+        {
+         "t": "Upper-limb orthoses"
+        },
+        {
+         "t": "Lower-limb orthoses and footwear"
+        },
+        {
+         "t": "Children's flat feet and in-toeing",
+         "lesson": "paediatric-flat-feet-in-toeing"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-405",
+     "title": "Clinical Decision Making and Differential Diagnosis",
+     "sem": 8,
+     "cr": "3(3-0)",
+     "kind": "Physiotherapy",
+     "summary": "Thinking like an expert: forming hypotheses, ruling out serious disease and choosing what to do next.",
+     "outcomes": [
+      "Use a structured clinical reasoning model",
+      "Screen for conditions outside physiotherapy",
+      "Avoid common thinking errors",
+      "Refer appropriately"
+     ],
+     "texts": [
+      "Goodman and Snyder: Differential Diagnosis for Physical Therapists"
+     ],
+     "units": [
+      {
+       "title": "Reasoning",
+       "topics": [
+        {
+         "t": "Thinking errors in clinical reasoning",
+         "lesson": "clinical-reasoning-thinking-errors"
+        },
+        {
+         "t": "Sensitivity and specificity",
+         "lesson": "sensitivity-specificity"
+        },
+        {
+         "t": "Bayesian thinking",
+         "lesson": "bayesian-thinking-for-clinicians"
+        }
+       ]
+      },
+      {
+       "title": "Screening",
+       "topics": [
+        {
+         "t": "Red flags",
+         "lesson": "red-flags-screening"
+        },
+        {
+         "t": "Serious pathology that looks like MSK pain",
+         "lesson": "serious-pathology-masquerading-msk-pain"
+        },
+        {
+         "t": "Differential duels: shoulder, neck, hip, spine",
+         "lesson": "differential-duels-shoulder-neck-hip-spine"
+        }
+       ]
+      },
+      {
+       "title": "Decision rules",
+       "topics": [
+        {
+         "t": "Canadian C-spine, NEXUS and Wells",
+         "lesson": "clinical-rules-canadian-c-spine-nexus-wells"
+        },
+        {
+         "t": "When to image",
+         "lesson": "when-to-image-decision-rules"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-406",
+     "title": "Evidence-Based Practice",
+     "sem": 8,
+     "cr": "2(2-0)",
+     "kind": "Research",
+     "summary": "Finding, judging and using the best evidence for the patient in front of you.",
+     "outcomes": [
+      "Search the evidence quickly",
+      "Appraise a paper",
+      "Apply evidence with the patient's values",
+      "Measure outcomes"
+     ],
+     "texts": [
+      "Herbert, Jamtvedt, Hagen and Mead: Practical Evidence-Based Physiotherapy"
+     ],
+     "units": [
+      {
+       "title": "Finding evidence",
+       "topics": [
+        {
+         "t": "Finding evidence fast: PubMed, PEDro, Cochrane",
+         "lesson": "finding-evidence-fast-pubmed-pedro-cochrane"
+        },
+        {
+         "t": "The hierarchy of evidence",
+         "lesson": "hierarchy-of-evidence-and-where-it-misleads"
+        }
+       ]
+      },
+      {
+       "title": "Appraising",
+       "topics": [
+        {
+         "t": "Reading a paper efficiently",
+         "lesson": "reading-a-paper-efficiently-spotting-spin"
+        },
+        {
+         "t": "Randomised trials",
+         "lesson": "randomised-trials-for-therapists"
+        },
+        {
+         "t": "Systematic reviews and GRADE",
+         "lesson": "systematic-and-scoping-reviews-prisma-grade"
+        },
+        {
+         "t": "Meta-analysis and forest plots",
+         "lesson": "meta-analysis-forest-plots-heterogeneity"
+        }
+       ]
+      },
+      {
+       "title": "Using evidence",
+       "topics": [
+        {
+         "t": "Measurement: reliability, validity and MDC",
+         "lesson": "measurement-properties-reliability-validity-mdc"
+        },
+        {
+         "t": "Patient-reported outcomes",
+         "lesson": "interpreting-patient-reported-outcomes"
+        },
+        {
+         "t": "Implementation science",
+         "lesson": "implementation-science-evidence-into-practice"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-407",
+     "title": "Scientific Inquiry and Research Methodology",
+     "sem": 8,
+     "cr": "3(3-0)",
+     "kind": "Research",
+     "summary": "Doing research: from a good question to a protocol, ethics approval and a written report.",
+     "outcomes": [
+      "Write a focused research question",
+      "Choose a study design",
+      "Prepare a proposal and ethics application",
+      "Report a study with the right guideline"
+     ],
+     "texts": [
+      "Portney: Foundations of Clinical Research"
+     ],
+     "units": [
+      {
+       "title": "Designing a study",
+       "topics": [
+        {
+         "t": "Choosing a research question (FINER)",
+         "lesson": "choosing-a-research-question-finer"
+        },
+        {
+         "t": "Which design answers which question",
+         "lesson": "which-design-answers-which-question"
+        },
+        {
+         "t": "Cohort, case-control and cross-sectional",
+         "lesson": "cohort-case-control-cross-sectional"
+        },
+        {
+         "t": "Qualitative research",
+         "lesson": "qualitative-research-for-therapists"
+        }
+       ]
+      },
+      {
+       "title": "Proposal and ethics",
+       "topics": [
+        {
+         "t": "Writing a research proposal",
+         "lesson": "writing-a-research-proposal"
+        },
+        {
+         "t": "Research ethics",
+         "lesson": "research-ethics-for-therapists"
+        },
+        {
+         "t": "Trial registration and open science",
+         "lesson": "trial-registration-preregistration-open-science"
+        }
+       ]
+      },
+      {
+       "title": "Reporting",
+       "topics": [
+        {
+         "t": "Reporting guidelines (EQUATOR)",
+         "lesson": "reporting-guidelines-map-equator"
+        },
+        {
+         "t": "Writing IMRaD",
+         "lesson": "writing-imrad-abstract-to-discussion"
+        },
+        {
+         "t": "Choosing a journal",
+         "lesson": "choosing-a-journal-predatory-peer-review"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Advanced Practice",
+   "tagline": "Specialties, research and the professional",
+   "colour": "#34d399",
+   "courses": [
+    {
+     "code": "DPT-501",
+     "title": "Paediatric Physiotherapy",
+     "sem": 9,
+     "cr": "3(2-1)",
+     "kind": "Physiotherapy",
+     "summary": "Children's development, assessment and therapy, from milestones to cerebral palsy and orthopaedic problems.",
+     "outcomes": [
+      "Assess development against milestones",
+      "Classify cerebral palsy",
+      "Plan play-based therapy",
+      "Work with parents"
+     ],
+     "texts": [
+      "Campbell's Physical Therapy for Children",
+      "Tecklin: Pediatric Physical Therapy"
+     ],
+     "units": [
+      {
+       "title": "Development",
+       "topics": [
+        {
+         "t": "Developmental milestones 0 to 5 years",
+         "lesson": "developmental-milestones-0-5-years"
+        },
+        {
+         "t": "Primitive reflexes and postural reactions",
+         "lesson": "primitive-reflexes-postural-reactions"
+        }
+       ]
+      },
+      {
+       "title": "Neurological",
+       "topics": [
+        {
+         "t": "Cerebral palsy and GMFCS",
+         "lesson": "cerebral-palsy-gmfcs"
+        },
+        {
+         "t": "Spina bifida"
+        },
+        {
+         "t": "Developmental delay"
+        }
+       ]
+      },
+      {
+       "title": "Orthopaedic",
+       "topics": [
+        {
+         "t": "The limping child and clubfoot",
+         "lesson": "paediatric-orthopaedics-limping-child-clubfoot"
+        },
+        {
+         "t": "Flat feet, in-toeing and bow legs",
+         "lesson": "paediatric-flat-feet-in-toeing"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-502",
+     "title": "Sports Physiotherapy",
+     "sem": 9,
+     "cr": "3(2-1)",
+     "kind": "Physiotherapy",
+     "summary": "Preventing and treating sports injuries, managing load and getting athletes safely back to play.",
+     "outcomes": [
+      "Assess and manage acute sports injuries",
+      "Manage training load",
+      "Use criteria for return to sport",
+      "Manage concussion"
+     ],
+     "texts": [
+      "Brukner and Khan's Clinical Sports Medicine"
+     ],
+     "units": [
+      {
+       "title": "Injury and load",
+       "topics": [
+        {
+         "t": "Training load and injury risk",
+         "lesson": "training-load-injury-risk"
+        },
+        {
+         "t": "Tendinopathy and load",
+         "lesson": "tendinopathy-load-management"
+        }
+       ]
+      },
+      {
+       "title": "Common injuries",
+       "topics": [
+        {
+         "t": "Hamstring strain rehabilitation",
+         "lesson": "hamstring-strain-rehab"
+        },
+        {
+         "t": "ACL: return-to-sport criteria",
+         "lesson": "return-to-sport-acl-criteria"
+        },
+        {
+         "t": "Ankle sprain",
+         "lesson": "ankle-sprain-ottawa-syndesmosis"
+        }
+       ]
+      },
+      {
+       "title": "On the field",
+       "topics": [
+        {
+         "t": "Concussion and return to play",
+         "lesson": "concussion-return-to-play"
+        },
+        {
+         "t": "Clinic emergencies drill",
+         "lesson": "clinic-emergencies-drill"
+        },
+        {
+         "t": "Taping",
+         "lesson": "taping-and-kinesiology-tape-evidence"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-503",
+     "title": "Gerontology and Geriatric Physiotherapy",
+     "sem": 9,
+     "cr": "3(2-1)",
+     "kind": "Physiotherapy",
+     "summary": "Healthy ageing and rehabilitation for older adults: strength, balance, bones and independence.",
+     "outcomes": [
+      "Assess frailty and falls risk",
+      "Prescribe strength and balance training for older adults",
+      "Manage osteoporosis safely",
+      "Support independence at home"
+     ],
+     "texts": [
+      "Guccione: Geriatric Physical Therapy"
+     ],
+     "units": [
+      {
+       "title": "Ageing body",
+       "topics": [
+        {
+         "t": "Sarcopenia, frailty and strength",
+         "lesson": "sarcopenia-frailty-strength"
+        },
+        {
+         "t": "Changes in balance and gait"
+        }
+       ]
+      },
+      {
+       "title": "Falls",
+       "topics": [
+        {
+         "t": "Falls prevention",
+         "lesson": "falls-prevention-older-adults"
+        },
+        {
+         "t": "Timed Up and Go and gait speed",
+         "lesson": "timed-up-and-go-gait-speed"
+        },
+        {
+         "t": "Orthostatic hypotension",
+         "lesson": "orthostatic-hypotension-screen"
+        }
+       ]
+      },
+      {
+       "title": "Bones and joints",
+       "topics": [
+        {
+         "t": "Osteoporosis and exercise",
+         "lesson": "osteoporosis-exercise-bone-health"
+        },
+        {
+         "t": "Bone density scans",
+         "lesson": "bone-density-dexa-scans"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-504",
+     "title": "Obstetrics, Gynaecology and Pelvic Health",
+     "sem": 10,
+     "cr": "2(1-1)",
+     "kind": "Physiotherapy",
+     "summary": "Physiotherapy in pregnancy, after birth and for the pelvic floor in women and men.",
+     "outcomes": [
+      "Advise on exercise in pregnancy",
+      "Manage pelvic girdle pain",
+      "Assess and train the pelvic floor",
+      "Guide return to exercise after birth"
+     ],
+     "texts": [
+      "Mantle, Haslam and Barton: Physiotherapy in Obstetrics and Gynaecology"
+     ],
+     "units": [
+      {
+       "title": "Pregnancy",
+       "topics": [
+        {
+         "t": "Exercise in pregnancy",
+         "lesson": "exercise-in-pregnancy"
+        },
+        {
+         "t": "Pelvic girdle pain in pregnancy",
+         "lesson": "pelvic-girdle-pain-pregnancy"
+        }
+       ]
+      },
+      {
+       "title": "After birth",
+       "topics": [
+        {
+         "t": "Pelvic floor in pregnancy and after birth",
+         "lesson": "pelvic-floor-pregnancy-postnatal"
+        },
+        {
+         "t": "Return to exercise after birth",
+         "lesson": "postnatal-return-to-exercise"
+        }
+       ]
+      },
+      {
+       "title": "Pelvic health",
+       "topics": [
+        {
+         "t": "Pelvic floor: diastasis and prolapse",
+         "lesson": "pelvic-floor-men-women-diastasis-prolapse"
+        },
+        {
+         "t": "Bladder and bowel problems: assessment and training"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-505",
+     "title": "Integumentary Physiotherapy",
+     "sem": 10,
+     "cr": "2(1-1)",
+     "kind": "Physiotherapy",
+     "summary": "Skin, burns, wounds, scars and lymphoedema: protecting tissue and restoring movement.",
+     "outcomes": [
+      "Describe wound healing and its stages",
+      "Position and mobilise burn patients",
+      "Manage scars",
+      "Manage lymphoedema"
+     ],
+     "texts": [
+      "Sussman and Bates-Jensen: Wound Care"
+     ],
+     "units": [
+      {
+       "title": "Wounds and burns",
+       "topics": [
+        {
+         "t": "Wound healing and assessment"
+        },
+        {
+         "t": "Burns: positioning and splinting"
+        },
+        {
+         "t": "Pressure ulcers"
+        }
+       ]
+      },
+      {
+       "title": "Scars and lymph",
+       "topics": [
+        {
+         "t": "Scar mobilisation",
+         "lesson": "scar-mobilization"
+        },
+        {
+         "t": "Manual lymphatic drainage",
+         "lesson": "manual-lymphatic-drainage"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-506",
+     "title": "Emergency Procedures and Primary Care",
+     "sem": 10,
+     "cr": "2(1-1)",
+     "kind": "Physiotherapy",
+     "summary": "Recognising emergencies, giving first response and working as a first-contact physiotherapist.",
+     "outcomes": [
+      "Respond to emergencies in the clinic",
+      "Screen as a first-contact practitioner",
+      "Refer urgently when needed",
+      "Document clearly"
+     ],
+     "texts": [
+      "Resuscitation Council guidelines (current edition)"
+     ],
+     "units": [
+      {
+       "title": "Emergencies",
+       "topics": [
+        {
+         "t": "Clinic emergencies drill",
+         "lesson": "clinic-emergencies-drill"
+        },
+        {
+         "t": "Basic life support"
+        },
+        {
+         "t": "Spinal injury precautions"
+        }
+       ]
+      },
+      {
+       "title": "First contact",
+       "topics": [
+        {
+         "t": "Red flags screening",
+         "lesson": "red-flags-screening"
+        },
+        {
+         "t": "Serious pathology",
+         "lesson": "serious-pathology-masquerading-msk-pain"
+        },
+        {
+         "t": "SOAP notes and documentation",
+         "lesson": "clinical-notes-soap-documentation"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-507",
+     "title": "Professional Practice",
+     "sem": 10,
+     "cr": "2(2-0)",
+     "kind": "Professional",
+     "summary": "Becoming a physiotherapist: law, ethics, documentation, practice management and lifelong learning.",
+     "outcomes": [
+      "Practise within law and ethics",
+      "Keep clear records",
+      "Run a safe practice",
+      "Plan continuing professional development"
+     ],
+     "texts": [
+      "WCPT / World Physiotherapy policy statements"
+     ],
+     "units": [
+      {
+       "title": "Practice",
+       "topics": [
+        {
+         "t": "SOAP notes and documentation",
+         "lesson": "clinical-notes-soap-documentation"
+        },
+        {
+         "t": "Clinical audit and quality improvement",
+         "lesson": "clinical-audit-and-quality-improvement"
+        },
+        {
+         "t": "Starting and running a clinic"
+        }
+       ]
+      },
+      {
+       "title": "Career",
+       "topics": [
+        {
+         "t": "OSCE and viva technique",
+         "lesson": "osce-viva-technique"
+        },
+        {
+         "t": "Continuing professional development"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "code": "DPT-508",
+     "title": "Research Project",
+     "sem": 10,
+     "cr": "6(0-6)",
+     "kind": "Research",
+     "summary": "Your own research from question to presentation, with the steps your supervisor will expect.",
+     "outcomes": [
+      "Carry out an approved study",
+      "Manage and analyse data",
+      "Write a thesis",
+      "Present your findings"
+     ],
+     "texts": [
+      "Portney: Foundations of Clinical Research"
+     ],
+     "units": [
+      {
+       "title": "Doing the study",
+       "topics": [
+        {
+         "t": "Research data management",
+         "lesson": "research-data-management-spreadsheets"
+        },
+        {
+         "t": "Missing data and dropouts",
+         "lesson": "missing-data-dropouts-and-bias"
+        },
+        {
+         "t": "Regression and confounders",
+         "lesson": "regression-confounders-adjustment"
+        }
+       ]
+      },
+      {
+       "title": "Writing and presenting",
+       "topics": [
+        {
+         "t": "Thesis and your supervisor",
+         "lesson": "thesis-and-supervisor-management"
+        },
+        {
+         "t": "Writing IMRaD",
+         "lesson": "writing-imrad-abstract-to-discussion"
+        },
+        {
+         "t": "Posters and conference talks",
+         "lesson": "posters-and-conference-talks"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

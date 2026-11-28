@@ -14,6 +14,7 @@ import { teacherPaths } from "@/lib/teacher/paths";
 import { subjects } from "@/lib/teacher/subjects";
 import { skillIndex } from "@/lib/skills/catalog";
 import { handouts } from "@/lib/handouts";
+import universityRoutes from "@/lib/university/generated/routes.json";
 
 const routes = [
   "",
@@ -190,6 +191,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
+    { url: `${base}/university`, changeFrequency: "monthly" as const, priority: 0.9 },
+    ...universityRoutes.years.map((n) => ({ url: `${base}/university/year/${n}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...subjects.map((subject) => ({
       url: `${base}/learn/subjects/${subject.id}`,
       changeFrequency: "monthly" as const,
