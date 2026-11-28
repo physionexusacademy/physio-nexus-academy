@@ -390,13 +390,16 @@
        "title": "Hip and gluteal region",
        "topics": [
         {
-         "t": "Pelvic girdle and hip joint"
+         "t": "Pelvic girdle and hip joint",
+         "lesson": "pelvic-girdle-and-hip-joint"
         },
         {
-         "t": "Gluteal muscles and their roles"
+         "t": "Gluteal muscles and their roles",
+         "lesson": "gluteal-muscles-and-their-roles"
         },
         {
-         "t": "Femoral triangle and adductor canal"
+         "t": "Femoral triangle and adductor canal",
+         "lesson": "femoral-triangle-and-adductor-canal"
         }
        ]
       },
@@ -404,13 +407,16 @@
        "title": "Thigh, knee and leg",
        "topics": [
         {
-         "t": "Compartments of the thigh"
+         "t": "Compartments of the thigh",
+         "lesson": "compartments-of-the-thigh"
         },
         {
-         "t": "Knee joint: ligaments and menisci"
+         "t": "Knee joint: ligaments and menisci",
+         "lesson": "knee-joint-ligaments-and-menisci"
         },
         {
-         "t": "Compartments of the leg"
+         "t": "Compartments of the leg",
+         "lesson": "compartments-of-the-leg"
         },
         {
          "t": "Nerves of the leg and their injuries",
@@ -422,13 +428,16 @@
        "title": "Ankle and foot",
        "topics": [
         {
-         "t": "Ankle and subtalar joints"
+         "t": "Ankle and subtalar joints",
+         "lesson": "ankle-and-subtalar-joints"
         },
         {
-         "t": "Arches of the foot"
+         "t": "Arches of the foot",
+         "lesson": "arches-of-the-foot"
         },
         {
-         "t": "Muscles and retinacula of the foot"
+         "t": "Muscles and retinacula of the foot",
+         "lesson": "muscles-and-retinacula-of-the-foot"
         },
         {
          "t": "Palpation of the lower limb and the Ottawa rules",
@@ -440,13 +449,16 @@
        "title": "Abdomen and pelvis",
        "topics": [
         {
-         "t": "Anterior abdominal wall and core muscles"
+         "t": "Anterior abdominal wall and core muscles",
+         "lesson": "anterior-abdominal-wall-and-core-muscles"
         },
         {
-         "t": "Pelvic floor muscles"
+         "t": "Pelvic floor muscles",
+         "lesson": "pelvic-floor-muscles"
         },
         {
-         "t": "Lumbosacral plexus"
+         "t": "Lumbosacral plexus",
+         "lesson": "lumbosacral-plexus"
         }
        ]
       }
