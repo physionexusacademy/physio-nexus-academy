@@ -44,7 +44,7 @@ export const teacherCategories: TeacherCategory[] = [
     taglineUr: "Jism ki banawat aur yeh kaise kaam karta hai: physiotherapy ke pehle saal ki buniyad.",
     icon: "person",
     glow: ["#f1dc9a", "#2ee6d6"],
-    areas: ["Anatomy", "Physiology"],
+    areas: ["Anatomy", "Physiology", "Biochemistry"],
   },
   {
     id: "foundations",

@@ -77,6 +77,7 @@ export const subjects: Subject[] = [
     units: [
       { id: "anatomy", title: "Human anatomy", titleUr: "Insani anatomy", areas: ["Anatomy"] },
       { id: "physiology", title: "Human physiology", titleUr: "Insani physiology", areas: ["Physiology"] },
+      { id: "biochemistry", title: "Biochemistry", titleUr: "Biochemistry", areas: ["Biochemistry"] },
     ],
   },
   {
