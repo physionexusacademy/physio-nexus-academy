@@ -236,17 +236,20 @@
        "title": "Foundations of movement",
        "topics": [
         {
-         "t": "Planes, axes and degrees of freedom"
+         "t": "Planes, axes and degrees of freedom",
+         "lesson": "planes-axes-and-degrees-of-freedom"
         },
         {
-         "t": "Osteokinematics and arthrokinematics"
+         "t": "Osteokinematics and arthrokinematics",
+         "lesson": "osteokinematics-and-arthrokinematics"
         },
         {
          "t": "The convex-concave rule",
          "lesson": "convex-concave-rule"
         },
         {
-         "t": "Close-packed and loose-packed positions"
+         "t": "Close-packed and loose-packed positions",
+         "lesson": "close-packed-and-loose-packed-positions"
         }
        ]
       },
@@ -254,14 +257,16 @@
        "title": "Muscles in action",
        "topics": [
         {
-         "t": "Agonist, antagonist and synergist roles"
+         "t": "Agonist, antagonist and synergist roles",
+         "lesson": "agonist-antagonist-synergist-roles"
         },
         {
          "t": "Active and passive insufficiency",
          "lesson": "active-passive-insufficiency"
         },
         {
-         "t": "Length-tension and force-velocity relationships"
+         "t": "Length-tension and force-velocity relationships",
+         "lesson": "length-tension-and-force-velocity"
         },
         {
          "t": "Types of muscle contraction",
@@ -277,10 +282,12 @@
          "lesson": "levers-torque"
         },
         {
-         "t": "Centre of gravity and base of support"
+         "t": "Centre of gravity and base of support",
+         "lesson": "centre-of-gravity-and-base-of-support"
         },
         {
-         "t": "Stability and equilibrium"
+         "t": "Stability and equilibrium",
+         "lesson": "stability-and-equilibrium"
         }
        ]
       },
