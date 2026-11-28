@@ -700,13 +700,16 @@
        "title": "Hormones and metabolism",
        "topics": [
         {
-         "t": "Insulin, glucagon and blood glucose"
+         "t": "Insulin, glucagon and blood glucose",
+         "lesson": "insulin-glucagon-blood-glucose"
         },
         {
-         "t": "Thyroid and adrenal hormones"
+         "t": "Thyroid and adrenal hormones",
+         "lesson": "thyroid-adrenal-hormones"
         },
         {
-         "t": "Diabetes mellitus"
+         "t": "Diabetes mellitus",
+         "lesson": "diabetes-mellitus"
         }
        ]
       },
@@ -714,13 +717,16 @@
        "title": "Nutrition",
        "topics": [
         {
-         "t": "Vitamins and minerals"
+         "t": "Vitamins and minerals",
+         "lesson": "vitamins-and-minerals"
         },
         {
-         "t": "Protein needs in rehabilitation"
+         "t": "Protein needs in rehabilitation",
+         "lesson": "protein-needs-rehabilitation"
         },
         {
-         "t": "Bone and calcium metabolism"
+         "t": "Bone and calcium metabolism",
+         "lesson": "bone-and-calcium-metabolism"
         }
        ]
       },
