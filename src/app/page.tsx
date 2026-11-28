@@ -18,6 +18,7 @@ import { conditionCatalog } from "@/lib/conditions/catalog";
 import { Ur } from "@/components/Ur";
 import "./daily-challenge/daily-challenge.css";
 import "./home-lobby.css";
+import "@/components/home/pathway-tiles.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Physio Nexus Academy — Physiotherapy Learning in Pakistan" },

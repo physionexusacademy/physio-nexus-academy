@@ -349,13 +349,6 @@
 .nx-dz .pna-sig-detail h3 { color: #f1f5f9; }
 .nx-dz .pna-sig-detail-lead { color: #cbd5e1; }
 .nx-dz .pna-sig-detail-description { color: #cbd5e1; }
-.nx-dz .pna-sig-link { border: 1px solid rgba(148, 163, 184, 0.2); background: #152034; box-shadow: var(--dz-elev); }
-.nx-dz .pna-sig-link-featured { background: linear-gradient(115deg, rgba(26, 38, 60, 1.00), rgba(26, 38, 60, 1.00) 70%); }
-.nx-dz .pna-sig-link-icon { color: rgb(65, 228, 240); background: linear-gradient(135deg, rgba(220, 247, 246, 0.1), rgba(26, 38, 60, 1.00)); }
-.nx-dz .pna-sig-link-copy strong { color: #f1f5f9; }
-.nx-dz .pna-sig-link-copy > span { color: #cbd5e1; }
-.nx-dz .pna-sig-link-art { background: #152034; box-shadow: var(--dz-elev); }
-.nx-dz .pna-sig-link-arrow { color: rgb(65, 228, 240); background: #152034; box-shadow: var(--dz-elev); }
 .nx-dz .pna-sig-access-note { color: #94a3b8; }
 .nx-dz .lobby-scoreboard { background: radial-gradient(400px 200px at 50% 0%, rgba(255, 198, 92, 0.12), transparent 70%),
     rgba(26, 38, 60, 0.50); }

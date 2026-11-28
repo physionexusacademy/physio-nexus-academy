@@ -622,123 +622,6 @@
   opacity: 0.25;
   pointer-events: none;
 }
-.pna-sig-detail-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  padding: 16px;
-}
-.pna-sig-link {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 86px;
-  padding: 14px;
-  border-radius: 20px;
-  border: 1px solid #dfeaf0;
-  background: #fff;
-  box-shadow: 0 12px 26px -26px rgba(10, 60, 90, 0.6);
-  transition: transform 0.2s var(--pna-ease), border-color 0.2s var(--pna-ease), box-shadow 0.2s var(--pna-ease);
-}
-.pna-sig-link:hover,
-.pna-sig-link:focus-visible {
-  transform: translateY(-2px);
-  border-color: rgba(1, 130, 139, 0.45);
-  box-shadow: 0 0 0 1px rgba(46, 230, 214, 0.25), 0 18px 34px -24px rgba(1, 90, 110, 0.55);
-}
-.pna-sig-link:focus-visible {
-  outline: 3px solid #0d919a;
-  outline-offset: 3px;
-}
-.pna-sig-link-featured {
-  border-color: rgba(46, 230, 214, 0.5);
-  background: linear-gradient(115deg, #eafbf8, #fff 70%);
-}
-.pna-sig-link-featured::before {
-  content: "";
-  position: absolute;
-  inset: 12px auto 12px 0;
-  width: 3px;
-  border-radius: 0 5px 5px 0;
-  background: var(--nx-grad);
-}
-.pna-sig-link-icon {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 15px;
-  color: #01727a;
-  background: linear-gradient(135deg, #dcf7f6, #eef4ff);
-  box-shadow: inset 0 0 0 1px rgba(1, 130, 139, 0.15);
-}
-.pna-sig-link-copy {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  flex-direction: column;
-  gap: 4px;
-}
-.pna-sig-link-copy strong {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.92rem;
-  line-height: 1.35;
-  color: #0a1f3d;
-}
-.pna-sig-link-copy > span {
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: #5b7385;
-}
-.pna-sig-featured-tag {
-  padding: 2px 7px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 850;
-  color: #04121f;
-  background: var(--nx-grad);
-}
-.pna-sig-link-art {
-  position: relative;
-  display: block;
-  flex: 0 0 116px;
-  align-self: stretch;
-  min-height: 72px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #eaf6f7;
-  box-shadow: inset 0 0 0 1px #d5eff0;
-}
-.pna-sig-link-art img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-.pna-sig-link-arrow {
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  padding: 6px;
-  border-radius: 50%;
-  color: #01727a;
-  background: #eef7f9;
-  transition: transform 0.2s var(--pna-ease);
-}
-.pna-sig-link:hover .pna-sig-link-arrow {
-  transform: translateX(3px);
-}
 .pna-sig-access-note {
   padding: 4px 17px 20px;
   text-align: center;
@@ -912,11 +795,6 @@
   .pna-vision-pathway { min-height: 290px; padding-bottom: 148px; }
   .pna-vision-pathway-photo { width: min(100%, 224px); }
 }
-@media (max-width: 640px) {
-  .pna-sig-link-art { flex-basis: 84px; min-height: 76px; border-radius: 11px; }
-  .pna-sig-link:has(.pna-sig-link-art) { gap: 9px; }
-  .pna-sig-link:has(.pna-sig-link-art) .pna-sig-link-icon { display: none; }
-}
 @media (max-width: 560px) {
   .lobby-title { font-size: clamp(2.2rem, 10.5vw, 2.8rem); }
   .lobby-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -939,9 +817,6 @@
   .pna-sig-detail-head { padding: 12px 17px 16px; min-height: 120px; }
   .pna-sig-detail-head-main { max-width: 92%; }
   .pna-sig-detail-art { opacity: 0.14; right: -12%; width: 56%; }
-  .pna-sig-detail-grid { grid-template-columns: 1fr; gap: 9px; padding: 11px; }
-  .pna-sig-link { min-height: 78px; gap: 12px; padding: 12px; border-radius: 17px; }
-  .pna-sig-link-icon { width: 42px; height: 42px; }
   /* keep WhatsApp clear of the mobile dock on the lobby */
   body:has(.pna-sig-explore) a[aria-label="Chat with Physio Nexus Academy on WhatsApp"] {
     right: 9px;
@@ -1189,31 +1064,3 @@
   .home-books { contain-intrinsic-size: auto 640px; }
 }
 
-/* Equipment partner (Darman Technology) in the hero: a glowing card under the actions. */
-.hero-partner {
-  position: relative; margin-top: 18px; padding: 14px 16px; border-radius: 20px;
-  background: linear-gradient(135deg, rgba(255, 198, 92, 0.14), rgba(46, 230, 214, 0.10));
-  border: 1px solid rgba(255, 198, 92, 0.45);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04) inset, 0 12px 32px rgba(0, 0, 0, 0.28), 0 0 28px rgba(255, 198, 92, 0.14);
-}
-.hero-partner-head { display: flex; gap: 12px; align-items: flex-start; }
-.hero-partner-icon {
-  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
-  background: linear-gradient(135deg, #ffc65c, #ff9f43); color: #1a1205; box-shadow: 0 0 18px rgba(255, 198, 92, 0.45);
-}
-.hero-partner-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #ffd68a; }
-.hero-partner-name { margin-top: 2px; font-size: 20px; font-weight: 800; line-height: 1.2; color: #fff; }
-.hero-partner-text { margin-top: 4px; font-size: 14px; line-height: 1.5; color: rgba(226, 236, 255, 0.82); }
-.hero-partner-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.hero-partner-btn {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px;
-  font-size: 14px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-.hero-partner-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 198, 92, 0.6); transform: translateY(-1px); }
-.hero-partner-btn-main { background: linear-gradient(135deg, #ffc65c, #ff9f43); color: #1a1205; border-color: transparent; }
-.hero-partner-btn-main:hover { background: linear-gradient(135deg, #ffd27a, #ffb064); }
-.hero-partner-url { font-weight: 600; opacity: 0.75; font-size: 12px; }
-.hero-partner-btn-wa { border-color: rgba(37, 211, 102, 0.55); }
-@media (prefers-reduced-motion: reduce) { .hero-partner-btn { transition: none; } .hero-partner-btn:hover { transform: none; } }
-html[data-theme="light"] .hero-partner-text { color: rgba(226, 236, 255, 0.86); }

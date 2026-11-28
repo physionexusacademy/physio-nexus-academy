@@ -6,6 +6,7 @@ import type { TeacherArea } from "./types.ts";
  * A category with no lessons yet is not shown.
  */
 export type TeacherCategoryId =
+  | "basic-sciences"
   | "foundations"
   | "reasoning"
   | "exam"
@@ -36,6 +37,15 @@ export type TeacherCategory = {
 };
 
 export const teacherCategories: TeacherCategory[] = [
+  {
+    id: "basic-sciences",
+    title: "Anatomy & Physiology",
+    tagline: "The body's structure and how it works: the first-year foundations of physiotherapy.",
+    taglineUr: "Jism ki banawat aur yeh kaise kaam karta hai: physiotherapy ke pehle saal ki buniyad.",
+    icon: "person",
+    glow: ["#f1dc9a", "#2ee6d6"],
+    areas: ["Anatomy", "Physiology"],
+  },
   {
     id: "foundations",
     title: "Foundations & Exercise",

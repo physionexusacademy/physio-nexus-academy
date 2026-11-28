@@ -113,6 +113,8 @@ export type TeacherArea =
   | "Manual Therapy · Joint"
   | "Manual Therapy · Soft Tissue"
   | "Manual Therapy · World Approaches"
+  | "Anatomy"
+  | "Physiology"
   | "Exercise Prescription"
   | "Movement Science"
   | "Manual Therapy"
