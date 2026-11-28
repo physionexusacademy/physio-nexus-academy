@@ -963,10 +963,12 @@
        "title": "Tissue mechanics",
        "topics": [
         {
-         "t": "Stress, strain and stiffness"
+         "t": "Stress, strain and stiffness",
+         "lesson": "stress-strain-stiffness"
         },
         {
-         "t": "Bone, cartilage, tendon and ligament under load"
+         "t": "Bone, cartilage, tendon and ligament under load",
+         "lesson": "tissues-under-load"
         },
         {
          "t": "Tissue healing phases",
@@ -982,10 +984,12 @@
          "lesson": "levers-torque"
         },
         {
-         "t": "Joint reaction forces"
+         "t": "Joint reaction forces",
+         "lesson": "joint-reaction-forces"
         },
         {
-         "t": "Friction and lubrication"
+         "t": "Friction and lubrication",
+         "lesson": "friction-and-lubrication"
         }
        ]
       },
@@ -993,17 +997,20 @@
        "title": "Ergonomics",
        "topics": [
         {
-         "t": "Lifting and manual handling"
+         "t": "Lifting and manual handling",
+         "lesson": "lifting-and-manual-handling"
         },
         {
-         "t": "Sitting, desks and screens"
+         "t": "Sitting, desks and screens",
+         "lesson": "sitting-desks-and-screens"
         },
         {
          "t": "Prayer positions and rehabilitation",
          "lesson": "prayer-salah-positions-and-rehab"
         },
         {
-         "t": "Workplace assessment"
+         "t": "Workplace assessment",
+         "lesson": "workplace-assessment"
         }
        ]
       }
@@ -1259,10 +1266,12 @@
          "lesson": "heat-and-cold-therapy-evidence"
         },
         {
-         "t": "Hot packs, paraffin and infrared"
+         "t": "Hot packs, paraffin and infrared",
+         "lesson": "hot-packs-paraffin-infrared"
         },
         {
-         "t": "Cryotherapy and contrast"
+         "t": "Cryotherapy and contrast",
+         "lesson": "cryotherapy-and-contrast"
         }
        ]
       },
@@ -1270,7 +1279,8 @@
        "title": "Low-frequency currents",
        "topics": [
         {
-         "t": "Electrical principles"
+         "t": "Electrical principles",
+         "lesson": "electrical-principles"
         },
         {
          "t": "TENS and ultrasound: the evidence",
@@ -1286,10 +1296,12 @@
        "title": "Safety",
        "topics": [
         {
-         "t": "Contraindications and precautions"
+         "t": "Contraindications and precautions",
+         "lesson": "electrotherapy-contraindications-precautions"
         },
         {
-         "t": "Electrical safety and documentation"
+         "t": "Electrical safety and documentation",
+         "lesson": "electrical-safety-and-documentation"
         }
        ]
       }
