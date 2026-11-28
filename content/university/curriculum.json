@@ -775,16 +775,20 @@
        "title": "Head and neck",
        "topics": [
         {
-         "t": "Cervical vertebrae and joints"
+         "t": "Cervical vertebrae and joints",
+         "lesson": "cervical-vertebrae-and-joints"
         },
         {
-         "t": "Muscles of the neck"
+         "t": "Muscles of the neck",
+         "lesson": "muscles-of-the-neck"
         },
         {
-         "t": "Temporomandibular joint"
+         "t": "Temporomandibular joint",
+         "lesson": "temporomandibular-joint"
         },
         {
-         "t": "Cranial nerves"
+         "t": "Cranial nerves",
+         "lesson": "cranial-nerves"
         }
        ]
       },
@@ -792,10 +796,12 @@
        "title": "Spinal cord",
        "topics": [
         {
-         "t": "External and internal structure"
+         "t": "External and internal structure",
+         "lesson": "spinal-cord-structure"
         },
         {
-         "t": "Ascending and descending tracts"
+         "t": "Ascending and descending tracts",
+         "lesson": "spinal-tracts-ascending-descending"
         },
         {
          "t": "Dermatomes, myotomes and reflexes",
@@ -811,16 +817,20 @@
        "title": "Brain",
        "topics": [
         {
-         "t": "Cerebral cortex and functional areas"
+         "t": "Cerebral cortex and functional areas",
+         "lesson": "cerebral-cortex-functional-areas"
         },
         {
-         "t": "Basal ganglia and cerebellum"
+         "t": "Basal ganglia and cerebellum",
+         "lesson": "basal-ganglia-and-cerebellum"
         },
         {
-         "t": "Brainstem"
+         "t": "Brainstem",
+         "lesson": "brainstem"
         },
         {
-         "t": "Blood supply of the brain"
+         "t": "Blood supply of the brain",
+         "lesson": "blood-supply-of-the-brain"
         },
         {
          "t": "Stroke syndromes by artery",
@@ -832,7 +842,8 @@
        "title": "Peripheral nerves",
        "topics": [
         {
-         "t": "Plexuses and peripheral nerves"
+         "t": "Plexuses and peripheral nerves",
+         "lesson": "plexuses-and-peripheral-nerves"
         },
         {
          "t": "Radiculopathy, myelopathy or neuropathy",
@@ -916,7 +927,8 @@
          "t": "Stress hormones"
         },
         {
-         "t": "Hormones and bone"
+         "t": "Hormones and bone",
+         "lesson": "bone-and-calcium-metabolism"
         }
        ]
       }
@@ -1012,7 +1024,8 @@
        "title": "Energy for exercise",
        "topics": [
         {
-         "t": "Energy systems"
+         "t": "Energy systems",
+         "lesson": "energy-systems-during-exercise"
         },
         {
          "t": "Oxygen uptake and VO2max"
@@ -1455,7 +1468,8 @@
        "title": "Metabolic",
        "topics": [
         {
-         "t": "Diabetes and its complications"
+         "t": "Diabetes and its complications",
+         "lesson": "diabetes-mellitus"
         },
         {
          "t": "Obesity"
@@ -1519,7 +1533,8 @@
        "title": "After surgery",
        "topics": [
         {
-         "t": "Deep vein thrombosis prevention"
+         "t": "Deep vein thrombosis prevention",
+         "lesson": "haemostasis-clotting"
         },
         {
          "t": "Exercise stop signs and ward mobilisation",
