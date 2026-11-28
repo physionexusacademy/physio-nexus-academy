@@ -589,17 +589,20 @@
        "title": "Upper limb",
        "topics": [
         {
-         "t": "Shoulder complex"
+         "t": "Shoulder complex",
+         "lesson": "shoulder-complex-kinesiology"
         },
         {
          "t": "Scapulohumeral rhythm",
          "lesson": "scapulohumeral-rhythm"
         },
         {
-         "t": "Elbow and forearm"
+         "t": "Elbow and forearm",
+         "lesson": "elbow-and-forearm-kinesiology"
         },
         {
-         "t": "Wrist and hand"
+         "t": "Wrist and hand",
+         "lesson": "wrist-and-hand-kinesiology"
         }
        ]
       },
@@ -607,13 +610,16 @@
        "title": "Lower limb",
        "topics": [
         {
-         "t": "Hip"
+         "t": "Hip",
+         "lesson": "hip-kinesiology"
         },
         {
-         "t": "Knee and patellofemoral joint"
+         "t": "Knee and patellofemoral joint",
+         "lesson": "knee-and-patellofemoral-kinesiology"
         },
         {
-         "t": "Ankle and foot"
+         "t": "Ankle and foot",
+         "lesson": "ankle-and-foot-kinesiology"
         },
         {
          "t": "Open and closed kinetic chain",
@@ -625,7 +631,8 @@
        "title": "Spine and posture",
        "topics": [
         {
-         "t": "Cervical, thoracic and lumbar spine"
+         "t": "Cervical, thoracic and lumbar spine",
+         "lesson": "spine-kinesiology"
         },
         {
          "t": "Posture: the plumb-line analysis",
@@ -649,10 +656,12 @@
          "lesson": "gait-cycle"
         },
         {
-         "t": "Muscle activity during gait"
+         "t": "Muscle activity during gait",
+         "lesson": "muscle-activity-during-gait"
         },
         {
-         "t": "Common gait deviations"
+         "t": "Common gait deviations",
+         "lesson": "common-gait-deviations"
         }
        ]
       }
