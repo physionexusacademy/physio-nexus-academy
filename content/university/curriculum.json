@@ -32,13 +32,16 @@
        "title": "Introduction to anatomy",
        "topics": [
         {
-         "t": "Anatomical position, planes and axes"
+         "t": "Anatomical position, planes and axes",
+         "lesson": "anatomical-position-planes-axes"
         },
         {
-         "t": "Tissues: bone, cartilage, muscle and connective tissue"
+         "t": "Tissues: bone, cartilage, muscle and connective tissue",
+         "lesson": "tissues-bone-cartilage-muscle-connective"
         },
         {
-         "t": "Types of joints and their movements"
+         "t": "Types of joints and their movements",
+         "lesson": "joint-types-and-movements"
         }
        ]
       },
@@ -46,21 +49,24 @@
        "title": "Shoulder region",
        "topics": [
         {
-         "t": "Bones of the shoulder girdle"
+         "t": "Bones of the shoulder girdle",
+         "lesson": "shoulder-girdle-bones"
         },
         {
          "t": "Surface landmarks of the upper body",
          "lesson": "palpation-upper-body-landmarks"
         },
         {
-         "t": "Muscles of the shoulder and the rotator cuff"
+         "t": "Muscles of the shoulder and the rotator cuff",
+         "lesson": "shoulder-muscles-rotator-cuff"
         },
         {
          "t": "Scapulohumeral rhythm",
          "lesson": "scapulohumeral-rhythm"
         },
         {
-         "t": "Axilla and brachial plexus"
+         "t": "Axilla and brachial plexus",
+         "lesson": "axilla-brachial-plexus"
         }
        ]
       },
@@ -68,20 +74,24 @@
        "title": "Arm, forearm and hand",
        "topics": [
         {
-         "t": "Elbow and radioulnar joints"
+         "t": "Elbow and radioulnar joints",
+         "lesson": "elbow-radioulnar-joints"
         },
         {
-         "t": "Flexor and extensor compartments"
+         "t": "Flexor and extensor compartments",
+         "lesson": "arm-forearm-compartments"
         },
         {
-         "t": "Wrist and hand: carpal bones, arches and grips"
+         "t": "Wrist and hand: carpal bones, arches and grips",
+         "lesson": "wrist-hand-carpals-arches-grips"
         },
         {
          "t": "Nerves of the arm and their injuries",
          "lesson": "arm-nerve-injuries"
         },
         {
-         "t": "Blood supply and lymphatics of the upper limb"
+         "t": "Blood supply and lymphatics of the upper limb",
+         "lesson": "upper-limb-blood-supply-lymphatics"
         }
        ]
       },
@@ -89,16 +99,20 @@
        "title": "Thorax",
        "topics": [
         {
-         "t": "Thoracic wall, ribs and intercostal muscles"
+         "t": "Thoracic wall, ribs and intercostal muscles",
+         "lesson": "thoracic-wall-ribs-intercostals"
         },
         {
-         "t": "Muscles of respiration and the diaphragm"
+         "t": "Muscles of respiration and the diaphragm",
+         "lesson": "respiratory-muscles-diaphragm"
         },
         {
-         "t": "Pleura and lungs"
+         "t": "Pleura and lungs",
+         "lesson": "pleura-and-lungs"
         },
         {
-         "t": "Heart and great vessels (overview)"
+         "t": "Heart and great vessels (overview)",
+         "lesson": "heart-great-vessels-overview"
         }
        ]
       }
@@ -126,13 +140,16 @@
        "title": "Cell physiology",
        "topics": [
         {
-         "t": "Cell membrane and transport"
+         "t": "Cell membrane and transport",
+         "lesson": "cell-membrane-transport"
         },
         {
-         "t": "Homeostasis and feedback control"
+         "t": "Homeostasis and feedback control",
+         "lesson": "homeostasis-feedback-control"
         },
         {
-         "t": "Body fluids and electrolytes"
+         "t": "Body fluids and electrolytes",
+         "lesson": "body-fluids-electrolytes"
         }
        ]
       },
@@ -140,20 +157,24 @@
        "title": "Nerve and muscle",
        "topics": [
         {
-         "t": "Resting and action potentials"
+         "t": "Resting and action potentials",
+         "lesson": "resting-action-potentials"
         },
         {
-         "t": "Neuromuscular junction"
+         "t": "Neuromuscular junction",
+         "lesson": "neuromuscular-junction"
         },
         {
          "t": "Skeletal muscle contraction and its types",
          "lesson": "muscle-contraction-types"
         },
         {
-         "t": "Smooth muscle"
+         "t": "Smooth muscle",
+         "lesson": "smooth-muscle"
         },
         {
-         "t": "Motor units and grading of force"
+         "t": "Motor units and grading of force",
+         "lesson": "motor-units-grading-force"
         }
        ]
       },
@@ -161,16 +182,20 @@
        "title": "Blood",
        "topics": [
         {
-         "t": "Plasma and blood cells"
+         "t": "Plasma and blood cells",
+         "lesson": "plasma-blood-cells"
         },
         {
-         "t": "Haemoglobin and oxygen transport"
+         "t": "Haemoglobin and oxygen transport",
+         "lesson": "haemoglobin-oxygen-transport"
         },
         {
-         "t": "Haemostasis and clotting"
+         "t": "Haemostasis and clotting",
+         "lesson": "haemostasis-clotting"
         },
         {
-         "t": "Blood groups"
+         "t": "Blood groups",
+         "lesson": "blood-groups"
         }
        ]
       },

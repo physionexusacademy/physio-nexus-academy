@@ -6,6 +6,7 @@ import type { TeacherLessonCard, TeacherPath } from "./types.ts";
  * Lessons are never shown as one mixed list.
  */
 export type SubjectId =
+  | "anatomy-physiology"
   | "foundations"
   | "reasoning"
   | "assessment"
@@ -69,6 +70,15 @@ const RESEARCH_DOING = [
 ];
 
 export const subjects: Subject[] = [
+  {
+    id: "anatomy-physiology", title: "Anatomy & Physiology", titleUr: "Anatomy aur Physiology",
+    tagline: "The body's structure and how it works: where every physiotherapist begins.", taglineUr: "Jism ki banawat aur yeh kaise kaam karta hai: har physiotherapist yahin se shuru karta hai.",
+    icon: "microscope", glow: ["#f1dc9a", "#2ee6d6"],
+    units: [
+      { id: "anatomy", title: "Human anatomy", titleUr: "Insani anatomy", areas: ["Anatomy"] },
+      { id: "physiology", title: "Human physiology", titleUr: "Insani physiology", areas: ["Physiology"] },
+    ],
+  },
   {
     id: "foundations", title: "Movement & Exercise Science", titleUr: "Harkat aur Exercise ki Science",
     tagline: "How the body moves, how tissues heal and how to dose exercise.", taglineUr: "Jism kaise harkat karta hai, tissues kaise theek hote hain aur exercise ki dosage.",
