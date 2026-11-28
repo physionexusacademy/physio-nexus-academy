@@ -239,15 +239,13 @@
 .nx-dz .text-amber-800,
 .nx-dz .hover\:text-amber-800:hover,
 .nx-dz .text-amber-900,
-.nx-dz .text-amber-950,
-.nx-dz .text-amber-900\/80 { color: #fcd34d; }
+.nx-dz .text-amber-950 { color: #fcd34d; }
 .nx-dz .border-amber-100,
 .nx-dz .border-amber-200,
 .nx-dz .border-amber-200\/80,
 .nx-dz .border-amber-300,
 .nx-dz .border-amber-300\/30,
 .nx-dz .border-amber-300\/40,
-.nx-dz .border-amber-300\/80,
 .nx-dz .border-amber-400,
 .nx-dz .hover\:border-amber-400:hover { border-color: rgba(251, 191, 36, 0.3); }
 .nx-dz .ring-amber-200 { --tw-ring-color: rgba(251, 191, 36, 0.35); }
@@ -270,11 +268,12 @@
 .nx-dz .border-emerald-400 { border-color: rgba(52, 211, 153, 0.3); }
 .nx-dz .ring-emerald-200 { --tw-ring-color: rgba(52, 211, 153, 0.35); }
 .nx-dz .group:hover .group-hover\:text-teal-800, .nx-dz .group:hover .group-hover\:text-teal-700 { color: #5eead4; }
+.nx-dz .text-\[\#04263a\] { color: #f1f5f9; }
 .nx-dz .text-\[\#0a1f3d\] { color: #f1f5f9; }
 .nx-dz .bg-\[\#f5c542\] { background-color: rgba(245, 197, 66, 0.08); }
 .nx-dz .text-\[\#2a1d00\] { color: #f1f5f9; }
 .nx-dz .bg-\[\#2ee6d6\] { background-color: rgba(46, 230, 214, 0.08); }
-.nx-dz .text-\[\#04263a\] { color: #f1f5f9; }
+.nx-dz .via-\[\#2ee6d6\]\/10 { --tw-gradient-stops: var(--tw-gradient-from), #162135 var(--tw-gradient-via-position), var(--tw-gradient-to); }
 .nx-dz .border-\[\#2ee6d6\]\/60 { border-color: rgba(148, 163, 184, 0.2); }
 .nx-dz .bg-\[\#2ee6d6\]\/10 { background-color: rgba(46, 230, 214, 0.08); }
 .nx-dz .hover\:border-\[\#2ee6d6\]:hover { border-color: rgba(148, 163, 184, 0.2); }
