@@ -2308,6 +2308,10 @@
         {
          "t": "Radiation safety and pregnancy",
          "lesson": "radiation-safety-imaging-pregnancy"
+        },
+        {
+         "t": "Paediatric fractures and growth plate imaging",
+         "lesson": "paediatric-fractures-and-growth-plate-imaging"
         }
        ]
       },
@@ -2346,6 +2350,14 @@
         {
          "t": "Choosing the right test",
          "lesson": "choosing-the-right-test-five-patients"
+        },
+        {
+         "t": "Bone scan, PET and nuclear imaging",
+         "lesson": "bone-scan-pet-and-nuclear-imaging"
+        },
+        {
+         "t": "Incidental imaging findings and reassurance",
+         "lesson": "incidental-imaging-findings-and-reassurance"
         }
        ]
       }
