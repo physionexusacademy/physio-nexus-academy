@@ -34,7 +34,8 @@ export function fitDescription(raw: string, fallback = "Free physiotherapy learn
   if (text.length <= max) return text;
   const cut = text.slice(0, max - 1);
   const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
-  if (sentence >= min) return cut.slice(0, sentence + 1);
+  // Only stop at a sentence end when it leaves a full snippet (about 115+ characters): a short first sentence used to leave descriptions of 70 to 90 characters.
+  if (sentence >= Math.max(min, Math.round(max * 0.72))) return cut.slice(0, sentence + 1);
   const space = cut.lastIndexOf(" ");
   return `${cut.slice(0, space > min ? space : cut.length).replace(/[\s,;:—–\-(]+$/, "")}…`;
 }

@@ -299,6 +299,10 @@ jobs:
         if: steps.auth.outputs.ready == 'true'
         run: node --experimental-strip-types scripts/validate-seo-text.ts
 
+      - name: Validate SEO round 2 (retired-article redirects, preview image, www redirect, lesson links)
+        if: steps.auth.outputs.ready == 'true'
+        run: npm run validate:seo-round2
+
       - name: Validate the assistant resource index is fresh (public/ai-data/resources.json)
         if: steps.auth.outputs.ready == 'true'
         run: npm run validate:ai-data

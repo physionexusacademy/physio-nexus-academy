@@ -7,9 +7,9 @@ import { createPublicClient } from "@/lib/supabase/public";
 const url = "https://physionexusacademy.com/workshops";
 
 export const metadata: Metadata = {
-  title: "Physiotherapy Workshops & CPD Courses in Pakistan",
+  title: "Physiotherapy Workshops & Courses in Karachi, Pakistan",
   description:
-    "Hands-on physiotherapy workshops and CPD courses in manual therapy and clinical skills across Pakistan, with verifiable certificates.",
+    "Hands-on physiotherapy workshops and CPD short courses in Karachi, Hyderabad and across Pakistan: manual therapy, dry needling and clinical skills.",
   keywords: [
     "physiotherapy workshops Pakistan",
     "CPD physiotherapy Pakistan",

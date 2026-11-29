@@ -1,10 +1,13 @@
 import { fitDescription, fitTitle } from "@/lib/seo/text";
+import { withSeoOverride } from "@/lib/seo/overrides";
 import { ReviewedBy } from "@/components/ReviewedBy";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft, Clock3, GraduationCap, Layers, Target } from "lucide-react";
-import { getLessonMeta, loadConceptLessons } from "@/lib/teacher/lesson-index";
+import { getLessonMeta, loadConceptLessons, loadLessonIndex } from "@/lib/teacher/lesson-index";
+import { relatedLessons } from "@/lib/teacher/related-lessons";
+import { RelatedLessons } from "@/components/teacher/RelatedLessons";
 import { LessonPlayer } from "@/components/teacher/LessonPlayer";
 import { ConceptLab } from "@/components/teacher/ConceptLab";
 import { conditionsLinkingTo } from "@/lib/related";
@@ -26,14 +29,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const lesson = await getLessonMeta(slug);
   if (!lesson || lesson.kind !== "concept") return {};
   const url = `${siteUrl}/learn/${lesson.slug}`;
-  const description = fitDescription(`${lesson.hook.en} ${lesson.goal.en}`, "A step-by-step PNA Teacher lesson in English and Roman Urdu.");
-  return {
+  // "By the end, you'll …" wastes 19 characters of the snippet: state the promise directly.
+  const goal = lesson.goal.en.replace(/^By the end,?\s+you['’]ll\s+/i, "You'll ");
+  const description = fitDescription(`${lesson.hook.en} ${goal}`, "A step-by-step PNA Teacher lesson in English and Roman Urdu.");
+  return withSeoOverride(`/learn/${lesson.slug}`, {
     title: { absolute: `${fitTitle(lesson.title, 40)} | PNA Teacher` },
     description,
     alternates: { canonical: url },
     openGraph: { title: `${lesson.title} — Explained Simply`, description, url, type: "article", siteName: "Physio Nexus Academy", locale: "en_PK" },
     twitter: { card: "summary_large_image", title: `${lesson.title} — Explained Simply`, description },
-  };
+  });
 }
 
 export default async function TeacherLessonPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -59,9 +64,21 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
     provider: { "@type": "EducationalOrganization", name: "Physio Nexus Academy", url: siteUrl },
   };
 
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "PNA Teacher", item: `${siteUrl}/learn` },
+      { "@type": "ListItem", position: 3, name: lesson.title, item: `${siteUrl}/learn/${lesson.slug}` },
+    ],
+  };
+  const related = relatedLessons(lesson, await loadLessonIndex());
+
   return (
     <div className="container-content pb-16 pt-6 sm:pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs).replace(/</g, "\\u003c") }} />
       <div className="mx-auto max-w-3xl">
         <Link href="/learn" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:text-teal-800">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> PNA Teacher
@@ -93,7 +110,8 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
       <div className="mt-6">
         <LessonPlayer meta={lesson} />
       </div>
-      <div className="mx-auto mt-8 max-w-3xl">
+      <div className="mx-auto mt-8 max-w-3xl space-y-4">
+        <RelatedLessons lessons={related} area={lesson.area} />
         <UsedInConditions links={await conditionsLinkingTo(lesson.href)} title="Use this lesson with these conditions" />
       </div>
     </div>

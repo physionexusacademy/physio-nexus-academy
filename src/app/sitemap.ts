@@ -60,19 +60,19 @@ const base = "https://physionexusacademy.com";
 // "today", so these are fixed per section and only move when that section's content actually changes (update them with the content).
 const day = (iso: string) => new Date(`${iso}T00:00:00+05:00`);
 const EXACT_UPDATED: Record<string, Date> = {
-  "": day("2026-11-14"), "/learn": day("2026-11-14"), "/skills": day("2026-11-14"), "/virtual-patient": day("2026-11-13"),
-  "/rehabverse": day("2026-11-14"), "/rehabverse/library": day("2026-11-13"), "/account": day("2026-11-14"), "/leagues": day("2026-11-14"),
+  "": day("2026-11-29"), "/learn": day("2026-11-29"), "/academia": day("2026-11-29"), "/skills": day("2026-11-14"), "/virtual-patient": day("2026-11-13"),
+  "/rehabverse": day("2026-11-29"), "/rehabverse/library": day("2026-11-13"), "/account": day("2026-11-14"), "/leagues": day("2026-11-14"),
   "/daily-challenge": day("2026-11-14"), "/symptom-checker": day("2026-11-14"), "/conditions": day("2026-11-13"), "/msk-special-tests": day("2026-11-13"),
   "/contact": day("2026-11-13"), "/appointment": day("2026-11-13"), "/home-visit": day("2026-11-13"), "/research": day("2026-11-13"), "/resources": day("2026-11-13"),
-  "/about": day("2026-11-12"), "/founder": day("2026-11-12"), "/faq": day("2026-11-12"), "/workshops": day("2026-11-12"), "/manual-therapy": day("2026-11-12"),
+  "/about": day("2026-11-12"), "/founder": day("2026-11-12"), "/faq": day("2026-11-12"), "/workshops": day("2026-11-12"), "/manual-therapy": day("2026-11-27"),
   "/legal/privacy": day("2026-11-14"), "/legal/terms": day("2026-11-07"), "/legal/disclaimer": day("2026-11-07"),
   "/patient-services": day("2026-11-07"), "/training": day("2026-11-07"), "/verify": day("2026-11-07"),
    "/clinical-visual-atlas": day("2026-11-13"),
   "/manual-therapy/regions": day("2026-11-03"),
 };
 const SECTION_UPDATED: [string, Date][] = [
-  ["/learn/", day("2026-11-14")], ["/skills/", day("2026-11-14")], ["/conditions/", day("2026-11-13")], ["/clinical-visual-atlas/", day("2026-11-13")],
-  ["/manual-therapy/", day("2026-11-03")], ["/locations/", day("2026-11-03")], ["/training/", day("2026-11-03")],
+  ["/learn/", day("2026-11-29")], ["/academia/", day("2026-11-29")], ["/skills/", day("2026-11-14")], ["/conditions/", day("2026-11-13")], ["/clinical-visual-atlas/", day("2026-11-13")],
+  ["/manual-therapy/", day("2026-11-27")], ["/locations/", day("2026-11-03")], ["/training/", day("2026-11-03")],
 ];
 function lastModifiedFor(url: string): Date | undefined {
   const path = url.replace(base, "");
