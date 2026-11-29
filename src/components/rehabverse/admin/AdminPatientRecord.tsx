@@ -237,6 +237,8 @@ export function AdminPatientRecord({ data, outcomes = null, formcheck = null, st
           canCreate={canCreate}
           patientName={patient.full_name}
           patientId={patient.id}
+          patientPhone={patient.phone ?? null}
+          patientLanguage={patient.preferred_language === "en" ? "en" : "ru"}
         />
       </Section>
 

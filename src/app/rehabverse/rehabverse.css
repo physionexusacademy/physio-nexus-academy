@@ -301,3 +301,33 @@
 .rv-lhero .rv-jump a { color: #fff; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.32); box-shadow: none; }
 .rv-lhero .rv-jump a:hover { border-color: #2ee6d6; background: rgba(255, 255, 255, 0.14); }
 .rv-lhero .rv-jump a b { background: #0db3aa; color: #fff; }
+
+/* ───────────── The picture questions inside the RehabVerse assessment: the same light look as the rest of the form (2026-11) ─────────────
+   The public symptom checker keeps its dark console; inside RehabVerse the first questions used to be dark and the rest white. */
+.rv-root .sc-embedded .sc {
+  --ink: #0a1f3d; --mute: #4a6079; --line: rgba(10, 31, 61, 0.12); --glass: #ffffff; --teal: #0b8f88; --warn: #9a6200; --bad: #b4232f;
+  color: var(--ink);
+  background: linear-gradient(rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.94)) padding-box,
+    linear-gradient(135deg, rgba(13, 179, 170, 0.6), rgba(124, 92, 255, 0.32) 55%, rgba(13, 179, 170, 0.2)) border-box;
+  border: 1px solid transparent; border-radius: 1.5rem;
+  box-shadow: 0 22px 50px -36px rgba(10, 60, 90, 0.7);
+}
+.rv-root .sc-embedded .sc::before { display: none; }
+.rv-root .sc-embedded :is(.sc-title, .sc-h, .sc-region-text b, .sc-group-title, .sc-choice b, .sc-none b) { color: #0a1f3d; }
+.rv-root .sc-embedded :is(.sc-title span, .sc-group-title small, .sc-go) { color: #5b7088; }
+.rv-root .sc-embedded .sc-check b { color: #1d3350; }
+.rv-root .sc-embedded .sc-bar { background: #e6eef5; }
+.rv-root .sc-embedded .sc-bar div { background: linear-gradient(90deg, #0a1f3d, #0db3aa); box-shadow: none; }
+.rv-root .sc-embedded :is(.sc-region, .sc-option, .sc-choice, .sc-check) { background: #fff; border-color: rgba(10, 31, 61, 0.14); box-shadow: 0 6px 18px -14px rgba(10, 40, 70, 0.5); }
+.rv-root .sc-embedded .sc-option { color: #1d3350; }
+.rv-root .sc-embedded :is(.sc-region, .sc-option, .sc-choice, .sc-check):hover { border-color: rgba(13, 179, 170, 0.6); background: #f1fbfa; }
+.rv-root .sc-embedded :is(.sc-option, .sc-choice, .sc-check)[data-on="true"] { color: #0a1f3d; background: #e3f7f5; border-color: #0db3aa; box-shadow: 0 0 0 1px #0db3aa; }
+.rv-root .sc-embedded :is(.sc-choice, .sc-check) > i { border-color: #9aabbd; }
+.rv-root .sc-embedded .sc-choice[data-on="true"] > i, .rv-root .sc-embedded .sc-check[data-on="true"] > i { background: #0db3aa; border-color: #0db3aa; color: #fff; }
+.rv-root .sc-embedded .sc-figure { background: #f2f8fb; border-color: rgba(10, 31, 61, 0.1); box-shadow: none; }
+.rv-root .sc-embedded .sc-tag { color: #fff; background: #0b8f88; }
+.rv-root .sc-embedded .sc-error { color: #8a1420; background: #fdecee; border-color: #f2b8c0; }
+.rv-root .sc-embedded .sc-btn-primary { color: #fff; background: linear-gradient(120deg, #0a1f3d 0%, #0f6a83 55%, #0db3aa 100%); box-shadow: 0 14px 30px -18px rgba(13, 179, 170, 0.9); }
+.rv-root .sc-embedded .sc-btn-ghost { color: #0a1f3d; background: #fff; border-color: rgba(10, 31, 61, 0.18); }
+.rv-root .sc-embedded .sc-btn-ghost:hover { background: #f2f7fb; }
+.rv-root .sc-embedded .sc-btn { min-height: 50px; font-size: 0.95rem; }
