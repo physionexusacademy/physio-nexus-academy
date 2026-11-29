@@ -34,7 +34,7 @@ export const redFlagsScreening: TeacherLesson = {
       type: "say",
       text: {
         en: "Two kinds of flags:\n**Red flags** — signs that may point to serious pathology → refer.\n**Yellow flags** — psychological and social factors (fear, low mood, unhelpful beliefs, work stress) that can slow recovery → address them in YOUR care.",
-        ur: "Do qism ke flags:\n**Red flags** — nishaniyan jo serious pathology ki taraf ishara kar sakti hain → refer karein.\n**Yellow flags** — nafsiyati aur samaji factors (dar, udaasi, ghalat khayalaat, kaam ka stress) jo recovery ko dheema kar sakte hain → in ko APNI care mein address karein.",
+        ur: "Do qism ke flags:\n**Red flags** — nishaniyan jo serious pathology ki taraf ishara kar sakti hain → refer karein.\n**Yellow flags** — psychological aur samaji factors (dar, udaasi, ghalat khayalaat, kaam ka stress) jo recovery ko dheema kar sakte hain → in ko APNI care mein address karein.",
       },
       simpler: {
         en: "Red flag = possible serious disease → refer. Yellow flag = mind/life factors → help in therapy.",

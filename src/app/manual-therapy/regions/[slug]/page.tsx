@@ -1,4 +1,5 @@
 import { fitDescription, fitTitle } from "@/lib/seo/text";
+import { withSeoOverride } from "@/lib/seo/overrides";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
@@ -49,15 +50,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const item = (await loadRegionData(slug))?.item;
   if (!item) return {};
 
-  return {
+  // A very short technique name ("Hamstring MET") makes a weak result title: add what the page is.
+  const baseTitle = item.title.length < 32 ? `${item.title}: Technique, Steps & Evidence` : item.title;
+  return withSeoOverride(`/manual-therapy/regions/${item.slug}`, {
     robots: { index: isTechniqueSpecificRegionalApplication(item), follow: true },
-    title: fitTitle(item.title, 54),
+    title: fitTitle(baseTitle, 54),
     description: fitDescription(`${item.title}: ${item.clinicalUse[0]}`, "Indications, step-by-step method, safety checks and evidence for physiotherapists."),
     alternates: {
       canonical:
         "https://physionexusacademy.com/manual-therapy/regions/" + item.slug,
     },
-  };
+  });
 }
 
 function TechniqueStep({

@@ -10,9 +10,9 @@ const siteUrl = "https://physionexusacademy.com";
 const founderUrl = `${siteUrl}/founder`;
 
 export const metadata: Metadata = {
-  title: "Dr. Sajjad Raza PT — Founder, Physio Nexus Academy",
+  title: "Dr. Sajjad Raza PT: Founder, Physio Nexus Academy",
   description:
-    "Dr. Sajjad Raza PT — physiotherapist, clinical educator and founder of Physio Nexus Academy, teaching manual therapy and practical clinical skills.",
+    "Meet Dr. Sajjad Raza PT: physiotherapist, clinical educator and founder of Physio Nexus Academy, teaching manual therapy and clinical skills in Pakistan.",
   keywords: [
     "Dr Sajjad Raza PT",
     "Physio Nexus Academy founder",

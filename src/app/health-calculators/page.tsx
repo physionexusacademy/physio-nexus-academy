@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import Link from "next/link";
 import { ArrowRight, Calculator, HeartPulse, ScanLine } from "lucide-react";
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Free BMI, heart rate zone, waist-hip ratio, one-rep max, daily energy and outcome-change calculators from Physio Nexus Academy, in your browser.",
   alternates: { canonical: url },
-  openGraph: { title: "Health and Clinical Calculators | Physio Nexus Academy", description: "BMI, heart rate zones, waist-hip ratio, one-rep max, daily energy, outcome change and a posture screen.", url, siteName: "Physio Nexus Academy", type: "website" },
+  openGraph: { title: "Health and Clinical Calculators | Physio Nexus Academy", description: "BMI, heart rate zones, waist-hip ratio, one-rep max, daily energy, outcome change and a posture screen.", url, siteName: "Physio Nexus Academy", type: "website", images: DEFAULT_OG_IMAGES },
   robots: { index: true, follow: true },
 };
 

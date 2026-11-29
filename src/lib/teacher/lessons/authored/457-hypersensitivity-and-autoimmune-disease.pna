@@ -28,7 +28,7 @@ mistake: **Treating an autoimmune flare or immunosuppressed patient like any oth
 check: What is the first-line drug for anaphylaxis? || Anaphylaxis ki pehli dawa kaunsi hai?
 ok: Intramuscular adrenaline (epinephrine) || Intramuscular adrenaline (epinephrine) || Yes — give early. || Haan — jaldi dein.
 no: Oral antihistamine alone || Sirf munh se antihistamine || It does not treat airway or circulation. || Ye airway ya circulation ka ilaaj nahi.
-no: Oral paracetamol || Munh se paracetamol || Not effective. || Mowassar nahi.
+no: Oral paracetamol || Munh se paracetamol || Not effective. || Effective nahi.
 check: Which is a typical feature of rheumatoid arthritis? || Rheumatoid arthritis ki aam nishani kaunsi hai?
 ok: Symmetrical small-joint swelling with morning stiffness longer than 30 to 60 minutes || Chhote jorron ki symmetrical soojan subah ki 30 se 60 minute se zyada akdan ke saath || Yes — inflammatory pattern. || Haan — inflammatory pattern.
 no: Pain only after heavy activity, settling at rest || Sirf bhaari activity ke baad dard jo aaram se theek || That suggests mechanical osteoarthritis. || Ye mechanical osteoarthritis ka ishara hai.

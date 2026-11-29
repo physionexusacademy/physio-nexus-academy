@@ -17,7 +17,7 @@ step: Function :: Practise sit-to-stand, stairs, getting up from the floor and c
 
 check: Which fibres are lost most with ageing, reducing power? || Umar ke saath kaunse fibres sab se zyada kam hote hain, power kam karte hue?
 ok: Type II (fast-twitch) fibres || Type II (fast-twitch) fibres || Yes — so power training is important. || Haan — is liye power training aham hai.
-no: Type I fibres || Type I fibres || Type I fibres are relatively preserved. || Type I fibres nisbatan bache rehte hain.
+no: Type I fibres || Type I fibres || Type I fibres are relatively preserved. || Type I fibres relatively bache rehte hain.
 no: Cardiac muscle fibres only || Sirf cardiac muscle fibres || Skeletal muscle changes are key for function. || Function ke liye skeletal muscle ki changes aham hain.
 compare: Ageing, disuse and disease || Umar, disuse aur bimari
 head: Change || Change ;; Due to ageing || Umar ki wajah se ;; Can exercise help? || Kya exercise madad kar sakti hai?
@@ -43,7 +43,7 @@ summary: Use progressive strength, power and balance training, check standing BP
 card: VO₂max decline per decade after 30? || 30 ke baad VO₂max ki drop per decade? || About 10% (less if active). || Around 10% (active hon to kam).
 card: Name for age-related muscle loss? || Umar se judi muscle loss ka naam? || Sarcopenia. || Sarcopenia.
 card: Gait speed signalling higher risk? || Zyada risk ka signal dene wali gait speed? || Below about 0.8 m/s. || Around 0.8 m/s se kam.
-card: Weekly balance training dose for falls prevention? || Falls prevention ke liye haftawar balance training ki dose? || At least 3 hours in total. || Kul kam az kam 3 ghante.
+card: Weekly balance training dose for falls prevention? || Falls prevention ke liye weekly balance training ki dose? || At least 3 hours in total. || Kul kam az kam 3 ghante.
 deeper: Ageing, balance and gait || /learn/ageing-balance-and-gait || How balance and walking change with age. || Umar ke saath balance aur walking kaise badalte hain.
 deeper: Muscle fibre types || /learn/muscle-fibre-types || Why fast fibres matter in older adults. || Buzurgon mein fast fibres kyun aham hain.
 source: Sherrington C, Fairhall N, Wallbank G, et al. Exercise for preventing falls in older people living in the community. Cochrane Database Syst Rev. 2019;(1):CD012424. || exercise falls prevention older people Cochrane 2019

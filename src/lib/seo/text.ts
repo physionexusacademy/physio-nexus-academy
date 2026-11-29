@@ -26,15 +26,16 @@ export function fitTitle(raw: string, max = 54): string {
   return (space > 24 ? cut.slice(0, space) : text.slice(0, max)).replace(/[\s,;:—–\-(]+$/, "");
 }
 
-/** 70–158 characters: cuts at a sentence or word boundary; short text gets the fallback sentence appended. */
-export function fitDescription(raw: string, fallback = "Free physiotherapy learning from Physio Nexus Academy.", min = 70, max = 158): string {
+/** 100–158 characters: cuts at a sentence or word boundary; short text gets the fallback sentence appended. */
+export function fitDescription(raw: string, fallback = "Free physiotherapy learning from Physio Nexus Academy.", min = 100, max = 158): string {
   let text = raw.replace(/\s+/g, " ").trim();
   if (text && !/[.!?…]$/.test(text) && text.length < max - 5) text += ".";
   if (text.length < min && fallback) text = `${text} ${fallback}`.trim();
   if (text.length <= max) return text;
   const cut = text.slice(0, max - 1);
   const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
-  if (sentence >= min) return cut.slice(0, sentence + 1);
+  // Only stop at a sentence end when it leaves a full snippet (about 115+ characters): a short first sentence used to leave descriptions of 70 to 90 characters.
+  if (sentence >= Math.max(min, Math.round(max * 0.72))) return cut.slice(0, sentence + 1);
   const space = cut.lastIndexOf(" ");
   return `${cut.slice(0, space > min ? space : cut.length).replace(/[\s,;:—–\-(]+$/, "")}…`;
 }

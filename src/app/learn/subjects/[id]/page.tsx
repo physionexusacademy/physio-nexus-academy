@@ -1,4 +1,5 @@
 import { fitDescription, fitTitle } from "@/lib/seo/text";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { loadLessonIndex } from "@/lib/teacher/lesson-index";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     title: { absolute: `${fitTitle(subject.title, 40)} — PNA Teacher | PNA` },
     description,
     alternates: { canonical: url },
-    openGraph: { title: `${subject.title} — PNA Teacher`, description, url, type: "website", siteName: "Physio Nexus Academy", locale: "en_PK" },
+    openGraph: { title: `${subject.title} — PNA Teacher`, description, url, type: "website", siteName: "Physio Nexus Academy", locale: "en_PK", images: DEFAULT_OG_IMAGES },
   };
 }
 

@@ -17,7 +17,7 @@ step: Act :: Stop exercise, use the reliever inhaler as prescribed, sit upright,
 
 check: Which spirometry finding confirms COPD? || Kaunsi spirometry finding COPD confirm karti hai?
 ok: Post-bronchodilator FEV1/FVC below 0.7 || Post-bronchodilator FEV1/FVC 0.7 se kam || Yes — persistent obstruction. || Haan — lagatar obstruction.
-no: Normal FEV1/FVC || Normal FEV1/FVC || Normal spirometry does not support COPD. || Normal spirometry COPD ki taeed nahi karti.
+no: Normal FEV1/FVC || Normal FEV1/FVC || Normal spirometry does not support COPD. || Normal spirometry COPD ki support nahi karti.
 no: Large improvement after a bronchodilator only || Sirf bronchodilator ke baad bari behtari || Marked reversibility suggests asthma. || Wazeh reversibility asthma ki taraf ishara hai.
 compare: Asthma and COPD || Asthma aur COPD
 head: Feature || Feature ;; Asthma || Asthma ;; COPD || COPD

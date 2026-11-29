@@ -25,7 +25,7 @@ const phases: Phase[] = [
     to: 2,
     stance: true,
     what: { en: "The heel meets the ground; the leg is reaching forward.", ur: "Heel zameen se milti hai; leg aage ki taraf phaili hui." },
-    muscles: { en: "Dorsiflexors hold the ankle; hip extensors and hamstrings get ready to absorb.", ur: "Dorsiflexors ankle thamte hain; hip extensors aur hamstrings jhatka jazb karne ko tayyar." },
+    muscles: { en: "Dorsiflexors hold the ankle; hip extensors and hamstrings get ready to absorb.", ur: "Dorsiflexors ankle thamte hain; hip extensors aur hamstrings jhatka absorb karne ko tayyar." },
     weak: { en: "Weak dorsiflexors → flat-foot or toe-first contact.", ur: "Weak dorsiflexors → flat foot ya toes se pehle contact." },
   },
   {
@@ -34,7 +34,7 @@ const phases: Phase[] = [
     from: 2,
     to: 10,
     stance: true,
-    what: { en: "Weight is accepted; the foot lowers to the floor and the knee bends a little to absorb shock. Both feet are down (double support).", ur: "Weight accept hota hai; foot farsh par aata hai aur knee thora murta hai taake jhatka jazb ho. Dono foot neeche (double support)." },
+    what: { en: "Weight is accepted; the foot lowers to the floor and the knee bends a little to absorb shock. Both feet are down (double support).", ur: "Weight accept hota hai; foot farsh par aata hai aur knee thora murta hai taake jhatka absorb ho. Dono foot neeche (double support)." },
     muscles: { en: "Dorsiflexors (eccentric), quadriceps (eccentric), hip extensors and abductors.", ur: "Dorsiflexors (eccentric), quadriceps (eccentric), hip extensors aur abductors." },
     weak: { en: "Foot slap (dorsiflexors); knee buckling or \"quad avoidance\" (quadriceps).", ur: "Foot slap (dorsiflexors); knee buckle hona ya \"quad avoidance\" (quadriceps)." },
   },

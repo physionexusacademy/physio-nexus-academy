@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import Link from "next/link";
 import { ArrowRight, BellRing, Box, LogIn, Lock, MessageCircle, ShieldCheck, Stethoscope, TrendingUp, UserCheck, UserPlus, Video } from "lucide-react";
 import { whatsappLink } from "@/lib/site-config";
@@ -59,8 +60,8 @@ export const metadata: Metadata = {
     url: "https://physionexusacademy.com/rehabverse",
     siteName: "Physio Nexus Academy",
     type: "website",
-    locale: "en_PK",
-  },
+    locale: "en_PK", images: DEFAULT_OG_IMAGES
+},
 };
 
 export default function RehabVerseHome() {

@@ -1,4 +1,4 @@
-/** PNA University (DPT, five years): the curriculum's shape. The data is content/university/curriculum.json, read at build time only (load.ts). */
+/** PNA Academia (DPT, five years): the curriculum's shape. The data is content/university/curriculum.json, read at build time only (load.ts). */
 export type UniTopic = { t: string; lesson?: string; href?: string };
 export type UniUnit = { title: string; topics: UniTopic[] };
 export type UniCourse = {

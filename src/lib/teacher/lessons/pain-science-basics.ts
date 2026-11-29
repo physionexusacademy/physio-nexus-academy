@@ -119,7 +119,7 @@ export const painScienceBasics: TeacherLesson = {
       type: "mistake",
       text: {
         en: "The biggest mistake: telling a patient \"it's all in your head\". **Never.** Pain is always real. The message is: \"Your pain is real, and your nervous system has become more protective — and we can help it calm down.\"",
-        ur: "Sab se bari ghalti: patient ko kehna \"yeh sab aap ke dimagh mein hai\". **Kabhi nahi.** Dard hamesha asli hai. Paighaam yeh hai: \"Aap ka dard asli hai, aap ka nervous system zyada protective ho gaya hai — aur hum usay pur-sukoon karne mein madad kar sakte hain.\"",
+        ur: "Sab se bari ghalti: patient ko kehna \"yeh sab aap ke dimagh mein hai\". **Kabhi nahi.** Dard hamesha asli hai. Paighaam yeh hai: \"Aap ka dard asli hai, aap ka nervous system zyada protective ho gaya hai — aur hum usay calm karne mein madad kar sakte hain.\"",
       },
     },
     {

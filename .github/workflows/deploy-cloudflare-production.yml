@@ -68,7 +68,7 @@ jobs:
         run: npm run validate:handouts
       - name: Validate related links
         run: npm run validate:related
-      - name: Validate PNA University (five years, course codes and semesters, every lecture link exists, curriculum kept out of the worker)
+      - name: Validate PNA Academia (five years, course codes and semesters, every lecture link exists, curriculum kept out of the worker)
         run: npm run validate:university
       - name: Validate Conditions & Treatment Guide (fresh data, complete guides, redirects, no retired links)
         if: steps.auth.outputs.ready == 'true'
@@ -298,6 +298,10 @@ jobs:
       - name: Validate search-result title and description helpers
         if: steps.auth.outputs.ready == 'true'
         run: node --experimental-strip-types scripts/validate-seo-text.ts
+
+      - name: Validate SEO round 2 (retired-article redirects, preview image, www redirect, lesson links)
+        if: steps.auth.outputs.ready == 'true'
+        run: npm run validate:seo-round2
 
       - name: Validate the assistant resource index is fresh (public/ai-data/resources.json)
         if: steps.auth.outputs.ready == 'true'

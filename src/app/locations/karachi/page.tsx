@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import { MapPin, Stethoscope, GraduationCap, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/lib/site-config";
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
     description:
       "Explore physiotherapy home visits, appointment support and clinical skills workshops from Physio Nexus Academy in Karachi.",
     url: pageUrl,
-    type: "website",
-  },
+    type: "website", images: DEFAULT_OG_IMAGES
+},
 };
 
 export default function KarachiLocationPage() {

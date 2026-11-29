@@ -1,5 +1,5 @@
 /*
- * PNA University (/university): an academic look, deep navy and gold with each year's own colour (--hall).
+ * PNA Academia (/academia): an academic look, deep navy and gold with each year's own colour (--hall).
  * The dark-zone generator skips this file (SKIP in scripts/build-dark-zone-sections.mjs): it carries its own dark and light colours.
  * Dark is the default; html[data-theme="light"] gives an ivory and navy look.
  */
@@ -67,6 +67,7 @@ html[data-theme="light"] .uni-display { background: linear-gradient(180deg, #0b1
 html[data-theme="light"] .uni-hero-sky { background: radial-gradient(700px 320px at 80% 10%, rgba(212, 175, 55, 0.16), transparent 60%); }
 .uni-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; align-items: center; }
 .uni-hero-crest { filter: drop-shadow(0 10px 30px rgba(212, 175, 55, 0.35)); margin-bottom: 14px; }
+.uni-hero-note { margin-top: 10px; max-width: 40rem; font-size: .82rem; line-height: 1.5; opacity: .75; }
 .uni-hero-school { margin-top: 10px; font-size: 1.05rem; font-weight: 700; color: var(--u-gold-soft); }
 .uni-hero-lead { margin-top: 14px; max-width: 56ch; font-size: 1.02rem; line-height: 1.7; color: var(--u-dim); }
 .uni-hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -189,7 +190,7 @@ html[data-theme="light"] .uni-course-kind { color: color-mix(in srgb, var(--hall
 .uni-pager a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--u-line); font-size: 13px; font-weight: 700; color: var(--u-text); }
 .uni-pager a:hover { border-color: var(--u-gold); }
 
-/* each course: a full section of its year's page (/university/year/<n>#dpt-101) */
+/* each course: a full section of its year's page (/academia/year/<n>#dpt-101) */
 .uni-coursesec { padding: 40px 0; border-top: 1px solid var(--u-line); scroll-margin-top: 76px; }
 .uni-coursesec:nth-of-type(even) { background: rgba(212, 175, 55, 0.03); }
 .uni-coursesec:target { background: radial-gradient(700px 240px at 10% 0%, color-mix(in srgb, var(--hall, #2ee6d6) 14%, transparent), transparent 70%); }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import { notFound } from "next/navigation";
 import { fitDescription } from "@/lib/seo/text";
 import { handoutBySlug, handouts } from "@/lib/handouts";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: { absolute: title },
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: "Physio Nexus Academy", type: "article", locale: "en_PK" },
+    openGraph: { title, description, url, siteName: "Physio Nexus Academy", type: "article", locale: "en_PK", images: DEFAULT_OG_IMAGES },
   };
 }
 

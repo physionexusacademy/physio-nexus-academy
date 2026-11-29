@@ -101,7 +101,7 @@ export const tendinopathyLoadManagement: TeacherLesson = {
       type: "evidence",
       text: {
         en: "What the research supports: progressive loading (eccentric or heavy slow resistance) is the core treatment for Achilles and patellar tendinopathy, with similar results but better adherence for heavy slow resistance (Beyer 2015). Continuing sport within the pain-monitoring model didn't worsen outcomes (Silbernagel 2007). For lateral elbow pain, a corticosteroid injection gave short-term relief but worse 1-year outcomes and more recurrence than placebo (Coombes 2013).",
-        ur: "Research kya kehti hai: progressive loading (eccentric ya heavy slow resistance) Achilles aur patellar tendinopathy ka buniyadi ilaaj hai; dono ke nataij milte julte hain lekin heavy slow resistance par adherence behtar hai (Beyer 2015). Pain-monitoring model ke andar sport jaari rakhne se nataij badtar nahi hue (Silbernagel 2007). Lateral elbow pain mein corticosteroid injection ne thori dair aaram diya lekin 1 saal par nataij badtar aur recurrence zyada tha placebo ke muqable mein (Coombes 2013).",
+        ur: "Research kya kehti hai: progressive loading (eccentric ya heavy slow resistance) Achilles aur patellar tendinopathy ka buniyadi ilaaj hai; dono ke nataij milte julte hain lekin heavy slow resistance par adherence behtar hai (Beyer 2015). Pain-monitoring model ke andar sport jaari rakhne se nataij badtar nahi hue (Silbernagel 2007). Lateral elbow pain mein corticosteroid injection ne thori dair aaram diya lekin 1 saal par nataij badtar aur recurrence zyada tha placebo ke comparison mein (Coombes 2013).",
       },
     },
     {

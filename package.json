@@ -55,6 +55,7 @@
     "validate:symptom-ru": "node --experimental-strip-types scripts/validate-symptom-checker-ru.ts",
     "validate:symptom-snapshot": "node --experimental-strip-types scripts/validate-symptom-snapshot.ts",
     "validate:outcomes": "node --experimental-strip-types scripts/validate-outcomes.ts",
+    "validate:seo-round2": "node --experimental-strip-types scripts/validate-seo-round2.ts",
     "validate:research-room": "node --experimental-strip-types scripts/validate-research-room.ts",
     "validate:research-room-db": "node scripts/validate-research-room-db.mjs",
     "validate:research-phase2-db": "node scripts/validate-research-phase2-db.mjs",

@@ -1,5 +1,5 @@
 /**
- * PNA University: checks the curriculum (content/university/curriculum.json) and writes the tiny route list the sitemap needs
+ * PNA Academia: checks the curriculum (content/university/curriculum.json) and writes the tiny route list the sitemap needs
  * (src/lib/university/generated/routes.json: the year numbers, the only part that reaches the worker). Each course is a section of its year's page.
  *
  *   npm run build:university-data         write the route list
@@ -51,10 +51,10 @@ for (const f of srcFiles("src")) ok(!/from\s+["'][^"']*content\/university/.test
 ok(/readFile\(path\.join\(root, "content", "university", "curriculum\.json"\)/.test(read("src/lib/university/load.ts")), "load.ts reads the curriculum from disk at build time");
 {
   // one prebuilt route, six pages (campus and five years): every extra route or prebuilt page adds code or manifest entries to the worker
-  const page = "src/app/university/[[...slug]]/page.tsx";
+  const page = "src/app/academia/[[...slug]]/page.tsx";
   ok(/export const dynamic = "force-static"/.test(read(page)) && /export const dynamicParams = false/.test(read(page)), `${page} is prebuilt, with no pages made on request`);
-  const routes = fs.readdirSync(path.join(root, "src/app/university"), { recursive: true }).map(String).filter((f) => f.endsWith("page.tsx"));
-  ok(routes.length === 1, `PNA University stays one route (found ${routes.join(", ")})`);
+  const routes = fs.readdirSync(path.join(root, "src/app/academia"), { recursive: true }).map(String).filter((f) => f.endsWith("page.tsx"));
+  ok(routes.length === 1, `PNA Academia stays one route (found ${routes.join(", ")})`);
   ok(/return \[\{ slug: \[\] \}, \.\.\.data\.years\.map/.test(read(page)), "only the campus and the five years are prebuilt (each course is a section of its year)");
 }
 ok(/university\\\.css\$/.test(read("scripts/build-dark-zone-sections.mjs")), "the dark-zone generator leaves university.css alone (it has its own dark and light colours)");
@@ -77,4 +77,4 @@ if (process.argv.includes("--check")) {
   fs.writeFileSync(target, routes);
 }
 const topics = data.years.flatMap((y) => y.courses.flatMap((c) => c.units.flatMap((u) => u.topics)));
-console.log(`PNA University: ${checks} checks passed (${data.years.length} years, ${codes.size} courses, ${topics.length} topics, ${topics.filter((t) => t.lesson).length} with a lecture).`);
+console.log(`PNA Academia: ${checks} checks passed (${data.years.length} years, ${codes.size} courses, ${topics.length} topics, ${topics.filter((t) => t.lesson).length} with a lecture).`);

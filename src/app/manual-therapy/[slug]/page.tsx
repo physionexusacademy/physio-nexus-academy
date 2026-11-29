@@ -1,4 +1,6 @@
 import { fitDescription, fitTitle } from "@/lib/seo/text";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
+import { withSeoOverride } from "@/lib/seo/overrides";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
@@ -49,7 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const technique = manualTherapyTechniques.find((item) => item.slug === slug);
   const worldLesson = worldManualApproaches.find((item) => item.slug === slug);
 
-  if (worldLesson) return {
+  if (worldLesson) return withSeoOverride(`/manual-therapy/${slug}`, {
     title: techniqueTitle(worldLesson.title), // the layout template adds " | Physio Nexus Academy"
     description: fitDescription(worldLesson.summary, "Technique, indications, safety and evidence for physiotherapists."),
     keywords: [worldLesson.title, "manual therapy", "physiotherapy", "clinical techniques", "Physio Nexus Academy"],
@@ -58,15 +60,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: worldLesson.title + " | Physio Nexus Academy",
       description: worldLesson.summary,
       url: "https://physionexusacademy.com/manual-therapy/" + slug,
-      type: "article",
-    },
-  };
+      type: "article", images: DEFAULT_OG_IMAGES
+},
+  });
   if (!technique) return {};
 
   const pageTitle = technique.name + " | Physio Nexus Academy";
   const pageDescription = fitDescription(technique.summary, "Technique, indications, safety and evidence for physiotherapists.");
 
-  return {
+  return withSeoOverride(`/manual-therapy/${slug}`, {
     title: techniqueTitle(technique.name),
     description: pageDescription,
     keywords: [
@@ -85,9 +87,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: pageTitle,
       description: pageDescription,
       url: "https://physionexusacademy.com/manual-therapy/" + technique.slug,
-      type: "article",
-    },
-  };
+      type: "article", images: DEFAULT_OG_IMAGES
+},
+  });
 }
 
 export default async function ManualTherapyDetailPage({ params }: PageProps) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import { notFound } from "next/navigation";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: { absolute: `${title} | PNA` },
     description: fitDescription(item.lead, "A Clinical Foundations chapter of The Complete Physiotherapy Clinical Mastery."),
     alternates: { canonical: url(item.slug) },
-    openGraph: { title, description: item.lead, url: url(item.slug), siteName: "Physio Nexus Academy", type: "article", locale: "en_PK" },
+    openGraph: { title, description: item.lead, url: url(item.slug), siteName: "Physio Nexus Academy", type: "article", locale: "en_PK", images: DEFAULT_OG_IMAGES },
   };
 }
 
