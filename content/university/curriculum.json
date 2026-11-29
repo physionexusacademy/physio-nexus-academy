@@ -1947,6 +1947,14 @@
         {
          "t": "Breathlessness self-management",
          "lesson": "breathlessness-self-management"
+        },
+        {
+         "t": "Exercise and mental health",
+         "lesson": "exercise-and-mental-health"
+        },
+        {
+         "t": "Heat illness and exercising in hot weather",
+         "lesson": "heat-illness-and-exercising-in-hot-weather"
         }
        ]
       },
@@ -1973,6 +1981,18 @@
         {
          "t": "Weight and joint health",
          "lesson": "weight-and-joint-health"
+        },
+        {
+         "t": "Smoking cessation: brief advice",
+         "lesson": "smoking-cessation-brief-advice"
+        },
+        {
+         "t": "Healthy eating and protein for rehabilitation",
+         "lesson": "healthy-eating-and-protein-for-rehabilitation"
+        },
+        {
+         "t": "Preventing type 2 diabetes",
+         "lesson": "type-2-diabetes-prevention-and-lifestyle"
         }
        ]
       }
