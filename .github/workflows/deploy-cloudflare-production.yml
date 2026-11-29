@@ -299,6 +299,10 @@ jobs:
         if: steps.auth.outputs.ready == 'true'
         run: node --experimental-strip-types scripts/validate-seo-text.ts
 
+      - name: Validate the assistant resource index is fresh (public/ai-data/resources.json)
+        if: steps.auth.outputs.ready == 'true'
+        run: npm run validate:ai-data
+
       - name: Validate Physio Nexus AI answers, Roman Urdu understanding and emergency safety
         if: steps.auth.outputs.ready == 'true'
         run: npm run validate:ai
