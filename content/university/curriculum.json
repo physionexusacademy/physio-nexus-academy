@@ -3433,6 +3433,14 @@
         {
          "t": "Developmental delay",
          "lesson": "developmental-delay"
+        },
+        {
+         "t": "Duchenne muscular dystrophy",
+         "lesson": "duchenne-muscular-dystrophy-physiotherapy"
+        },
+        {
+         "t": "Brachial plexus birth palsy and congenital torticollis",
+         "lesson": "brachial-plexus-birth-palsy-and-torticollis"
         }
        ]
       },
@@ -3446,6 +3454,10 @@
         {
          "t": "Flat feet, in-toeing and bow legs",
          "lesson": "paediatric-flat-feet-in-toeing"
+        },
+        {
+         "t": "Paediatric hip disorders: DDH, Perthes and SUFE",
+         "lesson": "paediatric-hip-disorders-ddh-perthes-and-sufe"
         }
        ]
       }
@@ -3478,6 +3490,10 @@
         {
          "t": "Tendinopathy and load",
          "lesson": "tendinopathy-load-management"
+        },
+        {
+         "t": "Bone stress injury and RED-S",
+         "lesson": "bone-stress-injury-and-red-s"
         }
        ]
       },
@@ -3495,6 +3511,10 @@
         {
          "t": "Ankle sprain",
          "lesson": "ankle-sprain-ottawa-syndesmosis"
+        },
+        {
+         "t": "Acute muscle injury: PEACE and LOVE",
+         "lesson": "acute-muscle-injury-peace-and-love-and-return-to-sport"
         }
        ]
       },
@@ -3544,6 +3564,10 @@
         {
          "t": "Changes in balance and gait",
          "lesson": "ageing-balance-and-gait"
+        },
+        {
+         "t": "Dementia and delirium in rehabilitation",
+         "lesson": "dementia-and-delirium-in-rehabilitation"
         }
        ]
       },
@@ -3574,6 +3598,10 @@
         {
          "t": "Bone density scans",
          "lesson": "bone-density-dexa-scans"
+        },
+        {
+         "t": "Hip fracture: orthogeriatric rehabilitation",
+         "lesson": "hip-fracture-orthogeriatric-rehabilitation"
         }
        ]
       }
@@ -3632,6 +3660,10 @@
         {
          "t": "Bladder and bowel problems: assessment and training",
          "lesson": "bladder-and-bowel-problems"
+        },
+        {
+         "t": "Chronic pelvic pain and endometriosis",
+         "lesson": "chronic-pelvic-pain-and-endometriosis"
         }
        ]
       }
@@ -3681,6 +3713,10 @@
         {
          "t": "Manual lymphatic drainage",
          "lesson": "manual-lymphatic-drainage"
+        },
+        {
+         "t": "Lymphoedema: assessment and complex decongestive therapy",
+         "lesson": "lymphoedema-assessment-and-complex-decongestive-therapy"
         }
        ]
       }
@@ -3717,6 +3753,10 @@
         {
          "t": "Spinal injury precautions",
          "lesson": "spinal-injury-precautions"
+        },
+        {
+         "t": "First aid: bleeding, choking, shock and fainting",
+         "lesson": "first-aid-for-bleeding-choking-and-shock"
         }
        ]
       },
@@ -3770,6 +3810,10 @@
         {
          "t": "Starting and running a clinic",
          "lesson": "starting-and-running-a-clinic"
+        },
+        {
+         "t": "Negligence, complaints and professional liability",
+         "lesson": "negligence-complaints-and-professional-liability"
         }
        ]
       },
@@ -3819,6 +3863,10 @@
         {
          "t": "Regression and confounders",
          "lesson": "regression-confounders-adjustment"
+        },
+        {
+         "t": "Writing a statistical analysis plan",
+         "lesson": "writing-a-statistical-analysis-plan"
         }
        ]
       },
