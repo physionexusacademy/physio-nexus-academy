@@ -1757,6 +1757,14 @@
         {
          "t": "Oedema, thrombosis and embolism",
          "lesson": "oedema-thrombosis-embolism"
+        },
+        {
+         "t": "Hypersensitivity and autoimmune disease",
+         "lesson": "hypersensitivity-and-autoimmune-disease"
+        },
+        {
+         "t": "Sepsis recognition and the deteriorating patient",
+         "lesson": "sepsis-recognition-and-deterioration"
         }
        ]
       },
@@ -1791,6 +1799,14 @@
         {
          "t": "Infections of bone and joint",
          "lesson": "infections-of-bone-and-joint"
+        },
+        {
+         "t": "Bloodborne infections: hepatitis B, C and HIV",
+         "lesson": "bloodborne-infections-hepatitis-and-hiv"
+        },
+        {
+         "t": "Tuberculosis: lung and skeletal",
+         "lesson": "tuberculosis-pulmonary-and-musculoskeletal"
         }
        ]
       },
@@ -1804,6 +1820,10 @@
         {
          "t": "Serious pathology that looks like MSK pain",
          "lesson": "serious-pathology-masquerading-msk-pain"
+        },
+        {
+         "t": "Bone metastases and pathological fracture",
+         "lesson": "bone-metastases-and-pathological-fracture"
         }
        ]
       }
