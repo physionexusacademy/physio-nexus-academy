@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowUp, CalendarPlus, Copy, Lock, Plus, Save, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, CalendarPlus, Copy, Lock, MessageCircle, Plus, Save, Trash2 } from "lucide-react";
 import { programmeAction, savePlanAction } from "@/app/admin/(dashboard)/rehabverse/actions";
 import type { AdminProgramme, FollowupPoint, PlanExercise, PlanPayload, UnlockMode } from "@/lib/rehabverse/api-types";
 import type { ExerciseDef, Region } from "@/lib/rehabverse/types";
@@ -43,7 +43,15 @@ function fromProgramme(p: AdminProgramme): Day[] {
 
 const num = (v: string): number | undefined => (v === "" ? undefined : Math.max(0, Math.round(Number(v))));
 
-export function ProgrammeBuilder({ assessmentId, programme, assessmentRegions, canCreate, patientName, patientId }: { assessmentId: string | null; programme?: AdminProgramme; assessmentRegions: string[]; canCreate: boolean; patientName: string; patientId: string }) {
+/** Pakistani numbers: 03xx → 923xx for wa.me. */
+const waDigits = (phone: string | null) => (phone ?? "").replace(/\D/g, "").replace(/^0/, "92");
+const planReadyMessage = (name: string, lang: "en" | "ru") =>
+  lang === "ru"
+    ? `Assalam-o-alaikum ${name}, aap ka RehabVerse exercise plan tayyar hai. Din 1 khul gaya hai. Is link se sign in karke aaj ki exercises dekhein: https://physionexusacademy.com/rehabverse/me`
+    : `Hello ${name}, your RehabVerse exercise plan is ready and Day 1 is open. Sign in here to see today's exercises: https://physionexusacademy.com/rehabverse/me`;
+
+export function ProgrammeBuilder({ assessmentId, programme, assessmentRegions, canCreate, patientName, patientId, patientPhone = null, patientLanguage = "ru" }: { assessmentId: string | null; programme?: AdminProgramme; assessmentRegions: string[]; canCreate: boolean; patientName: string; patientId: string; patientPhone?: string | null; patientLanguage?: "en" | "ru" }) {
+  const [justApproved, setJustApproved] = useState(false);
   const router = useRouter();
   const [pending, start] = useTransition();
   const p = programme?.programme;
@@ -136,7 +144,8 @@ export function ProgrammeBuilder({ assessmentId, programme, assessmentRegions, c
       const r = await programmeAction(patientId, p.id, action, reason);
       if (!r.ok) return setMessage({ kind: "error", text: friendly(r.error) });
       setReason("");
-      setMessage({ kind: "ok", text: `Programme ${action === "approve" ? "approved — Day 1 is open to the patient" : action + "d"}.` });
+      if (action === "approve") setJustApproved(true);
+      setMessage({ kind: "ok", text: `Programme ${action === "approve" ? "approved — Day 1 is open to the patient (an e-mail goes out if they have one)" : action + "d"}.` });
       router.refresh();
     });
 
@@ -245,6 +254,11 @@ export function ProgrammeBuilder({ assessmentId, programme, assessmentRegions, c
 
       {problems.length ? <ul className="rounded-xl bg-amber-50 px-4 py-2.5 text-[13px] text-amber-950">{problems.slice(0, 5).map((x) => <li key={x}>• {x}</li>)}</ul> : null}
       {message ? <p className={"rounded-xl px-3 py-2 text-[13.5px] font-semibold " + (message.kind === "ok" ? "bg-teal-50 text-teal-900" : "bg-rose-50 text-rose-900")} role={message.kind === "error" ? "alert" : "status"}>{message.text}</p> : null}
+      {justApproved && waDigits(patientPhone) ? (
+        <a href={`https://wa.me/${waDigits(patientPhone)}?text=${encodeURIComponent(planReadyMessage(patientName.split(" ")[0], patientLanguage))}`} target="_blank" rel="noopener noreferrer" className="rv-btn rv-btn-primary !min-h-[40px]">
+          <MessageCircle className="h-4 w-4" aria-hidden="true" /> Tell {patientName.split(" ")[0]} on WhatsApp
+        </a>
+      ) : null}
 
       {!closed ? (
         <div className="flex flex-wrap items-center gap-2">

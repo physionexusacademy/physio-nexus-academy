@@ -311,7 +311,7 @@ function useDayEngagement(sessionId: string, open: boolean, exerciseId: string |
   return (id: string) => { flush(); return Math.round(perExercise.current[id] ?? 0); };
 }
 
-export function DaySession({ data, ai = false, preferredLanguage }: { data: SessionDetail; ai?: boolean; preferredLanguage?: "en" | "ru" }) {
+export function DaySession({ data, ai = false, camera = ai, preferredLanguage }: { data: SessionDetail; ai?: boolean; camera?: boolean; preferredLanguage?: "en" | "ru" }) {
   const [lang] = useRvLang();
   useDefaultLanguage(preferredLanguage);
   const [defs, setDefs] = useState<Map<string, ExerciseDef> | null>(null);
@@ -398,7 +398,7 @@ export function DaySession({ data, ai = false, preferredLanguage }: { data: Sess
                   ) : (
                     <div className="grid aspect-[4/3] place-items-center rounded-3xl bg-slate-100 text-sm font-semibold text-slate-500 sm:aspect-[16/10]">{def === undefined && defs ? <T en="3D demo not available — follow the steps below." ru="3D demo maujood nahi — neeche ke steps follow karein." /> : <T en="Loading your guide…" ru="Guide aa raha hai…" />}</div>
                   )}
-                  {ai && access === "open" && hasFormCheck(exercise.exercise_id) ? (
+                  {camera && access === "open" && hasFormCheck(exercise.exercise_id) ? (
                     <FormCheckSlot key={exercise.id} exerciseId={exercise.exercise_id} side={side} reps={exercise.reps ?? undefined} holdSeconds={exercise.hold_seconds ?? undefined} name={def?.name ?? { en: exercise.exercise_title, ru: exercise.exercise_title }} />
                   ) : null}
                   <div className="lg:hidden">{exerciseList}</div>

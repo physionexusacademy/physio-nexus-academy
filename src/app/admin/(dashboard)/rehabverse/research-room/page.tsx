@@ -48,7 +48,7 @@ export default async function ResearchRoom() {
       {study ? <SequencePanel key={`l-${study.sequence_source}-${overview.list?.length}`} overview={overview} /> : null}
       {recruiting && queue && study?.consent_version ? <EnrolPanel waiting={queue.waiting} config={study.config} consentVersion={study.consent_version} /> : null}
       {study ? <FlowPanel overview={overview} log={log} /> : null}
-      {study ? <MonitorPanel /> : null}
+      {study ? <MonitorPanel progression={study.config.progression} /> : null}
       {study ? <AssessorPanel /> : null}
     </div>
   );

@@ -139,6 +139,8 @@ export async function decideRegistrationAction(patientId: string, decision: "app
     const r = await rpc<{ status: string; phone: string | null; full_name: string; preferred_language: "en" | "ru" }>("rehab_admin_decide_patient", {
       p_patient_id: patientId, p_decision: decision, p_note: (note ?? "").trim().slice(0, 500) || null,
     });
+    // The patient hears back by e-mail when they gave one (the admin screen also offers a one-tap WhatsApp message for phone-only accounts).
+    await emailPatient(patientId, decision === "approve" ? "account_approved" : "account_declined");
     return { ok: true, status: r.status, phone: r.phone, fullName: r.full_name, language: r.preferred_language };
   } catch (e) { return fail(e); }
 }

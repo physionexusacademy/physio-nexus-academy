@@ -16,8 +16,9 @@ import { GuideStage } from "./GuideStage";
 import { T, useRvLang } from "./useLang";
 
 /** With the symptom-checker pictures ("screen") in place of the plain area list; the plain list stays for a form pre-filled by the AI chat. */
-const CLASSIC_STEPS = ["area", "symptoms", "pain", "history", "better", "life", "safety", "words"] as const;
-const CHECKER_STEPS = ["screen", "symptoms", "pain", "history", "better", "life", "safety", "words"] as const;
+// Short on purpose (pilot feedback: the old form felt long): mostly one-tap answers, typing is always optional.
+const CLASSIC_STEPS = ["area", "history", "pain", "daily", "health", "safety"] as const;
+const CHECKER_STEPS = ["screen", "pain", "daily", "health", "safety"] as const;
 type Step = (typeof CLASSIC_STEPS)[number] | (typeof CHECKER_STEPS)[number];
 
 const painColour = (n: number) => (n <= 3 ? "#0db3aa" : n <= 6 ? "#d99a00" : "#d6293a");
@@ -72,6 +73,67 @@ function Area({ id, label, value, onChange, hint, rows = 3, max = 600 }: { id: s
   );
 }
 
+/** One-tap answers. The English words are what the physiotherapist reads; the patient sees their own language. */
+type Bi = { en: string; ru: string };
+const WORSE: Bi[] = [
+  { en: "Sitting long", ru: "Der tak baithna" }, { en: "Standing long", ru: "Der tak khara hona" }, { en: "Walking", ru: "Chalna" },
+  { en: "Stairs", ru: "Seerhiyan" }, { en: "Bending forward", ru: "Aage jhukna" }, { en: "Lifting", ru: "Wazan uthana" },
+  { en: "Arm overhead", ru: "Baazu upar karna" }, { en: "Namaz (sajda, sitting)", ru: "Namaz (sajda, baithna)" },
+  { en: "Mobile or computer use", ru: "Mobile ya computer" }, { en: "Morning, after waking", ru: "Subah uthte waqt" },
+  { en: "At night", ru: "Raat ko" }, { en: "Coughing or sneezing", ru: "Khansi ya cheenk" },
+];
+const BETTER: Bi[] = [
+  { en: "Rest", ru: "Aaram" }, { en: "Heat", ru: "Garam sekai" }, { en: "Ice", ru: "Barf / thanda" }, { en: "Painkiller", ru: "Dard ki dawai" },
+  { en: "Gentle movement", ru: "Halki harkat" }, { en: "Lying down", ru: "Letna" }, { en: "Massage", ru: "Maalish" }, { en: "Nothing helps", ru: "Kisi cheez se farq nahi" },
+];
+const HARD: Bi[] = [
+  { en: "Walking", ru: "Chalna" }, { en: "Sleeping", ru: "Sona" }, { en: "Work / job", ru: "Kaam / job" }, { en: "Housework", ru: "Ghar ka kaam" },
+  { en: "Namaz", ru: "Namaz" }, { en: "Sitting", ru: "Baithna" }, { en: "Getting up from floor or chair", ru: "Zameen ya kursi se uthna" },
+  { en: "Stairs", ru: "Seerhiyan" }, { en: "Lifting or carrying", ru: "Wazan uthana" }, { en: "Driving / bike", ru: "Gaari / bike chalana" },
+  { en: "Dressing", ru: "Kapre pehenna" }, { en: "Sport / exercise", ru: "Khel / exercise" },
+];
+const CONDITIONS: Bi[] = [
+  { en: "None", ru: "Koi nahi" }, { en: "Diabetes (sugar)", ru: "Sugar" }, { en: "High blood pressure", ru: "Blood pressure" },
+  { en: "Heart problem", ru: "Dil ka masla" }, { en: "Thyroid", ru: "Thyroid" }, { en: "Asthma", ru: "Dama / asthma" },
+  { en: "Arthritis", ru: "Joron ka masla" }, { en: "Weak bones (osteoporosis)", ru: "Kamzor haddiyan" }, { en: "Pregnant", ru: "Pregnancy" },
+];
+const TREATED: Bi[] = [
+  { en: "Nothing yet", ru: "Abhi kuch nahi" }, { en: "Painkillers", ru: "Dard ki dawai" }, { en: "Physiotherapy", ru: "Physiotherapy" },
+  { en: "Injection", ru: "Injection" }, { en: "X-ray or MRI done", ru: "X-ray ya MRI karwaya" }, { en: "Surgery", ru: "Operation" },
+  { en: "Hakeem / desi treatment", ru: "Hakeem / desi ilaj" },
+];
+type ChipField = "aggravating" | "relieving" | "functional_limitations" | "medical_conditions" | "previous_treatment";
+const NO_CHIPS: Record<ChipField, string[]> = { aggravating: [], relieving: [], functional_limitations: [], medical_conditions: [], previous_treatment: [] };
+
+function Chips({ label, options, on, onToggle }: { label: React.ReactNode; options: Bi[]; on: string[]; onToggle: (en: string) => void }) {
+  const [lang] = useRvLang();
+  return (
+    <fieldset>
+      <legend className="rv-label">{label}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => {
+          const active = on.includes(o.en);
+          return (
+            <button key={o.en} type="button" aria-pressed={active} onClick={() => onToggle(o.en)}
+              className={"min-h-[44px] rounded-full border px-4 text-[14.5px] font-semibold transition-colors " + (active ? "border-teal-500 bg-teal-500 text-white" : "border-slate-300 bg-white text-navy-800 hover:border-teal-400")}>
+              {active ? "✓ " : ""}{o[lang]}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+function Line({ id, label, value, onChange }: { id: string; label: React.ReactNode; value: string; onChange: (v: string) => void }) {
+  return (
+    <div>
+      <label className="rv-hint !mt-0 block" htmlFor={id}>{label}</label>
+      <input id={id} type="text" maxLength={400} value={value} onChange={(e) => onChange(e.target.value)} className="rv-input" />
+    </div>
+  );
+}
+
 export type IntakeForm = Form;
 export type IntakeStep = Step;
 
@@ -88,6 +150,10 @@ export function IntakeWizard({ initial, startStep, aiConversationId, notice, age
   // Answers carried over from the public symptom checker (same browser tab): the pictures start at the history step with them filled in.
   const [handover] = useState(() => (withChecker ? readHandover() : null));
   const [flow, setFlow] = useState<FlowAnswers>(() => (handover ? { ...EMPTY_FLOW, ...flowFromHandover(handover) } : EMPTY_FLOW));
+  const [chips, setChips] = useState<Record<ChipField, string[]>>(NO_CHIPS);
+  const toggleChip = (key: ChipField, en: string) => setChips((c) => ({ ...c, [key]: c[key].includes(en) ? c[key].filter((x) => x !== en) : [...c[key], en] }));
+  /** The tapped answers first, then anything the person typed. */
+  const joined = (key: ChipField) => [chips[key].join(", "), form[key].trim()].filter(Boolean).join(". ") || undefined;
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<IntakeResult | null>(null);
   const token = useRef<string>("");
@@ -136,9 +202,9 @@ export function IntakeWizard({ initial, startStep, aiConversationId, notice, age
         regions: form.regions, symptoms: form.symptoms, pain_now: form.pain_now ?? 0,
         pain_worst: form.pain_worst ?? undefined, pain_best: form.pain_best ?? undefined,
         duration: form.duration || undefined, onset: form.onset || undefined, possible_cause: form.possible_cause || undefined,
-        aggravating: form.aggravating || undefined, relieving: form.relieving || undefined,
-        functional_limitations: form.functional_limitations || undefined, previous_treatment: form.previous_treatment || undefined,
-        medical_conditions: form.medical_conditions || undefined, medications: form.medications || undefined,
+        aggravating: joined("aggravating"), relieving: joined("relieving"),
+        functional_limitations: joined("functional_limitations"), previous_treatment: joined("previous_treatment"),
+        medical_conditions: joined("medical_conditions"), medications: form.medications || undefined,
         other_symptoms: form.other_symptoms || undefined, own_words: form.own_words || undefined,
         red_flags: form.red_flags,
       }, aiConversationId, withChecker && flow.region
@@ -235,97 +301,65 @@ export function IntakeWizard({ initial, startStep, aiConversationId, notice, age
             </>
           ) : null}
 
-          {step === "symptoms" ? (
+          {step === "history" ? (
             <>
-              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="What are you feeling?" ru="Aap kya mehsoos kar rahe hain?" /></h1>
-              <p className="text-sm text-slate-600"><T en="Choose all that fit." ru="Jo bhi lagu ho wo chunein." /></p>
-              <div className="grid gap-2 sm:grid-cols-2">{INTAKE_SYMPTOMS.map((o) => <Choice key={o.id} option={o} multi on={form.symptoms.includes(o.id)} onClick={() => toggle("symptoms", o.id)} />)}</div>
-              {withChecker ? (
-                <div className="space-y-2 pt-2">
-                  <p className="rv-label"><T en="Does anywhere else bother you too? (optional)" ru="Kya koi aur jagah bhi tang karti hai? (zaroori nahi)" /></p>
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {INTAKE_REGIONS.filter((o) => o.id !== "multiple" && o.id !== mainRegion).map((o) => <Choice key={o.id} option={o} multi on={form.regions.includes(o.id)} onClick={() => toggleExtraArea(o.id)} />)}
-                  </div>
-                </div>
-              ) : null}
-              {form.symptoms.includes("other") ? <Area id="other_symptoms" rows={2} label={<T en="Tell us about it" ru="Is ke baare mein bataein" />} value={form.other_symptoms} onChange={(v) => set("other_symptoms", v)} /> : null}
+              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="How long, and how did it start?" ru="Kitne arse se, aur kaise shuru hua?" /></h1>
+              <div className="grid gap-2 sm:grid-cols-2">{INTAKE_DURATION.map((o) => <Choice key={o.id} option={o} on={form.duration === o.id} onClick={() => set("duration", o.id)} />)}</div>
+              <p className="rv-label pt-1"><T en="It started…" ru="Ye shuru hua…" /></p>
+              <div className="grid gap-2 sm:grid-cols-2">{INTAKE_ONSET.map((o) => <Choice key={o.id} option={o} on={form.onset === o.id} onClick={() => set("onset", o.id)} />)}</div>
             </>
           ) : null}
 
           {step === "pain" ? (
             <>
-              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="How strong is the pain?" ru="Dard kitna tez hai?" /></h1>
-              <Pain required label={<T en="Right now" ru="Abhi" />} value={form.pain_now} onChange={(n) => set("pain_now", n)} />
-              <Pain label={<T en="At its worst (last week)" ru="Sab se zyada (pichle hafte)" />} value={form.pain_worst} onChange={(n) => set("pain_worst", n)} />
-              <Pain label={<T en="At its best (last week)" ru="Sab se kam (pichle hafte)" />} value={form.pain_best} onChange={(n) => set("pain_best", n)} />
-              <p className="text-xs text-slate-500"><T en="If you have no pain but another problem, choose 0." ru="Agar dard nahi lekin koi aur masla hai to 0 chunein." /></p>
-            </>
-          ) : null}
-
-          {step === "history" ? (
-            <>
-              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="How long, and how did it start?" ru="Kitne arse se, aur kaise shuru hua?" /></h1>
+              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="What do you feel, and how much pain?" ru="Kya mehsoos hota hai, aur dard kitna hai?" /></h1>
+              <Pain required label={<T en="Pain right now" ru="Abhi dard kitna hai" />} value={form.pain_now} onChange={(n) => set("pain_now", n)} />
+              <Pain label={<T en="Worst pain in the last week (optional)" ru="Pichle hafte sab se zyada dard (zaroori nahi)" />} value={form.pain_worst} onChange={(n) => set("pain_worst", n)} />
+              <p className="rv-label pt-1"><T en="What do you feel? Tap all that fit." ru="Kya mehsoos hota hai? Jo bhi ho us par tap karein." /></p>
+              <div className="grid gap-2 sm:grid-cols-2">{INTAKE_SYMPTOMS.map((o) => <Choice key={o.id} option={o} multi on={form.symptoms.includes(o.id)} onClick={() => toggle("symptoms", o.id)} />)}</div>
+              {form.symptoms.includes("other") ? <Line id="other_symptoms" label={<T en="Tell us about it" ru="Is ke baare mein likhein" />} value={form.other_symptoms} onChange={(v) => set("other_symptoms", v)} /> : null}
               {withChecker ? (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-3 text-[13.5px] leading-6 text-slate-700">
-                  <p>
-                    <b className="text-navy-800"><T en="You told us:" ru="Aap ne bataya:" /></b>{" "}
-                    {INTAKE_DURATION.find((o) => o.id === form.duration)?.label[lang]} · {INTAKE_ONSET.find((o) => o.id === form.onset)?.label[lang]}
-                  </p>
-                  <button type="button" className="rv-btn rv-btn-ghost" onClick={() => go(0)}><T en="Change" ru="Badlein" /></button>
-                </div>
-              ) : (
-                <>
-                  <div className="grid gap-2 sm:grid-cols-2">{INTAKE_DURATION.map((o) => <Choice key={o.id} option={o} on={form.duration === o.id} onClick={() => set("duration", o.id)} />)}</div>
-                  <p className="rv-label pt-1"><T en="It started…" ru="Ye shuru hua…" /></p>
-                  <div className="grid gap-2 sm:grid-cols-2">{INTAKE_ONSET.map((o) => <Choice key={o.id} option={o} on={form.onset === o.id} onClick={() => set("onset", o.id)} />)}</div>
-                </>
-              )}
-              <Area id="cause" rows={2} label={<T en="Do you know what caused it? (optional)" ru="Kya pata hai ye kis wajah se hua? (zaroori nahi)" />} value={form.possible_cause} onChange={(v) => set("possible_cause", v)} />
+                <details className="rounded-2xl border border-slate-200 bg-white p-3">
+                  <summary className="cursor-pointer text-[14px] font-bold text-navy-800"><T en="Does anywhere else hurt too? (optional)" ru="Kya kahin aur bhi dard hai? (zaroori nahi)" /></summary>
+                  <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                    {INTAKE_REGIONS.filter((o) => o.id !== "multiple" && o.id !== mainRegion).map((o) => <Choice key={o.id} option={o} multi on={form.regions.includes(o.id)} onClick={() => toggleExtraArea(o.id)} />)}
+                  </div>
+                </details>
+              ) : null}
             </>
           ) : null}
 
-          {step === "better" ? (
+          {step === "daily" ? (
             <>
-              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="What makes it worse or better?" ru="Kis cheez se barhta ya kam hota hai?" /></h1>
-              <Area id="aggravating" label={<T en="Makes it worse" ru="Isay barhata hai" />} value={form.aggravating} onChange={(v) => set("aggravating", v)} hint={<T en="For example: sitting long, climbing stairs, lifting, lying on that side." ru="Misaal: der tak baithna, seedhiyan chadhna, wazan uthana, us taraf let-na." />} />
-              <Area id="relieving" label={<T en="Makes it better" ru="Isay kam karta hai" />} value={form.relieving} onChange={(v) => set("relieving", v)} hint={<T en="For example: rest, walking, heat, certain positions." ru="Misaal: aaram, chalna, sekai, kuch positions." />} />
+              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="Your daily life" ru="Aap ki rozana zindagi" /></h1>
+              <p className="text-sm text-slate-600"><T en="Just tap. Skip anything you are not sure about." ru="Bas tap karein. Jo pata na ho wo chhor dein." /></p>
+              <Chips label={<T en="What makes it worse?" ru="Kis cheez se dard barhta hai?" />} options={WORSE} on={chips.aggravating} onToggle={(en) => toggleChip("aggravating", en)} />
+              <Chips label={<T en="What makes it better?" ru="Kis cheez se aaram milta hai?" />} options={BETTER} on={chips.relieving} onToggle={(en) => toggleChip("relieving", en)} />
+              <Chips label={<T en="What is hard to do now?" ru="Ab kya karna mushkil hai?" />} options={HARD} on={chips.functional_limitations} onToggle={(en) => toggleChip("functional_limitations", en)} />
+              <Line id="daily_more" label={<T en="Anything else? (optional)" ru="Kuch aur? (zaroori nahi)" />} value={form.functional_limitations} onChange={(v) => set("functional_limitations", v)} />
             </>
           ) : null}
 
-          {step === "life" ? (
+          {step === "health" ? (
             <>
-              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="Your daily life and health" ru="Aap ki rozmarra zindagi aur sehat" /></h1>
-              <Area id="functional" label={<T en="What is hard to do now?" ru="Ab kya karna mushkil ho gaya hai?" />} value={form.functional_limitations} onChange={(v) => set("functional_limitations", v)} hint={<T en="Walking, work, sleep, prayer, driving, lifting, sport…" ru="Chalna, kaam, neend, namaz, gaari chalana, wazan uthana, khel…" />} />
-              <Area id="prev" label={<T en="Any treatment you have already had?" ru="Pehle koi ilaj karwaya hai?" />} value={form.previous_treatment} onChange={(v) => set("previous_treatment", v)} rows={2} />
-              <Area id="conditions" label={<T en="Other medical conditions (optional)" ru="Koi aur bimari (zaroori nahi)" />} value={form.medical_conditions} onChange={(v) => set("medical_conditions", v)} rows={2} hint={<T en="For example: diabetes, blood pressure, heart or thyroid problems." ru="Misaal: sugar, blood pressure, dil ya thyroid ka masla." />} />
-              <Area id="meds" label={<T en="Medicines you take (optional)" ru="Jo dawaiyan lete hain (zaroori nahi)" />} value={form.medications} onChange={(v) => set("medications", v)} rows={2} />
+              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="Your health" ru="Aap ki sehat" /></h1>
+              <Chips label={<T en="Any other illness?" ru="Koi aur bimari?" />} options={CONDITIONS} on={chips.medical_conditions} onToggle={(en) => toggleChip("medical_conditions", en)} />
+              <Chips label={<T en="What have you tried so far?" ru="Ab tak kya ilaj kiya hai?" />} options={TREATED} on={chips.previous_treatment} onToggle={(en) => toggleChip("previous_treatment", en)} />
+              <Line id="meds" label={<T en="Medicines you take (optional)" ru="Jo dawaiyan lete hain (zaroori nahi)" />} value={form.medications} onChange={(v) => set("medications", v)} />
+              <Line id="cause" label={<T en="Do you know what caused it? (optional)" ru="Kya pata hai ye kis wajah se hua? (zaroori nahi)" />} value={form.possible_cause} onChange={(v) => set("possible_cause", v)} />
             </>
           ) : null}
 
           {step === "safety" ? (
             <>
-              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="A few safety questions" ru="Kuch safety sawal" /></h1>
-              <p className="text-sm text-slate-600"><T en="Do any of these apply to you right now, or since this problem started?" ru="Kya inmein se koi aap par abhi lagu hai, ya is masle ke shuru hone ke baad se?" /></p>
+              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="Last step: safety questions" ru="Aakhri step: safety sawal" /></h1>
+              <p className="text-sm text-slate-600"><T en="Do any of these apply to you now, or since this problem started?" ru="Kya inmein se koi cheez abhi hai, ya ye masla shuru hone ke baad hui?" /></p>
               <div className="grid gap-2">
                 {INTAKE_RED_FLAGS.map((o) => <Choice key={o.id} option={o} multi on={form.red_flags.includes(o.id)} onClick={() => toggle("red_flags", o.id)} />)}
-                <Choice multi option={{ id: "none", label: { en: "None of these apply to me", ru: "Inmein se koi mujh par lagu nahi" } }} on={form.no_red_flags} onClick={() => setForm((f) => ({ ...f, no_red_flags: !f.no_red_flags, red_flags: !f.no_red_flags ? [] : f.red_flags }))} />
+                <Choice multi option={{ id: "none", label: { en: "None of these apply to me", ru: "Inmein se kuch bhi nahi" } }} on={form.no_red_flags} onClick={() => setForm((f) => ({ ...f, no_red_flags: !f.no_red_flags, red_flags: !f.no_red_flags ? [] : f.red_flags }))} />
               </div>
-              <p className="rv-hint"><T en="A ‘yes’ is not a diagnosis — it simply means we arrange a proper check before any exercise." ru="‘Haan’ diagnosis nahi — iska matlab bas ye hai ke exercise se pehle proper check ka intezam hoga." /></p>
-            </>
-          ) : null}
-
-          {step === "words" ? (
-            <>
-              <h1 className="font-heading text-2xl font-bold text-navy-800"><T en="In your own words" ru="Apne alfaaz mein" /></h1>
-              <Area id="own" rows={5} max={2000} label={<T en="Anything else you want your physiotherapist to know?" ru="Aur kuch jo aap chahte hain physiotherapist jaan lein?" />} value={form.own_words} onChange={(v) => set("own_words", v)} hint={<T en="You can write in English or Urdu, however you speak." ru="English ya Urdu mein, jaise aap bolte hain waise likhein." />} />
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-[13px] leading-5 text-slate-600">
-                <b className="text-navy-800"><T en="Summary" ru="Khulasa" /></b>
-                <p className="mt-1">
-                  {form.regions.map((r) => INTAKE_REGIONS.find((o) => o.id === r)?.label[lang]).join(", ")} · <T en="pain now" ru="abhi dard" /> {form.pain_now}/10
-                  {form.pain_now !== null ? ` (${PAIN_WORDS[form.pain_now][lang]})` : ""}
-                  {form.red_flags.length ? ` · ${form.red_flags.length} ${lang === "ru" ? "safety jawab ‘haan’" : "safety answer(s) ‘yes’"}` : ""}
-                </p>
-              </div>
+              <p className="rv-hint"><T en="A ‘yes’ is not a diagnosis — it only means we arrange a proper check before any exercise." ru="‘Haan’ ka matlab diagnosis nahi — bas exercise se pehle theek se check karwaya jayega." /></p>
+              <Area id="own" rows={3} max={2000} label={<T en="Anything else for your physiotherapist? (optional)" ru="Physiotherapist ko kuch aur batana hai? (zaroori nahi)" />} value={form.own_words} onChange={(v) => set("own_words", v)} hint={<T en="Write in English or Urdu, however you like." ru="English ya Urdu, jaise aasan lage likhein." />} />
             </>
           ) : null}
         </div>

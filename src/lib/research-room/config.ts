@@ -1,4 +1,4 @@
-import type { EligibilityItem, OutcomePlanItem, StudyConfig } from "./types.ts";
+import type { EligibilityItem, OutcomePlanItem, Progression, StudyConfig } from "./types.ts";
 
 /**
  * Defaults for a study of adults with non-specific low back pain. The primary outcome is the RMDQ-24 at 12 weeks because that is the back-specific disability
@@ -32,7 +32,21 @@ export const DEFAULT_CONFIG: StudyConfig = {
   primary: { instrument: "rmdq24", timepoint: "w12" },
   target_per_arm: 0,
   notify: { en: "", ru: "" },
+  ai_model: "",
+  camera: false,
+  progression: undefined,
 };
+
+/** Common pilot criteria (Thabane 2010; Avery 2017 traffic-light approach). Starting points: the team sets its own before recruiting starts. */
+export const DEFAULT_PROGRESSION: Progression = { recruit_per_month: 8, retention_pct: 70, adherence_pct: 60, primary_pct: 80 };
+
+/** Traffic light for one feasibility criterion: green at or above the target, amber up to 10 points (or 20% of a rate) below, red below that. */
+export function progressionLight(value: number | null, target: number, kind: "pct" | "rate"): "green" | "amber" | "red" | "none" {
+  if (value === null || !Number.isFinite(value)) return "none";
+  if (value >= target) return "green";
+  const amberFloor = kind === "pct" ? target - 10 : target * 0.8;
+  return value >= amberFloor ? "amber" : "red";
+}
 
 const INT = (n: unknown) => typeof n === "number" && Number.isInteger(n);
 
@@ -66,6 +80,12 @@ export function checkStudyConfig(c: StudyConfig): string[] {
   }
   if (!inst.has(c.primary.instrument)) out.push("The primary outcome must be one of the chosen outcome measures.");
   if (!INT(c.target_per_arm) || c.target_per_arm < 0 || c.target_per_arm > 5000) out.push("The target per arm must be 0 to 5000 (0 until the sample size is calculated).");
+  if (c.ai_model !== undefined && c.ai_model !== "" && !/^(claude-[a-z0-9.-]{3,60}|groq:[\w./-]{3,80}|@cf\/[\w./-]{3,80})$/.test(c.ai_model)) out.push("The locked AI model must be a model id (claude-…, groq:… or @cf/…), or empty for no lock.");
+  if (c.progression) {
+    const p = c.progression;
+    if (![p.recruit_per_month, p.retention_pct, p.adherence_pct, p.primary_pct].every((n) => INT(n) && n >= 0)) out.push("Progression criteria must be whole numbers.");
+    if ([p.retention_pct, p.adherence_pct, p.primary_pct].some((n) => n > 100)) out.push("Progression percentages must be 0 to 100.");
+  }
   return out;
 }
 

@@ -95,19 +95,18 @@ async function intake(page, { flags = [], region = "Lower Back" } = {}) {
   await sc.locator(".sc-choice").first().click();
   await sc.locator(".sc-btn-primary").click(); // clues
   await sc.locator(".sc-check").first().click();
-  await sc.locator(".sc-btn-primary").click(); // finished the pictures: the symptoms question follows
-  await page.getByRole("checkbox", { name: "Pain", exact: true }).click();
-  await page.locator("button.rv-btn-primary").filter({ hasText: /^\s*Next/ }).click(); // pain
+  await sc.locator(".sc-btn-primary").click(); // finished the pictures: pain and symptoms follow on one screen
   await page.locator(".rv-nprs").first().getByRole("button", { name: /^6 —/ }).click();
-  await page.locator("button.rv-btn-primary").filter({ hasText: /^\s*Next/ }).click(); // history (the answers given in the pictures are shown, not asked again)
-  await page.locator("button.rv-btn-primary").filter({ hasText: /^\s*Next/ }).click(); // better/worse
-  await page.locator("#aggravating").fill("Sitting for long, bending forward");
-  await page.locator("button.rv-btn-primary").filter({ hasText: /^\s*Next/ }).click(); // life
-  await page.locator("#functional").fill("Hard to lift my child");
-  await page.locator("button.rv-btn-primary").filter({ hasText: /^\s*Next/ }).click(); // safety
+  await page.getByRole("checkbox", { name: "Pain", exact: true }).click();
+  await page.locator("button.rv-btn-primary").filter({ hasText: /^\s*Next/ }).click(); // daily life: one-tap answers
+  await page.getByRole("button", { name: "Sitting long", exact: true }).click();
+  await page.getByRole("button", { name: "Bending forward", exact: true }).click();
+  await page.getByRole("button", { name: "Lifting or carrying", exact: true }).click();
+  await page.locator("button.rv-btn-primary").filter({ hasText: /^\s*Next/ }).click(); // health
+  await page.getByRole("button", { name: "None", exact: true }).click();
+  await page.locator("button.rv-btn-primary").filter({ hasText: /^\s*Next/ }).click(); // safety (last step)
   if (flags.length) for (const f of flags) await page.getByRole("checkbox", { name: new RegExp(f) }).click();
   else await page.getByRole("checkbox", { name: "None of these apply to me" }).click();
-  await page.locator("button.rv-btn-primary").filter({ hasText: /^\s*Next/ }).click(); // own words
   await page.locator("#own").fill("Pain started two weeks ago after lifting.");
   await page.getByRole("button", { name: /Send to my physiotherapist/ }).click();
 }
@@ -175,7 +174,7 @@ async function pickScale(page, group, n) {
   await adm.page.goto(`${BASE}/admin/rehabverse`);
   await adm.page.getByRole("link", { name: new RegExp(A.name) }).first().click();
   await adm.page.getByText("Initial assessment").waitFor();
-  check("3d Admin reviews the full assessment", (await adm.page.getByText("Sitting for long, bending forward").count()) > 0);
+  check("3d Admin reviews the full assessment", (await adm.page.getByText("Sitting long, Bending forward").count()) > 0);
   await adm.page.getByLabel("Clinical note").fill("Reviewed the screening: no red flags; suitable for graded exercise.");
   await adm.page.getByRole("button", { name: "Clear for programme" }).click();
   await adm.page.getByText("Updated.").waitFor();

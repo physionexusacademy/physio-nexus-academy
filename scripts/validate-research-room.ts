@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  DEFAULT_CONFIG, checkStudyConfig, flowSummary, generateSequence, makeRng, maxImbalance, parseSequenceCsv, reasonLabel, sequenceToCsv, strataOf, stratumFor,
+  DEFAULT_CONFIG, checkStudyConfig, flowSummary, progressionLight, generateSequence, makeRng, maxImbalance, parseSequenceCsv, reasonLabel, sequenceToCsv, strataOf, stratumFor,
   type StudyConfig, type StudyOverview,
 } from "../src/lib/research-room/index.ts";
 import { instrumentFor } from "../src/lib/outcomes/instruments.ts";
@@ -205,7 +205,24 @@ eq(reasonLabel("pain_below_minimum"), "Baseline pain below the minimum", "fixed 
   ok(/review_needed/.test(monitorUi) && /overdue/.test(monitorUi), "monitor screen: shows the safety alarm and overdue reports");
   const record = read("src/components/rehabverse/admin/AdminPatientRecord.tsx");
   ok(/<SafetyReportForm eventId=\{e\.id\}/.test(record) && /study\?\.enrolled \? <DeviationForm/.test(record), "patient record: each adverse event can be assessed for the trial; participants can have deviations recorded");
-  ok(/<MonitorPanel \/>/.test(read("src/app/admin/(dashboard)/rehabverse/research-room/page.tsx")), "research room: shows the monitor");
+  ok(/<MonitorPanel progression=\{study\.config\.progression\} \/>/.test(read("src/app/admin/(dashboard)/rehabverse/research-room/page.tsx")), "research room: shows the monitor");
+}
+
+/* ───── pilot settings: AI model lock, camera switch, progression criteria ───── */
+{
+  ok(progressionLight(null, 70, "pct") === "none" && progressionLight(70, 70, "pct") === "green" && progressionLight(61, 70, "pct") === "amber" && progressionLight(59, 70, "pct") === "red", "progression: green at target, amber within 10 points, red below");
+  ok(progressionLight(6.5, 8, "rate") === "amber" && progressionLight(6, 8, "rate") === "red" && progressionLight(9, 8, "rate") === "green", "progression: recruitment rate amber within 20%");
+  ok(checkStudyConfig({ ...DEFAULT_CONFIG, ai_model: "claude-haiku-4-5" }).length === 0 && checkStudyConfig({ ...DEFAULT_CONFIG, ai_model: "gpt; drop table" }).length > 0, "pilot: the locked model must look like a model id");
+  ok(checkStudyConfig({ ...DEFAULT_CONFIG, progression: { recruit_per_month: 8, retention_pct: 120, adherence_pct: 60, primary_pct: 80 } }).length > 0, "pilot: progression percentages are capped at 100");
+  ok(DEFAULT_CONFIG.camera === false, "pilot: the camera is off by default in a study (accuracy not yet validated)");
+  const model = read("src/lib/rehabverse/ai/model.ts");
+  ok(/liveStudyRules\(\)\)\.aiModel/.test(model) && /lock \? \[lock\] : modelChain\(\)/.test(model), "model lock: a recruiting study's model is the only one the chats use (no fallback to another service)");
+  const day = read("src/app/rehabverse/me/day/[id]/page.tsx");
+  ok(/camera=\{ai && rules\.camera\}/.test(day) && /\{camera && access === "open"/.test(read("src/components/rehabverse/DaySession.tsx")), "camera: shown only with AI on and when the recruiting study includes it");
+  ok(/liveStudyRules\(\)\)\.camera/.test(read("src/app/rehabverse/formcheck-actions.ts")), "camera: the server refuses camera records when the study leaves the camera out");
+  const live = read("src/lib/research-room/live.ts");
+  ok(/eq\("status", "recruiting"\)/.test(live) && /camera: true \}/.test(live), "live rules: only a recruiting study changes anything; without one the camera stays as before");
+  ok(!/live/.test(read("src/lib/research-room/index.ts")), "live rules stay server-only (not exported to the browser bundle)");
 }
 
 console.log(`Research Room: ${checks} checks passed (allocation lists, pain bands, study rules, flow numbers, safeguards wired).`);

@@ -13,7 +13,7 @@ const SITE = "https://physionexusacademy.com";
 
 const approvedMessage = (name: string, lang: "en" | "ru") =>
   lang === "ru"
-    ? `Assalam-o-alaikum ${name}, aap ka RehabVerse account approve ho gaya hai. Is link se sign in karein aur chhota sa symptom assessment shuru karein: ${SITE}/rehabverse/login`
+    ? `Assalam-o-alaikum ${name}, aap ka RehabVerse account approve ho gaya hai. Is link se sign in karein aur chhota sa assessment form bharein: ${SITE}/rehabverse/login`
     : `Hello ${name}, your RehabVerse account is approved. Sign in here and start the short symptom assessment: ${SITE}/rehabverse/login`;
 
 /** New account requests: the clinic checks the person (phone or WhatsApp), then approves or rejects. Every decision goes to the audit log. */
@@ -42,7 +42,7 @@ export function AccountRequests({ pending, recent, studyRecruiting = false }: { 
         <span className="flex items-center gap-2"><UserCheck className="h-4 w-4 text-teal-600" aria-hidden="true" /> Account requests</span>
         <span className={"rv-chip " + (pending.length ? "rv-chip-teal" : "")}>{pending.length}</span>
       </h2>
-      <p className="mt-1 text-[12.5px] text-slate-500">New accounts cannot do anything until you approve them. No confirmation email is sent: check the person by phone or WhatsApp, then approve. Patients are told to expect an answer within 24 hours.</p>
+      <p className="mt-1 text-[12.5px] text-slate-500">New accounts cannot do anything until you approve them. Check the person by phone or WhatsApp, then approve: they get an e-mail if they gave one, and you can send a ready WhatsApp message in one tap. Patients are told to expect an answer within 24 hours.</p>
       {error ? <p className="rv-error mt-2" role="alert">Could not save the decision ({error}).</p> : null}
 
       {approved.length ? (

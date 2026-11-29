@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ClipboardCheck, Lock, Plus, Trash2 } from "lucide-react";
 import { closeStudyAction, saveStudyAction, startRecruitingAction } from "@/app/admin/(dashboard)/rehabverse/research-room/actions";
 import { INSTRUMENTS } from "@/lib/outcomes/instruments";
-import { DEFAULT_CONFIG, checkStudyConfig, strataOf, type EligibilityItem, type Region, type StudyConfig, type StudyOverview } from "@/lib/research-room";
+import { DEFAULT_CONFIG, DEFAULT_PROGRESSION, checkStudyConfig, strataOf, type EligibilityItem, type Region, type StudyConfig, type StudyOverview } from "@/lib/research-room";
 
 const SOURCE_NOTE = { independent: "Prepared by an independent person", generated: "Generated here (placeholder: not independent)" } as const;
 
@@ -74,6 +74,7 @@ export function StudySetup({ overview }: { overview: StudyOverview }) {
           <p>{study.title}</p>
           <p>Ethics: {study.ethics_ref} ({study.ethics_date}) · Registry: {study.registry_id ?? "not recorded"} · Consent version: {study.consent_version}</p>
           <p>Allocation list: {study.sequence_source ? SOURCE_NOTE[study.sequence_source] : "none"}</p>
+          <p>AI model: {study.config.ai_model ? <b>{study.config.ai_model} (locked)</b> : "not locked"} · Camera in the AI arm: <b>{study.config.camera ? "yes" : "no"}</b>{study.config.progression ? ` · Pilot criteria: ≥${study.config.progression.recruit_per_month}/month, retention ≥${study.config.progression.retention_pct}%, adherence ≥${study.config.progression.adherence_pct}%, primary outcome ≥${study.config.progression.primary_pct}%` : ""}</p>
           <p className="break-all text-[12px] text-slate-500">Rules fingerprint (SHA-256): <span data-testid="study-hash">{study.frozen_hash}</span></p>
           <p>Primary outcome: <b>{study.config.primary.instrument.toUpperCase()}</b> at 12 weeks. Pain bands: {strataOf(study.config).join(", ")}. Regions: {study.config.regions.join(", ").replace("_", " ")}. Ages {study.config.age_min} to {study.config.age_max}.</p>
           {study.status === "recruiting" ? (
@@ -151,6 +152,34 @@ export function StudySetup({ overview }: { overview: StudyOverview }) {
                 );
               })}
             </ul>
+          </fieldset>
+
+          <fieldset className="rounded-xl border border-slate-200 p-3">
+            <legend className="rv-label px-1">Pilot settings (frozen with the rules)</legend>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="rv-label" htmlFor="rr-model">Lock the AI model (one model for every participant)</label>
+                <input id="rr-model" className="rv-input" placeholder="e.g. claude-haiku-4-5 (empty = no lock)" value={config.ai_model ?? ""} onChange={(e) => patch({ ai_model: e.target.value.trim() })} />
+                <p className="rv-hint">While the study recruits, the AI chats use only this model, with no switch to another service. If it does not answer, the patient gets the scripted questions.</p>
+              </div>
+              <div>
+                <label className="flex items-start gap-2 text-[13.5px]"><input type="checkbox" className="mt-1" checked={config.camera === true} onChange={(e) => patch({ camera: e.target.checked })} data-testid="study-camera" />
+                  <span><b>Camera form check is part of the AI arm</b><span className="block text-[12px] text-slate-500">Off by default: the camera&apos;s accuracy is not yet validated. When off, nobody sees the camera while the study recruits.</span></span></label>
+              </div>
+            </div>
+            <div className="mt-3">
+              <label className="flex items-center gap-2 text-[13.5px]"><input type="checkbox" checked={!!config.progression} onChange={(e) => patch({ progression: e.target.checked ? DEFAULT_PROGRESSION : undefined })} data-testid="study-progression" />
+                <b>This is a pilot: set progression criteria to the full trial</b></label>
+              {config.progression ? (
+                <div className="mt-2 grid gap-2 sm:grid-cols-4">
+                  {([["recruit_per_month", "Recruited / month"], ["retention_pct", "Retention % (primary at 12 w)"], ["adherence_pct", "Adherence % (days done)"], ["primary_pct", "Primary outcome collected %"]] as const).map(([key, label]) => (
+                    <div key={key}><label className="rv-label" htmlFor={`rr-p-${key}`}>{label}</label>
+                      <input id={`rr-p-${key}`} type="number" min={0} className="rv-input" value={config.progression?.[key] ?? 0} onChange={(e) => patch({ progression: { ...(config.progression ?? DEFAULT_PROGRESSION), [key]: Number(e.target.value) } })} /></div>
+                  ))}
+                  <p className="rv-hint sm:col-span-4">Green at or above the value, amber just below, red well below. Write the same numbers in the protocol before the first patient.</p>
+                </div>
+              ) : null}
+            </div>
           </fieldset>
 
           <fieldset className="grid gap-3 sm:grid-cols-2">
