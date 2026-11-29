@@ -41,7 +41,7 @@ Lesson files are numbered; check the highest number with `ls src/lib/teacher/les
 ### Phase 2: full syllabus (in progress)
 
 Each course is being expanded to its full HEC syllabus (about 25–35 topics), one course per PR, core subjects first. Add new topics to the
-existing units (keep titles unique), reuse an existing lesson where one fits, and write the rest. Done so far: DPT-101 Human Anatomy I (17 → 30 topics), DPT-102 Human Physiology I (14 → 26), DPT-103 Kinesiology I (13 → 30), DPT-104 Biochemistry I (11 → 22), DPT-105 Human Anatomy II (14 → 29), DPT-106 Human Physiology II (14 → 28), DPT-107 Kinesiology II (15 → 27), DPT-108 Biochemistry II (8 → 21). Year 1 is now fully expanded. Year 2 is also expanded (lessons 426–469): DPT-201 (23 topics), DPT-202 (21), DPT-203 (15), DPT-204 (16), DPT-205 (13), DPT-206 (17), DPT-207 (13), DPT-208 (12). Year 3 is also expanded (lessons 470–500): DPT-301 (17 topics), DPT-302 (13), DPT-303 (12), DPT-304 (13), DPT-305 (9), DPT-306 (13), DPT-307 (17), DPT-308 (10), DPT-309 (10). Years 4 and 5 are still to expand.
+existing units (keep titles unique), reuse an existing lesson where one fits, and write the rest. Done so far: DPT-101 Human Anatomy I (17 → 30 topics), DPT-102 Human Physiology I (14 → 26), DPT-103 Kinesiology I (13 → 30), DPT-104 Biochemistry I (11 → 22), DPT-105 Human Anatomy II (14 → 29), DPT-106 Human Physiology II (14 → 28), DPT-107 Kinesiology II (15 → 27), DPT-108 Biochemistry II (8 → 21). Year 1 is now fully expanded. Year 2 is also expanded (lessons 426–469): DPT-201 (23 topics), DPT-202 (21), DPT-203 (15), DPT-204 (16), DPT-205 (13), DPT-206 (17), DPT-207 (13), DPT-208 (12). Year 3 is also expanded (lessons 470–500): DPT-301 (17 topics), DPT-302 (13), DPT-303 (12), DPT-304 (13), DPT-305 (9), DPT-306 (13), DPT-307 (17), DPT-308 (10), DPT-309 (10). Year 4 is expanded too (lessons 501–516): DPT-401 (20 topics), DPT-402 (18), DPT-403 (11), DPT-404 (9), DPT-405 (9), DPT-406 (10), DPT-407 (11); these courses can still take more topics. Year 5 is still to expand.
 
 ### Possible next steps (ask the owner first)
 
@@ -49,7 +49,7 @@ existing units (keep titles unique), reuse an existing lesson where one fits, an
 2. Review and deepen older PNA Teacher lessons that the university links to, keeping the same format.
 3. If new topics are added to the curriculum, write a lecture for each and link it with `"lesson"`.
 
-**Lesson file numbering:** check the highest number with `ls src/lib/teacher/lessons/authored | sort -V | tail -1` (500 after DPT-309) and use the next one.
+**Lesson file numbering:** check the highest number with `ls src/lib/teacher/lessons/authored | sort -V | tail -1` (516 after DPT-407) and use the next one.
 
 **Search pitfall:** lesson titles and slugs feed the site AI search (`npm run validate:ai`). A lesson named like a site service (for example "home visits") can outrank the
 service page; rename the lesson rather than changing the AI code.

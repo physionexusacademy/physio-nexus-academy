@@ -2840,6 +2840,10 @@
         {
          "t": "Thoracic manipulation for neck pain",
          "lesson": "thoracic-manipulation-neck-pain"
+        },
+        {
+         "t": "Lateral elbow tendinopathy",
+         "lesson": "lateral-elbow-tendinopathy"
         }
        ]
       },
@@ -2861,6 +2865,14 @@
         {
          "t": "Ankle sprain, Ottawa rules and syndesmosis",
          "lesson": "ankle-sprain-ottawa-syndesmosis"
+        },
+        {
+         "t": "Patellofemoral pain",
+         "lesson": "patellofemoral-pain-assessment-and-management"
+        },
+        {
+         "t": "Hip osteoarthritis and femoroacetabular impingement",
+         "lesson": "hip-osteoarthritis-and-femoroacetabular-impingement"
         }
        ]
       },
@@ -2878,6 +2890,14 @@
         {
          "t": "Clinical rules: Canadian C-spine",
          "lesson": "clinical-rules-canadian-c-spine-nexus-wells"
+        },
+        {
+         "t": "Low back pain: guidelines and stratified care",
+         "lesson": "low-back-pain-guidelines-and-stratified-care"
+        },
+        {
+         "t": "Lumbar radicular pain and spinal stenosis",
+         "lesson": "lumbar-radicular-pain-and-spinal-stenosis"
         }
        ]
       }
@@ -2944,6 +2964,10 @@
         {
          "t": "Spasticity: the Tardieu catch",
          "lesson": "spasticity-tardieu-catch-lab"
+        },
+        {
+         "t": "Parkinson's disease rehabilitation",
+         "lesson": "parkinsons-disease-rehabilitation"
         }
        ]
       },
@@ -2961,6 +2985,14 @@
         {
          "t": "Peripheral nerve injuries of the leg",
          "lesson": "leg-nerve-injuries"
+        },
+        {
+         "t": "Multiple sclerosis and fatigue management",
+         "lesson": "multiple-sclerosis-and-fatigue-management"
+        },
+        {
+         "t": "Spinal cord injury: ASIA classification and rehabilitation",
+         "lesson": "spinal-cord-injury-rehabilitation-and-asia-classification"
         }
        ]
       },
@@ -3014,6 +3046,10 @@
         {
          "t": "Breathlessness self-management",
          "lesson": "breathlessness-self-management"
+        },
+        {
+         "t": "Bronchiectasis and cystic fibrosis: airway clearance",
+         "lesson": "bronchiectasis-and-cystic-fibrosis-airway-clearance"
         }
        ]
       },
@@ -3027,6 +3063,10 @@
         {
          "t": "The ECG",
          "lesson": "ecg-basics-for-physiotherapists"
+        },
+        {
+         "t": "Chronic heart failure: exercise and self-management",
+         "lesson": "chronic-heart-failure-exercise-and-self-management"
         }
        ]
       },
@@ -3044,6 +3084,10 @@
         {
          "t": "Arterial blood gases",
          "lesson": "arterial-blood-gases-basics"
+        },
+        {
+         "t": "ICU physiotherapy and mechanical ventilation",
+         "lesson": "icu-physiotherapy-and-mechanical-ventilation"
         }
        ]
       }
@@ -3080,6 +3124,10 @@
         {
          "t": "Gait training with a prosthesis",
          "lesson": "gait-cycle"
+        },
+        {
+         "t": "Prosthetic gait deviations and socket problems",
+         "lesson": "prosthetic-gait-deviations-and-socket-problems"
         }
        ]
       },
@@ -3101,6 +3149,10 @@
         {
          "t": "Children's flat feet and in-toeing",
          "lesson": "paediatric-flat-feet-in-toeing"
+        },
+        {
+         "t": "The diabetic foot: neuropathy, ulcers and offloading",
+         "lesson": "diabetic-foot-neuropathy-ulcers-and-offloading"
         }
        ]
       }
@@ -3154,6 +3206,10 @@
         {
          "t": "Differential duels: shoulder, neck, hip, spine",
          "lesson": "differential-duels-shoulder-neck-hip-spine"
+        },
+        {
+         "t": "Headache and dizziness: differential diagnosis",
+         "lesson": "headache-and-dizziness-differential-diagnosis"
         }
        ]
       },
@@ -3220,6 +3276,10 @@
         {
          "t": "Meta-analysis and forest plots",
          "lesson": "meta-analysis-forest-plots-heterogeneity"
+        },
+        {
+         "t": "Clinical practice guidelines and AGREE II",
+         "lesson": "clinical-practice-guidelines-and-agree-ii"
         }
        ]
       },
@@ -3277,6 +3337,10 @@
         {
          "t": "Qualitative research",
          "lesson": "qualitative-research-for-therapists"
+        },
+        {
+         "t": "Sampling, bias and generalisability",
+         "lesson": "sampling-bias-and-generalisability"
         }
        ]
       },
