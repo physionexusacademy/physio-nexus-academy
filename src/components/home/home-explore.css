@@ -32,7 +32,7 @@
 @keyframes hx3-blink { 0%, 100% { opacity: .35; transform: scale(.96); } 20%, 60% { opacity: 1; transform: none; } }
 @keyframes hx3-tile { 0%, 100% { opacity: .55; transform: none; } 12%, 30% { opacity: 1; transform: translateY(-3px); background: rgb(var(--h) / .28); } }
 
-.hx3-more-label { margin: 28px 0 10px; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #3b6d86; }
+.hx3-more-label { margin: 28px 0 10px; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #7fa3bf; }
 .hx3-quick { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .hx3-quick a { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: .9rem; color: #eaf6ff; text-decoration: none; background: linear-gradient(160deg, #0c2547, #071a33); border: 1px solid rgb(var(--h) / .35); transition: transform .2s, border-color .2s, box-shadow .2s; }
 .hx3-quick a > svg:first-child { color: rgb(var(--h)); }

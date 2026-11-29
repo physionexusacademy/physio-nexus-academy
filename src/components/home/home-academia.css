@@ -3,7 +3,7 @@
 .ha-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; flex-wrap: wrap; }
 .ha-title { margin: 8px 0 0; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; color: #0b2a4a; }
 .ha-grad { background: linear-gradient(100deg, #01a39a, #3b6cff 60%, #8f7cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.ha-sub { margin: 10px 0 0; max-width: 40rem; color: #475569; line-height: 1.6; }
+.ha-sub { margin: 10px 0 0; max-width: 40rem; color: #a9bfd6; line-height: 1.6; }
 .ha .ha-all { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 800; font-size: .9rem; color: #fff; text-decoration: none; background: linear-gradient(120deg, #01828b, #3b6cff); box-shadow: 0 14px 30px -18px #3b6cff; }
 .ha .ha-all:focus-visible, .ha .ha-hall:focus-visible { outline: 3px solid #3cc8ff; outline-offset: 3px; }
 .ha-halls { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
