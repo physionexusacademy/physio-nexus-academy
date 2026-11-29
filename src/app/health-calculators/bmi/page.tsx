@@ -3,7 +3,7 @@ import BmiCalculatorPage from "./BmiCalculatorPage";
 
 export const metadata: Metadata = {
   title: "BMI Calculator | Age-Aware BMI Screening Tool",
-  description: "Free age-aware BMI calculator from Physio Nexus Academy. Calculate Body Mass Index with clear adult categories, child growth notes and responsible clinical limitations.",
+  description: "Free age-aware BMI calculator: Body Mass Index with clear adult categories, child growth notes and the limits of BMI in clinical use.",
   keywords: [
     "BMI calculator",
     "age aware BMI",
