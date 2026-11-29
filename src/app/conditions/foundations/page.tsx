@@ -9,8 +9,8 @@ export const dynamic = "force-static";
 export const revalidate = false;
 
 const url = "https://physionexusacademy.com/conditions/foundations";
-const title = "Clinical Foundations — Reasoning, Assessment & Treatment Methods";
-const description = "The reasoning method, history taking, examination, test accuracy, outcome measures and treatment methods from The Complete Physiotherapy Clinical Mastery by Dr. Sajjad Raza PT.";
+const title = "Clinical Foundations: Reasoning, Assessment & Treatment";
+const description = "The reasoning method, history taking, examination, test accuracy, outcome measures and treatment methods from Dr. Sajjad Raza PT's clinical mastery book.";
 
 export const metadata: Metadata = {
   title,

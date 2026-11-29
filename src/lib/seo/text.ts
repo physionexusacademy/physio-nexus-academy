@@ -26,8 +26,8 @@ export function fitTitle(raw: string, max = 54): string {
   return (space > 24 ? cut.slice(0, space) : text.slice(0, max)).replace(/[\s,;:—–\-(]+$/, "");
 }
 
-/** 70–158 characters: cuts at a sentence or word boundary; short text gets the fallback sentence appended. */
-export function fitDescription(raw: string, fallback = "Free physiotherapy learning from Physio Nexus Academy.", min = 70, max = 158): string {
+/** 100–158 characters: cuts at a sentence or word boundary; short text gets the fallback sentence appended. */
+export function fitDescription(raw: string, fallback = "Free physiotherapy learning from Physio Nexus Academy.", min = 100, max = 158): string {
   let text = raw.replace(/\s+/g, " ").trim();
   if (text && !/[.!?…]$/.test(text) && text.length < max - 5) text += ".";
   if (text.length < min && fallback) text = `${text} ${fallback}`.trim();
