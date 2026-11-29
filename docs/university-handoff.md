@@ -33,17 +33,21 @@ Lesson files are numbered; check the highest number with `ls src/lib/teacher/les
 
 ## 3. Progress so far
 
-- Phase 1 (done): campus, years, courses, syllabus, admission card, progress from PNA Teacher.
-- **Year 1 is complete: all 8 courses fully taught** (PRs #312, #315–#320). Areas added: Anatomy, Physiology, Biochemistry.
-- 294 of 394 topics now have a lecture; 100 remain, all in Years 2–5. Coverage per course:
+- **All five years are complete: every one of the 394 topics in all 40 courses has a lecture** (PRs #312, #315–#327).
+- New PNA Teacher areas added for the university: Anatomy, Physiology, Biochemistry, Pathology, Professional Practice.
+- Check coverage at any time:
   `node -e 'const d=require("./content/university/curriculum.json");for(const y of d.years)for(const c of y.courses){const t=c.units.flatMap(u=>u.topics);console.log(c.code,c.title,t.filter(x=>x.lesson).length+"/"+t.length)}'`
 
-### Next, in this order
+### Possible next steps (ask the owner first)
 
-1. **Year 2** (52): DPT-201 Anatomy III (11), DPT-202 Physiology III (8), DPT-204 Exercise Physiology (5), DPT-203 Biomechanics (7),
-   DPT-207 Electrotherapy I (5), DPT-206 Pathology and Microbiology (8), DPT-205 Behavioural Sciences (5), DPT-208 Health and Wellness (3).
-2. **Year 3** (32): Pathology and Pharmacology (9), Medicine I (6), Surgery I (5), Community Medicine (6), and smaller gaps.
-3. **Years 4–5** (16): Prosthetics and Orthotics (5), Integumentary (3), and smaller gaps.
+1. Phase 2 ideas: course-level quizzes or end-of-year exams, printable syllabi, or a study planner per year.
+2. Review and deepen older PNA Teacher lessons that the university links to, keeping the same format.
+3. If new topics are added to the curriculum, write a lecture for each and link it with `"lesson"`.
+
+**Lesson file numbering:** check the highest number with `ls src/lib/teacher/lessons/authored | sort -V | tail -1` (337 after Year 5) and use the next one.
+
+**Search pitfall:** lesson titles and slugs feed the site AI search (`npm run validate:ai`). A lesson named like a site service (for example "home visits") can outrank the
+service page; rename the lesson rather than changing the AI code.
 
 **Roman Urdu style (owner's rule, enforced):** plain spoken English-Urdu mix, not bookish Urdu: "Har lung pleura ki double layer mein wrapped hota
 hai", not "Har phephra pleura ki dohri teh mein lipta hai". Medical and common words stay in English. `npm run validate:teacher` runs
