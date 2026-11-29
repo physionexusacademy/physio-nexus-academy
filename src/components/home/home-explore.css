@@ -40,3 +40,12 @@
 .hx3-ar { opacity: .55; }
 @media (max-width: 900px) { .hx3-cards { grid-template-columns: minmax(0, 1fr); } .hx3-stage { height: 150px; } }
 @media (prefers-reduced-motion: reduce) { .hx3-arm, .hx3-scan, .hx3-chip, .hx3-cond span { animation: none; } .hx3-card, .hx3-quick a, .hx3-cta svg { transition: none; } .hx3-card:hover, .hx3-quick a:hover { transform: none; } .hx3-arm { transform: rotate(-110deg); } .hx3-scan { transform: translateY(60px); } }
+
+.hx3-stage-3d { display: block; place-items: stretch; padding: 0; background: none; border: 0; height: auto; overflow: visible; }
+.hx3-stage-3d .hx3-stage-pic { margin: 0; }
+
+.hx3-card .hx3-link { display: flex; flex: 1; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; }
+.hx3-card .hx3-link:focus-visible { outline: 3px solid rgb(var(--h)); outline-offset: 4px; border-radius: 12px; }
+.hx3-card:focus-within { border-color: rgb(var(--h) / .8); }
+.hx3-stage-3d > .h3d { width: 100%; }
+.hx3-stage-3d .hx3-stage-pic { width: 100%; }

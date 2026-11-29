@@ -32,7 +32,7 @@ export default function SkeletonViewer({ pose, severities, labels, autoSpin = fa
       setFailed(true);
       return;
     }
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.setPixelRatio(Math.min(bare ? 1.5 : 2, window.devicePixelRatio || 1)); // the homepage picture does not need more
     renderer.domElement.className = "sv-canvas";
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();

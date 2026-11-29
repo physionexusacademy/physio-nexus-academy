@@ -148,7 +148,7 @@ type Frame = {
   stab?: Screen;
 };
 
-export default function Demo3DPlayer({ demoKey, title, say, onFail }: { demoKey: string; title: string; say?: string; onFail: () => void }) {
+export default function Demo3DPlayer({ demoKey, title, say, onFail, bare = false }: { demoKey: string; title: string; say?: string; onFail: () => void; bare?: boolean }) {
   const spec = DEMO3D[demoKey];
   const hostRef = useRef<HTMLDivElement>(null);
   const roomRef = useRef<ExamRoom | null>(null);
@@ -380,7 +380,7 @@ export default function Demo3DPlayer({ demoKey, title, say, onFail }: { demoKey:
   const fraction = manual ?? lastF.current;
 
   return (
-    <figure className="overflow-hidden rounded-3xl border border-slate-200 bg-[#e8eef3]" data-demo3d={demoKey}>
+    <figure className="overflow-hidden rounded-3xl border border-slate-200 bg-[#e8eef3]" data-demo3d={demoKey} data-bare={bare ? "1" : undefined}>
       <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
         <div ref={hostRef} className="absolute inset-0" role="img" aria-label={`3D patient demonstrating ${title} on the ${side} side`} />
         {status === "parked" || status === "idle" ? (
@@ -405,16 +405,18 @@ export default function Demo3DPlayer({ demoKey, title, say, onFail }: { demoKey:
               {frame.gonio ? <GoniometerOverlay {...frame.gonio} reading={frame.reading} /> : null}
               {frame.push ? <ArrowOverlay at={frame.push.at} dir={frame.push.dir} label={spec.kind === "mmt" ? (ur ? "Resist karein" : "Resist") : ur ? "Examiner move karta hai" : "Examiner moves"} tone={spec.kind === "mmt" ? "resist" : "move"} /> : null}
             </svg>
+            {bare ? null : (
             <div className="pointer-events-none absolute left-2 top-2 max-w-[62%] rounded-xl bg-white/90 px-2.5 py-1 shadow-sm sm:left-2.5 sm:top-2.5 sm:max-w-[70%] sm:rounded-2xl sm:px-3 sm:py-1.5">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-teal-700">{spec.kind === "mmt" ? spec.label ?? "Muscle test" : label}</p>
               <p className="text-xs font-bold leading-4 text-navy-800 sm:text-sm sm:leading-5" aria-live="polite">{phaseText}</p>
             </div>
-            {showSay ? (
+            )}
+            {showSay && !bare ? (
               <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 rounded-2xl rounded-bl-sm bg-[#0a1f3d]/90 px-3 py-2 text-[13px] font-semibold leading-5 text-white shadow-lg">
                 <span className="mr-1 text-teal-300">{ur ? "Aap kahein:" : "You say:"}</span> “{say}”
               </div>
             ) : null}
-            {turn ? <p className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-slate-600">Drag to turn</p> : null}
+            {turn && !bare ? <p className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-slate-600">Drag to turn</p> : null}
           </>
         ) : null}
       </div>
