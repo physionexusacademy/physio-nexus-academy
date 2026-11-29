@@ -32,7 +32,7 @@ const pathwayBackgrounds: Record<GroupId, string> = {
 // All images are 192px high. Keep each native width to avoid distortion.
 const featureVisuals: Record<string, { file: string; width: number }> = {
   // pictures of the features themselves: the PNA Teacher, and the live 3D clinic, patient and guide (384 x 192 like the others)
-  "/academia": { file: "pna-university", width: 384 },
+  "/academia": { file: "pna-academia", width: 384 },
   "/learn": { file: "pna-teacher", width: 384 },
   "/skills": { file: "skills-lab", width: 384 },
   "/virtual-patient": { file: "virtual-patient", width: 384 },
