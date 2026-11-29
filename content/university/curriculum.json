@@ -1556,13 +1556,16 @@
        "title": "General surgery",
        "topics": [
         {
-         "t": "Wounds and healing"
+         "t": "Wounds and healing",
+         "lesson": "wound-healing-and-assessment"
         },
         {
-         "t": "Abdominal surgery"
+         "t": "Abdominal surgery",
+         "lesson": "abdominal-surgery"
         },
         {
-         "t": "Post-operative complications"
+         "t": "Post-operative complications",
+         "lesson": "post-operative-complications"
         }
        ]
       },
@@ -1570,7 +1573,8 @@
        "title": "Orthopaedic surgery",
        "topics": [
         {
-         "t": "Fractures and fixation"
+         "t": "Fractures and fixation",
+         "lesson": "fractures-and-fixation"
         },
         {
          "t": "Total knee replacement rehabilitation",
@@ -1692,10 +1696,12 @@
        "title": "Currents",
        "topics": [
         {
-         "t": "Interferential therapy"
+         "t": "Interferential therapy",
+         "lesson": "interferential-therapy"
         },
         {
-         "t": "Muscle stimulation protocols"
+         "t": "Muscle stimulation protocols",
+         "lesson": "muscle-stimulation-protocols"
         }
        ]
       },
@@ -1752,14 +1758,16 @@
        "title": "Mobility",
        "topics": [
         {
-         "t": "Range of motion exercise"
+         "t": "Range of motion exercise",
+         "lesson": "range-of-motion-exercise"
         },
         {
          "t": "Muscle length testing",
          "lesson": "muscle-length-testing"
         },
         {
-         "t": "Stretching methods"
+         "t": "Stretching methods",
+         "lesson": "stretching-methods"
         },
         {
          "t": "PNF techniques",
@@ -1920,10 +1928,12 @@
        "title": "Public health",
        "topics": [
         {
-         "t": "Epidemiology basics"
+         "t": "Epidemiology basics",
+         "lesson": "epidemiology-basics"
         },
         {
-         "t": "Prevention levels"
+         "t": "Prevention levels",
+         "lesson": "prevention-levels"
         }
        ]
       },
@@ -1931,13 +1941,16 @@
        "title": "Disability",
        "topics": [
         {
-         "t": "The ICF model"
+         "t": "The ICF model",
+         "lesson": "icf-model"
         },
         {
-         "t": "Community-based rehabilitation"
+         "t": "Community-based rehabilitation",
+         "lesson": "community-based-rehabilitation"
         },
         {
-         "t": "Home visits and the home environment"
+         "t": "Home visits and the home environment",
+         "lesson": "home-environment-assessment"
         }
        ]
       },
@@ -1949,7 +1962,8 @@
          "lesson": "falls-prevention-older-adults"
         },
         {
-         "t": "Health education"
+         "t": "Health education",
+         "lesson": "health-education"
         }
        ]
       }
@@ -1976,10 +1990,12 @@
        "title": "Describing data",
        "topics": [
         {
-         "t": "Types of data"
+         "t": "Types of data",
+         "lesson": "types-of-data"
         },
         {
-         "t": "Averages and spread"
+         "t": "Averages and spread",
+         "lesson": "averages-and-spread"
         },
         {
          "t": "Honest graphs",
@@ -2829,7 +2845,8 @@
        "title": "Wounds and burns",
        "topics": [
         {
-         "t": "Wound healing and assessment"
+         "t": "Wound healing and assessment",
+         "lesson": "wound-healing-and-assessment"
         },
         {
          "t": "Burns: positioning and splinting"
