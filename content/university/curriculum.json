@@ -3046,6 +3046,10 @@
         {
          "t": "Breathlessness self-management",
          "lesson": "breathlessness-self-management"
+        },
+        {
+         "t": "Bronchiectasis and cystic fibrosis: airway clearance",
+         "lesson": "bronchiectasis-and-cystic-fibrosis-airway-clearance"
         }
        ]
       },
@@ -3059,6 +3063,10 @@
         {
          "t": "The ECG",
          "lesson": "ecg-basics-for-physiotherapists"
+        },
+        {
+         "t": "Chronic heart failure: exercise and self-management",
+         "lesson": "chronic-heart-failure-exercise-and-self-management"
         }
        ]
       },
@@ -3076,6 +3084,10 @@
         {
          "t": "Arterial blood gases",
          "lesson": "arterial-blood-gases-basics"
+        },
+        {
+         "t": "ICU physiotherapy and mechanical ventilation",
+         "lesson": "icu-physiotherapy-and-mechanical-ventilation"
         }
        ]
       }
