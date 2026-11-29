@@ -1,7 +1,6 @@
 import { ArrowRight, ArrowUpRight, BookOpen, Calculator, Hand, Layers, Library, Stethoscope, Swords, Award, type LucideIcon } from "lucide-react";
 import { Ur } from "@/components/Ur";
 import "./home-explore.css";
-import { Home3DSwap } from "./Home3DSwap";
 
 /**
  * Homepage: everything beyond the flagships (PNA Teacher, RehabVerse, the Daily Clinical Challenge, PNA Academia).
@@ -84,19 +83,13 @@ export function HomeExplore() {
         <ul className="hx3-cards">
           {PREVIEWS.map((p) => (
             <li key={p.id} style={{ ["--h" as string]: p.hue }}>
-              <div className="hx3-card">
-                {p.id === "skills" || p.id === "vp" ? (
-                  <div className="hx3-stage hx3-stage-3d"><Home3DSwap kind={p.id === "skills" ? "skills" : "patient"}><div className="hx3-stage hx3-stage-pic" aria-hidden="true"><Stage id={p.id} /></div></Home3DSwap></div>
-                ) : (
-                  <div className="hx3-stage" aria-hidden="true"><Stage id={p.id} /></div>
-                )}
-                <a href={p.href} className="hx3-link" aria-label={p.title[0]}>
+              <a href={p.href} className="hx3-card" aria-label={p.title[0]}>
+                <div className="hx3-stage" aria-hidden="true"><Stage id={p.id} /></div>
                 <span className="hx3-badge"><Ur en={p.badge[0]} ur={p.badge[1]} /></span>
                 <h3><Ur en={p.title[0]} ur={p.title[1]} /></h3>
                 <p><Ur en={p.line[0]} ur={p.line[1]} /></p>
                 <span className="hx3-cta"><Ur en={p.cta[0]} ur={p.cta[1]} /> <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
-                </a>
-              </div>
+              </a>
             </li>
           ))}
         </ul>

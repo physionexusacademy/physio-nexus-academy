@@ -20,13 +20,6 @@
 .h3d-pic { position: relative; }
 .h3d-play { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(60, 200, 255, .7); background: rgba(7, 26, 51, .92); color: #eaf6ff; font: 800 13px inherit; cursor: pointer; box-shadow: 0 10px 26px -12px #3cc8ff; }
 .h3d-play:focus-visible { outline: 3px solid #3cc8ff; outline-offset: 3px; }
-/* the Skills Lab and Virtual Patient previews sit inside the small stage of an Explore card */
-.h3d[data-kind="skills"] .h3d-3d, .h3d[data-kind="patient"] .h3d-3d { height: 170px; border-radius: 16px; }
-.h3d-demo, .h3d-demo figure { height: 100%; }
-.h3d-demo figure { border: 0 !important; border-radius: 0 !important; background: transparent !important; }
-.h3d-demo figure > div:first-child { aspect-ratio: auto !important; height: 100%; }
-[data-demo3d][data-bare] figcaption { display: none; }
-@media (max-width: 1000px) { .h3d[data-kind="skills"] .h3d-3d, .h3d[data-kind="patient"] .h3d-3d { height: 150px; } }
 
 /* ---------- "lite" effects (see motion.css): no decorative loops, no heavy glow filters on the homepage cards ---------- */
 html[data-fx="lite"] .lobby-hero::before,
@@ -40,5 +33,3 @@ html[data-fx="lite"] .hps-tag { opacity: 1; }
 html[data-fx="lite"] .hx3-chip { opacity: 1; transform: none; }
 /* long sections below the first screen are not drawn until they are close (the page stays smooth while scrolling a long homepage) */
 .hx3, .hfd, .hps, .hn { content-visibility: auto; contain-intrinsic-size: auto 640px; }
-/* the homepage 3D previews carry no words on top of the picture (the labels and readings are on the Skills Lab and Virtual Patient pages) */
-[data-demo3d][data-bare] svg text, [data-demo3d][data-bare] svg rect { display: none; }
