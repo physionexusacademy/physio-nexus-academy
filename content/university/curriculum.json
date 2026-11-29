@@ -1121,14 +1121,16 @@
        "title": "Communication",
        "topics": [
         {
-         "t": "Listening and explaining"
+         "t": "Listening and explaining",
+         "lesson": "listening-and-explaining"
         },
         {
          "t": "Subjective assessment",
          "lesson": "subjective-assessment-sin"
         },
         {
-         "t": "Breaking bad news"
+         "t": "Breaking bad news",
+         "lesson": "breaking-bad-news"
         }
        ]
       },
@@ -1136,7 +1138,8 @@
        "title": "Behaviour change",
        "topics": [
         {
-         "t": "Motivation and adherence"
+         "t": "Motivation and adherence",
+         "lesson": "motivation-and-adherence"
         },
         {
          "t": "Pacing and graded activity",
@@ -1148,10 +1151,12 @@
        "title": "Ethics and culture",
        "topics": [
         {
-         "t": "Consent and confidentiality"
+         "t": "Consent and confidentiality",
+         "lesson": "consent-and-confidentiality"
         },
         {
-         "t": "Professional boundaries"
+         "t": "Professional boundaries",
+         "lesson": "professional-boundaries"
         },
         {
          "t": "Prayer positions and rehabilitation",
@@ -1182,17 +1187,20 @@
        "title": "General pathology",
        "topics": [
         {
-         "t": "Cell injury and death"
+         "t": "Cell injury and death",
+         "lesson": "cell-injury-and-death"
         },
         {
-         "t": "Acute and chronic inflammation"
+         "t": "Acute and chronic inflammation",
+         "lesson": "acute-and-chronic-inflammation"
         },
         {
          "t": "Tissue healing phases",
          "lesson": "tissue-healing-phases"
         },
         {
-         "t": "Oedema, thrombosis and embolism"
+         "t": "Oedema, thrombosis and embolism",
+         "lesson": "oedema-thrombosis-embolism"
         }
        ]
       },
@@ -1208,7 +1216,8 @@
          "lesson": "tendinopathy-load-management"
         },
         {
-         "t": "Arthritis: osteoarthritis and rheumatoid"
+         "t": "Arthritis: osteoarthritis and rheumatoid",
+         "lesson": "osteoarthritis-and-rheumatoid-arthritis"
         }
        ]
       },
@@ -1216,13 +1225,16 @@
        "title": "Microbiology",
        "topics": [
         {
-         "t": "Bacteria, viruses and fungi"
+         "t": "Bacteria, viruses and fungi",
+         "lesson": "bacteria-viruses-fungi"
         },
         {
-         "t": "Infection control in the clinic"
+         "t": "Infection control in the clinic",
+         "lesson": "infection-control-in-the-clinic"
         },
         {
-         "t": "Infections of bone and joint"
+         "t": "Infections of bone and joint",
+         "lesson": "infections-of-bone-and-joint"
         }
        ]
       },
@@ -1230,7 +1242,8 @@
        "title": "Neoplasia",
        "topics": [
         {
-         "t": "Benign and malignant tumours"
+         "t": "Benign and malignant tumours",
+         "lesson": "benign-and-malignant-tumours"
         },
         {
          "t": "Serious pathology that looks like MSK pain",
@@ -1328,7 +1341,8 @@
        "title": "Activity for health",
        "topics": [
         {
-         "t": "Activity guidelines"
+         "t": "Activity guidelines",
+         "lesson": "physical-activity-guidelines"
         },
         {
          "t": "Exercise in pregnancy",
@@ -1357,10 +1371,12 @@
        "title": "Lifestyle",
        "topics": [
         {
-         "t": "Sleep, stress and pain"
+         "t": "Sleep, stress and pain",
+         "lesson": "sleep-stress-and-pain"
         },
         {
-         "t": "Weight and joint health"
+         "t": "Weight and joint health",
+         "lesson": "weight-and-joint-health"
         }
        ]
       }
