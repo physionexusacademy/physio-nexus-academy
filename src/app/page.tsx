@@ -6,7 +6,6 @@ import { DailyChallengeCountdown } from "@/components/daily-challenge/DailyChall
 import { LobbyHero } from "@/components/home/LobbyHero";
 import { PremiumPathwayBrowser } from "@/components/home/PremiumPathwayBrowser";
 import { HomeFeaturesTop } from "@/components/home/HomeFeatures";
-import { HomeAcademia } from "@/components/home/HomeAcademia";
 import { HomeExplore } from "@/components/home/HomeExplore";
 import { HomeNeedHelp } from "@/components/home/HomeNeedHelp";
 import { GuideMe } from "@/components/avatar/GuideMe";
@@ -137,8 +136,6 @@ export default function HomePage() {
       <HomeNeedHelp />
 
       <GuideMe />
-
-      <HomeAcademia />
 
       <HomeFeaturesTop />
 
