@@ -202,6 +202,14 @@
         {
          "t": "Body fluids and electrolytes",
          "lesson": "body-fluids-electrolytes"
+        },
+        {
+         "t": "Cell structure and organelles",
+         "lesson": "cell-structure-organelles"
+        },
+        {
+         "t": "Cell signalling and second messengers",
+         "lesson": "cell-signalling-second-messengers"
         }
        ]
       },
@@ -227,6 +235,30 @@
         {
          "t": "Motor units and grading of force",
          "lesson": "motor-units-grading-force"
+        },
+        {
+         "t": "Nerve fibre types and conduction velocity",
+         "lesson": "nerve-fibre-types-conduction"
+        },
+        {
+         "t": "Synapses and neurotransmitters",
+         "lesson": "synapses-and-neurotransmitters"
+        },
+        {
+         "t": "Nerve injury and regeneration",
+         "lesson": "nerve-injury-and-regeneration"
+        },
+        {
+         "t": "Muscle fibre types",
+         "lesson": "muscle-fibre-types"
+        },
+        {
+         "t": "Length–tension and force–velocity relationships",
+         "lesson": "length-tension-and-force-velocity"
+        },
+        {
+         "t": "Muscle fatigue",
+         "lesson": "exercise-fatigue"
         }
        ]
       },
@@ -248,6 +280,18 @@
         {
          "t": "Blood groups",
          "lesson": "blood-groups"
+        },
+        {
+         "t": "Red cell production and anaemia",
+         "lesson": "erythropoiesis-and-anaemia"
+        },
+        {
+         "t": "White blood cells and immunity",
+         "lesson": "white-blood-cells-and-immunity"
+        },
+        {
+         "t": "Tissue fluid, lymph and oedema",
+         "lesson": "lymph-and-tissue-fluid"
         }
        ]
       },
@@ -261,6 +305,10 @@
         {
          "t": "Oximetry, temperature and capillary refill",
          "lesson": "oximetry-temperature-capillary-refill"
+        },
+        {
+         "t": "Body temperature regulation",
+         "lesson": "body-temperature-regulation"
         }
        ]
       }
