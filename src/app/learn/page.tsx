@@ -96,16 +96,11 @@ export default async function LearnPage() {
     },
     inLanguage: ["en", "ur-Latn"],
     isAccessibleForFree: true,
+    // Name and address only: the page lists 600+ lessons, and the full descriptions here made the page about 700 KB heavier (each lesson's own page carries its description).
     hasPart: conceptLessonMetas.map((lesson) => ({
       "@type": "LearningResource",
       name: lesson.title,
-      description: lesson.hook.en,
       url: `${url}/${lesson.slug}`,
-      learningResourceType: "Interactive lesson",
-      educationalLevel: lesson.level,
-      timeRequired: `PT${lesson.minutes}M`,
-      inLanguage: ["en", "ur-Latn"],
-      isAccessibleForFree: true,
     })),
   };
 

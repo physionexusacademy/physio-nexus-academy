@@ -106,3 +106,9 @@ body .lgx-fine, body .gm-fine, body .rvx-fine, body .hdc-kicker, body .hbk-kicke
   .nx-foot-acc[data-open="true"] .nx-foot-acc-list { padding-bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .nx-foot-acc-chev, .nx-foot-acc-body { transition: none !important; } }
+
+/* Text links inside a paragraph or list and FAQ questions: a larger tap area on touch screens without moving the text */
+@media (pointer: coarse) {
+  main p a:not(.nx-btn):not([class*="btn"]), main li > a:not(.nx-btn):not([class*="btn"]):not([class*="flex"]):not([class*="block"]) { padding-block: 0.55em; }
+  main details > summary { padding-block: 10px; min-height: 44px; }
+}

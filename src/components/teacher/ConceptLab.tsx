@@ -117,22 +117,23 @@ function Quiz({ data, ur }: { data: LabData; ur: boolean }) {
 }
 
 /** Tabbed, animated demonstrations of a concept, built from the lesson's own beats, in English or Roman Urdu. */
-export function ConceptLab({ slug }: { slug: string }) {
+export function ConceptLab({ slug, initialData }: { slug: string; /** The lab's data prepared on the server, so the section is in the page's HTML from the start (no late insertion that pushes the lesson down). */ initialData?: LabData | null }) {
   const [lang] = useLang();
   const ur = lang === "ur";
   const [lesson, setLesson] = useState<TeacherLesson | null>(null);
   const [tab, setTab] = useState<LabTab | null>(null);
 
   useEffect(() => {
+    if (initialData) return; // already have it
     let cancelled = false;
     fetch(`/teacher-data/lessons/${encodeURIComponent(slug)}.json`)
       .then((response) => (response.ok ? (response.json() as Promise<TeacherLesson>) : null))
       .then((data) => { if (!cancelled && data && Array.isArray(data.beats)) setLesson(data); })
       .catch(() => undefined);
     return () => { cancelled = true; };
-  }, [slug]);
+  }, [slug, initialData]);
 
-  const data = useMemo(() => (lesson ? labData(lesson) : null), [lesson]);
+  const data = useMemo(() => initialData ?? (lesson ? labData(lesson) : null), [initialData, lesson]);
   const tabs = useMemo(() => (data ? labTabs(data) : []), [data]);
   if (!data || tabs.length < 2) return null;
   const active = tab && tabs.includes(tab) ? tab : tabs[0];

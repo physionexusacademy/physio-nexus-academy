@@ -289,3 +289,16 @@ html[data-theme="light"] .uni-topic-state { color: color-mix(in srgb, var(--hall
 }
 html[data-theme="light"] .is-soon .uni-topic-state,
 html[data-theme="light"] .is-soon .uni-topic-icon { color: var(--u-dim); }
+
+/* a course section's body as one dropdown (CourseBody): closed until opened by the button or a #dpt-xxx link */
+.uni-cbody-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; margin-top: 18px; padding: 10px 16px; border-radius: 16px; cursor: pointer; font: 800 .95rem inherit; color: var(--u-text); background: var(--u-card); border: 1px solid color-mix(in srgb, var(--hall, #2ee6d6) 45%, transparent); }
+.uni-cbody-btn:hover { border-color: var(--hall, #2ee6d6); }
+.uni-cbody-btn:focus-visible { outline: 3px solid var(--hall, #2ee6d6); outline-offset: 3px; }
+.uni-cbody-chev { flex: none; color: var(--hall, #2ee6d6); transition: transform .35s cubic-bezier(.3, .8, .3, 1); }
+.uni-cbody[data-open="true"] .uni-cbody-chev { transform: rotate(180deg); }
+.uni-cbody-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s cubic-bezier(.3, .8, .3, 1), visibility 0s .4s; }
+.uni-cbody[data-open="true"] .uni-cbody-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s cubic-bezier(.3, .8, .3, 1), visibility 0s; }
+.uni-cbody-inner { min-height: 0; overflow: hidden; }
+.uni-cbody[data-open="true"] .uni-cbody-inner { overflow: visible; transition: overflow 0s .4s; }
+.uni-cbody .uni-course-grid { margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) { .uni-cbody-chev, .uni-cbody-panel { transition: none !important; } }

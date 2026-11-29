@@ -11,6 +11,9 @@ import { relatedLessons } from "@/lib/teacher/related-lessons";
 import { RelatedLessons } from "@/components/teacher/RelatedLessons";
 import { LessonPlayer } from "@/components/teacher/LessonPlayer";
 import { ConceptLab } from "@/components/teacher/ConceptLab";
+import { labData } from "@/lib/teacher/concept-lab";
+import { readStaticJson } from "@/lib/static-json";
+import type { TeacherLesson } from "@/lib/teacher/types";
 import { conditionsLinkingTo } from "@/lib/related";
 import { UsedInConditions } from "@/components/related/RelatedPanel";
 
@@ -48,6 +51,10 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
   const lesson = await getLessonMeta(slug);
   if (lesson?.kind === "manual") permanentRedirect(`/manual-therapy/${slug}#pna-teacher`);
   if (!lesson) notFound();
+
+  // The Concept Lab is prepared here (from the lesson's static file) so it is part of the page's HTML: it used to be added after load and pushed the whole lesson down.
+  const full = await readStaticJson<TeacherLesson>(`/teacher-data/lessons/${encodeURIComponent(slug)}.json`).catch(() => null);
+  const lab = full && Array.isArray(full.beats) ? labData(full) : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -106,7 +113,7 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
         </header>
       </div>
 
-      <ConceptLab slug={lesson.slug} />
+      <ConceptLab slug={lesson.slug} initialData={lab} />
 
       <div className="mt-6">
         <LessonPlayer meta={lesson} />
