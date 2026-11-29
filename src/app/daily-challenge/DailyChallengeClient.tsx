@@ -3,7 +3,7 @@ import {CSSProperties,FormEvent,useCallback,useEffect,useRef,useState} from "rea
 import Link from "next/link";
 import { recordLearningActivity } from "@/lib/unified-progress";
 import { ResultExtras } from "@/components/daily-challenge/ResultExtras";
-import {ArrowRight,BookOpen,CheckCircle2,ChevronDown,Clock3,Copy,Flame,FlaskConical,Laugh,LockKeyhole,Play,Share2,ShieldCheck,Sparkles,Trophy} from "lucide-react";
+import {ArrowRight,BookOpen,CheckCircle2,ChevronDown,Clock3,Copy,Flame,FlaskConical,GraduationCap,LockKeyhole,Play,Share2,ShieldCheck,Sparkles,Trophy} from "lucide-react";
 
 type PublicQuestion={id:string;topic:string;question:string;options:{value:string;label:string}[]};
 type ActiveChallenge={attemptId:string;token:string;date:string;expiresAt:string;resetAt:string;questions:PublicQuestion[];timePerQuestionSeconds:number};
@@ -104,7 +104,7 @@ function ContinueLearning(){
   const items = [
     { href: "/virtual-patient", title: "Virtual Patient", desc: "Examine a 3D patient and practise clinical reasoning", icon: FlaskConical },
     { href: "/conditions", title: "Conditions & Treatment", desc: "Complete guides with staged plans and expert detail", icon: BookOpen },
-    { href: "/stupid-intern-diaries", title: "Stupid Intern Diaries", desc: "Learn with a laugh — clinic lessons", icon: Laugh },
+    { href: "/learn", title: "PNA Teacher", desc: "Step-by-step lessons with checks and flashcards", icon: GraduationCap },
   ];
   return (
     <div className="dc-continue">

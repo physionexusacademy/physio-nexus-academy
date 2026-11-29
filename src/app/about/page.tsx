@@ -117,9 +117,6 @@ export default async function AboutPage() {
             <a href="/founder" className="nx-btn nx-btn-primary">
               Meet the founder
             </a>
-            <a href="/faculty" className="nx-btn nx-btn-ghost">
-              Our faculty
-            </a>
           </>
         }
       />
