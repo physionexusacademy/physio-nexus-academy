@@ -1,5 +1,5 @@
 /**
- * Reads the PNA University curriculum at build time (the pages are prebuilt and served from static assets), so none of it is bundled into the
+ * Reads the PNA Academia curriculum at build time (the pages are prebuilt and served from static assets), so none of it is bundled into the
  * Cloudflare worker. Each lesson link gets its real address from the PNA Teacher index (some lessons live under /manual-therapy).
  */
 import { readFile } from "node:fs/promises";

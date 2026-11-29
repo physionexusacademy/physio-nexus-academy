@@ -46,15 +46,15 @@ export function Admission({ years }: { years: { n: number; name: string }[] }) {
         <div className="uni-idcard-top">
           <Crest size={46} />
           <div>
-            <p className="uni-idcard-school">PNA University</p>
-            <p className="uni-idcard-sub">School of Physiotherapy · Student card</p>
+            <p className="uni-idcard-school">PNA Academia</p>
+            <p className="uni-idcard-sub">DPT learning programme · Study card</p>
           </div>
         </div>
         <p className="uni-idcard-name">{card.name}</p>
         <p className="uni-idcard-line">Doctor of Physical Therapy · Year {card.year}{y ? ` · ${y.name}` : ""}</p>
         <p className="uni-idcard-no">{card.no}</p>
         <div className="uni-idcard-actions">
-          <a className="uni-btn uni-btn-gold" href={`/university/year/${card.year}`}>Enter your year <ArrowRight size={16} aria-hidden="true" /></a>
+          <a className="uni-btn uni-btn-gold" href={`/academia/year/${card.year}`}>Enter your year <ArrowRight size={16} aria-hidden="true" /></a>
           <button type="button" className="uni-btn uni-btn-ghost" onClick={() => { setName(card.name); setYear(card.year); setEditing(true); }}>
             <Pencil size={14} aria-hidden="true" /> Change
           </button>

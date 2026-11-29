@@ -1,7 +1,7 @@
-/** PNA University crest: a shield with the open book and the spine, laurel branches and the motto. Pure SVG, no script. */
+/** PNA Academia crest: a shield with the open book and the spine, laurel branches and the motto. Pure SVG, no script. */
 export function Crest({ size = 120, className = "" }: { size?: number; className?: string }) {
   return (
-    <svg className={className} width={size} height={size * 1.15} viewBox="0 0 200 230" role="img" aria-label="PNA University crest">
+    <svg className={className} width={size} height={size * 1.15} viewBox="0 0 200 230" role="img" aria-label="PNA Academia crest">
       <defs>
         <linearGradient id="uni-gold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f6e7b0" />

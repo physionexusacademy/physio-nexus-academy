@@ -37,7 +37,7 @@ export const academyWings: AcademyWing[] = [
     tagline: "Understand it deeply",
     intro: "Step-by-step lessons, clinical guides and reference libraries — explained simply, in English or Roman Urdu.",
     places: [
-      { label: "PNA University", href: "/university", description: "DPT Year 1 to 5: every core course, outlined and taught", icon: "teacher", keywords: "university dpt year 1 2 3 4 5 syllabus curriculum semester course outline anatomy physiology kinesiology biochemistry biomechanics pathology pharmacology medicine surgery radiology electrotherapy msk neuro cardiopulmonary paediatric sports geriatric research" },
+      { label: "PNA Academia", href: "/academia", description: "DPT Year 1 to 5: every core course, outlined and taught", icon: "teacher", keywords: "academia university dpt year 1 2 3 4 5 syllabus curriculum semester course outline anatomy physiology kinesiology biochemistry biomechanics pathology pharmacology medicine surgery radiology electrotherapy msk neuro cardiopulmonary paediatric sports geriatric research" },
       { label: "PNA Teacher", href: "/learn", description: "Hard concepts, step by step, with checks", icon: "teacher", keywords: "lessons course learn teach roman urdu paths beginner" },
       { label: "Manual Therapy", href: "/manual-therapy", description: "35 techniques: hands, dosage, safety", icon: "hand", keywords: "maitland mulligan mckenzie kaltenborn met mobilization manipulation" },
       { label: "Conditions & Treatment", href: "/conditions", description: "68 conditions from the book, assessment to treatment, A to N", icon: "plan", keywords: "injuries conditions treatment plans back pain knee shoulder stroke protocol management rehab exercises knowledge articles" },

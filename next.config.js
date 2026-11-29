@@ -50,6 +50,8 @@ const nextConfig = {
       },
       // Retired sections (2026-11): keep old links and bookmarks working.
       { source: '/courses', destination: '/learn', permanent: true },
+      { source: '/university', destination: '/academia', permanent: true },
+      { source: '/university/:path*', destination: '/academia/:path*', permanent: true },
       { source: '/clinical-quiz', destination: '/daily-challenge', permanent: true },
       // Removed sections (2026-11-29): Stupid Intern Diaries, Faculty and Reviews.
       { source: '/stupid-intern-diaries', destination: '/daily-challenge', permanent: true },
