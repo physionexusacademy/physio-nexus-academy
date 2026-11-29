@@ -329,7 +329,7 @@ async function chat(lines: string[], lang: Lang = "en", model: () => { calls: nu
   ok(/stored\.session_id !== input\.sessionId/.test(checkinPart) && /stored\.timepoint !== input\.timepoint/.test(checkinPart) && /answers\.done/.test(checkinPart), "a conversation belongs to one day and one check-in, and a finished chat takes no more messages");
   ok(!/submitFollowupAction|rehab_submit_followup/.test(actions), "the chat can never save the check-in itself: only the patient's own form does");
   const page = src("src/app/rehabverse/me/day/[id]/page.tsx");
-  ok(page.includes("ai={await aiAssistAllowed()}"), "the day page offers the assistants only when the admin switched AI on");
+  ok(/\[ai, rules\] = await Promise\.all\(\[aiAssistAllowed\(\)/.test(page) && page.includes("ai={ai}"), "the day page offers the assistants only when the admin switched AI on");
   const session = src("src/components/rehabverse/DaySession.tsx");
   ok(session.includes("<CheckinChat") && session.includes("checkinPending") && !/CHECKIN_WINDOWS|WINDOWS\s*[:=]\s*Record/.test(session.replace(/import .*CHECKIN_WINDOWS.*/, "")), "the check-in form hosts the chat and takes its windows from the shared rules");
   const ui = src("src/components/rehabverse/CheckinChat.tsx");
