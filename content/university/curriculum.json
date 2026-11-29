@@ -3433,6 +3433,14 @@
         {
          "t": "Developmental delay",
          "lesson": "developmental-delay"
+        },
+        {
+         "t": "Duchenne muscular dystrophy",
+         "lesson": "duchenne-muscular-dystrophy-physiotherapy"
+        },
+        {
+         "t": "Brachial plexus birth palsy and congenital torticollis",
+         "lesson": "brachial-plexus-birth-palsy-and-torticollis"
         }
        ]
       },
@@ -3446,6 +3454,10 @@
         {
          "t": "Flat feet, in-toeing and bow legs",
          "lesson": "paediatric-flat-feet-in-toeing"
+        },
+        {
+         "t": "Paediatric hip disorders: DDH, Perthes and SUFE",
+         "lesson": "paediatric-hip-disorders-ddh-perthes-and-sufe"
         }
        ]
       }
