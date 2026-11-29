@@ -2330,10 +2330,12 @@
        "title": "Prosthetics",
        "topics": [
         {
-         "t": "Amputation levels and stump care"
+         "t": "Amputation levels and stump care",
+         "lesson": "amputation-levels-and-stump-care"
         },
         {
-         "t": "Prosthetic components"
+         "t": "Prosthetic components",
+         "lesson": "prosthetic-components"
         },
         {
          "t": "Gait training with a prosthesis",
@@ -2345,13 +2347,16 @@
        "title": "Orthotics",
        "topics": [
         {
-         "t": "Spinal orthoses"
+         "t": "Spinal orthoses",
+         "lesson": "spinal-orthoses"
         },
         {
-         "t": "Upper-limb orthoses"
+         "t": "Upper-limb orthoses",
+         "lesson": "upper-limb-orthoses"
         },
         {
-         "t": "Lower-limb orthoses and footwear"
+         "t": "Lower-limb orthoses and footwear",
+         "lesson": "lower-limb-orthoses-and-footwear"
         },
         {
          "t": "Children's flat feet and in-toeing",
@@ -2618,10 +2623,12 @@
          "lesson": "cerebral-palsy-gmfcs"
         },
         {
-         "t": "Spina bifida"
+         "t": "Spina bifida",
+         "lesson": "spina-bifida"
         },
         {
-         "t": "Developmental delay"
+         "t": "Developmental delay",
+         "lesson": "developmental-delay"
         }
        ]
       },
@@ -2731,7 +2738,8 @@
          "lesson": "sarcopenia-frailty-strength"
         },
         {
-         "t": "Changes in balance and gait"
+         "t": "Changes in balance and gait",
+         "lesson": "ageing-balance-and-gait"
         }
        ]
       },
@@ -2818,7 +2826,8 @@
          "lesson": "pelvic-floor-men-women-diastasis-prolapse"
         },
         {
-         "t": "Bladder and bowel problems: assessment and training"
+         "t": "Bladder and bowel problems: assessment and training",
+         "lesson": "bladder-and-bowel-problems"
         }
        ]
       }
@@ -2849,10 +2858,12 @@
          "lesson": "wound-healing-and-assessment"
         },
         {
-         "t": "Burns: positioning and splinting"
+         "t": "Burns: positioning and splinting",
+         "lesson": "burns-positioning-and-splinting"
         },
         {
-         "t": "Pressure ulcers"
+         "t": "Pressure ulcers",
+         "lesson": "pressure-ulcers"
         }
        ]
       },
@@ -2896,10 +2907,12 @@
          "lesson": "clinic-emergencies-drill"
         },
         {
-         "t": "Basic life support"
+         "t": "Basic life support",
+         "lesson": "basic-life-support"
         },
         {
-         "t": "Spinal injury precautions"
+         "t": "Spinal injury precautions",
+         "lesson": "spinal-injury-precautions"
         }
        ]
       },
@@ -2951,7 +2964,8 @@
          "lesson": "clinical-audit-and-quality-improvement"
         },
         {
-         "t": "Starting and running a clinic"
+         "t": "Starting and running a clinic",
+         "lesson": "starting-and-running-a-clinic"
         }
        ]
       },
@@ -2963,7 +2977,8 @@
          "lesson": "osce-viva-technique"
         },
         {
-         "t": "Continuing professional development"
+         "t": "Continuing professional development",
+         "lesson": "continuing-professional-development"
         }
        ]
       }
