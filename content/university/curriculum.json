@@ -630,6 +630,18 @@
         {
          "t": "Femoral triangle and adductor canal",
          "lesson": "femoral-triangle-and-adductor-canal"
+        },
+        {
+         "t": "Bones of the lower limb",
+         "lesson": "lower-limb-bones"
+        },
+        {
+         "t": "Hip joint: labrum, ligaments and blood supply",
+         "lesson": "hip-joint-ligaments-blood-supply"
+        },
+        {
+         "t": "Sciatic nerve and the deep gluteal region",
+         "lesson": "sciatic-nerve-and-gluteal-region"
         }
        ]
       },
@@ -651,6 +663,22 @@
         {
          "t": "Nerves of the leg and their injuries",
          "lesson": "leg-nerve-injuries"
+        },
+        {
+         "t": "Patella and the quadriceps mechanism",
+         "lesson": "patella-and-quadriceps-mechanism"
+        },
+        {
+         "t": "Popliteal fossa",
+         "lesson": "popliteal-fossa"
+        },
+        {
+         "t": "Blood supply and veins of the lower limb",
+         "lesson": "lower-limb-blood-supply-veins"
+        },
+        {
+         "t": "Dermatomes and cutaneous nerves of the lower limb",
+         "lesson": "sensory-exam-dermatomes"
         }
        ]
       },
@@ -672,6 +700,18 @@
         {
          "t": "Palpation of the lower limb and the Ottawa rules",
          "lesson": "palpation-lower-limb-ottawa-rules"
+        },
+        {
+         "t": "Bones of the foot",
+         "lesson": "bones-of-the-foot"
+        },
+        {
+         "t": "Ankle ligaments: lateral, deltoid and syndesmosis",
+         "lesson": "ankle-ligaments"
+        },
+        {
+         "t": "Plantar fascia and the windlass mechanism",
+         "lesson": "plantar-fascia-windlass"
         }
        ]
       },
@@ -689,6 +729,26 @@
         {
          "t": "Lumbosacral plexus",
          "lesson": "lumbosacral-plexus"
+        },
+        {
+         "t": "Lumbar vertebrae and intervertebral discs",
+         "lesson": "lumbar-vertebrae-and-discs"
+        },
+        {
+         "t": "Sacrum, sacroiliac joint and pelvic ligaments",
+         "lesson": "sacroiliac-joint-pelvic-ligaments"
+        },
+        {
+         "t": "Psoas, iliacus and quadratus lumborum",
+         "lesson": "psoas-and-posterior-abdominal-wall"
+        },
+        {
+         "t": "Deep back muscles and the thoracolumbar fascia",
+         "lesson": "deep-back-muscles-thoracolumbar-fascia"
+        },
+        {
+         "t": "Inguinal canal and hernias",
+         "lesson": "inguinal-canal-and-hernias"
         }
        ]
       }
