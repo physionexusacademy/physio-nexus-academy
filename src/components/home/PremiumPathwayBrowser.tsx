@@ -46,7 +46,6 @@ const featureVisuals: Record<string, { file: string; width: number }> = {
   "/workshops": { file: "workshops-cpd", width: 384 },
   "/training": { file: "training-archive", width: 384 },
   "/research": { file: "research-support", width: 384 },
-  "/faculty": { file: "pna-faculty", width: 350 },
   "/verify": { file: "verify-certificate", width: 285 },
   "/symptom-checker": { file: "msk-symptom-checker", width: 295 },
   "/patient-services": { file: "appointment", width: 330 },
@@ -90,7 +89,6 @@ const groups: Group[] = [
       { title: "Weekly Leagues", description: "Earn XP from lessons and challenges and climb from Bronze to Diamond.", href: "/leagues", icon: "star" },
       { title: "Flashcard Review", description: "Spaced repetition for every lesson, so it stays in memory.", href: "/learn/review", icon: "cards" },
       { title: "MSK Special Tests", description: "How to perform and interpret every key special test.", href: "/msk-special-tests", icon: "tests" },
-      { title: "Stupid Intern Diaries", description: "Funny clinical mistakes, serious lessons.", href: "/stupid-intern-diaries", icon: "laugh" },
     ],
   },
   {
@@ -120,10 +118,8 @@ const groups: Group[] = [
       { title: "Workshops & CPD", description: "Explore upcoming practical training opportunities.", href: "/workshops", icon: "calendar", featured: true },
       { title: "Training Archive", description: "Revisit previous workshops and learning activities.", href: "/training", icon: "book" },
       { title: "Research Support", description: "Study research methods and evidence-informed practice.", href: "/research", icon: "research" },
-      { title: "Meet PNA Faculty", description: "Learn about the academy's clinical educators.", href: "/faculty", icon: "people" },
       { title: "Verify Certificate", description: "Verify your PNA workshop or training certificate.", href: "/verify", icon: "certificate" },
       { title: "About PNA", description: "Our mission, approach and approved CPD status.", href: "/about", icon: "shield" },
-      { title: "Reviews", description: "Read and share experiences of PNA workshops and care.", href: "/reviews", icon: "star" },
     ],
   },
   {

@@ -57,7 +57,6 @@ export const academyWings: AcademyWing[] = [
       { label: "Daily Challenge", href: "/daily-challenge", description: "5 timed questions + leaderboard", icon: "trophy", keywords: "quiz mcq daily weekly leaderboard exam test" },
       { label: "Weekly Leagues", href: "/leagues", description: "Earn XP, climb seven tiers from Bronze to Diamond", icon: "trophy", keywords: "leagues weekly league tier rank xp compete bronze silver gold diamond" },
       { label: "Flashcard Review", href: "/learn/review", description: "Spaced repetition for every lesson", icon: "cards", keywords: "flashcards revision srs viva" },
-      { label: "Stupid Intern Diaries", href: "/stupid-intern-diaries", description: "Funny mistakes, serious lessons", icon: "laugh", keywords: "intern episodes funny stories" },
     ],
   },
   {
@@ -85,7 +84,6 @@ export const academyWings: AcademyWing[] = [
       { label: "Workshops & CPD", href: "/workshops", description: "Upcoming hands-on training", icon: "workshop", keywords: "workshop cpd training register" },
       { label: "Training Archive", href: "/training", description: "Past workshops & internships", icon: "archive", keywords: "past training internship" },
       { label: "Research Support", href: "/research", description: "Methods, writing and evidence", icon: "research", keywords: "research thesis" },
-      { label: "Faculty", href: "/faculty", description: "Meet our clinical educators", icon: "people", keywords: "teachers trainers" },
       { label: "About PNA", href: "/about", description: "Mission and approach", icon: "info", keywords: "about mission" },
       { label: "Verify Certificate", href: "/verify", description: "Check a PNA certificate", icon: "certificate", keywords: "verify certificate" },
       { label: "FAQ", href: "/faq", description: "Common questions answered", icon: "faq", keywords: "questions help" },
@@ -106,7 +104,6 @@ export const searchOnlyPlaces: { wing: AcademyWing["id"]; place: AcademyPlace }[
   { wing: "clinic", place: { label: "Karachi", href: "/locations/karachi", description: "Home visits & workshops", icon: "pin", keywords: "karachi location" } },
   { wing: "clinic", place: { label: "Hyderabad", href: "/locations/hyderabad", description: "Home visits & workshops", icon: "pin", keywords: "hyderabad location" } },
   { wing: "academy", place: { label: "Founder", href: "/founder", description: "Dr. Sajjad Raza PT", icon: "founder", keywords: "dr sajjad raza founder" } },
-  { wing: "academy", place: { label: "Reviews", href: "/reviews", description: "Rate your PNA experience", icon: "star", keywords: "feedback review rating" } },
 ];
 
 /** Popular lessons surfaced in search before the learner types anything specific. */

@@ -26,7 +26,7 @@ Learning content is educational and is not a substitute for clinical assessment.
 ## Academy
 - [Workshops & CPD courses](https://physionexusacademy.com/workshops) with verifiable certificates ([verify a certificate](https://physionexusacademy.com/verify)).
 - [Books & resources](https://physionexusacademy.com/resources) by Dr. Sajjad Raza PT.
-- [About](https://physionexusacademy.com/about), [Founder](https://physionexusacademy.com/founder), [Faculty](https://physionexusacademy.com/faculty), [Contact](https://physionexusacademy.com/contact), [FAQ](https://physionexusacademy.com/faq), [Reviews](https://physionexusacademy.com/reviews).
+- [About](https://physionexusacademy.com/about), [Founder](https://physionexusacademy.com/founder), [Contact](https://physionexusacademy.com/contact), [FAQ](https://physionexusacademy.com/faq).
 
 ## Sitemap
 - https://physionexusacademy.com/sitemap.xml

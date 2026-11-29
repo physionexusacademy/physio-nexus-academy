@@ -6,7 +6,7 @@ export type ReviewItem = {
   id: string;
   title: string;
   href: string;
-  source: "case-lab" | "daily-challenge" | "stupid-intern" | "knowledge-hub";
+  source: "case-lab" | "daily-challenge" | "knowledge-hub";
   addedAt: string;
   nextReviewAt: string;
   intervalDays: number;

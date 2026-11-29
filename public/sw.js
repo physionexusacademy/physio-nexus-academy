@@ -35,8 +35,8 @@ const SAVEABLE_PAGE = new RegExp(
   "^/(?:$" +
     "|learn(?:/|$)|skills(?:/|$)|manual-therapy(?:/|$)|conditions(?:/|$)|msk-special-tests(?:/|$)|health-calculators(?:/|$)" +
     "|virtual-patient/?$|rehabverse(?:/library)?/?$|symptom-checker/?$" +
-    "|resources/?$|research/?$|workshops(?:/|$)|training(?:/|$)|faq/?$|about/?$|founder/?$|faculty/?$|contact/?$|reviews/?$" +
-    "|home-visit/?$|appointment/?$|patient-services(?:/|$)|locations(?:/|$)|clinical-visual-atlas(?:/|$)|stupid-intern-diaries(?:/|$))",
+    "|resources/?$|research/?$|workshops(?:/|$)|training(?:/|$)|faq/?$|about/?$|founder/?$|contact/?$" +
+    "|home-visit/?$|appointment/?$|patient-services(?:/|$)|locations(?:/|$)|clinical-visual-atlas(?:/|$))",
 );
 // Data files a saved page needs (changed on deploy: network first) and pictures (long-lived: stale while revalidating).
 const DATA_FILE = /^\/(?:(?:teacher-data|skills-data|conditions-data|rehabverse-data|teacher)\/.+\.json|virtual-patient\/.+\.(?:glb|json))$/;
