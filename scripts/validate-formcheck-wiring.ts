@@ -24,7 +24,7 @@ ok(!/microphone=\((?!\))/.test(config), "the microphone must stay off");
 
 // 2. the day page offers the check only for AI-enabled patients and only when the day is open
 const day = read("src/components/rehabverse/DaySession.tsx");
-ok(/ai && access === "open" && hasFormCheck\(exercise\.exercise_id\)/.test(day), "DaySession: the camera check must be offered only when ai is on, the day is open and the exercise has a spec");
+ok(/camera = ai,/.test(day) && /camera && access === "open" && hasFormCheck\(exercise\.exercise_id\)/.test(day) && /camera=\{ai && rules\.camera\}/.test(read("src/app/rehabverse/me/day/[id]/page.tsx")), "DaySession: the camera check must be offered only when ai is on (and a recruiting study includes the camera), the day is open and the exercise has a spec");
 ok(!/from "@\/lib\/formcheck"/.test(day), "DaySession must not import the engine or specs (they load on demand)");
 const slot = read("src/components/rehabverse/formcheck/FormCheckSlot.tsx");
 ok(/dynamic\(\(\) => import\("\.\/FormCheckPanel"\)/.test(slot) && /ssr: false/.test(slot), "FormCheckSlot: the panel must load on demand, in the browser only");

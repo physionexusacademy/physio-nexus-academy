@@ -20,7 +20,19 @@ export type StudyConfig = {
   primary: { instrument: string; timepoint: "w12" };
   target_per_arm: number;
   notify: Bilingual;
+  /**
+   * Pilot settings (optional; older studies have none). Frozen with the rest of the rules when recruiting starts.
+   * ai_model: while the study recruits, every AI chat uses only this model (no fallback to another service), so the intervention cannot change mid-study.
+   * camera: whether the camera form check is part of the AI arm; off unless switched on (its accuracy is not yet validated).
+   * progression: the pre-set feasibility criteria for going on to the full trial, shown as traffic lights in the monitor.
+   */
+  ai_model?: string;
+  camera?: boolean;
+  progression?: Progression;
 };
+
+/** Feasibility criteria for a pilot: green at or above the value, amber within 10 points below, red further below. */
+export type Progression = { recruit_per_month: number; retention_pct: number; adherence_pct: number; primary_pct: number };
 
 export type SequenceRow = { stratum: string; position: number; arm: Arm };
 
