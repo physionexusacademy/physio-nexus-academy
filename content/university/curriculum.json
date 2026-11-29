@@ -2964,6 +2964,10 @@
         {
          "t": "Spasticity: the Tardieu catch",
          "lesson": "spasticity-tardieu-catch-lab"
+        },
+        {
+         "t": "Parkinson's disease rehabilitation",
+         "lesson": "parkinsons-disease-rehabilitation"
         }
        ]
       },
@@ -2981,6 +2985,14 @@
         {
          "t": "Peripheral nerve injuries of the leg",
          "lesson": "leg-nerve-injuries"
+        },
+        {
+         "t": "Multiple sclerosis and fatigue management",
+         "lesson": "multiple-sclerosis-and-fatigue-management"
+        },
+        {
+         "t": "Spinal cord injury: ASIA classification and rehabilitation",
+         "lesson": "spinal-cord-injury-rehabilitation-and-asia-classification"
         }
        ]
       },
