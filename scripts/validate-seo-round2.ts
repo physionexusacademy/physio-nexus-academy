@@ -44,11 +44,12 @@ for (const [p, o] of Object.entries(ov)) {
 const titles = Object.values(ov).map((o) => o.title).filter(Boolean);
 ok(new Set(titles).size === titles.length, "no two overrides share a title");
 
-// 3. social preview image for every page without its own
-for (const f of ["src/app/opengraph-image.png", "src/app/twitter-image.png"]) {
-  const b = fs.readFileSync(path.join(root, f));
-  ok(b.subarray(1, 4).toString() === "PNG" && b.readUInt32BE(16) === 1200 && b.readUInt32BE(20) === 630, `${f} is a 1200 x 630 PNG`);
-  ok(b.length < 400 * 1024, `${f} is under 400 KB`);
+// 3. social preview image: one public file, never a file in src/app (a PNG there is bundled into the worker as base64, about 160 KiB gzip each)
+for (const f of ["src/app/opengraph-image.png", "src/app/twitter-image.png"]) ok(!fs.existsSync(path.join(root, f)), `${f} must not exist (it would be bundled into the worker)`);
+{
+  const b = fs.readFileSync(path.join(root, "public/images/pna-og-card.png"));
+  ok(b.subarray(1, 4).toString() === "PNG" && b.readUInt32BE(16) === 1200 && b.readUInt32BE(20) === 630, "public/images/pna-og-card.png is a 1200 x 630 PNG");
+  ok(b.length < 400 * 1024, "public/images/pna-og-card.png is under 400 KB");
 }
 
 ok(fs.existsSync(path.join(root, "public/images/pna-og-card.png")) && read("src/lib/seo/og.ts").includes("/images/pna-og-card.png"), "the default preview image is a public file");
