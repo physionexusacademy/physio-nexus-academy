@@ -40,7 +40,7 @@ Intended flow: patient creates an account → the therapist is notified and appr
 | Therapist formally scores whether the AI made mistakes | **Pending** | would be a new outcome: omissions, errors, invented details per intake |
 | Day 1 programme from the therapist; 3D demonstrations; red-flag alerts in both arms | **Done** | the AI switch gates only the AI features |
 | AI chat for exercises (A) / pre-written instructions (B) | **Done** | |
-| Camera AI monitoring (A) | **Done and live** | 27 neck and back exercises, only for patients with AI on; accuracy validation study pending ethics |
+| Camera AI monitoring (A) | **Done and live** | 27 neck and back exercises, only for patients with AI on; accuracy validation study pending ethics. In a recruiting study it is off unless the study rules include it (section 10) |
 | Daily feedback in both arms; AI check-in organises it for A, manual form for B; next day released by the therapist | **Done** | |
 | Outcome measures in both arms | **Done for NPRS, PSFS, GROC and therapist tests** | RMDQ-24 and STarT Back wording must be compared with the official copies; NDI needs the author's permission; ODI needs a licence |
 | English and Roman Urdu in both arms | **Done** | Roman Urdu is a help, not a validated translation |
@@ -183,3 +183,23 @@ Tests:
 Still pending for the trial:
 * **Phase 4:** an intention-to-treat analysis export and a data lock.
 * **Owner's decisions:** ethics approval, registration, sample size, the independent statistician's allocation list, and who sits on the monitoring committee.
+
+## 10. Pilot settings (built, 29 Nov 2026)
+
+These settings answer three weaknesses an external review of the design raised. They live in the study rules (no database change) and are frozen with the rules, inside the SHA-256 fingerprint, when recruiting starts.
+
+* **Locked AI model.** While a study recruits with a model id set (for example `claude-haiku-4-5`), every RehabVerse AI chat uses only that model. It never falls back to another service. If the model does not answer, the patient gets the scripted questions, as before. The model that answered each turn was already stored.
+* **Camera switch.** The camera form check is **off** in a study unless it is ticked, because its accuracy is not yet validated. While the study recruits with it off:
+  * nobody sees the camera;
+  * the server refuses camera records.
+
+  With no recruiting study, nothing changes.
+* **Pilot progression criteria.** Four targets, set before the first patient:
+  * recruitment per month;
+  * retention to the primary time point;
+  * adherence (released days that the patient finished);
+  * primary outcome collected.
+
+  The trial monitor shows each as a traffic light: green means go, amber means go with changes, red means stop and rethink. All four are totals across both arms: they measure feasibility, never effect. The default starting values are 8 a month, 70%, 60% and 80%. Write the team's own numbers in the protocol.
+
+Tests: `validate:research-room` (now 130 checks).

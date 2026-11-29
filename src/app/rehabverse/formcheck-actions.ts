@@ -4,6 +4,7 @@ import { aiAssistAllowed } from "@/lib/rehabverse/ai-access";
 import { getOverview } from "@/lib/rehabverse/api";
 import { specFor } from "@/lib/formcheck";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { liveStudyRules } from "@/lib/research-room/live";
 
 /**
  * Saves the numbers of one finished camera set for the signed-in patient. Nothing but numbers is ever stored: no video, no picture, no landmark coordinates.
@@ -38,6 +39,7 @@ const text = (value: unknown, max: number) => (typeof value === "string" ? value
 export async function saveFormCheckSetAction(input: SaveFormCheckInput): Promise<SaveFormCheckResult> {
   try {
     if (!(await aiAssistAllowed())) return { ok: false, error: "ai_off" };
+    if (!(await liveStudyRules()).camera) return { ok: false, error: "ai_off" }; // a recruiting study that leaves the camera out
     if (!input || !specFor(input.specId) || (input.pass !== 1 && input.pass !== 2) || (input.side !== null && input.side !== "left" && input.side !== "right") || !input.summary) return { ok: false, error: "bad_request" };
     const overview = await getOverview();
     const patient = overview.patient;

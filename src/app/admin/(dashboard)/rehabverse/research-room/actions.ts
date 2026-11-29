@@ -1,7 +1,8 @@
 "use server";
 
 import { randomBytes } from "node:crypto";
-import { RehabError, getStudyOverview, rpc } from "@/lib/rehabverse/api";
+import { RehabError, getStudyOverview, isStaff, rpc } from "@/lib/rehabverse/api";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { instrumentFor } from "@/lib/outcomes/instruments";
 import { checkStudyConfig, generateSequence, parseSequenceCsv, strataOf, type ConsentMethod, type StudyConfig } from "@/lib/research-room";
 
@@ -148,4 +149,27 @@ export type StudyMonitor = {
 
 export async function monitorAction(): Promise<Result<{ monitor: StudyMonitor }>> {
   try { return { ok: true, monitor: await rpc<StudyMonitor>("rehab_admin_study_monitor") }; } catch (e) { return fail(e); }
+}
+
+/**
+ * Pilot adherence: of the days released to allocated participants (current study), how many the participant finished (feedback sent).
+ * Counted the same way in both arms and reported only as one total (no arm split), like the other process measures.
+ */
+export async function pilotAdherenceAction(): Promise<Result<{ released: number; done: number }>> {
+  if (!(await isStaff())) return { ok: false, error: "not_authorised" };
+  try {
+    const admin = createAdminClient();
+    const { data: study } = await admin.from("rehab_studies").select("id").in("status", ["recruiting", "closed"]).order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (!study) return { ok: true, released: 0, done: 0 };
+    const { data: alloc } = await admin.from("rehab_study_allocations").select("patient_id").eq("study_id", study.id);
+    const patients = (alloc ?? []).map((a) => a.patient_id as string);
+    if (!patients.length) return { ok: true, released: 0, done: 0 };
+    const { data: programmes } = await admin.from("rehab_programmes").select("id").in("patient_id", patients);
+    const ids = (programmes ?? []).map((p) => p.id as string);
+    if (!ids.length) return { ok: true, released: 0, done: 0 };
+    const { data: sessions } = await admin.from("rehab_sessions").select("status").in("programme_id", ids).in("status", ["unlocked", "awaiting_review", "reviewed"]);
+    const released = sessions?.length ?? 0;
+    const done = (sessions ?? []).filter((x) => x.status !== "unlocked").length;
+    return { ok: true, released, done };
+  } catch (e) { return fail(e); }
 }

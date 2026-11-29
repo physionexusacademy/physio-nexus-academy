@@ -6,6 +6,7 @@ import { isClaudeModel } from "./claude-request.ts";
 import { callGroq, groqEnabled, groqModel } from "./groq.ts";
 import { isGroqModel } from "./groq-request.ts";
 import { chatProvider } from "./provider.ts";
+import { liveStudyRules } from "@/lib/research-room/live";
 
 /**
  * The model behind the three chats (intake, coach, check-in). Three routes, tried in order:
@@ -51,7 +52,10 @@ export async function callChat(
   messages: ChatMessage[],
   options: { models?: string[]; maxTokens?: number; temperature?: number; timeoutMs?: number; effort?: "low" | "medium" | "high" } = {},
 ): Promise<{ text: string; model: string } | null> {
-  const models = options.models ?? modelChain();
+  // While a study is recruiting with a locked model, the RehabVerse chats use only that model (no fallback to another service), so the
+  // intervention stays the same for every participant; if it does not answer, the conversation falls back to the scripted questions.
+  const lock = options.models ? null : (await liveStudyRules()).aiModel;
+  const models = options.models ?? (lock ? [lock] : modelChain());
   let ai: AiBinding | undefined;
   let aiLooked = false;
   for (const model of models) {

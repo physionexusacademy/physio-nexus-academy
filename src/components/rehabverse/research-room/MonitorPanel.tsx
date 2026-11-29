@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { Activity, AlertTriangle, ShieldAlert } from "lucide-react";
-import { monitorAction, type StudyMonitor } from "@/app/admin/(dashboard)/rehabverse/research-room/actions";
+import { monitorAction, pilotAdherenceAction, type StudyMonitor } from "@/app/admin/(dashboard)/rehabverse/research-room/actions";
+import { progressionLight, type Progression } from "@/lib/research-room";
+
+const LIGHT = { green: "border-emerald-300 bg-emerald-50 text-emerald-900", amber: "border-amber-300 bg-amber-50 text-amber-950", red: "border-red-300 bg-red-50 text-red-950", none: "border-slate-200 bg-white text-slate-600" } as const;
+const WORD = { green: "Go", amber: "Go with changes", red: "Stop and rethink", none: "Not enough data yet" } as const;
 
 const TP: Record<string, string> = { baseline: "Start", w1: "Week 1", w2: "Week 2", w4: "Week 4", w6: "Week 6", w12: "Week 12" };
 const DEV: Record<string, string> = { eligibility: "Eligibility", outcome_window: "Outcome outside its window", missed_contact: "Missed contact", extra_contact: "Extra contact", assessor_unblinded: "Assessor unblinded", other: "Other" };
@@ -12,9 +16,11 @@ const pct = (done: number, due: number) => (due ? `${Math.round((done / due) * 1
  * Research Room phase 3: the trial monitor. Process measures only: recruitment, follow-up completeness of the primary outcome, baseline balance,
  * discontinuations, deviations and safety. Outcome scores are never shown by arm here; they belong to the final analysis.
  */
-export function MonitorPanel() {
+export function MonitorPanel({ progression }: { progression?: Progression }) {
   const [m, setM] = useState<StudyMonitor | null>(null);
+  const [adh, setAdh] = useState<{ released: number; done: number } | null>(null);
   useEffect(() => { monitorAction().then((r) => setM(r.ok ? r.monitor : null)); }, []);
+  useEffect(() => { if (progression) pilotAdherenceAction().then((r) => setAdh(r.ok ? { released: r.released, done: r.done } : null)); }, [progression]);
   if (!m || !m.study || !m.recruitment) return null;
   const { recruitment: rec, followup = [], lost_primary, discontinued, balance = [], deviations, safety } = m;
   const target = m.study.target_per_arm * 2;
@@ -31,6 +37,8 @@ export function MonitorPanel() {
           {safety.overdue ? <p className="mt-1">{safety.overdue} serious event report(s) to the ethics committee are past their deadline.</p> : null}
         </div>
       ) : null}
+
+      {progression ? <PilotLights m={m} adherence={adh} p={progression} /> : null}
 
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-slate-200 bg-white p-3">
@@ -98,5 +106,38 @@ export function MonitorPanel() {
       </div>
       <p className="text-[12px] text-slate-500">Recruitment by month: {rec.by_month.map((x) => `${x.month} (${x.n})`).join(", ") || "none yet"}.</p>
     </section>
+  );
+}
+
+/** The pilot's progression criteria as traffic lights. All four use totals across both arms (feasibility, not effect). */
+function PilotLights({ m, adherence, p }: { m: StudyMonitor; adherence: { released: number; done: number } | null; p: Progression }) {
+  const rec = m.recruitment!;
+  const months = rec.first_at ? Math.max(1, (Date.now() - new Date(rec.first_at).getTime()) / (30.44 * 864e5)) : null;
+  const rate = months && rec.allocated ? Math.round((rec.allocated / months) * 10) / 10 : null;
+  const w12 = (m.followup ?? []).find((f) => f.timepoint === (m.study?.primary_timepoint ?? "w12"));
+  const due = w12 ? w12.ai_due + w12.no_ai_due : 0;
+  const primary = due ? Math.round(((w12!.ai_done + w12!.no_ai_done) / due) * 100) : null;
+  const lost = (m.discontinued?.ai ?? 0) + (m.discontinued?.no_ai ?? 0) + (m.lost_primary?.ai ?? 0) + (m.lost_primary?.no_ai ?? 0);
+  const retention = due ? Math.max(0, Math.round(((due - Math.min(due, lost)) / due) * 100)) : null;
+  const adh = adherence && adherence.released ? Math.round((adherence.done / adherence.released) * 100) : null;
+  const items = [
+    { label: "Recruitment", value: rate === null ? "–" : `${rate} / month`, target: `≥ ${p.recruit_per_month} / month`, light: progressionLight(rate, p.recruit_per_month, "rate") },
+    { label: "Retention (to the primary time point)", value: retention === null ? "–" : `${retention}%`, target: `≥ ${p.retention_pct}%`, light: progressionLight(retention, p.retention_pct, "pct") },
+    { label: "Adherence (days finished)", value: adh === null ? "–" : `${adh}%`, target: `≥ ${p.adherence_pct}%`, light: progressionLight(adh, p.adherence_pct, "pct") },
+    { label: "Primary outcome collected", value: primary === null ? "–" : `${primary}%`, target: `≥ ${p.primary_pct}%`, light: progressionLight(primary, p.primary_pct, "pct") },
+  ];
+  return (
+    <div data-testid="pilot-lights">
+      <p className="mb-1.5 text-[12.5px] font-bold text-slate-600">Pilot progression criteria (both arms together; set before the first patient)</p>
+      <div className="grid gap-2 sm:grid-cols-4">
+        {items.map((it) => (
+          <div key={it.label} className={"rounded-xl border p-3 " + LIGHT[it.light]}>
+            <p className="text-[11.5px] font-bold uppercase tracking-wide opacity-80">{it.label}</p>
+            <p className="text-xl font-extrabold tabular-nums">{it.value}</p>
+            <p className="text-[12px]">Target {it.target} · <b>{WORD[it.light]}</b></p>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
