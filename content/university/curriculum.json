@@ -2881,6 +2881,14 @@
         {
          "t": "Hip osteoarthritis and femoroacetabular impingement",
          "lesson": "hip-osteoarthritis-and-femoroacetabular-impingement"
+        },
+        {
+         "t": "Achilles tendinopathy and rupture",
+         "lesson": "achilles-tendinopathy-and-rupture"
+        },
+        {
+         "t": "Chronic ankle instability",
+         "lesson": "chronic-ankle-instability-and-sprain-rehabilitation"
         }
        ]
       },
@@ -2906,6 +2914,18 @@
         {
          "t": "Lumbar radicular pain and spinal stenosis",
          "lesson": "lumbar-radicular-pain-and-spinal-stenosis"
+        },
+        {
+         "t": "Cervical radiculopathy",
+         "lesson": "cervical-radiculopathy-assessment-and-management"
+        },
+        {
+         "t": "Whiplash associated disorders",
+         "lesson": "whiplash-associated-disorders-assessment-and-management"
+        },
+        {
+         "t": "Temporomandibular disorders",
+         "lesson": "temporomandibular-disorders-assessment-and-management"
         }
        ]
       }
