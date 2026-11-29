@@ -1861,6 +1861,14 @@
         {
          "t": "Cryotherapy and contrast",
          "lesson": "cryotherapy-and-contrast"
+        },
+        {
+         "t": "Shortwave diathermy and deep heating",
+         "lesson": "shortwave-diathermy-and-deep-heating"
+        },
+        {
+         "t": "Low-level laser and photobiomodulation",
+         "lesson": "low-level-laser-and-photobiomodulation"
         }
        ]
       },
@@ -1878,6 +1886,18 @@
         {
          "t": "NMES for muscle weakness",
          "lesson": "nmes-muscle-weakness-after-surgery"
+        },
+        {
+         "t": "Therapeutic ultrasound: physics and dosage",
+         "lesson": "therapeutic-ultrasound-physics-and-dosage"
+        },
+        {
+         "t": "Interferential current",
+         "lesson": "interferential-current-and-pain-relief"
+        },
+        {
+         "t": "Extracorporeal shockwave therapy",
+         "lesson": "extracorporeal-shockwave-therapy"
         }
        ]
       },
