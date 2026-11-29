@@ -2390,6 +2390,10 @@
         {
          "t": "Muscle stimulation protocols",
          "lesson": "muscle-stimulation-protocols"
+        },
+        {
+         "t": "Iontophoresis and phonophoresis",
+         "lesson": "iontophoresis-and-phonophoresis"
         }
        ]
       },
@@ -2403,6 +2407,10 @@
         {
          "t": "Traction: cervical and lumbar",
          "lesson": "traction-cervical-lumbar-evidence"
+        },
+        {
+         "t": "Hydrotherapy and aquatic exercise",
+         "lesson": "hydrotherapy-and-aquatic-exercise"
         }
        ]
       },
@@ -2477,6 +2485,18 @@
         {
          "t": "Aerobic prescription",
          "lesson": "aerobic-exercise-prescription"
+        },
+        {
+         "t": "Blood flow restriction training",
+         "lesson": "blood-flow-restriction-training"
+        },
+        {
+         "t": "Plyometrics and power training",
+         "lesson": "plyometrics-and-power-training"
+        },
+        {
+         "t": "Core stability and motor control training",
+         "lesson": "core-stability-and-motor-control-training"
         }
        ]
       },
