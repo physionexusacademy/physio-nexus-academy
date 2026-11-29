@@ -1217,6 +1217,14 @@
         {
          "t": "Cranial nerves",
          "lesson": "cranial-nerves"
+        },
+        {
+         "t": "Facial nerve and Bell's palsy",
+         "lesson": "facial-nerve-and-bells-palsy"
+        },
+        {
+         "t": "Visual pathway and eye movements",
+         "lesson": "visual-pathway-and-eye-movements"
         }
        ]
       },
@@ -1238,6 +1246,10 @@
         {
          "t": "Spinal cord syndromes",
          "lesson": "spinal-cord-syndromes-brown-sequard"
+        },
+        {
+         "t": "Vertebral canal and spinal nerve roots",
+         "lesson": "vertebral-canal-and-nerve-roots"
         }
        ]
       },
@@ -1263,6 +1275,26 @@
         {
          "t": "Stroke syndromes by artery",
          "lesson": "stroke-syndromes-by-territory"
+        },
+        {
+         "t": "Meninges, CSF and the ventricles",
+         "lesson": "meninges-csf-and-ventricles"
+        },
+        {
+         "t": "Thalamus, hypothalamus and the limbic system",
+         "lesson": "thalamus-hypothalamus-limbic"
+        },
+        {
+         "t": "Speech and language areas: aphasia",
+         "lesson": "speech-language-areas-and-aphasia"
+        },
+        {
+         "t": "Parietal lobe syndromes: neglect and apraxia",
+         "lesson": "parietal-lobe-neglect-and-apraxia"
+        },
+        {
+         "t": "Head injury and concussion",
+         "lesson": "concussion-return-to-play"
         }
        ]
       },
@@ -1313,6 +1345,14 @@
         {
          "t": "Proprioception",
          "lesson": "proprioception"
+        },
+        {
+         "t": "Pain modulation and central sensitisation",
+         "lesson": "central-sensitisation-and-pain-modulation"
+        },
+        {
+         "t": "Sleep physiology",
+         "lesson": "sleep-physiology"
         }
        ]
       },
@@ -1334,6 +1374,22 @@
         {
          "t": "Motor learning and neuroplasticity",
          "lesson": "motor-learning-neuroplasticity"
+        },
+        {
+         "t": "Physiology of spasticity",
+         "lesson": "spasticity-physiology"
+        },
+        {
+         "t": "Motor cortex and movement planning",
+         "lesson": "motor-cortex-and-movement-planning"
+        },
+        {
+         "t": "Attention, memory and cognition in rehabilitation",
+         "lesson": "attention-memory-and-cognition-in-rehab"
+        },
+        {
+         "t": "Synapses and neurotransmitters in neurological disease",
+         "lesson": "synapses-and-neurotransmitters"
         }
        ]
       },
@@ -1364,6 +1420,18 @@
         {
          "t": "Hormones and bone",
          "lesson": "bone-and-calcium-metabolism"
+        },
+        {
+         "t": "Endocrine response to exercise",
+         "lesson": "endocrine-response-to-exercise"
+        },
+        {
+         "t": "Menstrual cycle and training",
+         "lesson": "menstrual-cycle-and-training"
+        },
+        {
+         "t": "Thyroid and adrenal hormones",
+         "lesson": "thyroid-adrenal-hormones"
         }
        ]
       }
@@ -1401,6 +1469,18 @@
         {
          "t": "Tissue healing phases",
          "lesson": "tissue-healing-phases"
+        },
+        {
+         "t": "Bone biomechanics and fracture patterns",
+         "lesson": "bone-biomechanics-and-fracture-patterns"
+        },
+        {
+         "t": "Tendon and ligament viscoelasticity",
+         "lesson": "tendon-and-ligament-viscoelasticity"
+        },
+        {
+         "t": "Tissue load tolerance and overuse injury",
+         "lesson": "load-tolerance-and-overuse-injury"
         }
        ]
       },
@@ -1439,6 +1519,14 @@
         {
          "t": "Workplace assessment",
          "lesson": "workplace-assessment"
+        },
+        {
+         "t": "Spinal loading and lifting mechanics",
+         "lesson": "spinal-loading-and-lifting-mechanics"
+        },
+        {
+         "t": "Work-related musculoskeletal disorders",
+         "lesson": "work-related-msk-disorders"
         }
        ]
       }
@@ -1493,6 +1581,14 @@
         {
          "t": "Sarcopenia, frailty and strength",
          "lesson": "sarcopenia-frailty-strength"
+        },
+        {
+         "t": "Cardiovascular adaptations to training",
+         "lesson": "cardiovascular-adaptations-to-training"
+        },
+        {
+         "t": "High-intensity interval training",
+         "lesson": "high-intensity-interval-training"
         }
        ]
       },
@@ -1510,6 +1606,14 @@
         {
          "t": "Strength training progression",
          "lesson": "strength-training-progression-rpe-rir"
+        },
+        {
+         "t": "Ventilatory threshold and intensity zones",
+         "lesson": "ventilatory-threshold-and-exercise-intensity-zones"
+        },
+        {
+         "t": "Periodisation, tapering and detraining",
+         "lesson": "periodisation-and-detraining"
         }
        ]
       },
@@ -1523,6 +1627,10 @@
         {
          "t": "Exercise stop signs and ward mobilisation",
          "lesson": "exercise-stop-signs-and-ward-mobilisation"
+        },
+        {
+         "t": "Exercise testing and estimating fitness",
+         "lesson": "exercise-testing-and-vo2max-estimation"
         }
        ]
       }
@@ -1559,6 +1667,10 @@
         {
          "t": "Breaking bad news",
          "lesson": "breaking-bad-news"
+        },
+        {
+         "t": "Health literacy and shared decision-making",
+         "lesson": "health-literacy-and-shared-decision-making"
         }
        ]
       },
@@ -1572,6 +1684,14 @@
         {
          "t": "Pacing and graded activity",
          "lesson": "chronic-pain-pacing-graded-activity"
+        },
+        {
+         "t": "Motivational interviewing",
+         "lesson": "motivational-interviewing"
+        },
+        {
+         "t": "Fear-avoidance and pain beliefs",
+         "lesson": "fear-avoidance-and-pain-beliefs"
         }
        ]
       },
@@ -1589,6 +1709,14 @@
         {
          "t": "Prayer positions and rehabilitation",
          "lesson": "prayer-salah-positions-and-rehab"
+        },
+        {
+         "t": "Culture, faith and gender in clinical care",
+         "lesson": "culture-faith-and-gender-in-care"
+        },
+        {
+         "t": "Clinician stress and burnout",
+         "lesson": "clinician-stress-and-burnout"
         }
        ]
       }
@@ -1629,6 +1757,14 @@
         {
          "t": "Oedema, thrombosis and embolism",
          "lesson": "oedema-thrombosis-embolism"
+        },
+        {
+         "t": "Hypersensitivity and autoimmune disease",
+         "lesson": "hypersensitivity-and-autoimmune-disease"
+        },
+        {
+         "t": "Sepsis recognition and the deteriorating patient",
+         "lesson": "sepsis-recognition-and-deterioration"
         }
        ]
       },
@@ -1663,6 +1799,14 @@
         {
          "t": "Infections of bone and joint",
          "lesson": "infections-of-bone-and-joint"
+        },
+        {
+         "t": "Bloodborne infections: hepatitis B, C and HIV",
+         "lesson": "bloodborne-infections-hepatitis-and-hiv"
+        },
+        {
+         "t": "Tuberculosis: lung and skeletal",
+         "lesson": "tuberculosis-pulmonary-and-musculoskeletal"
         }
        ]
       },
@@ -1676,6 +1820,10 @@
         {
          "t": "Serious pathology that looks like MSK pain",
          "lesson": "serious-pathology-masquerading-msk-pain"
+        },
+        {
+         "t": "Bone metastases and pathological fracture",
+         "lesson": "bone-metastases-and-pathological-fracture"
         }
        ]
       }
@@ -1713,6 +1861,14 @@
         {
          "t": "Cryotherapy and contrast",
          "lesson": "cryotherapy-and-contrast"
+        },
+        {
+         "t": "Shortwave diathermy and deep heating",
+         "lesson": "shortwave-diathermy-and-deep-heating"
+        },
+        {
+         "t": "Low-level laser and photobiomodulation",
+         "lesson": "low-level-laser-and-photobiomodulation"
         }
        ]
       },
@@ -1730,6 +1886,18 @@
         {
          "t": "NMES for muscle weakness",
          "lesson": "nmes-muscle-weakness-after-surgery"
+        },
+        {
+         "t": "Therapeutic ultrasound: physics and dosage",
+         "lesson": "therapeutic-ultrasound-physics-and-dosage"
+        },
+        {
+         "t": "Interferential current",
+         "lesson": "interferential-current-and-pain-relief"
+        },
+        {
+         "t": "Extracorporeal shockwave therapy",
+         "lesson": "extracorporeal-shockwave-therapy"
         }
        ]
       },
@@ -1779,6 +1947,14 @@
         {
          "t": "Breathlessness self-management",
          "lesson": "breathlessness-self-management"
+        },
+        {
+         "t": "Exercise and mental health",
+         "lesson": "exercise-and-mental-health"
+        },
+        {
+         "t": "Heat illness and exercising in hot weather",
+         "lesson": "heat-illness-and-exercising-in-hot-weather"
         }
        ]
       },
@@ -1805,6 +1981,18 @@
         {
          "t": "Weight and joint health",
          "lesson": "weight-and-joint-health"
+        },
+        {
+         "t": "Smoking cessation: brief advice",
+         "lesson": "smoking-cessation-brief-advice"
+        },
+        {
+         "t": "Healthy eating and protein for rehabilitation",
+         "lesson": "healthy-eating-and-protein-for-rehabilitation"
+        },
+        {
+         "t": "Preventing type 2 diabetes",
+         "lesson": "type-2-diabetes-prevention-and-lifestyle"
         }
        ]
       }
