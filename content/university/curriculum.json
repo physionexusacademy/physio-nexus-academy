@@ -42,6 +42,14 @@
         {
          "t": "Types of joints and their movements",
          "lesson": "joint-types-and-movements"
+        },
+        {
+         "t": "Skin, superficial and deep fascia",
+         "lesson": "skin-and-fascia"
+        },
+        {
+         "t": "Bone development and ossification",
+         "lesson": "bone-development-ossification"
         }
        ]
       },
@@ -67,6 +75,22 @@
         {
          "t": "Axilla and brachial plexus",
          "lesson": "axilla-brachial-plexus"
+        },
+        {
+         "t": "Pectoral region and breast",
+         "lesson": "pectoral-region-and-breast"
+        },
+        {
+         "t": "Muscles linking the upper limb to the trunk",
+         "lesson": "muscles-linking-upper-limb-to-trunk"
+        },
+        {
+         "t": "Shoulder joint: capsule, ligaments and stability",
+         "lesson": "shoulder-joint-capsule-stability"
+        },
+        {
+         "t": "Sternoclavicular and acromioclavicular joints",
+         "lesson": "sternoclavicular-acromioclavicular-joints"
         }
        ]
       },
@@ -92,6 +116,26 @@
         {
          "t": "Blood supply and lymphatics of the upper limb",
          "lesson": "upper-limb-blood-supply-lymphatics"
+        },
+        {
+         "t": "Cubital fossa",
+         "lesson": "cubital-fossa"
+        },
+        {
+         "t": "Intrinsic muscles of the hand",
+         "lesson": "intrinsic-muscles-of-hand"
+        },
+        {
+         "t": "Extensor mechanism of the fingers",
+         "lesson": "finger-extensor-mechanism"
+        },
+        {
+         "t": "Carpal tunnel and the nerves of the hand",
+         "lesson": "carpal-tunnel-hand-nerve-examination"
+        },
+        {
+         "t": "Dermatomes and myotomes of the upper limb",
+         "lesson": "dermatomes-myotomes-reflexes"
         }
        ]
       },
@@ -113,6 +157,14 @@
         {
          "t": "Heart and great vessels (overview)",
          "lesson": "heart-great-vessels-overview"
+        },
+        {
+         "t": "Mediastinum",
+         "lesson": "mediastinum"
+        },
+        {
+         "t": "Thoracic vertebrae and rib joints",
+         "lesson": "thoracic-vertebrae-costovertebral-joints"
         }
        ]
       }

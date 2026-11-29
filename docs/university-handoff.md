@@ -38,13 +38,18 @@ Lesson files are numbered; check the highest number with `ls src/lib/teacher/les
 - Check coverage at any time:
   `node -e 'const d=require("./content/university/curriculum.json");for(const y of d.years)for(const c of y.courses){const t=c.units.flatMap(u=>u.topics);console.log(c.code,c.title,t.filter(x=>x.lesson).length+"/"+t.length)}'`
 
+### Phase 2: full syllabus (in progress)
+
+Each course is being expanded to its full HEC syllabus (about 25–35 topics), one course per PR, core subjects first. Add new topics to the
+existing units (keep titles unique), reuse an existing lesson where one fits, and write the rest. Done so far: DPT-101 Human Anatomy I (17 → 30 topics).
+
 ### Possible next steps (ask the owner first)
 
 1. Phase 2 ideas: course-level quizzes or end-of-year exams, printable syllabi, or a study planner per year.
 2. Review and deepen older PNA Teacher lessons that the university links to, keeping the same format.
 3. If new topics are added to the curriculum, write a lecture for each and link it with `"lesson"`.
 
-**Lesson file numbering:** check the highest number with `ls src/lib/teacher/lessons/authored | sort -V | tail -1` (337 after Year 5) and use the next one.
+**Lesson file numbering:** check the highest number with `ls src/lib/teacher/lessons/authored | sort -V | tail -1` (348 after the first syllabus expansion batch, DPT-101) and use the next one.
 
 **Search pitfall:** lesson titles and slugs feed the site AI search (`npm run validate:ai`). A lesson named like a site service (for example "home visits") can outrank the
 service page; rename the lesson rather than changing the AI code.
