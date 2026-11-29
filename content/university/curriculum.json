@@ -1086,6 +1086,30 @@
         {
          "t": "Diabetes mellitus",
          "lesson": "diabetes-mellitus"
+        },
+        {
+         "t": "Sex hormones and musculoskeletal health",
+         "lesson": "sex-hormones-and-musculoskeletal-health"
+        },
+        {
+         "t": "Growth hormone and the pituitary",
+         "lesson": "pituitary-and-growth"
+        },
+        {
+         "t": "Cortisol and stress hormones",
+         "lesson": "stress-hormones"
+        },
+        {
+         "t": "Energy balance and obesity",
+         "lesson": "energy-balance-and-obesity"
+        },
+        {
+         "t": "Metabolic syndrome",
+         "lesson": "metabolic-syndrome"
+        },
+        {
+         "t": "Cholesterol and lipoproteins",
+         "lesson": "cholesterol-and-lipoproteins"
         }
        ]
       },
@@ -1103,6 +1127,18 @@
         {
          "t": "Bone and calcium metabolism",
          "lesson": "bone-and-calcium-metabolism"
+        },
+        {
+         "t": "Fuel and fluid for exercise",
+         "lesson": "carbohydrate-and-hydration-for-performance"
+        },
+        {
+         "t": "Supplements and ergogenic aids",
+         "lesson": "supplements-and-ergogenic-aids"
+        },
+        {
+         "t": "Weight and joint health",
+         "lesson": "weight-and-joint-health"
         }
        ]
       },
@@ -1116,6 +1152,22 @@
         {
          "t": "Glucose and exercise safety",
          "lesson": "abpi-and-glucose-exercise-safety"
+        },
+        {
+         "t": "Electrolytes: sodium, potassium and calcium",
+         "lesson": "electrolytes-sodium-potassium-calcium-tests"
+        },
+        {
+         "t": "Liver and kidney function tests",
+         "lesson": "liver-and-kidney-function-tests"
+        },
+        {
+         "t": "Inflammatory markers and the blood count",
+         "lesson": "inflammatory-markers-and-blood-count"
+        },
+        {
+         "t": "Steroids and injections: what they do to tissue",
+         "lesson": "steroids-and-injections"
         }
        ]
       }
