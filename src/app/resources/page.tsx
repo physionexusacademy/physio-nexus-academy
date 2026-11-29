@@ -269,7 +269,7 @@ export default async function ResourcesPage({
 
               <a
                 href={`?book=${book.id}#order-book`}
-                className="mt-7 inline-flex w-fit items-center gap-2 rounded-lg bg-amber-300 px-6 py-3.5 text-sm font-bold text-navy-900 transition hover:bg-amber-200"
+                className="mt-7 inline-flex w-fit items-center gap-2 rounded-lg bg-amber-300 px-6 py-3.5 text-sm font-bold text-[#1b1400] transition hover:bg-amber-200"
               >
                 <ShoppingCart className="h-4 w-4" />
                 Order Now — {formatPkr(book.price)}

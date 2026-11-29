@@ -184,7 +184,7 @@ export default async function CityLocationPage({
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#20bd5a]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0d7a50] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#0a6642]"
         >
           <MessageCircle className="h-5 w-5" />
           Contact us on WhatsApp
@@ -212,7 +212,7 @@ export default async function CityLocationPage({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#20bd5a]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#0d7a50] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0a6642]"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp
@@ -305,7 +305,7 @@ export default async function CityLocationPage({
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#20bd5a]"
+          className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0d7a50] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#0a6642]"
         >
           <MessageCircle className="h-5 w-5" />
           Contact us on WhatsApp

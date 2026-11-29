@@ -31,7 +31,7 @@ export default function LocationsHub() {
       </p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <a href="/home-visit" className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-bold text-white hover:bg-teal-700"><Home className="h-5 w-5" aria-hidden="true" /> Request a home visit</a>
-        <a href={"https://wa.me/923489009028?text=" + encodeURIComponent("Hello Physio Nexus Academy, I want a physiotherapy home visit. Please guide me.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-sm font-bold text-white hover:bg-[#20bd5a]"><MessageCircle className="h-5 w-5" aria-hidden="true" /> WhatsApp 0348 900 9028</a>
+        <a href={"https://wa.me/923489009028?text=" + encodeURIComponent("Hello Physio Nexus Academy, I want a physiotherapy home visit. Please guide me.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0d7a50] px-6 py-3 text-sm font-bold text-white hover:bg-[#0a6642]"><MessageCircle className="h-5 w-5" aria-hidden="true" /> WhatsApp 0348 900 9028</a>
       </div>
 
       {provinces.map((p) => {

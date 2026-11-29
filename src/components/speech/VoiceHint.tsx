@@ -14,7 +14,6 @@ export function VoiceHint({ ur = false, className = "" }: { ur?: boolean; classN
     <button
       type="button"
       onClick={unlock}
-      role="status"
       className={"inline-flex items-center gap-1.5 rounded-full border border-teal-300 bg-teal-50 px-2.5 py-1 text-xs font-bold text-teal-800 motion-safe:animate-pulse " + className}
     >
       <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
