@@ -8,12 +8,11 @@ import "./home-3d.css";
 
 const RvPlayer = dynamic(() => import("./HomeRvPlayer"), { ssr: false });
 const Skeleton = dynamic(() => import("./HomeSkeleton"), { ssr: false });
-const Demo = dynamic(() => import("./HomeDemoPlayer"), { ssr: false });
 
-export type Kind = "rehab" | "skeleton" | "skills" | "patient";
+export type Kind = "rehab" | "skeleton";
 
 /**
- * The real 3D (RehabVerse guide, PNA skeleton, the Skills Lab and Virtual Patient models) swapped in over the homepage pictures.
+ * The real 3D (the RehabVerse guide and the PNA skeleton) swapped in over the homepage pictures.
  *
  * Every picture is shown first and the page never waits for 3D. The rules, so that no device is slowed down:
  *  - A capable device (4 GB or more, 4 or more cores, not "save data", not a slow connection, not in "lite" effects mode) starts the 3D by itself,
@@ -21,11 +20,12 @@ export type Kind = "rehab" | "skeleton" | "skills" | "patient";
  *  - Any other device keeps the picture and shows a "Play in 3D" button: the 3D (three.js, the models) is downloaded only if the visitor taps.
  *  - Only one 3D scene runs at a time: scrolling to another card puts the previous one back to its picture and frees its graphics memory.
  *  - A card that has been off screen for a few seconds is put back to its picture too.
- *  - If the first seconds (after the model has settled) run below about 16 frames a second, 3D is switched off for the rest of the visit (pictures only).
+ *  - If a running scene stays below about 12 frames a second (measured only after it has settled and while the page is still), 3D stops starting by
+ *    itself for the rest of the visit; the pictures and the "Play in 3D" buttons stay.
  * three.js stays out of the Worker (next/dynamic with ssr: false).
  */
 function capable() {
-  if (disabled || currentFx() === "lite") return false;
+  if (autoOff || currentFx() === "lite") return false;
   if (/[?&]3d=on\b/.test(location.search)) return true; // a test/debug switch
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
   if (!hasWebGL()) return false;
@@ -50,8 +50,10 @@ function hasWebGL() {
   return webgl;
 }
 
-let disabled = false;
-try { disabled = window.sessionStorage.getItem("pna-3d-off") === "1"; } catch { /* storage blocked */ }
+/** Set when a scene ran slowly: 3D no longer starts by itself in this visit (every card keeps its picture and a "Play in 3D" button). */
+let autoOff = false;
+try { autoOff = window.sessionStorage.getItem("pna-3d-auto-off") === "1"; } catch { /* storage blocked */ }
+const SLOW_EVENT = "pna-3d-slow";
 
 /** One 3D scene at a time: the card that starts last wins; the others go back to their pictures. */
 let activeId = 0;
@@ -89,8 +91,10 @@ export function Home3DSwap({ kind, children }: { kind: Kind; children: ReactNode
     listeners.add(onClaim);
     // if the page goes to "lite" effects (PerfGovernor saw a slow device, or the visitor chose it), every 3D scene goes back to its picture
     const onFx = (e: Event) => { if ((e as CustomEvent).detail === "lite") { setOn(false); setReady(false); setAuto(false); } };
+    const onSlow = () => { setOn(false); setReady(false); setAuto(false); };
     window.addEventListener(FX_EVENT, onFx);
-    return () => { listeners.delete(onClaim); window.removeEventListener(FX_EVENT, onFx); if (activeId === me.current) activeId = 0; };
+    window.addEventListener(SLOW_EVENT, onSlow);
+    return () => { listeners.delete(onClaim); window.removeEventListener(FX_EVENT, onFx); window.removeEventListener(SLOW_EVENT, onSlow); if (activeId === me.current) activeId = 0; };
   }, [startIfFree]);
 
   useEffect(() => {
@@ -117,36 +121,45 @@ export function Home3DSwap({ kind, children }: { kind: Kind; children: ReactNode
     return () => { io.disconnect(); window.clearTimeout(enter); window.clearTimeout(leave); if (idle) w.cancelIdleCallback?.(idle); };
   }, [auto, startIfFree, stop]);
 
-  // Watch the frame rate for the first seconds of a running scene; too slow means pictures only for the rest of the visit.
+  // Watch the frame rate of a running scene. It starts only after the model has had time to load and settle, counts only moments when the page
+  // is not being scrolled (scroll jank is not the 3D's fault), and needs a sustained slow run. If it is slow, 3D stops starting by itself in this
+  // visit; every card keeps its picture and a "Play in 3D" button, so the visitor can still choose it.
   useEffect(() => {
     if (!ready) return;
-    let raf = 0, frames = 0, t0 = 0;
+    let raf = 0, frames = 0, t0 = 0, lastScroll = 0, tries = 0;
+    const onScroll = () => { lastScroll = performance.now(); };
+    window.addEventListener("scroll", onScroll, { passive: true });
     const begin = window.setTimeout(() => {
       const tick = (now: number) => {
-        if (!t0) t0 = now;
-        frames++;
-        if (now - t0 >= 3000) {
-          if (!document.hidden && (frames * 1000) / (now - t0) < 16) {
-            disabled = true;
-            try { window.sessionStorage.setItem("pna-3d-off", "1"); } catch { /* storage blocked */ }
-            setFailed(true);
+        if (document.hidden || now - lastScroll < 600) { t0 = 0; frames = 0; } // not a fair moment to measure
+        else {
+          if (!t0) t0 = now;
+          frames++;
+          if (now - t0 >= 4000) {
+            if ((frames * 1000) / (now - t0) < 12) {
+              autoOff = true;
+              try { window.sessionStorage.setItem("pna-3d-auto-off", "1"); } catch { /* storage blocked */ }
+              setOn(false); setReady(false);
+              window.dispatchEvent(new Event(SLOW_EVENT));
+              return;
+            }
+            return; // fine
           }
-          return;
         }
-        raf = requestAnimationFrame(tick);
+        if (++tries < 4000) raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
-    }, 2500);
-    return () => { window.clearTimeout(begin); cancelAnimationFrame(raf); };
+    }, 6000);
+    return () => { window.clearTimeout(begin); cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); };
   }, [ready]);
 
-  const live = on && !failed && !disabled;
-  const what = kind === "rehab" ? <RvPlayer onFail={onFail} onReady={onReady} /> : kind === "skeleton" ? <Skeleton onFail={onFail} onReady={onReady} /> : <Demo which={kind} onFail={onFail} onReady={onReady} />;
+  const live = on && !failed;
+  const what = kind === "rehab" ? <RvPlayer onFail={onFail} onReady={onReady} /> : <Skeleton onFail={onFail} onReady={onReady} />;
   return (
     <div ref={box} className="h3d" data-kind={kind} data-live={live && ready ? "1" : "0"} onPointerEnter={() => { if (auto && !on && !failed) start(); }}>
       <div className="h3d-pic" hidden={live && ready}>
         {children}
-        {!auto && !live && !failed && !disabled ? (
+        {!auto && !live && !failed ? (
           <button type="button" className="h3d-play" onClick={start} aria-label="Play this in 3D"><Play className="h-4 w-4" aria-hidden="true" /> Play in 3D</button>
         ) : null}
       </div>
