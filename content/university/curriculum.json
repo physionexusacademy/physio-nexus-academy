@@ -350,6 +350,14 @@
         {
          "t": "Close-packed and loose-packed positions",
          "lesson": "close-packed-and-loose-packed-positions"
+        },
+        {
+         "t": "Kinematics and kinetics",
+         "lesson": "kinematics-and-kinetics"
+        },
+        {
+         "t": "Synovial joint design",
+         "lesson": "synovial-joint-design"
         }
        ]
       },
@@ -371,6 +379,18 @@
         {
          "t": "Types of muscle contraction",
          "lesson": "muscle-contraction-types"
+        },
+        {
+         "t": "Muscle architecture: fusiform and pennate",
+         "lesson": "muscle-architecture"
+        },
+        {
+         "t": "Force couples and stabilising synergists",
+         "lesson": "force-couples-and-stabilisation"
+        },
+        {
+         "t": "Motor unit recruitment and rate coding",
+         "lesson": "motor-units-grading-force"
         }
        ]
       },
@@ -388,6 +408,34 @@
         {
          "t": "Stability and equilibrium",
          "lesson": "stability-and-equilibrium"
+        },
+        {
+         "t": "Newton's laws in human movement",
+         "lesson": "newtons-laws-human-movement"
+        },
+        {
+         "t": "Force vectors and anatomical pulleys",
+         "lesson": "force-vectors-and-pulleys"
+        },
+        {
+         "t": "Work, energy and power",
+         "lesson": "work-energy-and-power"
+        },
+        {
+         "t": "Joint reaction forces",
+         "lesson": "joint-reaction-forces"
+        },
+        {
+         "t": "Friction and lubrication in joints",
+         "lesson": "friction-and-lubrication"
+        },
+        {
+         "t": "Stress, strain and stiffness of tissues",
+         "lesson": "stress-strain-stiffness"
+        },
+        {
+         "t": "Tissues under load",
+         "lesson": "tissues-under-load"
         }
        ]
       },
@@ -401,6 +449,26 @@
         {
          "t": "Manual muscle testing: grades 0 to 5",
          "lesson": "mmt-grading-0-to-5"
+        },
+        {
+         "t": "Goniometry: upper limb",
+         "lesson": "goniometry-upper-limb"
+        },
+        {
+         "t": "Goniometry: lower limb",
+         "lesson": "goniometry-lower-limb"
+        },
+        {
+         "t": "Muscle length testing",
+         "lesson": "muscle-length-testing"
+        },
+        {
+         "t": "Proprioception and joint position sense",
+         "lesson": "proprioception"
+        },
+        {
+         "t": "Observational movement analysis",
+         "lesson": "observational-movement-analysis"
         }
        ]
       }

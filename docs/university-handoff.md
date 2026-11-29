@@ -41,7 +41,7 @@ Lesson files are numbered; check the highest number with `ls src/lib/teacher/les
 ### Phase 2: full syllabus (in progress)
 
 Each course is being expanded to its full HEC syllabus (about 25–35 topics), one course per PR, core subjects first. Add new topics to the
-existing units (keep titles unique), reuse an existing lesson where one fits, and write the rest. Done so far: DPT-101 Human Anatomy I (17 → 30 topics), DPT-102 Human Physiology I (14 → 26).
+existing units (keep titles unique), reuse an existing lesson where one fits, and write the rest. Done so far: DPT-101 Human Anatomy I (17 → 30 topics), DPT-102 Human Physiology I (14 → 26), DPT-103 Kinesiology I (13 → 30).
 
 ### Possible next steps (ask the owner first)
 
@@ -49,7 +49,7 @@ existing units (keep titles unique), reuse an existing lesson where one fits, an
 2. Review and deepen older PNA Teacher lessons that the university links to, keeping the same format.
 3. If new topics are added to the curriculum, write a lecture for each and link it with `"lesson"`.
 
-**Lesson file numbering:** check the highest number with `ls src/lib/teacher/lessons/authored | sort -V | tail -1` (358 after DPT-102) and use the next one.
+**Lesson file numbering:** check the highest number with `ls src/lib/teacher/lessons/authored | sort -V | tail -1` (366 after DPT-103) and use the next one.
 
 **Search pitfall:** lesson titles and slugs feed the site AI search (`npm run validate:ai`). A lesson named like a site service (for example "home visits") can outrank the
 service page; rename the lesson rather than changing the AI code.
