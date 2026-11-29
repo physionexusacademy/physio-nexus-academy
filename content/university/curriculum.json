@@ -2555,6 +2555,14 @@
         {
          "t": "Mulligan mobilisation with movement",
          "lesson": "mulligan-mobilization-with-movement"
+        },
+        {
+         "t": "How manual therapy works: mechanisms and evidence",
+         "lesson": "how-manual-therapy-works-mechanisms-and-evidence"
+        },
+        {
+         "t": "Frozen shoulder: staging and mobilisation",
+         "lesson": "frozen-shoulder-staging-and-mobilisation"
         }
        ]
       },
@@ -2576,6 +2584,10 @@
         {
          "t": "HVLA thrust",
          "lesson": "high-velocity-low-amplitude-thrust"
+        },
+        {
+         "t": "Lumbar manipulation and clinical prediction rules",
+         "lesson": "lumbar-manipulation-and-clinical-prediction-rules"
         }
        ]
       },
