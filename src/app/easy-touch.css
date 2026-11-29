@@ -91,3 +91,18 @@ body .lgx-fine, body .gm-fine, body .rvx-fine, body .hdc-kicker, body .hbk-kicke
   .nx-hero .nx-stat strong { font-size: 1.3rem; line-height: 1.1; }
   .nx-hero .nx-stat span { font-size: 0.72rem; line-height: 1.2; }
 }
+
+/* Footer wings as dropdowns on a phone or small tablet (see FooterWings): closed until tapped, so the footer is short. */
+@media (max-width: 1000px) {
+  .nx-foot-acc { border-top: 1px solid var(--nx-line, rgba(150, 190, 255, .16)); }
+  .nx-foot-acc-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 10px 2px; text-align: left; background: transparent; border: 0; color: inherit; cursor: pointer; font: inherit; }
+  .nx-foot-acc-btn:focus-visible { outline: 3px solid #3cc8ff; outline-offset: 2px; border-radius: 8px; }
+  .nx-foot-acc-tag { display: block; margin-top: 2px; font-size: 12px; color: var(--nx-dim, #7690ad); }
+  .nx-foot-acc-chev { flex: none; color: var(--nx-aqua, #2ee6d6); transition: transform .3s; }
+  .nx-foot-acc[data-open="true"] .nx-foot-acc-chev { transform: rotate(180deg); }
+  .nx-foot-acc-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility 0s .3s; }
+  .nx-foot-acc[data-open="true"] .nx-foot-acc-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease, visibility 0s; }
+  .nx-foot-acc-list { min-height: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+  .nx-foot-acc[data-open="true"] .nx-foot-acc-list { padding-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .nx-foot-acc-chev, .nx-foot-acc-body { transition: none !important; } }

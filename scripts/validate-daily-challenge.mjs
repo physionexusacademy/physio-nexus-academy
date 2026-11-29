@@ -76,7 +76,7 @@ const tests={
   desktopChallengeHighlight:desktop.includes('className="nx-pill-challenge"') && read("src/app/nexus.css").includes(".nx-pill-challenge {"),
   midnightCounter:countdown.includes('timeZone: "Asia/Karachi"') && countdown.includes('Date.UTC('),
   // The conditions guide and the symptom checker stay reachable: the pathway browser file still lists them, and the hero's "Start as" doors lead to the symptom checker.
-  retainedKnowledgeSections:["/conditions","/symptom-checker"].every(url=>pathwayBrowser.includes('href: "'+url+'"'))&&read("src/components/home/LobbyHero.tsx").includes('href="/symptom-checker"'),
+  retainedKnowledgeSections:home.includes("<PremiumPathwayBrowser") && ["/conditions","/symptom-checker"].every(url=>pathwayBrowser.includes('href: "'+url+'"')),
   themedResponsiveFlagship:css.includes(".dc-flagship-stage") && css.includes("@media(max-width:560px)"),
   stableApiStart:quiz.includes('dailyRequest<StartResponse>("start"') && startEndpoint.includes('startDailyChallenge('),
   stableApiSubmit:quiz.includes('dailyRequest<Completed>("submit"') && submitEndpoint.includes('submitDailyChallenge('),

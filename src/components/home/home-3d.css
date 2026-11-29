@@ -1,0 +1,18 @@
+/* The real 3D (RehabVerse guide, PNA skeleton) swapped in over the homepage pictures by Home3DSwap. */
+.h3d { position: relative; min-width: 0; }
+.h3d-3d { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(150, 225, 255, .3); background: radial-gradient(80% 70% at 50% 35%, #123b66, #071a33 75%); box-shadow: inset 0 0 70px rgba(143, 124, 255, .14); }
+.h3d[data-kind="rehab"] .h3d-3d { height: 380px; }
+.h3d[data-kind="skeleton"] .h3d-3d { height: 460px; }
+.h3d[data-kind="skeleton"] .h3d-3d::after { content: "LIVE 3D"; position: absolute; left: 14px; top: 12px; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #bfeee9; pointer-events: none; }
+.h3d-player { height: 100%; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.h3d-player > div:first-child { aspect-ratio: auto !important; height: 100%; }
+.h3d-player [role="status"] { background: #0a2447 !important; }
+.h3d-player [role="status"] span { color: #cfe6f7 !important; }
+[data-rv-player][data-bare] figcaption { display: none; }
+.h3d-player > div:first-child::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(to bottom, transparent, rgba(10, 36, 71, .6)); pointer-events: none; z-index: 1; }
+.h3d-skel, .h3d-skel .sv, .h3d-skel .sv-host { height: 100%; }
+.h3d-skel .sv { display: block; }
+.h3d-skel .sv-host { position: relative; width: 100%; touch-action: pan-y; cursor: grab; }
+.h3d-skel .sv-canvas { display: block; width: 100%; height: 100%; }
+.h3d-skel .sv-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 16px; text-align: center; color: #b9d3df; font-weight: 700; }
+@media (max-width: 760px) { .h3d[data-kind="rehab"] .h3d-3d { height: 300px; } .h3d[data-kind="skeleton"] .h3d-3d { height: 380px; } }

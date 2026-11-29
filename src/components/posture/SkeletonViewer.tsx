@@ -13,7 +13,7 @@ import { motionReduced } from "@/lib/motion";
 export type ViewerLabels = { front: string; side: string; back: string; spin: string; stop: string; noGl: string; hint: string; loading: string; loadFailed: string };
 const PRESETS = { front: 0, side: 90, back: 180 } as const;
 
-export default function SkeletonViewer({ pose, severities, labels }: { pose: SkeletonPose; severities: Severities; labels: ViewerLabels }) {
+export default function SkeletonViewer({ pose, severities, labels, autoSpin = false, bare = false }: { pose: SkeletonPose; severities: Severities; labels: ViewerLabels; autoSpin?: boolean; bare?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const state = useRef<{ renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; rig: SkeletonRig | null; yaw: number; pitch: number; dirty: boolean; spin: boolean } | null>(null);
   const [rig, setRig] = useState<SkeletonRig | null>(null);
@@ -118,10 +118,11 @@ export default function SkeletonViewer({ pose, severities, labels }: { pose: Ske
       const s = state.current;
       if (cancelled || !s) { loaded.dispose(); return; }
       s.rig = loaded; s.scene.add(loaded.root); s.dirty = true;
+      if (autoSpin && !motionReduced()) { s.spin = true; setSpin(true); }
       setRig(loaded);
     }).catch(() => { if (!cancelled) setLoadFailed(true); });
     return () => { cancelled = true; };
-  }, []);
+  }, [autoSpin]);
 
   // pose the bones whenever the pose or the tints change
   useEffect(() => {
@@ -139,12 +140,12 @@ export default function SkeletonViewer({ pose, severities, labels }: { pose: Ske
   return (
     <div className="sv">
       <div ref={host} className="sv-host" role="img" tabIndex={0} aria-label={labels.hint}>{!rig && <p className="sv-loading" role="status">{labels.loading}</p>}</div>
-      <div className="sv-bar" role="group" aria-label={labels.hint}>
+      {bare ? null : <div className="sv-bar" role="group" aria-label={labels.hint}>
         <button type="button" onClick={() => turn(PRESETS.front)}>{labels.front}</button>
         <button type="button" onClick={() => turn(PRESETS.side)}>{labels.side}</button>
         <button type="button" onClick={() => turn(PRESETS.back)}>{labels.back}</button>
         <button type="button" onClick={toggleSpin} aria-pressed={spin}>{spin ? labels.stop : labels.spin}</button>
-      </div>
+      </div>}
     </div>
   );
 }
