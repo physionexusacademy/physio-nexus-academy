@@ -14,7 +14,7 @@ import { HomeBodyMap } from "@/components/home/HomeBodyMap";
 import { GuideMe } from "@/components/avatar/GuideMe";
 import { HomeTestimonials } from "@/components/home/HomeTestimonials";
 import { HomeFounder } from "@/components/home/HomeFounder";
-import { conditionCatalog } from "@/lib/conditions/catalog";
+import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import { Ur } from "@/components/Ur";
 import "./daily-challenge/daily-challenge.css";
 import "./home-lobby.css";
@@ -83,7 +83,8 @@ export const metadata: Metadata = {
 
 // A prebuilt (static) page: it is served straight from Cloudflare's edge in a fraction of a second and never renders per visit.
 // Everything live on it (countdown, leaderboard, testimonials) loads in the browser.
-export default function HomePage() {
+export default async function HomePage() {
+  const conditionCatalog = await loadConditionCatalog();
   const brandHomeJsonLd = {
     "@context": "https://schema.org",
     "@graph": [

@@ -89,3 +89,6 @@ are in `src/lib/manual-therapy-regions.ts`. `validate:manual-therapy-data` now a
 - The HTML of all 662 prerendered pages is identical to the build before.
 
 Total since the 3,004.3 KiB measured on the deployed build: **2,835.6 KiB (-168.7 KiB)**.
+- The conditions catalogue is a static file too: `public/conditions-data/catalog.json` (written by `npm run build:conditions-data`), read with the async
+  `loadConditionCatalog()` / `getCondition()` in `src/lib/conditions/catalog.ts`. Do not import the JSON file from app code. With the assistant index above,
+  this took the worker from 2,931.1 KiB to the size in the PR that made the change.

@@ -8,7 +8,7 @@
  * Output (static assets, NOT bundled into the Cloudflare worker, except the two small generated files):
  *   public/conditions-data/<slug>.json              a guide: the whole chapter ("book") + short fields other features read (AI explanations, search)
  *   public/conditions-data/foundations/<slug>.json  a Clinical Foundations chapter
- *   src/lib/conditions/generated/catalog.json       small catalogue for lists, SEO, sitemap (in the worker)
+ *   public/conditions-data/catalog.json              small catalogue for lists, SEO, sitemap (static file, read with loadConditionCatalog)
  *   src/lib/conditions/generated/foundations.json   the Clinical Foundations list (in the worker)
  *   src/lib/conditions/generated/keywords.json      search words for Physio Nexus AI (server only)
  * Every short field is copied from the chapter's own words (a sentence, a list item, a table cell); nothing is written here.
@@ -28,7 +28,7 @@ const chapterDir = path.join(root, "content/book/chapters");
 const helpDir = path.join(root, "content/book/help");
 const dataDir = path.join(root, "public/conditions-data");
 const foundationDir = path.join(dataDir, "foundations");
-const catalogFile = path.join(root, "src/lib/conditions/generated/catalog.json");
+const catalogFile = path.join(root, "public/conditions-data/catalog.json");
 const foundationsFile = path.join(root, "src/lib/conditions/generated/foundations.json");
 const keywordsFile = path.join(root, "src/lib/conditions/generated/keywords.json");
 const redirectsFile = path.join(root, "src/lib/conditions/generated/redirects.json");
@@ -324,6 +324,6 @@ if (process.argv.includes("--check")) {
     if (file.startsWith(dataDir)) bytes += Buffer.byteLength(text);
   }
   console.log(
-    `Conditions guide: ${details.length} conditions + ${foundations.length} foundation chapters → public/conditions-data/ (${(bytes / 1024).toFixed(0)} KiB), catalogue ${(Buffer.byteLength(JSON.stringify(catalog)) / 1024).toFixed(0)} KiB (in worker).`,
+    `Conditions guide: ${details.length} conditions + ${foundations.length} foundation chapters → public/conditions-data/ (${(bytes / 1024).toFixed(0)} KiB), catalogue ${(Buffer.byteLength(JSON.stringify(catalog)) / 1024).toFixed(0)} KiB (static file).`,
   );
 }

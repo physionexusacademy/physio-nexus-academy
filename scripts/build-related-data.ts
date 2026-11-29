@@ -18,7 +18,7 @@ import { clinicalVisualAtlas } from "../src/lib/clinical-visual-atlas.ts";
 const root = process.cwd();
 const read = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
 type Cond = { slug: string; name: string; area: string };
-const conditions: Cond[] = read("src/lib/conditions/generated/catalog.json");
+const conditions: Cond[] = read("public/conditions-data/catalog.json");
 const lessons: { slug: string; title: string; href: string }[] = read("public/teacher-data/index.json");
 const skills: { slug: string; title: string }[] = read("src/lib/skills/generated/skills-index.json");
 const mt: { regions: string[]; items: { slug: string; title: string; region: string; techniqueName: string; listed: boolean }[] } = read("public/manual-therapy-data/regions/index.json");

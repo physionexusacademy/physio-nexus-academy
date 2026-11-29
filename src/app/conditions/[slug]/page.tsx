@@ -1,7 +1,7 @@
 import { fitDescription, fitTitle } from "@/lib/seo/text";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { conditionCatalog, conditionUrl, getCondition } from "@/lib/conditions/catalog";
+import { conditionUrl, getCondition, loadConditionCatalog } from "@/lib/conditions/catalog";
 import { areaLabel } from "@/lib/conditions/taxonomy";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -32,13 +32,13 @@ async function readDetail(slug: string): Promise<ConditionDetail | null> {
   }
 }
 
-export function generateStaticParams() {
-  return conditionCatalog.map((c) => ({ slug: c.slug }));
+export async function generateStaticParams() {
+  return (await loadConditionCatalog()).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const item = getCondition(slug);
+  const item = await getCondition(slug);
   if (!item) return {};
   const title = `${fitTitle(`${item.name} — Assessment & Treatment`, 54)}`;
   return {
@@ -51,9 +51,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ConditionPage({ params }: PageProps) {
   const { slug } = await params;
-  const item = getCondition(slug);
+  const item = await getCondition(slug);
   if (!item) notFound();
-  const related = conditionCatalog
+  const related = (await loadConditionCatalog())
     .filter((c) => c.slug !== item.slug && c.area === item.area)
     .slice(0, 4)
     .map((c) => ({ slug: c.slug, name: c.name, area: areaLabel(c.area) }));

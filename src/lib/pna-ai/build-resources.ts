@@ -4,7 +4,8 @@ import { loadRegionIndex } from "@/lib/manual-therapy-chapter-loader";
 import type { RegionIndexItem } from "@/lib/manual-therapy-regions";
 import { mskSpecialTests } from "@/lib/msk-special-tests";
 import { clinicalVisualAtlas } from "@/lib/clinical-visual-atlas";
-import { conditionCatalog } from "@/lib/conditions/catalog";
+import { loadConditionCatalog } from "@/lib/conditions/catalog";
+import type { CatalogItem } from "@/lib/conditions/types";
 import { areaLabel, typeLabel } from "@/lib/conditions/taxonomy";
 import conditionKeywords from "@/lib/conditions/generated/keywords.json";
 import { loadConceptLessons } from "@/lib/teacher/lesson-index";
@@ -89,7 +90,7 @@ const skillResources: PnaLearningResource[] = skillIndex.map((skill) => ({
 
 // One guide per condition. The assistant offers it twice: as the condition guide (quick level) and as the
 // treatment plan (clinical level), so "what is it" and "how do I treat it" each lead to the right tab.
-const mskResources: PnaLearningResource[] = conditionCatalog.map((item) => ({
+const mskResourcesFrom = (conditionCatalog: CatalogItem[]): PnaLearningResource[] => conditionCatalog.map((item) => ({
   id: `msk:${item.slug}`,
   title: item.name,
   href: `/conditions/${encodeURIComponent(item.slug)}#quick`,
@@ -100,7 +101,7 @@ const mskResources: PnaLearningResource[] = conditionCatalog.map((item) => ({
   tags: item.aka,
 }));
 
-const treatmentResources: PnaLearningResource[] = conditionCatalog.map((item) => ({
+const treatmentResourcesFrom = (conditionCatalog: CatalogItem[]): PnaLearningResource[] => conditionCatalog.map((item) => ({
   id: `plan:${item.slug}`,
   title: `${item.name} — Treatment Plan`,
   href: `/conditions/${encodeURIComponent(item.slug)}#clinical`,
@@ -349,11 +350,12 @@ const browseResources: PnaLearningResource[] = [
  */
 export async function buildLearningResources(): Promise<PnaLearningResource[]> {
   const teacherResources = teacherResourcesFrom(await loadConceptLessons());
+  const conditionCatalog = await loadConditionCatalog();
   const regionIndex = await loadRegionIndex();
   if (!regionIndex) throw new Error("The regional manual therapy index is missing.");
   const manualResources = manualResourcesFrom(regionIndex.items.filter((item) => item.listed));
   const uniqueResources = new Map<string, PnaLearningResource>();
-  for (const resource of [...teacherResources, ...skillResources, ...manualResources, ...mskResources, ...treatmentResources, ...assessmentResources, ...browseResources]) {
+  for (const resource of [...teacherResources, ...skillResources, ...manualResources, ...mskResourcesFrom(conditionCatalog), ...treatmentResourcesFrom(conditionCatalog), ...assessmentResources, ...browseResources]) {
     if (!uniqueResources.has(resource.href)) uniqueResources.set(resource.href, resource);
   }
 

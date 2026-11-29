@@ -80,7 +80,7 @@ for (const f of chapterFiles) {
 
 // 3. Placement: every chapter is placed once; every guide and foundation chapter has its page data.
 assert.deepEqual(chapterMap.map((p) => p.file).sort(), chapterFiles, "content/book/map.ts must place every chapter exactly once");
-const catalog = json<CatalogItem[]>("src/lib/conditions/generated/catalog.json");
+const catalog = json<CatalogItem[]>("public/conditions-data/catalog.json");
 const foundations = json<FoundationItem[]>("src/lib/conditions/generated/foundations.json");
 const slugs = catalog.map((c) => c.slug);
 assert.equal(new Set(slugs).size, slugs.length, "duplicate condition slug");
