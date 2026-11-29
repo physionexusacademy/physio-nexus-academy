@@ -1412,10 +1412,12 @@
        "title": "Principles",
        "topics": [
         {
-         "t": "Pharmacokinetics and pharmacodynamics"
+         "t": "Pharmacokinetics and pharmacodynamics",
+         "lesson": "pharmacokinetics-pharmacodynamics"
         },
         {
-         "t": "Routes and timing of drugs"
+         "t": "Routes and timing of drugs",
+         "lesson": "routes-and-timing-of-drugs"
         }
        ]
       },
@@ -1427,16 +1429,20 @@
          "lesson": "medicines-that-change-your-rehab-plan"
         },
         {
-         "t": "Painkillers and NSAIDs"
+         "t": "Painkillers and NSAIDs",
+         "lesson": "painkillers-and-nsaids"
         },
         {
-         "t": "Steroids and injections"
+         "t": "Steroids and injections",
+         "lesson": "steroids-and-injections"
         },
         {
-         "t": "Heart and blood pressure drugs"
+         "t": "Heart and blood pressure drugs",
+         "lesson": "heart-and-blood-pressure-drugs"
         },
         {
-         "t": "Diabetes drugs and exercise"
+         "t": "Diabetes drugs and exercise",
+         "lesson": "diabetes-drugs-and-exercise"
         }
        ]
       },
@@ -1444,13 +1450,16 @@
        "title": "Neuro and mental health drugs",
        "topics": [
         {
-         "t": "Drugs for Parkinson's disease"
+         "t": "Drugs for Parkinson's disease",
+         "lesson": "drugs-for-parkinsons-disease"
         },
         {
-         "t": "Antispasticity drugs"
+         "t": "Antispasticity drugs",
+         "lesson": "antispasticity-drugs"
         },
         {
-         "t": "Antidepressants and sedatives"
+         "t": "Antidepressants and sedatives",
+         "lesson": "antidepressants-and-sedatives"
         }
        ]
       }
@@ -1477,10 +1486,12 @@
        "title": "Cardiovascular",
        "topics": [
         {
-         "t": "Hypertension"
+         "t": "Hypertension",
+         "lesson": "hypertension"
         },
         {
-         "t": "Coronary artery disease"
+         "t": "Coronary artery disease",
+         "lesson": "coronary-artery-disease"
         },
         {
          "t": "Heart failure and the echocardiogram",
@@ -1492,10 +1503,12 @@
        "title": "Respiratory",
        "topics": [
         {
-         "t": "Asthma and COPD"
+         "t": "Asthma and COPD",
+         "lesson": "asthma-and-copd"
         },
         {
-         "t": "Pneumonia"
+         "t": "Pneumonia",
+         "lesson": "pneumonia"
         },
         {
          "t": "Chest X-ray for physiotherapists",
@@ -1511,7 +1524,8 @@
          "lesson": "diabetes-mellitus"
         },
         {
-         "t": "Obesity"
+         "t": "Obesity",
+         "lesson": "weight-and-joint-health"
         },
         {
          "t": "Orthostatic hypotension screen",
