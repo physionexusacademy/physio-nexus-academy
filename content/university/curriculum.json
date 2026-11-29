@@ -790,6 +790,22 @@
         {
          "t": "Blood pressure regulation",
          "lesson": "blood-pressure-regulation"
+        },
+        {
+         "t": "The cardiac cycle and heart sounds",
+         "lesson": "cardiac-cycle-heart-sounds"
+        },
+        {
+         "t": "Regional blood flow",
+         "lesson": "regional-blood-flow"
+        },
+        {
+         "t": "Venous return and orthostatic hypotension",
+         "lesson": "venous-return-orthostatic-hypotension"
+        },
+        {
+         "t": "The autonomic nervous system",
+         "lesson": "autonomic-nervous-system"
         }
        ]
       },
@@ -815,6 +831,26 @@
         {
          "t": "Arterial blood gases",
          "lesson": "arterial-blood-gases-basics"
+        },
+        {
+         "t": "Control of breathing",
+         "lesson": "control-of-breathing"
+        },
+        {
+         "t": "Ventilation–perfusion matching",
+         "lesson": "ventilation-perfusion-matching"
+        },
+        {
+         "t": "Lung compliance and airway resistance",
+         "lesson": "lung-compliance-airway-resistance"
+        },
+        {
+         "t": "Cough and mucociliary clearance",
+         "lesson": "cough-and-mucociliary-clearance"
+        },
+        {
+         "t": "Hypoxia and oxygen therapy",
+         "lesson": "hypoxia-and-oxygen-therapy"
         }
        ]
       },
@@ -832,6 +868,18 @@
         {
          "t": "Acid-base balance",
          "lesson": "acid-base-balance"
+        },
+        {
+         "t": "Hormones that control the kidney: renin, aldosterone and ADH",
+         "lesson": "renal-hormones-raas-adh"
+        },
+        {
+         "t": "Micturition and bladder control",
+         "lesson": "micturition-and-bladder-control"
+        },
+        {
+         "t": "Digestion and absorption",
+         "lesson": "digestion-and-absorption"
         }
        ]
       },
@@ -845,6 +893,14 @@
         {
          "t": "Exercise intensity: Borg scale and talk test",
          "lesson": "exercise-intensity-borg-talk-test"
+        },
+        {
+         "t": "Physiology of ageing",
+         "lesson": "physiology-of-ageing"
+        },
+        {
+         "t": "Physiological changes in pregnancy",
+         "lesson": "physiological-changes-in-pregnancy"
         }
        ]
       }
