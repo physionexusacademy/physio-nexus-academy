@@ -2226,6 +2226,14 @@
         {
          "t": "Post-operative complications",
          "lesson": "post-operative-complications"
+        },
+        {
+         "t": "Anaesthesia and the perioperative period",
+         "lesson": "anaesthesia-and-the-perioperative-period"
+        },
+        {
+         "t": "Prehabilitation and enhanced recovery (ERAS)",
+         "lesson": "prehabilitation-and-enhanced-recovery"
         }
        ]
       },
@@ -2243,6 +2251,10 @@
         {
          "t": "Total hip replacement rehabilitation",
          "lesson": "total-hip-replacement-rehab"
+        },
+        {
+         "t": "Spinal surgery: discectomy, decompression and fusion",
+         "lesson": "spinal-surgery-discectomy-and-fusion-rehabilitation"
         }
        ]
       },
@@ -2256,6 +2268,10 @@
         {
          "t": "Exercise stop signs and ward mobilisation",
          "lesson": "exercise-stop-signs-and-ward-mobilisation"
+        },
+        {
+         "t": "Cardiac surgery and sternotomy rehabilitation",
+         "lesson": "cardiac-surgery-sternotomy-rehabilitation"
         }
        ]
       }
