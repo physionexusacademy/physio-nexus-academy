@@ -4,10 +4,9 @@ import { trainingHistory } from "@/lib/training-history";
 import { manualTherapyTechniques } from "@/lib/all-manual-therapy";
 import { worldManualApproaches } from "@/lib/manual-therapy-world";
 import { loadRegionIndex } from "@/lib/manual-therapy-chapter-loader";
-import { conditionCatalog } from "@/lib/conditions/catalog";
+import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import foundations from "@/lib/conditions/generated/foundations.json";
 import { atlasPublished, clinicalVisualAtlas } from "@/lib/clinical-visual-atlas";
-import { facultyMembers } from "@/lib/faculty";
 import { getAllCitySlugs } from "@/lib/locations";
 import { loadConceptLessons } from "@/lib/teacher/lesson-index";
 import { teacherPaths } from "@/lib/teacher/paths";
@@ -26,7 +25,6 @@ const routes = [
   "/account",
   "/about",
   "/founder",
-  "/faculty",
   "/workshops",
   "/training",
   "/verify",
@@ -35,7 +33,6 @@ const routes = [
   "/manual-therapy",
   "/manual-therapy/regions",
   "/msk-special-tests",
-  "/stupid-intern-diaries",
   "/daily-challenge",
   "/leagues",
   "/research",
@@ -50,7 +47,6 @@ const routes = [
   "/appointment",
   "/home-visit",
   "/contact",
-  "/reviews",
   "/faq",
   "/legal/privacy",
   "/legal/terms",
@@ -70,13 +66,13 @@ const EXACT_UPDATED: Record<string, Date> = {
   "/contact": day("2026-11-13"), "/appointment": day("2026-11-13"), "/home-visit": day("2026-11-13"), "/research": day("2026-11-13"), "/resources": day("2026-11-13"),
   "/about": day("2026-11-12"), "/founder": day("2026-11-12"), "/faq": day("2026-11-12"), "/workshops": day("2026-11-12"), "/manual-therapy": day("2026-11-12"),
   "/legal/privacy": day("2026-11-14"), "/legal/terms": day("2026-11-07"), "/legal/disclaimer": day("2026-11-07"),
-  "/reviews": day("2026-11-08"), "/patient-services": day("2026-11-07"), "/training": day("2026-11-07"), "/verify": day("2026-11-07"),
-  "/stupid-intern-diaries": day("2026-11-06"), "/faculty": day("2026-11-03"), "/clinical-visual-atlas": day("2026-11-13"),
+  "/patient-services": day("2026-11-07"), "/training": day("2026-11-07"), "/verify": day("2026-11-07"),
+   "/clinical-visual-atlas": day("2026-11-13"),
   "/manual-therapy/regions": day("2026-11-03"),
 };
 const SECTION_UPDATED: [string, Date][] = [
   ["/learn/", day("2026-11-14")], ["/skills/", day("2026-11-14")], ["/conditions/", day("2026-11-13")], ["/clinical-visual-atlas/", day("2026-11-13")],
-  ["/manual-therapy/", day("2026-11-03")], ["/locations/", day("2026-11-03")], ["/faculty/", day("2026-11-03")], ["/training/", day("2026-11-03")],
+  ["/manual-therapy/", day("2026-11-03")], ["/locations/", day("2026-11-03")], ["/training/", day("2026-11-03")],
 ];
 function lastModifiedFor(url: string): Date | undefined {
   const path = url.replace(base, "");
@@ -87,7 +83,6 @@ function lastModifiedFor(url: string): Date | undefined {
 function getRoutePriority(route: string): number {
   if (route === "") return 1;
   if (route === "/home-visit" || route === "/appointment") return 0.9;
-  if (route === "/stupid-intern-diaries") return 0.88;
   if (route === "/learn" || route === "/skills" || route === "/virtual-patient") return 0.95;
   return 0.7;
 }
@@ -148,7 +143,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  const conditionRoutes: MetadataRoute.Sitemap = conditionCatalog.map((item) => ({
+  const conditionRoutes: MetadataRoute.Sitemap = (await loadConditionCatalog()).map((item) => ({
     url: `${base}/conditions/${encodeURIComponent(item.slug)}`,
     changeFrequency: "monthly" as const,
     priority: 0.84,
@@ -171,11 +166,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.82,
   }));
 
-  const facultyRoutes: MetadataRoute.Sitemap = facultyMembers.map((member) => ({
-    url: `${base}/faculty/${encodeURIComponent(member.slug)}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
-  }));
 
   const atlasRoutes: MetadataRoute.Sitemap = clinicalVisualAtlas
     .filter((item) => item.assetReady)
@@ -221,7 +211,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...handoutRoutes,
     ...manualTherapyRoutes,
     ...regionalManualRoutes,
-    ...facultyRoutes,
     ...atlasRoutes,
   ];
 

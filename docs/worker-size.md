@@ -74,7 +74,9 @@ in the build and local development), which cut the worker from 3,004.3 to 2,962.
 inside the worker. It is now `public/teacher-data/index.json` (written by `npm run build:teacher-data`) and read with `loadLessonIndex()` / `getLessonMeta()` in
 `src/lib/teacher/lesson-index.ts` (async; `src/lib/static-json.ts` reads the ASSETS binding on Cloudflare and the file in the build). Worker: 2,962.0 -> 2,905.0 KiB.
 - The home page only needs the counts: `src/lib/teacher/counts.ts` (a tiny generated file). Do not import the index into a client component.
-- The assistant's resource list is built on first use: `getLearningResources()` in `physio-nexus-ai-index.ts` (the route answers 503 if the index cannot be read).
+- The assistant's resource list is built at build time: `npm run build:ai-data` (also run by `build:teacher-data`) turns `src/lib/pna-ai/build-resources.ts` into
+  `public/ai-data/resources.json`; `getLearningResources()` in `physio-nexus-ai-index.ts` only reads that file (the route answers 503 if it cannot be read).
+  `validate:ai-data` fails the deploy if the file is stale. Never import `build-resources.ts` from app code: it pulls the condition keywords, site guide and technique lists into the worker.
 - Checked on the real build: the HTML of all 662 prerendered pages is identical to the build before (the Hyderabad page differs between any two builds, because `locations/hyderabad`
   and `locations/[city]` both generate it); the flight (RSC) rows only differ by the extra suspense row of the now-async `TechniqueTeacher` and `/learn`.
 
@@ -87,3 +89,8 @@ are in `src/lib/manual-therapy-regions.ts`. `validate:manual-therapy-data` now a
 - The HTML of all 662 prerendered pages is identical to the build before.
 
 Total since the 3,004.3 KiB measured on the deployed build: **2,835.6 KiB (-168.7 KiB)**.
+- The conditions catalogue is a static file too: `public/conditions-data/catalog.json` (written by `npm run build:conditions-data`), read with the async
+  `loadConditionCatalog()` / `getCondition()` in `src/lib/conditions/catalog.ts`. Do not import the JSON file from app code. With the assistant index above,
+  this took the worker from 2,931.1 KiB to the size in the PR that made the change.
+- The "Related" links are a static file as well: `public/related-data/related.json` (written by `npm run build:related-data`), read by the async
+  `relatedForCondition()` / `conditionsLinkingTo()` in `src/lib/related/index.ts`.

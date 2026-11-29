@@ -81,7 +81,7 @@ export default async function SkillPage({ params }: PageProps) {
         </section>
       ) : null}
       <div className="container-content pb-8">
-        <UsedInConditions links={conditionsLinkingTo(`/skills/${skill.slug}`)} title="Conditions where you use this skill" />
+        <UsedInConditions links={await conditionsLinkingTo(`/skills/${skill.slug}`)} title="Conditions where you use this skill" />
       </div>
       <section className="container-content pb-16" aria-labelledby="skill-contents">
         <details className="rounded-3xl border border-slate-200 bg-white p-5">

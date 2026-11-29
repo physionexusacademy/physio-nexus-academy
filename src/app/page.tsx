@@ -14,7 +14,7 @@ import { HomeBodyMap } from "@/components/home/HomeBodyMap";
 import { GuideMe } from "@/components/avatar/GuideMe";
 import { HomeTestimonials } from "@/components/home/HomeTestimonials";
 import { HomeFounder } from "@/components/home/HomeFounder";
-import { conditionCatalog } from "@/lib/conditions/catalog";
+import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import { Ur } from "@/components/Ur";
 import "./daily-challenge/daily-challenge.css";
 import "./home-lobby.css";
@@ -141,7 +141,7 @@ export default function HomePage() {
 
       <GuideMe />
 
-      <HomeBodyMap items={conditionCatalog.map(({ slug, name, area, type, stages }) => ({ slug, name, area, type, stages }))} />
+      <HomeBodyMapSection />
 
       <HomeFeaturesTop />
 
@@ -190,4 +190,10 @@ export default function HomePage() {
 
     </>
   );
+}
+
+/** The body map's condition list comes from the static catalogue file (not bundled into the worker); the page itself stays static. */
+async function HomeBodyMapSection() {
+  const conditionCatalog = await loadConditionCatalog();
+  return <HomeBodyMap items={conditionCatalog.map(({ slug, name, area, type, stages }) => ({ slug, name, area, type, stages }))} />;
 }

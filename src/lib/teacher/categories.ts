@@ -44,7 +44,7 @@ export const teacherCategories: TeacherCategory[] = [
     taglineUr: "Jism ki banawat aur yeh kaise kaam karta hai: physiotherapy ke pehle saal ki buniyad.",
     icon: "person",
     glow: ["#f1dc9a", "#2ee6d6"],
-    areas: ["Anatomy", "Physiology", "Biochemistry"],
+    areas: ["Anatomy", "Physiology", "Biochemistry", "Pathology"],
   },
   {
     id: "foundations",
@@ -161,7 +161,7 @@ export const teacherCategories: TeacherCategory[] = [
     taglineUr: "Licensing exam ki maharat, viva practice aur pehli naukri.",
     icon: "cap",
     glow: ["#60a5fa", "#8f7cff"],
-    areas: ["Exam & Career"],
+    areas: ["Exam & Career", "Professional Practice"],
   },
   {
     id: "safety",

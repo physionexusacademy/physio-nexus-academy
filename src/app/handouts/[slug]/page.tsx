@@ -39,7 +39,7 @@ export default async function HandoutPage({ params }: PageProps) {
     <>
       <HandoutSheet handout={handout} />
       <div className="container-content pb-12" data-print-hide>
-        <UsedInConditions links={conditionsLinkingTo(`/handouts/${handout.slug}`)} title="Read the full condition guide" />
+        <UsedInConditions links={await conditionsLinkingTo(`/handouts/${handout.slug}`)} title="Read the full condition guide" />
       </div>
     </>
   );

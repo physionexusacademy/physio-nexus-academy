@@ -45,7 +45,7 @@ const hrefs=[...browser.matchAll(/href:\s*"(\/[a-z0-9/-]+)"/g)].map(match=>match
 const mandatoryPaths=[
   "/learn","/conditions","/clinical-visual-atlas","/manual-therapy",
   "/resources","/daily-challenge",
-  "/workshops","/research","/training","/faculty","/symptom-checker",
+  "/workshops","/research","/training","/symptom-checker",
   "/patient-services","/verify","/appointment","/home-visit"
 ];
 const zones=[

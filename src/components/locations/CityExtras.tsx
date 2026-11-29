@@ -1,6 +1,6 @@
 import { ArrowRight, ClipboardList, HeartPulse, Laptop, MapPin } from "lucide-react";
 import { majorCities, type CityLocation } from "@/lib/locations";
-import { getCondition } from "@/lib/conditions/catalog";
+import { loadConditionCatalog } from "@/lib/conditions/catalog";
 
 /** Conditions families most often ask a home visit for: people who cannot easily travel to a clinic. Each links to its full guide. */
 const HOME_CONDITIONS: { slug: string; why: string }[] = [
@@ -34,9 +34,10 @@ export function cityFaq(city: CityLocation) {
 }
 
 /** Shared, practical sections for a city page: what is treated at home, how to prepare, online options, nearby cities and a city FAQ. */
-export function CityExtras({ city }: { city: CityLocation }) {
+export async function CityExtras({ city }: { city: CityLocation }) {
+  const catalog = await loadConditionCatalog();
   const nearby = majorCities.filter((c) => c.province === city.province && c.slug !== city.slug);
-  const conditions = HOME_CONDITIONS.map((h) => ({ ...h, item: getCondition(h.slug) })).filter((h) => h.item);
+  const conditions = HOME_CONDITIONS.map((h) => ({ ...h, item: catalog.find((c) => c.slug === h.slug) })).filter((h) => h.item);
   const faq = cityFaq(city);
   const faqLd = {
     "@context": "https://schema.org",

@@ -256,7 +256,7 @@ for (const file of fs.existsSync(lessonDataDir) ? fs.readdirSync(lessonDataDir) 
   check(!leak, `public/teacher-data/lessons/${file}: a raw "${leak?.[0].trim()}" separator is shown to readers`);
 }
 const appSource = [...walk(path.join(root, "src/app")), ...walk(path.join(root, "src/components"))].filter((file) => /\.(ts|tsx)$/.test(file));
-appSource.push(path.join(root, "src/lib/physio-nexus-ai-index.ts"));
+appSource.push(path.join(root, "src/lib/physio-nexus-ai-index.ts"), path.join(root, "src/lib/pna-ai/build-resources.ts"));
 for (const file of appSource) {
   const source = fs.readFileSync(file, "utf8");
   check(
