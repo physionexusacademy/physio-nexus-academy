@@ -42,13 +42,15 @@ const TICKS = Array.from({ length: 13 }, (_, i) => {
 function Stage({ id }: { id: (typeof PREVIEWS)[number]["id"] }) {
   if (id === "skills")
     return (
+      <div className="hx3-gonio">
       <svg viewBox="0 0 160 100" role="presentation" className="hx3-svg">
         <g className="hx3-ticks">{TICKS.map((t, i) => <line key={i} x1={t.x1.toFixed(1)} y1={t.y1.toFixed(1)} x2={t.x2.toFixed(1)} y2={t.y2.toFixed(1)} />)}</g>
         <line className="hx3-fixed" x1="80" y1="84" x2="146" y2="84" />
         <g className="hx3-arm"><line x1="80" y1="84" x2="146" y2="84" /><circle cx="146" cy="84" r="4" /></g>
         <circle className="hx3-pivot" cx="80" cy="84" r="5" />
-        <text x="80" y="97" textAnchor="middle" className="hx3-cap">Shoulder flexion</text>
       </svg>
+      <span className="hx3-cap">Shoulder flexion</span>
+      </div>
     );
   if (id === "vp")
     return (
