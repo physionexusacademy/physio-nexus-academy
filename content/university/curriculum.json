@@ -2844,6 +2844,14 @@
         {
          "t": "Lateral elbow tendinopathy",
          "lesson": "lateral-elbow-tendinopathy"
+        },
+        {
+         "t": "Rotator cuff related shoulder pain",
+         "lesson": "subacromial-shoulder-pain-and-rotator-cuff-related-pain"
+        },
+        {
+         "t": "Shoulder instability and dislocation",
+         "lesson": "shoulder-instability-and-dislocation-rehabilitation"
         }
        ]
       },
