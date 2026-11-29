@@ -14,6 +14,7 @@ import { Crest } from "@/components/university/Crest";
 import { Admission } from "@/components/university/Admission";
 import { UniProgress } from "@/components/university/UniProgress";
 import { CourseOutline } from "@/components/university/CourseOutline";
+import { CourseBody } from "@/components/university/CourseBody";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -224,6 +225,7 @@ function CourseSection({ year: y, course: c }: { year: UniYear; course: UniCours
             <span className="uni-prog-n">{cs.ready} of {cs.topics} topics have a lecture</span>
           </div>
         </header>
+        <CourseBody id={id} units={c.units.length}>
         <div className="uni-course-grid">
           <div>
             <h3 className="uni-h3">Course outline</h3>
@@ -274,6 +276,7 @@ function CourseSection({ year: y, course: c }: { year: UniYear; course: UniCours
             <a className="uni-backtop" href={`/academia/year/${y.n}`}>↑ All Year {y.n} courses</a>
           </aside>
         </div>
+        </CourseBody>
       </div>
     </section>
   );

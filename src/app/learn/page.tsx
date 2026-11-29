@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { BookOpenCheck, Brain, Hand, Lightbulb, MessagesSquare, Repeat2 } from "lucide-react";
 import { loadLessonIndex } from "@/lib/teacher/lesson-index";
 import { teacherPaths } from "@/lib/teacher/paths";
-import { TeacherHome } from "@/components/teacher/TeacherHome";
-import { Classroom } from "@/components/teacher/Classroom";
+import { ClassroomFromCards, LessonCardsProvider, TeacherHomeFromCards } from "@/components/teacher/LessonCardsContext";
 import { TeacherAvatar } from "@/components/teacher/ui";
 
 const url = "https://physionexusacademy.com/learn";
@@ -96,16 +95,11 @@ export default async function LearnPage() {
     },
     inLanguage: ["en", "ur-Latn"],
     isAccessibleForFree: true,
+    // Name and address only: the page lists 600+ lessons, and the full descriptions here made the page about 700 KB heavier (each lesson's own page carries its description).
     hasPart: conceptLessonMetas.map((lesson) => ({
       "@type": "LearningResource",
       name: lesson.title,
-      description: lesson.hook.en,
       url: `${url}/${lesson.slug}`,
-      learningResourceType: "Interactive lesson",
-      educationalLevel: lesson.level,
-      timeRequired: `PT${lesson.minutes}M`,
-      inLanguage: ["en", "ur-Latn"],
-      isAccessibleForFree: true,
     })),
   };
 
@@ -122,6 +116,7 @@ export default async function LearnPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
+      <LessonCardsProvider cards={cards}>
       <div className="container-content pb-16 pt-8 sm:pt-12" data-pna-teacher-hub="v1">
         <header className="mx-auto max-w-3xl text-center">
           <div className="flex justify-center">
@@ -137,11 +132,11 @@ export default async function LearnPage() {
         </header>
 
         <section className="mx-auto mt-8 max-w-3xl" aria-label="Your personal teacher">
-          <TeacherHome lessons={cards} paths={teacherPaths} />
+          <TeacherHomeFromCards paths={teacherPaths} />
         </section>
 
         <div className="mx-auto mt-14 max-w-6xl">
-          <Classroom lessons={cards} />
+          <ClassroomFromCards />
         </div>
 
         <nav className="mx-auto mt-12 max-w-6xl rounded-3xl bg-navy-800 p-6 text-white sm:p-8" aria-label="Keep learning across PNA">
@@ -186,6 +181,7 @@ export default async function LearnPage() {
           </p>
         </section>
       </div>
+      </LessonCardsProvider>
     </>
   );
 }

@@ -113,7 +113,7 @@ export function HomeFeaturesTop() {
               </Home3DSwap>
             </div>
 
-            <ol className="rvx-flow" aria-label="How RehabVerse works">
+            <ol className="rvx-flow" aria-label="How RehabVerse works" tabIndex={0}>
               <li><span className="rvx-ico"><UserPlus className="h-5 w-5" aria-hidden="true" /></span><b>1</b><strong><Ur en="Create your account" ur="Apna account banayein" /></strong><small><Ur en="Free, takes a minute" ur="Free, ek minute lagta hai" /></small></li>
               <li><span className="rvx-ico"><ShieldCheck className="h-5 w-5" aria-hidden="true" /></span><b>2</b><strong><Ur en="Answer a few safety questions" ur="Chand safety sawalon ke jawab dein" /></strong><small><Ur en="So your plan is safe for you" ur="Taa ke aap ka plan aap ke liye mehfooz ho" /></small></li>
               <li><span className="rvx-ico"><ClipboardCheck className="h-5 w-5" aria-hidden="true" /></span><b>3</b><strong><Ur en="Your physio builds your programme" ur="Aap ka physio aap ka programme banata hai" /></strong><small><Ur en="Reviewed and approved" ur="Review aur manzoor shuda" /></small></li>

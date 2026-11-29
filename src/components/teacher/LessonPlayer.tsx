@@ -529,7 +529,7 @@ function LessonConversation({
             {...common}
             wide
             tray={
-              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white" data-horizontal-scroll>
+              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white" data-horizontal-scroll tabIndex={0} role="region" aria-label="Scrollable table">
                 <table className="w-full min-w-[30rem] border-collapse text-left text-sm">
                   <thead className="bg-slate-50">
                     <tr>

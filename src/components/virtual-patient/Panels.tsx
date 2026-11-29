@@ -48,10 +48,10 @@ export function CasePicker({ onStart, suggested, onStartBook }: { onStart: (c: V
           <p className="mt-1 text-xs text-[#a9bfd6]">Patient examine karein, diagnosis karein, phir PNA Teacher aap ka chuna hua treatment clinic mein kar ke dikhata hai.</p>
           <ol className="mt-3 grid gap-2 text-xs sm:grid-cols-3">
             {["Choose a patient", "Examine and diagnose", "Treat with the PNA Teacher"].map((t, i) => (
-              <li key={t} className="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 font-bold"><span className="grid h-5 w-5 flex-none place-items-center rounded-full bg-amber-300 text-[11px] text-[#04263a]">{i + 1}</span>{t}</li>
+              <li key={t} className="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 font-bold"><span className="grid h-5 w-5 flex-none place-items-center rounded-full bg-amber-300 text-[11px] text-[#1b1400]">{i + 1}</span>{t}</li>
             ))}
           </ol>
-          <a href="#vp-book-list" className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-amber-300 px-4 py-2 text-sm font-extrabold text-[#04263a]">See the book patients <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          <a href="#vp-book-list" className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-amber-300 px-4 py-2 text-sm font-extrabold text-[#1b1400]">See the book patients <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
         </div>
       ) : null}
       {pick ? (

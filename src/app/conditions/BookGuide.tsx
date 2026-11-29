@@ -176,9 +176,9 @@ function TestCard({ title, b }: { title: string; b: Extract<BookBlock, { t: "tab
 
 function urgencyTone(u: string) {
   const s = u.toLowerCase();
-  if (s.includes("emergency")) return { chip: "bg-red-600 text-white", ring: "border-red-300 bg-red-50/80", icon: Siren };
-  if (s.includes("urgent") || s.includes("same-day") || s.includes("same day")) return { chip: "bg-amber-500 text-white", ring: "border-amber-300 bg-amber-50/70", icon: ShieldAlert };
-  return { chip: "bg-slate-700 text-white", ring: "border-slate-200 bg-white", icon: AlertTriangle };
+  if (s.includes("emergency")) return { chip: "bg-red-700 text-white [&_*]:!text-white", ring: "border-red-300 bg-red-50/80", icon: Siren };
+  if (s.includes("urgent") || s.includes("same-day") || s.includes("same day")) return { chip: "bg-amber-300 text-[#241700] [&_*]:!text-[#241700]", ring: "border-amber-300 bg-amber-50/70", icon: ShieldAlert };
+  return { chip: "bg-slate-700 text-white [&_*]:!text-white", ring: "border-slate-200 bg-white", icon: AlertTriangle };
 }
 
 /** Section G: one glowing card per warning finding, with its urgency first. */

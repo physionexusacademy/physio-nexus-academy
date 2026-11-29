@@ -279,7 +279,7 @@ function LearnTab({ data, progress, onNext }: { data: SkillData; progress: Skill
             ) : null}
           </div>
           {concept.table ? (
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200" data-horizontal-scroll>
+            <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-200" data-horizontal-scroll tabIndex={0} role="region" aria-label="Scrollable table">
               <table className="w-full min-w-[520px] text-left text-sm">
                 <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
                   <tr>
