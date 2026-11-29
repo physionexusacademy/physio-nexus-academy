@@ -2140,6 +2140,10 @@
         {
          "t": "Heart failure and the echocardiogram",
          "lesson": "echocardiography-heart-failure-basics"
+        },
+        {
+         "t": "Atrial fibrillation and arrhythmias",
+         "lesson": "atrial-fibrillation-and-arrhythmias"
         }
        ]
       },
@@ -2157,6 +2161,10 @@
         {
          "t": "Chest X-ray for physiotherapists",
          "lesson": "chest-xray-for-physiotherapists"
+        },
+        {
+         "t": "Pulmonary embolism: recognition and rehabilitation",
+         "lesson": "pulmonary-embolism-recognition-and-rehabilitation"
         }
        ]
       },
@@ -2174,6 +2182,14 @@
         {
          "t": "Orthostatic hypotension screen",
          "lesson": "orthostatic-hypotension-screen"
+        },
+        {
+         "t": "Chronic kidney disease and exercise",
+         "lesson": "chronic-kidney-disease-and-exercise"
+        },
+        {
+         "t": "Thyroid disorders and rehabilitation",
+         "lesson": "thyroid-disorders-and-rehabilitation"
         }
        ]
       }
