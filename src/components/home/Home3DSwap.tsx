@@ -2,52 +2,147 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import { Play } from "lucide-react";
+import { currentFx } from "@/lib/perf-mode";
 import "./home-3d.css";
 
 const RvPlayer = dynamic(() => import("./HomeRvPlayer"), { ssr: false });
 const Skeleton = dynamic(() => import("./HomeSkeleton"), { ssr: false });
+const Demo = dynamic(() => import("./HomeDemoPlayer"), { ssr: false });
+
+export type Kind = "rehab" | "skeleton" | "skills" | "patient";
 
 /**
- * Shows the picture (children) first. When this box is on screen and the device is capable (enough memory and cores, not "save data"), it loads the real 3D
- * (three.js and the model) once the browser is idle, and swaps it in. A visitor never waits for 3D, and a weaker phone keeps the picture. If 3D fails, the picture stays.
- * (The 3D parts are loaded with next/dynamic, ssr: false, so three.js stays out of the Worker.)
+ * The real 3D (RehabVerse guide, PNA skeleton, the Skills Lab and Virtual Patient models) swapped in over the homepage pictures.
+ *
+ * Every picture is shown first and the page never waits for 3D. The rules, so that no device is slowed down:
+ *  - A capable device (4 GB or more, 4 or more cores, not "save data", not a slow connection, not in "lite" effects mode) starts the 3D by itself,
+ *    only while the card is on screen and once the browser is idle.
+ *  - Any other device keeps the picture and shows a "Play in 3D" button: the 3D (three.js, the models) is downloaded only if the visitor taps.
+ *  - Only one 3D scene runs at a time: scrolling to another card puts the previous one back to its picture and frees its graphics memory.
+ *  - A card that has been off screen for a few seconds is put back to its picture too.
+ *  - If the first seconds (after the model has settled) run below about 16 frames a second, 3D is switched off for the rest of the visit (pictures only).
+ * three.js stays out of the Worker (next/dynamic with ssr: false).
  */
 function capable() {
-  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-  return (nav.deviceMemory ?? 8) >= 4 && (nav.hardwareConcurrency ?? 8) >= 4 && !nav.connection?.saveData;
+  if (disabled || currentFx() === "lite") return false;
+  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
+  if (!hasWebGL()) return false;
+  if (nav.connection?.saveData || /(^|-)2g$|^3g$/.test(nav.connection?.effectiveType ?? "")) return false;
+  return (nav.deviceMemory ?? 8) >= 4 && (nav.hardwareConcurrency ?? 8) >= 4;
 }
 
-export function Home3DSwap({ kind, children }: { kind: "rehab" | "skeleton"; children: ReactNode }) {
+let webgl: boolean | null = null;
+function hasWebGL() {
+  if (webgl === null) {
+    try {
+      const c = document.createElement("canvas");
+      webgl = !!(c.getContext("webgl2") || c.getContext("webgl"));
+    } catch {
+      webgl = false;
+    }
+  }
+  return webgl;
+}
+
+let disabled = false;
+try { disabled = window.sessionStorage.getItem("pna-3d-off") === "1"; } catch { /* storage blocked */ }
+
+/** One 3D scene at a time: the card that starts last wins; the others go back to their pictures. */
+let activeId = 0;
+const listeners = new Set<(id: number) => void>();
+let nextId = 1;
+/** id > 0: that card takes the 3D (the others go back to pictures); 0: the 3D is free again (a visible card may take it). */
+const claim = (id: number) => { activeId = id; listeners.forEach((l) => l(id)); };
+
+export function Home3DSwap({ kind, children }: { kind: Kind; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
+  const me = useRef(0);
   const [on, setOn] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [auto, setAuto] = useState(false);
   const onFail = useCallback(() => setFailed(true), []);
   const onReady = useCallback(() => setReady(true), []);
+  const visibleRef = useRef(false);
+  const stop = useCallback(() => {
+    setOn(false);
+    setReady(false);
+    if (activeId === me.current) claim(0);
+  }, []);
+  const start = useCallback(() => { claim(me.current); setOn(true); }, []);
+  const startIfFree = useCallback(() => { if (activeId === 0) start(); }, [start]);
+
   useEffect(() => {
-    if (!capable()) return;
+    me.current = nextId++;
+    setAuto(capable());
+    const onClaim = (id: number) => {
+      if (id !== 0 && id !== me.current) { setOn(false); setReady(false); }
+      // the 3D is free again: a card that is still on screen takes it (staggered, so two cards do not start together)
+      else if (id === 0 && visibleRef.current && capable()) window.setTimeout(startIfFree, 600 + me.current * 150);
+    };
+    listeners.add(onClaim);
+    return () => { listeners.delete(onClaim); if (activeId === me.current) activeId = 0; };
+  }, [startIfFree]);
+
+  useEffect(() => {
     const el = box.current;
     if (!el) return;
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
-    let timer = 0;
-    let idle = 0;
+    let enter = 0, idle = 0, leave = 0;
     const io = new IntersectionObserver((entries) => {
-      window.clearTimeout(timer);
+      const visible = entries.some((e) => e.isIntersecting);
+      visibleRef.current = visible;
+      window.clearTimeout(enter); window.clearTimeout(leave);
       if (idle) w.cancelIdleCallback?.(idle);
-      if (!entries.some((e) => e.isIntersecting)) return;
-      timer = window.setTimeout(() => {
-        if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setOn(true), { timeout: 3000 });
-        else setOn(true);
-      }, 800);
-    }, { rootMargin: "100px" });
+      if (visible) {
+        if (!auto || activeId !== 0) return; // another card has the 3D: this one waits (or the visitor taps or points at it)
+        enter = window.setTimeout(() => {
+          if (w.requestIdleCallback) idle = w.requestIdleCallback(startIfFree, { timeout: 3000 });
+          else startIfFree();
+        }, 800 + me.current * 150);
+      } else {
+        leave = window.setTimeout(stop, 4000);
+      }
+    }, { rootMargin: "80px" });
     io.observe(el);
-    return () => { io.disconnect(); window.clearTimeout(timer); if (idle) w.cancelIdleCallback?.(idle); };
-  }, []);
-  const live = on && !failed;
+    return () => { io.disconnect(); window.clearTimeout(enter); window.clearTimeout(leave); if (idle) w.cancelIdleCallback?.(idle); };
+  }, [auto, startIfFree, stop]);
+
+  // Watch the frame rate for the first seconds of a running scene; too slow means pictures only for the rest of the visit.
+  useEffect(() => {
+    if (!ready) return;
+    let raf = 0, frames = 0, t0 = 0;
+    const begin = window.setTimeout(() => {
+      const tick = (now: number) => {
+        if (!t0) t0 = now;
+        frames++;
+        if (now - t0 >= 3000) {
+          if (!document.hidden && (frames * 1000) / (now - t0) < 16) {
+            disabled = true;
+            try { window.sessionStorage.setItem("pna-3d-off", "1"); } catch { /* storage blocked */ }
+            setFailed(true);
+          }
+          return;
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, 2500);
+    return () => { window.clearTimeout(begin); cancelAnimationFrame(raf); };
+  }, [ready]);
+
+  const live = on && !failed && !disabled;
+  const what = kind === "rehab" ? <RvPlayer onFail={onFail} onReady={onReady} /> : kind === "skeleton" ? <Skeleton onFail={onFail} onReady={onReady} /> : <Demo which={kind} onFail={onFail} onReady={onReady} />;
   return (
-    <div ref={box} className="h3d" data-kind={kind} data-live={live && ready ? "1" : "0"}>
-      <div className="h3d-pic" hidden={live && ready}>{children}</div>
-      {live ? <div className="h3d-3d">{kind === "rehab" ? <RvPlayer onFail={onFail} onReady={onReady} /> : <Skeleton onFail={onFail} onReady={onReady} />}</div> : null}
+    <div ref={box} className="h3d" data-kind={kind} data-live={live && ready ? "1" : "0"} onPointerEnter={() => { if (auto && !on && !failed) start(); }}>
+      <div className="h3d-pic" hidden={live && ready}>
+        {children}
+        {!auto && !live && !failed && !disabled ? (
+          <button type="button" className="h3d-play" onClick={start} aria-label="Play this in 3D"><Play className="h-4 w-4" aria-hidden="true" /> Play in 3D</button>
+        ) : null}
+      </div>
+      {live ? <div className="h3d-3d">{what}</div> : null}
     </div>
   );
 }

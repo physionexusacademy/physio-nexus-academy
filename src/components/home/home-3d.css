@@ -1,5 +1,5 @@
 /* The real 3D (RehabVerse guide, PNA skeleton) swapped in over the homepage pictures by Home3DSwap. */
-.h3d { position: relative; min-width: 0; }
+.h3d { position: relative; min-width: 0; width: 100%; }
 .h3d-3d { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(150, 225, 255, .3); background: radial-gradient(80% 70% at 50% 35%, #123b66, #071a33 75%); box-shadow: inset 0 0 70px rgba(143, 124, 255, .14); }
 .h3d[data-kind="rehab"] .h3d-3d { height: 380px; }
 .h3d[data-kind="skeleton"] .h3d-3d { height: 460px; }
@@ -16,3 +16,14 @@
 .h3d-skel .sv-canvas { display: block; width: 100%; height: 100%; }
 .h3d-skel .sv-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 16px; text-align: center; color: #b9d3df; font-weight: 700; }
 @media (max-width: 760px) { .h3d[data-kind="rehab"] .h3d-3d { height: 300px; } .h3d[data-kind="skeleton"] .h3d-3d { height: 380px; } }
+
+.h3d-pic { position: relative; }
+.h3d-play { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(60, 200, 255, .7); background: rgba(7, 26, 51, .92); color: #eaf6ff; font: 800 13px inherit; cursor: pointer; box-shadow: 0 10px 26px -12px #3cc8ff; }
+.h3d-play:focus-visible { outline: 3px solid #3cc8ff; outline-offset: 3px; }
+/* the Skills Lab and Virtual Patient previews sit inside the small stage of an Explore card */
+.h3d[data-kind="skills"] .h3d-3d, .h3d[data-kind="patient"] .h3d-3d { height: 170px; border-radius: 16px; }
+.h3d-demo, .h3d-demo figure { height: 100%; }
+.h3d-demo figure { border: 0 !important; border-radius: 0 !important; background: transparent !important; }
+.h3d-demo figure > div:first-child { aspect-ratio: auto !important; height: 100%; }
+[data-demo3d][data-bare] figcaption { display: none; }
+@media (max-width: 1000px) { .h3d[data-kind="skills"] .h3d-3d, .h3d[data-kind="patient"] .h3d-3d { height: 150px; } }
