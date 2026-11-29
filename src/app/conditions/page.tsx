@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { NexusHero } from "@/components/nexus/NexusHero";
-import { conditionCatalog } from "@/lib/conditions/catalog";
+import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import { areas } from "@/lib/conditions/taxonomy";
 import { ConditionsExplorer, type ExplorerItem } from "./ConditionsExplorer";
 import foundations from "@/lib/conditions/generated/foundations.json";
@@ -24,7 +24,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
 
-export default function ConditionsPage() {
+export default async function ConditionsPage() {
+  const conditionCatalog = await loadConditionCatalog();
   const items: ExplorerItem[] = conditionCatalog.map(({ slug, name, area, type, summary, stages, kind, aka, vol, ch, letters, tests }) => ({ slug, name, area, type, summary, stages, kind, aka, vol, ch, letters, tests }));
   const shelf = foundations as FoundationItem[];
   const jsonLd = {

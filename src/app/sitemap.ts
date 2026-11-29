@@ -4,7 +4,7 @@ import { trainingHistory } from "@/lib/training-history";
 import { manualTherapyTechniques } from "@/lib/all-manual-therapy";
 import { worldManualApproaches } from "@/lib/manual-therapy-world";
 import { loadRegionIndex } from "@/lib/manual-therapy-chapter-loader";
-import { conditionCatalog } from "@/lib/conditions/catalog";
+import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import foundations from "@/lib/conditions/generated/foundations.json";
 import { atlasPublished, clinicalVisualAtlas } from "@/lib/clinical-visual-atlas";
 import { getAllCitySlugs } from "@/lib/locations";
@@ -143,7 +143,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  const conditionRoutes: MetadataRoute.Sitemap = conditionCatalog.map((item) => ({
+  const conditionRoutes: MetadataRoute.Sitemap = (await loadConditionCatalog()).map((item) => ({
     url: `${base}/conditions/${encodeURIComponent(item.slug)}`,
     changeFrequency: "monthly" as const,
     priority: 0.84,

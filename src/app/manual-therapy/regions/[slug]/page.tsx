@@ -429,7 +429,7 @@ export default async function RegionalManualDetailPage({ params }: PageProps) {
           Browse other regions
         </a>
       </div>
-      <UsedInConditions className="mt-8" links={conditionsLinkingTo(`/manual-therapy/regions/${item.slug}`)} title="Conditions this technique is used for" />
+      <UsedInConditions className="mt-8" links={await conditionsLinkingTo(`/manual-therapy/regions/${item.slug}`)} title="Conditions this technique is used for" />
     </div>
   );
 }
