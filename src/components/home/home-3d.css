@@ -27,3 +27,18 @@
 .h3d-demo figure > div:first-child { aspect-ratio: auto !important; height: 100%; }
 [data-demo3d][data-bare] figcaption { display: none; }
 @media (max-width: 1000px) { .h3d[data-kind="skills"] .h3d-3d, .h3d[data-kind="patient"] .h3d-3d { height: 150px; } }
+
+/* ---------- "lite" effects (see motion.css): no decorative loops, no heavy glow filters on the homepage cards ---------- */
+html[data-fx="lite"] .lobby-hero::before,
+html[data-fx="lite"] .hps-aura, html[data-fx="lite"] .hps-ring, html[data-fx="lite"] .hps-scan, html[data-fx="lite"] .hps-tag, html[data-fx="lite"] .hps-live i,
+html[data-fx="lite"] .hps-bars i, html[data-fx="lite"] .hps-thumbs li, html[data-fx="lite"] .hps-views li, html[data-fx="lite"] .hps-turn,
+html[data-fx="lite"] .rvx-aura, html[data-fx="lite"] .rvx-orbit, html[data-fx="lite"] .rvx-wave i,
+html[data-fx="lite"] .hx3-scan, html[data-fx="lite"] .hx3-chip, html[data-fx="lite"] .hx3-cond span, html[data-fx="lite"] .hx3-arm { animation: none !important; }
+html[data-fx="lite"] .hps-bones, html[data-fx="lite"] .hx3-human, html[data-fx="lite"] .hps-aura { filter: none !important; }
+html[data-fx="lite"] .hps-turn { transform: rotateY(-20deg); }
+html[data-fx="lite"] .hps-tag { opacity: 1; }
+html[data-fx="lite"] .hx3-chip { opacity: 1; transform: none; }
+/* long sections below the first screen are not drawn until they are close (the page stays smooth while scrolling a long homepage) */
+.hx3, .hfd, .hps, .hn { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+/* the homepage 3D previews carry no words on top of the picture (the labels and readings are on the Skills Lab and Virtual Patient pages) */
+[data-demo3d][data-bare] svg text, [data-demo3d][data-bare] svg rect { display: none; }

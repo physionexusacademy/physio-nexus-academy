@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { Play } from "lucide-react";
-import { currentFx } from "@/lib/perf-mode";
+import { FX_EVENT, currentFx } from "@/lib/perf-mode";
 import "./home-3d.css";
 
 const RvPlayer = dynamic(() => import("./HomeRvPlayer"), { ssr: false });
@@ -26,6 +26,7 @@ export type Kind = "rehab" | "skeleton" | "skills" | "patient";
  */
 function capable() {
   if (disabled || currentFx() === "lite") return false;
+  if (/[?&]3d=on\b/.test(location.search)) return true; // a test/debug switch
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
   if (!hasWebGL()) return false;
   if (nav.connection?.saveData || /(^|-)2g$|^3g$/.test(nav.connection?.effectiveType ?? "")) return false;
@@ -37,7 +38,11 @@ function hasWebGL() {
   if (webgl === null) {
     try {
       const c = document.createElement("canvas");
-      webgl = !!(c.getContext("webgl2") || c.getContext("webgl"));
+      const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+      // a software renderer (no graphics chip) cannot draw 3D smoothly: keep the pictures
+      const info = gl?.getExtension("WEBGL_debug_renderer_info");
+      const name = gl && info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+      webgl = !!gl && !/swiftshader|llvmpipe|software|basic render|softpipe/i.test(name);
     } catch {
       webgl = false;
     }
@@ -82,7 +87,10 @@ export function Home3DSwap({ kind, children }: { kind: Kind; children: ReactNode
       else if (id === 0 && visibleRef.current && capable()) window.setTimeout(startIfFree, 600 + me.current * 150);
     };
     listeners.add(onClaim);
-    return () => { listeners.delete(onClaim); if (activeId === me.current) activeId = 0; };
+    // if the page goes to "lite" effects (PerfGovernor saw a slow device, or the visitor chose it), every 3D scene goes back to its picture
+    const onFx = (e: Event) => { if ((e as CustomEvent).detail === "lite") { setOn(false); setReady(false); setAuto(false); } };
+    window.addEventListener(FX_EVENT, onFx);
+    return () => { listeners.delete(onClaim); window.removeEventListener(FX_EVENT, onFx); if (activeId === me.current) activeId = 0; };
   }, [startIfFree]);
 
   useEffect(() => {
