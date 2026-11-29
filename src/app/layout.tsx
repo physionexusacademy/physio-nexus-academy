@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -272,27 +273,14 @@ export const metadata: Metadata = {
     url: "https://physionexusacademy.com",
     locale: "en_PK",
     type: "website",
-    images: [
-      {
-        url: "https://physionexusacademy.com/images/founder-dr-sajjad.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Dr. Sajjad Raza PT — Founder of Physio Nexus Academy",
-      },
-      {
-        url: "https://physionexusacademy.com/images/pna-logo.png",
-        width: 512,
-        height: 512,
-        alt: "Physio Nexus Academy logo",
-      },
-    ],
+    images: DEFAULT_OG_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
     title: "Physio Nexus Academy | Physiotherapy Education & Workshops",
     description:
       "Practical physiotherapy education, clinical resources, virtual patients and hands-on workshops from Physio Nexus Academy in Pakistan.",
-    images: ["https://physionexusacademy.com/images/founder-dr-sajjad.jpg"],
+    images: DEFAULT_TWITTER_IMAGES,
   },
   alternates: {
     canonical: "https://physionexusacademy.com",
