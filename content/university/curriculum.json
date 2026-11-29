@@ -2844,6 +2844,14 @@
         {
          "t": "Lateral elbow tendinopathy",
          "lesson": "lateral-elbow-tendinopathy"
+        },
+        {
+         "t": "Rotator cuff related shoulder pain",
+         "lesson": "subacromial-shoulder-pain-and-rotator-cuff-related-pain"
+        },
+        {
+         "t": "Shoulder instability and dislocation",
+         "lesson": "shoulder-instability-and-dislocation-rehabilitation"
         }
        ]
       },
@@ -2873,6 +2881,14 @@
         {
          "t": "Hip osteoarthritis and femoroacetabular impingement",
          "lesson": "hip-osteoarthritis-and-femoroacetabular-impingement"
+        },
+        {
+         "t": "Achilles tendinopathy and rupture",
+         "lesson": "achilles-tendinopathy-and-rupture"
+        },
+        {
+         "t": "Chronic ankle instability",
+         "lesson": "chronic-ankle-instability-and-sprain-rehabilitation"
         }
        ]
       },
@@ -2898,6 +2914,18 @@
         {
          "t": "Lumbar radicular pain and spinal stenosis",
          "lesson": "lumbar-radicular-pain-and-spinal-stenosis"
+        },
+        {
+         "t": "Cervical radiculopathy",
+         "lesson": "cervical-radiculopathy-assessment-and-management"
+        },
+        {
+         "t": "Whiplash associated disorders",
+         "lesson": "whiplash-associated-disorders-assessment-and-management"
+        },
+        {
+         "t": "Temporomandibular disorders",
+         "lesson": "temporomandibular-disorders-assessment-and-management"
         }
        ]
       }
@@ -2968,6 +2996,18 @@
         {
          "t": "Parkinson's disease rehabilitation",
          "lesson": "parkinsons-disease-rehabilitation"
+        },
+        {
+         "t": "Acute stroke care and early rehabilitation",
+         "lesson": "acute-stroke-care-and-early-rehabilitation"
+        },
+        {
+         "t": "Upper limb recovery after stroke",
+         "lesson": "upper-limb-recovery-after-stroke"
+        },
+        {
+         "t": "Gait and balance training after stroke",
+         "lesson": "gait-and-balance-training-after-stroke"
         }
        ]
       },
@@ -2993,6 +3033,14 @@
         {
          "t": "Spinal cord injury: ASIA classification and rehabilitation",
          "lesson": "spinal-cord-injury-rehabilitation-and-asia-classification"
+        },
+        {
+         "t": "Traumatic brain injury rehabilitation",
+         "lesson": "traumatic-brain-injury-rehabilitation"
+        },
+        {
+         "t": "Guillain-Barre syndrome and peripheral neuropathy",
+         "lesson": "guillain-barre-syndrome-and-peripheral-neuropathy-rehabilitation"
         }
        ]
       },
@@ -3050,6 +3098,18 @@
         {
          "t": "Bronchiectasis and cystic fibrosis: airway clearance",
          "lesson": "bronchiectasis-and-cystic-fibrosis-airway-clearance"
+        },
+        {
+         "t": "Pleural effusion, pneumothorax and chest drains",
+         "lesson": "pleural-effusion-pneumothorax-and-chest-drains"
+        },
+        {
+         "t": "Oxygen delivery devices and non-invasive ventilation",
+         "lesson": "oxygen-delivery-devices-and-non-invasive-ventilation"
+        },
+        {
+         "t": "Long COVID and post-viral fatigue",
+         "lesson": "long-covid-and-post-viral-fatigue-rehabilitation"
         }
        ]
       },
@@ -3067,6 +3127,10 @@
         {
          "t": "Chronic heart failure: exercise and self-management",
          "lesson": "chronic-heart-failure-exercise-and-self-management"
+        },
+        {
+         "t": "Peripheral arterial disease and supervised walking",
+         "lesson": "peripheral-arterial-disease-and-supervised-walking"
         }
        ]
       },
@@ -3700,6 +3764,10 @@
         {
          "t": "Pressure ulcers",
          "lesson": "pressure-ulcers"
+        },
+        {
+         "t": "Leprosy: nerve damage and foot care",
+         "lesson": "leprosy-nerve-damage-and-foot-care"
         }
        ]
       },
@@ -3757,6 +3825,10 @@
         {
          "t": "First aid: bleeding, choking, shock and fainting",
          "lesson": "first-aid-for-bleeding-choking-and-shock"
+        },
+        {
+         "t": "ABCDE assessment of the acutely unwell patient",
+         "lesson": "abcde-assessment-of-the-acutely-unwell-patient"
         }
        ]
       },
