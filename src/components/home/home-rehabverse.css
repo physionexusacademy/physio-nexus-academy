@@ -24,7 +24,7 @@
 .rvx a:focus-visible { outline: 3px solid #2ee6d6; outline-offset: 3px; border-radius: 12px; }
 
 /* ---------- the stage: a glowing guide doing a bird-dog on a mat ---------- */
-.rvx-stage { position: relative; height: 310px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .015)); border: 1px solid rgba(150, 225, 255, .26); box-shadow: inset 0 0 60px rgba(46, 230, 214, .08); }
+.rvx-stage { position: relative; height: 380px; border-radius: 22px; overflow: hidden; background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .015)); border: 1px solid rgba(150, 225, 255, .26); box-shadow: inset 0 0 60px rgba(46, 230, 214, .08); }
 .rvx-floor { position: absolute; left: -10%; right: -10%; bottom: -8%; height: 62%; background-image: linear-gradient(rgba(120, 200, 255, .3) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 200, 255, .3) 1px, transparent 1px); background-size: 34px 34px; transform: perspective(280px) rotateX(64deg); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 92%); mask-image: linear-gradient(to top, #000 8%, transparent 92%); opacity: .6; }
 .rvx-scan { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0 47%, rgba(46, 230, 214, .2) 50%, transparent 53% 100%); transform: translateX(0); animation: rvx-scan 8s linear infinite; pointer-events: none; }
 .rvx-hud { position: absolute; top: 12px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #9db4cc; }
@@ -114,3 +114,24 @@
   .rvx-line-ur { display: none; }
   .rvx-hud-lang b:first-child { background: #2ee6d6; color: #03202a; }
 }
+
+/* ---------- extra depth: orbit rings, an aura under the guide, a form-score ring and a voice wave ---------- */
+.rvx-aura { position: absolute; left: 50%; top: 52%; width: 280px; height: 280px; margin: -140px 0 0 -140px; border-radius: 50%; background: radial-gradient(circle, rgba(46, 230, 214, .26), transparent 66%); animation: rvx-breathe 5s ease-in-out infinite; pointer-events: none; }
+.rvx-orbit { position: absolute; left: 50%; top: 80%; border-radius: 50%; border: 1px solid rgba(143, 124, 255, .5); transform: translate(-50%, -50%) rotateX(74deg); pointer-events: none; }
+.rvx-orbit-a { width: 360px; height: 360px; border-style: dashed; box-shadow: 0 0 30px rgba(143, 124, 255, .3); animation: rvx-orbit 14s linear infinite; }
+.rvx-orbit-b { width: 250px; height: 250px; border-color: rgba(46, 230, 214, .55); animation: rvx-orbit 10s linear infinite reverse; }
+.rvx-formring { position: absolute; right: 14px; top: 48px; width: 70px; height: 70px; display: grid; place-items: center; align-content: center; border-radius: 50%; background: rgba(5, 15, 34, .7); }
+.rvx-formring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.rvx-ring-bg { fill: none; stroke: rgba(255, 255, 255, .14); stroke-width: 5; }
+.rvx-ring-fg { fill: none; stroke: #2ee6d6; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 92 100; filter: drop-shadow(0 0 5px rgba(46, 230, 214, .8)); }
+.rvx-formring b { font-size: 1.05rem; line-height: 1; font-weight: 800; color: #fff; }
+.rvx-formring small { font-size: 11px; font-weight: 700; color: #9db4cc; }
+.rvx-wave { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 3px; height: 22px; }
+.rvx-wave i { display: block; width: 3px; height: 100%; border-radius: 3px; background: linear-gradient(#2ee6d6, #8f7cff); transform-origin: center; animation: rvx-wave 1.1s ease-in-out infinite; }
+.rvx-wave i:nth-child(2) { animation-delay: .12s; } .rvx-wave i:nth-child(3) { animation-delay: .24s; } .rvx-wave i:nth-child(4) { animation-delay: .36s; } .rvx-wave i:nth-child(5) { animation-delay: .24s; } .rvx-wave i:nth-child(6) { animation-delay: .12s; }
+.rvx-chip-b { top: 130px; }
+@keyframes rvx-breathe { 0%, 100% { opacity: .7; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes rvx-orbit { to { transform: translate(-50%, -50%) rotateX(74deg) rotateZ(360deg); } }
+@keyframes rvx-wave { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+@media (max-width: 760px) { .rvx-stage { height: 320px; } .rvx-formring { width: 58px; height: 58px; top: 44px; } .rvx-formring b { font-size: .9rem; } .rvx-chip-b { top: 112px; } .rvx-orbit-a { width: 280px; height: 280px; } .rvx-orbit-b { width: 200px; height: 200px; } }
+@media (prefers-reduced-motion: reduce) { .rvx-aura, .rvx-orbit, .rvx-wave i { animation: none !important; } .rvx-orbit { transform: translate(-50%, -50%) rotateX(74deg); } .rvx-wave i { transform: scaleY(.6); } }

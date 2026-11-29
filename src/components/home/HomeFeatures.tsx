@@ -69,7 +69,10 @@ export function HomeFeaturesTop() {
 
               <div className="rvx-stage" aria-hidden="true">
                 <div className="rvx-floor" />
+                <i className="rvx-orbit rvx-orbit-a" /><i className="rvx-orbit rvx-orbit-b" /><i className="rvx-aura" />
                 <span className="rvx-scan" />
+                <div className="rvx-formring"><svg viewBox="0 0 64 64" role="presentation"><circle className="rvx-ring-bg" cx="32" cy="32" r="26" /><circle className="rvx-ring-fg" cx="32" cy="32" r="26" pathLength="100" /></svg><b>92%</b><small>Form</small></div>
+                <div className="rvx-wave"><i /><i /><i /><i /><i /><i /><i /></div>
                 <div className="rvx-hud rvx-hud-live"><i /> PNA GUIDE · LIVE 3D</div>
                 <div className="rvx-hud rvx-hud-lang"><b>English</b><b>Roman Urdu</b></div>
                 <svg className="rvx-fig" viewBox="0 0 400 240" role="presentation" focusable="false">
@@ -217,7 +220,7 @@ export function HomeFeaturesMore() {
           <ul className="hf-tools-keys">
             <li><a href="/health-calculators/bmi"><Ruler className="h-4 w-4" aria-hidden="true" /> BMI</a></li>
             <li><a href="/health-calculators/clinical"><Activity className="h-4 w-4" aria-hidden="true" /> <Ur en="Clinical scores" ur="Clinical scores" /></a></li>
-            <li><a href="/health-calculators/posture"><ScanLine className="h-4 w-4" aria-hidden="true" /> <Ur en="Posture check" ur="Posture check" /></a></li>
+            <li><a href="/health-calculators/posture/scan"><ScanLine className="h-4 w-4" aria-hidden="true" /> <Ur en="3D posture scan" ur="3D posture scan" /></a></li>
             <li><a href="/health-calculators"><HeartPulse className="h-4 w-4" aria-hidden="true" /> <Ur en="Heart rate zones" ur="Heart rate zones" /></a></li>
           </ul>
         </div>

@@ -95,7 +95,7 @@ const fallbackGroups = [
   ] },
   { group: "Resources", items: [
     { q: "Are all resources free?", a: "Access varies by resource — some are free downloads, others are view-only, members-only, or planned for future paid access." },
-    { q: "Can I use the health calculators for my patients?", a: "Yes. The calculators (BMI, heart rate zones, waist-hip ratio, one-rep max, daily energy, outcome change and a posture screen) are free; use their results alongside your own clinical judgement." },
+    { q: "Can I use the health calculators for my patients?", a: "Yes. The calculators (BMI, heart rate zones, waist-hip ratio, one-rep max, daily energy, outcome change and a 3D posture scan) are free; use their results alongside your own clinical judgement." },
   ] },
 ];
 

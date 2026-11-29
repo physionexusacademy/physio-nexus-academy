@@ -1,11 +1,11 @@
 import { Fragment, type CSSProperties } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown, GraduationCap, HeartPulse, Stethoscope } from "lucide-react";
 import { lessonCounts } from "@/lib/teacher/counts";
 import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import { VP_TOTAL_PATIENTS as VP_CASE_COUNT } from "@/lib/virtual-patient/links";
 import { LobbySearch } from "./LobbySearch";
 import { HeroSlideshow, type HeroSlide } from "./HeroSlideshow";
-import { sceneConditions, sceneDaily, sceneLeagues, sceneManual, sceneRehab, sceneSkills, sceneSymptom, sceneTeacher, sceneVirtual } from "./hero-scenes";
+import { sceneAcademia, sceneConditions, sceneDaily, sceneLeagues, sceneManual, sceneRehab, sceneSkills, sceneSymptom, sceneTeacher, sceneVirtual } from "./hero-scenes";
 import "./home-hero.css";
 
 /**
@@ -56,6 +56,18 @@ function Word({ text, from, tintStart, tintCount }: { text: string; from: number
 export async function LobbyHero({ atlasPublished }: { atlasPublished: boolean }) {
   const guides = (await loadConditionCatalog()).length;
   const slides: HeroSlide[] = [
+    {
+      id: "academia",
+      href: "/academia",
+      badge: "DPT Year 1 to 5 · Free",
+      title: "PNA Academia",
+      tag: "The whole DPT programme, year by year, taught lecture by lecture.",
+      chips: ["5 years, 40 courses", "Bilingual lectures", "Track your progress"],
+      cta: "Enter PNA Academia",
+      accent: "99 179 255",
+      icon: "learn",
+      scene: sceneAcademia(),
+    },
     {
       id: "teacher",
       href: "/learn",
@@ -227,6 +239,26 @@ export async function LobbyHero({ atlasPublished }: { atlasPublished: boolean })
 
         </div>
       </div>
+      <div className="container-content lobby-roles-wrap">
+      <nav className="lobby-roles" aria-label="Start as">
+        <span className="lobby-roles-label">Start as</span>
+        <a href="/academia" className="lobby-role" style={{ ["--r" as string]: "99 179 255" }}>
+          <GraduationCap className="h-5 w-5" aria-hidden="true" />
+          <span><strong>Student</strong><small>DPT lectures, Year 1 to 5</small></span>
+        </a>
+        <a href="/skills" className="lobby-role" style={{ ["--r" as string]: "143 124 255" }}>
+          <Stethoscope className="h-5 w-5" aria-hidden="true" />
+          <span><strong>Physiotherapist</strong><small>Skills, techniques, CPD</small></span>
+        </a>
+        <a href="/symptom-checker" className="lobby-role" style={{ ["--r" as string]: "59 229 157" }}>
+          <HeartPulse className="h-5 w-5" aria-hidden="true" />
+          <span><strong>Patient</strong><small>Check symptoms, get care</small></span>
+        </a>
+      </nav>
+      </div>
+      <a href="#explore-pna" className="lobby-scrollcue" aria-label="Scroll to explore">
+        <span>Explore</span><ChevronDown className="h-5 w-5" aria-hidden="true" />
+      </a>
     </section>
   );
 }

@@ -18,6 +18,10 @@ const n = (value: number) => Math.round(value * 10) / 10;
 
 const HUMAN = `<g class="sc-human"><circle cx="60" cy="18" r="11"/><path d="M44 38 Q60 30 76 38 L82 78 L74 80 L70 60 L70 104 L64 104 L60 82 L56 104 L50 104 L50 60 L46 80 L38 78 Z"/><path d="M50 104 L48 146 M70 104 L72 146"/></g>`;
 
+/** PNA Academia: five glowing year nodes along a track (Year 1 to 5), and what the programme holds. */
+export const sceneAcademia = () =>
+  `<div class="sc sc-daily sc-acad" aria-hidden="true"><div class="sc-track"><span class="sc-track-line"><i></i></span>${[1, 2, 3, 4, 5].map((y) => `<span class="sc-node" style="--n:${y}">Y${y}</span>`).join("")}</div><div class="sc-daily-row"><span class="sc-pill">5 years</span><span class="sc-pill">40 courses</span><span class="sc-pill sc-pill-xp">Every topic taught</span></div></div>`;
+
 /** PNA Teacher: a question, a tap, the answer (English / Roman Urdu), +XP. */
 export const sceneTeacher = () =>
   `<div class="sc sc-teacher" aria-hidden="true"><div class="sc-bar"><span class="sc-dots"><i></i><i></i><i></i></span><span class="sc-lang"><b class="sc-en">English</b><b class="sc-ur">Roman Urdu</b></span></div><p class="sc-bub sc-q"><em>PNA Teacher</em>In abduction, which way does the humeral head glide?</p><div class="sc-opts"><span>Superior</span><span class="sc-pick">Inferior</span></div><p class="sc-bub sc-a"><em>Sahi jawab ✓</em>Convex surface ulti taraf glide karti hai.<b class="sc-xp">+10 XP</b></p></div>`;
