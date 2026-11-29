@@ -3700,6 +3700,10 @@
         {
          "t": "Pressure ulcers",
          "lesson": "pressure-ulcers"
+        },
+        {
+         "t": "Leprosy: nerve damage and foot care",
+         "lesson": "leprosy-nerve-damage-and-foot-care"
         }
        ]
       },
@@ -3757,6 +3761,10 @@
         {
          "t": "First aid: bleeding, choking, shock and fainting",
          "lesson": "first-aid-for-bleeding-choking-and-shock"
+        },
+        {
+         "t": "ABCDE assessment of the acutely unwell patient",
+         "lesson": "abcde-assessment-of-the-acutely-unwell-patient"
         }
        ]
       },
