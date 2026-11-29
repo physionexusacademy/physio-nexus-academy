@@ -181,8 +181,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    { url: `${base}/university`, changeFrequency: "monthly" as const, priority: 0.9 },
-    ...universityRoutes.years.map((n) => ({ url: `${base}/university/year/${n}`, changeFrequency: "monthly" as const, priority: 0.8 })),
+    { url: `${base}/academia`, changeFrequency: "monthly" as const, priority: 0.9 },
+    ...universityRoutes.years.map((n) => ({ url: `${base}/academia/year/${n}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...subjects.map((subject) => ({
       url: `${base}/learn/subjects/${subject.id}`,
       changeFrequency: "monthly" as const,

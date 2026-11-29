@@ -1,6 +1,6 @@
 /**
- * PNA University: one prebuilt route for the campus (/university) and the five years (/university/year/<n>). Each course is a full section of
- * its year's page (/university/year/<n>#dpt-101), so there are six prebuilt pages, not forty-six: every prebuilt page adds entries to the
+ * PNA Academia: one prebuilt route for the campus (/academia) and the five years (/academia/year/<n>). Each course is a full section of
+ * its year's page (/academia/year/<n>#dpt-101), so there are six prebuilt pages, not forty-six: every prebuilt page adds entries to the
  * manifests that the Cloudflare worker carries. The curriculum is read from disk at build time (src/lib/university/load.ts), never bundled.
  */
 import type { Metadata } from "next";
@@ -25,20 +25,20 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug = [] } = await params;
   if (slug.length === 0) {
-    const url = `${site}/university`;
+    const url = `${site}/academia`;
     return {
-      title: { absolute: "PNA University — DPT Year 1 to 5, every core subject | PNA" },
+      title: { absolute: "PNA Academia — DPT Year 1 to 5, every core subject | PNA" },
       description: "Study the Doctor of Physical Therapy course year by year: 40 core courses from Anatomy to Research, with course outlines, learning outcomes, textbooks and PNA Teacher lectures.",
       alternates: { canonical: url },
-      openGraph: { title: "PNA University — School of Physiotherapy", description: "DPT Year 1 to 5: every core course, outlined and taught.", url, siteName: "Physio Nexus Academy", type: "website" },
+      openGraph: { title: "PNA Academia — 5-Year DPT Learning Programme", description: "DPT Year 1 to 5: every core course, outlined and taught.", url, siteName: "Physio Nexus Academy", type: "website" },
     };
   }
   const y = slug[0] === "year" && slug.length === 2 ? (await loadCurriculum()).years.find((x) => String(x.n) === slug[1]) : undefined;
   if (!y) return {};
   return {
-    title: { absolute: `DPT Year ${y.n}: ${y.name} — every course outline | PNA University` },
+    title: { absolute: `DPT Year ${y.n}: ${y.name} — every course outline | PNA Academia` },
     description: `DPT Year ${y.n} (${y.tagline.toLowerCase()}): ${y.courses.map((c) => c.title).join(", ")}. Course outlines, outcomes, textbooks and lectures.`.slice(0, 300),
-    alternates: { canonical: `${site}/university/year/${y.n}` },
+    alternates: { canonical: `${site}/academia/year/${y.n}` },
   };
 }
 
@@ -55,10 +55,11 @@ async function CampusView() {
   const total = { courses: stats.reduce((a, s) => a + s.courses, 0), topics: stats.reduce((a, s) => a + s.topics, 0), ready: stats.reduce((a, s) => a + s.ready, 0) };
   const ld = {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    name: "PNA University, School of Physiotherapy (Physio Nexus Academy)",
-    url: `${site}/university`,
-    parentOrganization: { "@type": "Organization", name: "Physio Nexus Academy", url: "https://physionexusacademy.com" },
+    "@type": "Course",
+    name: "PNA Academia: 5-Year DPT Learning Programme (Physio Nexus Academy)",
+    description: "A free learning resource that follows the DPT syllabus, Year 1 to 5. Not a degree-awarding institution.",
+    provider: { "@type": "Organization", name: "Physio Nexus Academy", url: "https://physionexusacademy.com" },
+    url: `${site}/academia`,
   };
   return (
     <div className="uni-campus">
@@ -69,12 +70,13 @@ async function CampusView() {
           <div className="uni-hero-copy">
             <Crest size={104} className="uni-hero-crest" />
             <p className="uni-kicker">Physio Nexus Academy presents</p>
-            <h1 className="uni-display">PNA University</h1>
-            <p className="uni-hero-school">School of Physiotherapy · Doctor of Physical Therapy</p>
+            <h1 className="uni-display">PNA Academia</h1>
+            <p className="uni-hero-school">5-Year DPT Learning Programme</p>
             <p className="uni-hero-lead">
               Five years. Every core subject, from your first anatomy lecture to your final research project — outlined like the world&apos;s best
               universities, and taught step by step by the PNA Teacher.
             </p>
+            <p className="uni-hero-note">A free learning resource that follows the DPT syllabus. It is not a university and does not award degrees.</p>
             <dl className="uni-hero-stats">
               <div><dt>Years</dt><dd>{data.years.length}</dd></div>
               <div><dt>Courses</dt><dd>{total.courses}</dd></div>
@@ -94,7 +96,7 @@ async function CampusView() {
           {data.years.map((y, i) => {
             const lessons = [...new Set(y.courses.flatMap((c) => c.units.flatMap((u) => u.topics.flatMap((t) => (t.lesson ? [t.lesson] : [])))))];
             return (
-              <a key={y.n} href={`/university/year/${y.n}`} className="uni-hall" style={{ ["--hall" as string]: y.colour }} data-uni-lessons={lessons.join(",")}>
+              <a key={y.n} href={`/academia/year/${y.n}`} className="uni-hall" style={{ ["--hall" as string]: y.colour }} data-uni-lessons={lessons.join(",")}>
                 <span className="uni-hall-arch" aria-hidden="true"><span className="uni-hall-num">{roman(y.n)}</span></span>
                 <span className="uni-hall-year">Year {y.n}</span>
                 <strong className="uni-hall-name">{y.name}</strong>
@@ -148,7 +150,7 @@ async function YearView({ n }: { n: string }) {
         name: c.title,
         courseCode: c.code,
         description: c.summary,
-        url: `${site}/university/year/${y.n}#${courseSlug(c.code)}`,
+        url: `${site}/academia/year/${y.n}#${courseSlug(c.code)}`,
         provider: { "@type": "Organization", name: "Physio Nexus Academy", url: site },
       },
     })),
@@ -158,7 +160,7 @@ async function YearView({ n }: { n: string }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <header className="uni-year-head">
         <div className="uni-wrap">
-          <nav className="uni-crumbs" aria-label="Breadcrumb"><a href="/university">PNA University</a><span aria-hidden="true">/</span><span>Year {y.n}</span></nav>
+          <nav className="uni-crumbs" aria-label="Breadcrumb"><a href="/academia">PNA Academia</a><span aria-hidden="true">/</span><span>Year {y.n}</span></nav>
           <div className="uni-year-title">
             <span className="uni-year-roman" aria-hidden="true">{roman(y.n)}</span>
             <div>
@@ -195,8 +197,8 @@ async function YearView({ n }: { n: string }) {
       {y.courses.map((c) => <CourseSection key={c.code} year={y} course={c} />)}
       <div className="uni-wrap">
         <nav className="uni-pager" aria-label="Other years">
-          {prev ? <a href={`/university/year/${prev.n}`}><ArrowLeft size={16} aria-hidden="true" /> Year {prev.n}: {prev.name}</a> : <a href="/university"><ArrowLeft size={16} aria-hidden="true" /> Campus</a>}
-          {next ? <a href={`/university/year/${next.n}`}>Year {next.n}: {next.name} <ArrowRight size={16} aria-hidden="true" /></a> : <span />}
+          {prev ? <a href={`/academia/year/${prev.n}`}><ArrowLeft size={16} aria-hidden="true" /> Year {prev.n}: {prev.name}</a> : <a href="/academia"><ArrowLeft size={16} aria-hidden="true" /> Campus</a>}
+          {next ? <a href={`/academia/year/${next.n}`}>Year {next.n}: {next.name} <ArrowRight size={16} aria-hidden="true" /></a> : <span />}
         </nav>
       </div>
       <UniProgress />
@@ -264,7 +266,7 @@ function CourseSection({ year: y, course: c }: { year: UniYear; course: UniCours
                 <a href="/skills">Skills Lab</a><a href="/virtual-patient">Virtual Patient</a><a href="/learn/review">Flashcards</a><a href="/daily-challenge">Daily Challenge</a>
               </p>
             </section>
-            <a className="uni-backtop" href={`/university/year/${y.n}`}>↑ All Year {y.n} courses</a>
+            <a className="uni-backtop" href={`/academia/year/${y.n}`}>↑ All Year {y.n} courses</a>
           </aside>
         </div>
       </div>
