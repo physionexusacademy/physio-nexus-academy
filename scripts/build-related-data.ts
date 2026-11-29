@@ -7,7 +7,7 @@
  *
  * The choices below are curated by hand (which lesson really teaches the exam for this condition, which handout a patient with it should get).
  * Atlas images come from each atlas entry's own conditionSlugs, plus the regional anatomy reference when a condition has no image of its own.
- * Output: src/lib/related/generated/related.json (titles and links only, about 10 KiB gzip, so it can live in the worker).
+ * Output: public/related-data/related.json (titles and links only; a static file read with readStaticJson, not part of the worker).
  * validate:related fails the deploy if this file is stale or a link points at a page that does not exist.
  */
 import fs from "node:fs";
@@ -166,13 +166,13 @@ if (errors.length) {
   process.exit(1);
 }
 const out = { version: 1, conditions: Object.fromEntries(conditions.map((c) => [c.slug, c.name])), byCondition, back };
-const file = path.join(root, "src/lib/related/generated/related.json");
+const file = path.join(root, "public/related-data/related.json");
 fs.mkdirSync(path.dirname(file), { recursive: true });
 const text = JSON.stringify(out) + "\n";
 if (process.argv.includes("--check")) {
   const old = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
   if (old !== text) {
-    console.error("src/lib/related/generated/related.json is stale: run npm run build:related-data");
+    console.error("public/related-data/related.json is stale: run npm run build:related-data");
     process.exit(1);
   }
   console.log("Related links up to date.");

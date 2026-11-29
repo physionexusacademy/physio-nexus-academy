@@ -84,7 +84,7 @@ export default async function RegionOverviewsPage({ params }: PageProps) {
       ) : (
         <p className="mt-8 text-sm text-slate-600">No general overviews remain for this region. Browse the authored guides instead.</p>
       )}
-      <UsedInConditions className="mt-8" links={conditionsLinkingTo(`/manual-therapy/regions/by-region/${slug}`, 16)} title={`Conditions in the ${region} region`} />
+      <UsedInConditions className="mt-8" links={await conditionsLinkingTo(`/manual-therapy/regions/by-region/${slug}`, 16)} title={`Conditions in the ${region} region`} />
     </div>
   );
 }

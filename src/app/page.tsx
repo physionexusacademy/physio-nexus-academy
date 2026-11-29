@@ -83,8 +83,7 @@ export const metadata: Metadata = {
 
 // A prebuilt (static) page: it is served straight from Cloudflare's edge in a fraction of a second and never renders per visit.
 // Everything live on it (countdown, leaderboard, testimonials) loads in the browser.
-export default async function HomePage() {
-  const conditionCatalog = await loadConditionCatalog();
+export default function HomePage() {
   const brandHomeJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -142,7 +141,7 @@ export default async function HomePage() {
 
       <GuideMe />
 
-      <HomeBodyMap items={conditionCatalog.map(({ slug, name, area, type, stages }) => ({ slug, name, area, type, stages }))} />
+      <HomeBodyMapSection />
 
       <HomeFeaturesTop />
 
@@ -191,4 +190,10 @@ export default async function HomePage() {
 
     </>
   );
+}
+
+/** The body map's condition list comes from the static catalogue file (not bundled into the worker); the page itself stays static. */
+async function HomeBodyMapSection() {
+  const conditionCatalog = await loadConditionCatalog();
+  return <HomeBodyMap items={conditionCatalog.map(({ slug, name, area, type, stages }) => ({ slug, name, area, type, stages }))} />;
 }

@@ -92,3 +92,5 @@ Total since the 3,004.3 KiB measured on the deployed build: **2,835.6 KiB (-168.
 - The conditions catalogue is a static file too: `public/conditions-data/catalog.json` (written by `npm run build:conditions-data`), read with the async
   `loadConditionCatalog()` / `getCondition()` in `src/lib/conditions/catalog.ts`. Do not import the JSON file from app code. With the assistant index above,
   this took the worker from 2,931.1 KiB to the size in the PR that made the change.
+- The "Related" links are a static file as well: `public/related-data/related.json` (written by `npm run build:related-data`), read by the async
+  `relatedForCondition()` / `conditionsLinkingTo()` in `src/lib/related/index.ts`.

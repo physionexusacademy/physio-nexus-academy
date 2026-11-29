@@ -57,7 +57,7 @@ export default async function ConditionPage({ params }: PageProps) {
     .filter((c) => c.slug !== item.slug && c.area === item.area)
     .slice(0, 4)
     .map((c) => ({ slug: c.slug, name: c.name, area: areaLabel(c.area) }));
-  const links = relatedForCondition(item.slug);
+  const links = await relatedForCondition(item.slug);
   const detail = await readDetail(item.slug);
   const jsonLd = {
     "@context": "https://schema.org",

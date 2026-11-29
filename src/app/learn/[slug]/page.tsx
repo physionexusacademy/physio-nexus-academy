@@ -94,7 +94,7 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
         <LessonPlayer meta={lesson} />
       </div>
       <div className="mx-auto mt-8 max-w-3xl">
-        <UsedInConditions links={conditionsLinkingTo(lesson.href)} title="Use this lesson with these conditions" />
+        <UsedInConditions links={await conditionsLinkingTo(lesson.href)} title="Use this lesson with these conditions" />
       </div>
     </div>
   );
