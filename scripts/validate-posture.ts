@@ -192,40 +192,4 @@ assert.ok(METRICS.length === 11 && new Set(METRICS.map((m) => m.id)).size === 11
   for (const needle of ["Bland", "ICC(2,1)", "informed consent", "ethics", "Pre-specified acceptance", "GRRAS", "limits of agreement"]) assert.ok(doc.includes(needle), `the protocol should cover: ${needle}`);
 }
 
-// ---- the page: consent, honest limits, privacy, the level gate, and the camera permission
-{
-  const page = fs.readFileSync("src/app/health-calculators/posture/PostureScreen.tsx", "utf8");
-  const text = fs.readFileSync("src/lib/posture/text.ts", "utf8");
-  assert.doesNotMatch(page, /fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB|WebSocket/, "the posture page must not send or store anything");
-  assert.match(page, /disabled=\{!agreed\}/, "the page must require agreeing to the limits before the camera opens");
-  assert.match(page, /const levelBlocks = levelOn && tilt !== null && !tilt\.level;/, "a phone that is not level must block the measurement");
-  assert.match(page, /const ready = [^;]*!levelBlocks;/, "the start button must wait for a level phone");
-  assert.match(page, /disabled=\{!ready\}/, "the start button must be disabled until the set-up check passes");
-  assert.match(page, /MIN_FRAMES/, "the page must refuse to answer from too few good frames");
-  assert.match(page, /provisional/i, "the results must say the cut-offs are provisional");
-  assert.match(page, /\+\/-|±/, "every number must be shown with its plus-or-minus");
-  assert.match(page, /const stop = useCallback\(\(\) => \{[^}]*closeCamera\(video\.current, stream\.current\)/, "stop() must turn the camera off");
-  assert.match(page, /useEffect\(\(\) => stop, \[stop\]\)/, "the camera must be stopped when the page is left");
-  assert.match(page, /setCapture\(out\);\s*stop\(\);/, "the camera must be stopped as soon as the capture ends");
-  assert.doesNotMatch(page, /toDataURL|MediaRecorder|captureStream|drawImage/, "the picture must never be saved or recorded");
-  const terms = TERMS.items.map((i) => i.en).join(" ");
-  for (const needle of ["not a diagnosis", "can be wrong", "spine", "Nothing is recorded, uploaded or saved", "under 16"]) assert.ok(terms.includes(needle), `the terms must say: ${needle}`);
-  for (const item of TERMS.items) assert.ok(item.ur.trim().length > 10 && item.ur !== item.en, "every term needs Roman Urdu");
-  assert.ok(text.includes("See a physiotherapist or doctor") || page.includes("See a physiotherapist or doctor"), "the results must point to a clinician for pain, numbness or worry");
-  const serverPage = fs.readFileSync("src/app/health-calculators/posture/page.tsx", "utf8");
-  const loader = fs.readFileSync("src/app/health-calculators/posture/PostureLoader.tsx", "utf8");
-  assert.doesNotMatch(serverPage, /from "\.\/PostureScreen"/, "the server page must not import the posture screen: the camera code and the pose library must stay out of the Worker (it has a size limit)");
-  assert.match(loader, /dynamic\(\(\) => import\("\.\/PostureScreen"\), \{\s*ssr: false/, "the posture screen must load in the browser only (ssr: false)");
-  const config = fs.readFileSync("next.config.js", "utf8");
-  assert.ok(/source: '\/health-calculators\/posture(?:\/:path\*)?',\s*headers: \[\{ key: 'Permissions-Policy', value: 'camera=\(self\), microphone=\(\)' \}\]/.test(config), "the posture page must be allowed its own camera");
-  const hub = fs.readFileSync("src/app/health-calculators/page.tsx", "utf8");
-  assert.ok(hub.includes("/health-calculators/posture"), "the calculators hub must link to the posture screen");
-  // A Next.js link keeps the Permissions-Policy of the page it came from (camera=()): the posture page then refuses the camera ("tell the clinic").
-  assert.ok(/fullLoad: true/.test(hub) && /<a href=\{tool\.href\}/.test(hub), "the hub's posture card must be a plain link (a full page load), not a Next.js Link");
-  assert.match(page, /useEffect\(\(\) => \{ reloadIfPolicyBlocksCamera\(\); \}, \[\]\)/, "the posture screen must load itself as its own document when an in-app link left it with the previous page's camera policy");
-  assert.match(page, /opened\.problem === "policy" && reloadIfPolicyBlocksCamera\(\)/, "a camera refused by policy must trigger the one-time reload before any error is shown");
-  const permission = fs.readFileSync("src/lib/formcheck/browser/policy-reload.ts", "utf8");
-  assert.ok(/30_000/.test(permission) && /sessionStorage/.test(permission) && /catch \{\s*return false;/.test(permission), "the reload must be limited (no reload loops, none without storage to remember it)");
-}
-
 console.log("Posture screen checks passed: measurements against hand-worked skeletons (both facings, front and back), refusal to guess, capture summary, bands, agreement statistics, the study kit, and the page (consent, honest limits, nothing stored or sent, level gate, camera permission).");

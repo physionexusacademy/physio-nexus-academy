@@ -1,4 +1,4 @@
-# Full Posture Scan (local, not deployed)
+# Full Posture Scan
 
 Route: `/health-calculators/posture/scan`. Four short phone captures (front, side, back, forward bend) are turned into angles, each with a margin of error, and shown on a 3D skeleton.
 

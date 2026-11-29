@@ -3,7 +3,7 @@
 **Status: draft for the clinical lead and an ethics committee. Nothing in the app claims accuracy beyond what this study shows.**
 
 ## Why
-The public posture screen (`/health-calculators/posture`) reads posture from one phone picture with an on-device pose model. The model has no landmark for the spine or the C7 vertebra and a flat picture has no depth, so the numbers are *estimates*. Until this study is done, every number is shown with a plus-or-minus, and the cut-offs ("a little off", "worth a closer look") are provisional. The study answers four questions:
+The one-picture posture screen was retired (`/health-calculators/posture` now redirects to the Full Posture Scan). Its measures (head, trunk, shoulder, hip, knee) are the same ones the four-view scan uses, read per view with an on-device pose model. The model has no landmark for the spine or the C7 vertebra and a flat picture has no depth, so the numbers are *estimates*. Until this study is done, every number is shown with a plus-or-minus, and the cut-offs ("a little off", "worth a closer look") are provisional. The study answers four questions:
 
 1. **Agreement:** how close are the app's numbers to a reference measurement? (bias and 95 percent limits of agreement)
 2. **Repeatability:** if the same person is captured twice, how much do the numbers differ? (SEM, minimal detectable change, ICC)

@@ -34,7 +34,7 @@ const guideCss=read("src/components/avatar/guide-me.css");
 const learnPage=read("src/app/learn/page.tsx");
 const skillsPage=read("src/app/skills/page.tsx");
 const flagshipCss=read("src/components/home/home-flagships.css");
-const exploreHome=read("src/components/home/HomeExplore.tsx");
+const postureOnHome=read("src/components/home/HomePostureScan.tsx").includes('href="/health-calculators/posture/scan"');
 const booksRow=read("src/components/home/HomeBooks.tsx");
 const bookIds=[...read("src/lib/books.ts").matchAll(/^\s+id: "([a-z0-9-]+)",/gm)].map(match=>match[1]);
 
@@ -54,8 +54,8 @@ const zones=[
   "Workshops & Professional Growth","I Need Physiotherapy"
 ];
 const tests={
-  academyLobbyStructure:home.includes("<LobbyHero")&&home.includes("<HomeNeedHelp />")&&home.includes("<HomeFeaturesTop />")&&home.includes("<HomeExplore />")&&home.includes('<PremiumPathwayBrowser showAtlas={atlasPublished} />'),
-  lobbyOrder:(()=>{const at=(needle)=>home.indexOf(needle);const flagship=at('data-pna-home-flagship="daily-clinical-challenge-v2"');const order=[at("<LobbyHero"),at("<PremiumPathwayBrowser"),at("<HomeNeedHelp />"),at("<GuideMe />"),at("<HomeFeaturesTop />"),flagship,at("<HomeExplore />"),at("<HomeFounder />")];/* the owner's choice: "I'm a student / physiotherapist / I need physiotherapy" comes straight after the hero */return order.every((position,index)=>position>=0&&(index===0||position>order[index-1]));})(),
+  academyLobbyStructure:home.includes("<LobbyHero")&&home.includes("<HomeFeaturesTop />")&&home.includes("<HomePostureScan />")&&home.includes("<HomeFounder />")&&home.includes("<HomeTestimonials />"),
+  lobbyOrder:(()=>{const at=(needle)=>home.indexOf(needle);const flagship=at('data-pna-home-flagship="daily-clinical-challenge-v2"');/* the owner's choice: a short homepage: hero (with the three "Start as" doors), PNA Teacher + RehabVerse, the 3D Posture Scan, the Daily Challenge, then the founder and reviews */const order=[at("<LobbyHero"),at("<HomeFeaturesTop />"),at("<HomePostureScan />"),flagship,at("<HomeFounder />"),at("<HomeTestimonials />")];return order.every((position,index)=>position>=0&&(index===0||position>order[index-1]));})(),
   noDuplicatedFeatureWall:!home.includes("portalActions.map")&&!home.includes("portalGroups.map")&&!home.includes("pna-home-zones"),
   allOriginalPathsPreserved:mandatoryPaths.every(url=>hrefs.includes(url)),
   retiredWeeklyQuizGone:!hrefs.includes("/clinical-quiz")&&!home.includes("/clinical-quiz"),
@@ -77,13 +77,13 @@ const tests={
   heroMotionIsLight:heroCss.includes(':not([data-pos="idle"])')&&heroCss.includes("@media (prefers-reduced-motion: no-preference)")&&![...heroCss.matchAll(/@keyframes [a-z-]+ \{([^@]*?)\n\}/g)].some(match=>/\b(top|left|right|bottom|width|height|margin|box-shadow|background-position)\s*:/.test(match[1])),
   // The Weekly Leagues are visible on the homepage: a dark glowing panel with the seven tiers, an example league board, the four steps and a link to /leagues.
   // Weekly Leagues, books and the other tools are reached from the one "Explore more" bento on the homepage (the dedicated pages keep their detail).
-  leaguesOnHome:home.includes("<HomeExplore />")&&exploreHome.includes('href: "/leagues"')&&fs.existsSync("src/app/leagues/page.tsx")&&read("src/app/leagues/page.tsx").includes('id="how"'),
+  leaguesOnHome:!home.includes("<HomeLeagues />")&&fs.existsSync("src/app/leagues/page.tsx")&&read("src/app/leagues/page.tsx").includes('id="how"'),
   founderOnlyInFounderSection:founderSection.includes("siteConfig.founder")&&founderSection.includes("founder.photo")&&founderSection.includes('href="/founder"')&&home.includes("<HomeFounder />")&&home.indexOf("<PremiumPathwayBrowser")<home.indexOf("<HomeFounder />")&&!read("src/components/Header.tsx").includes("Sajjad")&&!read("src/components/Header.tsx").includes("founder-dr-sajjad"),
   portraitNotDistorted:jpgSize&&jpgSize.w*5===jpgSize.h*4&&read("src/components/home/home-founder.css").includes("aspect-ratio: 4 / 5")&&read("src/components/home/home-founder.css").includes("object-fit: cover"),
   brandPreserved:header.includes('src="/images/pna-logo.png"')&&hero.includes("Physio Nexus"),
   originalFounderPagesUnaffected:read("src/lib/site-config.ts").includes('photo: "/images/founder-dr-sajjad.jpg"'),
   maleOnlyClinicalArt:artwork.includes("male patient")&&artwork.includes('kind==="care"'),
-  existingProfessionalLearning:home.includes("<HomeTestimonials />")&&read("src/components/home/HomeTestimonials.tsx").includes("/rest/v1/testimonials")&&read("src/components/home/HomeTestimonials.tsx").includes("status=eq.published")&&home.includes("<HomeExplore />"),
+  existingProfessionalLearning:home.includes("<HomeTestimonials />")&&read("src/components/home/HomeTestimonials.tsx").includes("/rest/v1/testimonials")&&read("src/components/home/HomeTestimonials.tsx").includes("status=eq.published"),
   // The homepage is a prebuilt static page (instant from the edge), not rendered on every visit.
   homepageIsStatic:!home.includes('export const dynamic = "force-dynamic"')&&!home.includes("createPublicClient")&&!home.includes("async function HomePage"),
   premiumChallengeKept:dailyBoard.includes("<HomeTodayBoard />")&&dailyBoard.includes("data-pna-home-today-board")&&!dailyBoard.includes("<details")&&home.includes("<HomeDailyBoard />")&&(home.includes("<DailyChallengeCountdown/>")||home.includes("<DailyChallengeCountdown />"))&&challengeCss.includes(".dc-flagship-countdown"),
@@ -97,7 +97,7 @@ const tests={
   responsiveHero:lobbyCss.includes("max-width: 560px")&&lobbyCss.includes("max-width: 900px"),
   featureSearchKept:search.includes('role="search"')&&search.includes("results.map("),
   // Patients find care in one strip right under the hero.
-  patientStrip:home.indexOf("<HomeNeedHelp />")>home.indexOf("<LobbyHero")&&["/appointment","/home-visit","/symptom-checker","/rehabverse"].every(url=>needHelp.includes(`href: "${url}"`))&&needHelp.includes("whatsappLink("),
+  patientStrip:hero.includes('aria-label="Start as"')&&["/academia","/skills","/symptom-checker"].every(url=>hero.includes(`href="${url}"`))&&!home.includes("<HomeNeedHelp />"),
   // The highlighted features: three dark cards and RehabVerse in the grid; Manual Therapy stays one link away; the Daily Challenge and the books have their own dark sections.
   highlightedFeatures:["/learn","/skills","/virtual-patient","/rehabverse/register","/manual-therapy"].every(url=>features.includes(`href="${url}`))&&features.includes('data-pna-home-feature="rehabverse-v1"')&&features.includes("Guided rehab at home")&&features.includes("Create your account")&&features.includes("I already have an account")&&home.includes('href="/daily-challenge#play-daily"')&&booksRow.includes('href="/resources"'),
   // The three big white boxes (Manual Therapy, Daily Clinical Challenge, Books & Resources) are gone from the homepage.
@@ -105,11 +105,11 @@ const tests={
   // The Daily Clinical Challenge stays on the site and is a dark, glowing panel (five-question track) on the homepage.
   dailyChallengeFuturistic:home.includes('className="hdc-card nx-sky nx-grid"')&&home.includes("hdc-track")&&flagshipCss.includes(".hdc-track")&&flagshipCss.includes("hdc-scan")&&flagshipCss.includes("prefers-reduced-motion"),
   // Dr. Sajjad's guide lives on the homepage (the 3D tour loads only when started), not on the Teacher / Skills Lab pages.
-  guideOnHome:home.includes('import { GuideMe } from "@/components/avatar/GuideMe"')&&guide.includes("data-guide-me")&&guide.includes("ssr: false")&&guide.includes('demoKey="avatar/site-tour"')&&guide.includes("loading=\"lazy\"")&&guideCss.includes(".gm-card")&&!learnPage.includes("GuideMe")&&!skillsPage.includes("GuideMe")&&fs.existsSync("public/teacher/pna-teacher-poster.webp")&&fs.statSync("public/teacher/pna-teacher-poster.webp").size<60000,
+  guideOnHome:fs.existsSync("src/components/avatar/GuideMe.tsx")&&!home.includes("<GuideMe />")&&postureOnHome,
   // Every book in the catalogue shows on the homepage, three across, with a small cover thumbnail.
   // The page stays short: no stats strip in the hero, no news block, the Registry sits in the physiotherapist pathway, Student Pass is one button.
   calmerHome:!hero.includes("lobby-stats")&&!home.includes("lobby-news")&&!home.includes("clinical-registry-v1")&&!browser.includes("clinical-registry-v1")&&pass.includes("aria-expanded={open}")&&dailyBoard.includes('className="hdc-today cb"'),
-  booksRowOnHome:home.includes("<HomeExplore />")&&exploreHome.includes('href: "/resources"')&&bookIds.length>=3&&bookIds.every(id=>fs.existsSync(`public/images/books/thumbs/${id}.webp`))
+  booksRowOnHome:!home.includes("<HomeBooks />")&&bookIds.length>=3&&bookIds.every(id=>fs.existsSync(`public/images/books/thumbs/${id}.webp`))
 };
 for(const [name,okay] of Object.entries(tests)){
   assert(okay,"PNA homepage validation failed: "+name);
