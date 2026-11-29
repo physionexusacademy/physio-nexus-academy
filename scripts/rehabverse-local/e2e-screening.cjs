@@ -71,16 +71,14 @@ async function pictures(page, { regionIndex, onsetIndex, durationIndex, impactIn
   return sc;
 }
 async function restOfForm(page, { flagIndexes = [], painIndex = 6 } = {}) {
-  await page.locator(".rv-card[role=checkbox]").first().click(); // a symptom
-  await next(page); // pain
+  // pain + symptoms on one screen, then daily life (taps), health (taps), safety + send
   await page.locator(".rv-nprs").first().locator("button").nth(painIndex).click();
-  await next(page); // history
-  await next(page); // better
-  await next(page); // life
+  await page.locator(".rv-card[role=checkbox]").first().click(); // a symptom
+  await next(page); // daily
+  await next(page); // health
   await next(page); // safety
   if (flagIndexes.length) for (const i of flagIndexes) await page.locator(".rv-card[role=checkbox]").nth(i).click();
   else await page.locator(".rv-card[role=checkbox]").last().click(); // "None of these apply to me"
-  await next(page); // words
   await page.locator("button.rv-btn-primary").last().click();
 }
 async function adminLogin(page) {
@@ -106,7 +104,7 @@ const resetSetting = () => devSql("update public.rehab_study_settings set screen
   await pictures(a.page, { regionIndex: 5, onsetIndex: 1, durationIndex: 1, impactIndex: 1, clueIndexes: [0] });
   await sc1.locator(".sc-check").first().click();
   await sc1.locator(".sc-btn-primary").click();
-  check("1b After the pictures, the assessment's own questions continue (symptoms)", /What are you feeling\?/.test(await a.page.locator("main").innerText()));
+  check("1b After the pictures, the assessment's own questions continue (pain and symptoms)", /What do you feel, and how much pain\?/.test(await a.page.locator("main").innerText()));
   await restOfForm(a.page);
   await a.page.getByText("Assessment received").waitFor();
   const headline = a.page.locator(".sc-headline");

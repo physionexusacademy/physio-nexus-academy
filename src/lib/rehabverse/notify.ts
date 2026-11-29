@@ -6,11 +6,19 @@ import { getPatient } from "./api";
  * changed and link to the dashboard. They never contain symptoms, scores, notes or the clinician's
  * message — those stay behind the patient's login.
  */
-export type PatientEmailKind = "programme_ready" | "next_day_ready" | "paused" | "stopped" | "completed" | "day_opened";
+export type PatientEmailKind = "account_approved" | "account_declined" | "programme_ready" | "next_day_ready" | "paused" | "stopped" | "completed" | "day_opened";
 
 const FROM_EMAIL = "Physio Nexus Academy <notifications@physionexusacademy.com>";
 
 const COPY: Record<PatientEmailKind, { en: [string, string]; ru: [string, string] }> = {
+  account_approved: {
+    en: ["Your RehabVerse account is approved", "Good news: your account is approved. Sign in and fill in the short assessment form, so your physiotherapist can make your exercise plan."],
+    ru: ["Aap ka RehabVerse account approve ho gaya", "Khushkhabri: aap ka account approve ho gaya hai. Sign in karein aur chhota sa assessment form bharein, taake aap ke physiotherapist aap ka exercise plan bana sakein."],
+  },
+  account_declined: {
+    en: ["About your RehabVerse account request", "We could not approve your account request this time. Please contact Physio Nexus Academy if you have any questions."],
+    ru: ["Aap ki RehabVerse account request ke baare mein", "Is dafa aap ki account request approve nahi ho saki. Koi sawal ho to Physio Nexus Academy se rabta karein."],
+  },
   programme_ready: {
     en: ["Your RehabVerse programme is ready", "Your physiotherapist has approved your programme. Day 1 is open — sign in to see today's exercises."],
     ru: ["Aap ka RehabVerse programme tayyar hai", "Aap ke physiotherapist ne aap ka programme approve kar diya hai. Din 1 khul gaya hai — aaj ki exercises dekhne ke liye sign in karein."],

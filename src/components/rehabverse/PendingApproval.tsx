@@ -67,7 +67,7 @@ export function PendingApproval({ name, reference, status: initial, note: initia
         <ol className="space-y-2 text-[13.5px] leading-6 text-slate-700">
           <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-teal-600" aria-hidden="true" /><span><T en="Request sent" ru="Request bhej di gayi" /></span></li>
           <li className="flex gap-2"><Clock3 className="mt-1 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" /><span><T en="The clinic checks it (phone or WhatsApp)" ru="Clinic check karta hai (phone ya WhatsApp)" /></span></li>
-          <li className="flex gap-2 text-slate-500"><ShieldCheck className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" /><span><T en="You can then start the short symptom assessment" ru="Phir aap chhota sa symptom assessment shuru kar sakte hain" /></span></li>
+          <li className="flex gap-2 text-slate-500"><ShieldCheck className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" /><span><T en="Approved: we tell you by e-mail (if you gave one) or WhatsApp, then you fill in the short form" ru="Approve hote hi hum email (agar di hai) ya WhatsApp par batayenge, phir aap chhota sa form bharein" /></span></li>
         </ol>
       ) : null}
       {waiting ? <p className="text-[12.5px] text-slate-500"><T en="You can leave this page open (it moves on by itself) or sign in again later." ru="Is page ko khula chhor sakte hain (ye khud aage barh jata hai) ya baad mein dobara sign in karein." /></p> : null}
