@@ -3098,6 +3098,18 @@
         {
          "t": "Bronchiectasis and cystic fibrosis: airway clearance",
          "lesson": "bronchiectasis-and-cystic-fibrosis-airway-clearance"
+        },
+        {
+         "t": "Pleural effusion, pneumothorax and chest drains",
+         "lesson": "pleural-effusion-pneumothorax-and-chest-drains"
+        },
+        {
+         "t": "Oxygen delivery devices and non-invasive ventilation",
+         "lesson": "oxygen-delivery-devices-and-non-invasive-ventilation"
+        },
+        {
+         "t": "Long COVID and post-viral fatigue",
+         "lesson": "long-covid-and-post-viral-fatigue-rehabilitation"
         }
        ]
       },
@@ -3115,6 +3127,10 @@
         {
          "t": "Chronic heart failure: exercise and self-management",
          "lesson": "chronic-heart-failure-exercise-and-self-management"
+        },
+        {
+         "t": "Peripheral arterial disease and supervised walking",
+         "lesson": "peripheral-arterial-disease-and-supervised-walking"
         }
        ]
       },
