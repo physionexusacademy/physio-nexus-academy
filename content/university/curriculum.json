@@ -3004,6 +3004,10 @@
         {
          "t": "Upper limb recovery after stroke",
          "lesson": "upper-limb-recovery-after-stroke"
+        },
+        {
+         "t": "Gait and balance training after stroke",
+         "lesson": "gait-and-balance-training-after-stroke"
         }
        ]
       },
@@ -3029,6 +3033,14 @@
         {
          "t": "Spinal cord injury: ASIA classification and rehabilitation",
          "lesson": "spinal-cord-injury-rehabilitation-and-asia-classification"
+        },
+        {
+         "t": "Traumatic brain injury rehabilitation",
+         "lesson": "traumatic-brain-injury-rehabilitation"
+        },
+        {
+         "t": "Guillain-Barre syndrome and peripheral neuropathy",
+         "lesson": "guillain-barre-syndrome-and-peripheral-neuropathy-rehabilitation"
         }
        ]
       },
