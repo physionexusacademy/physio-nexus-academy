@@ -4,17 +4,13 @@ import { atlasPublished } from "@/lib/clinical-visual-atlas";
 import { HomeDailyBoard } from "@/components/home/HomeDailyBoard";
 import { DailyChallengeCountdown } from "@/components/daily-challenge/DailyChallengeCountdown";
 import { LobbyHero } from "@/components/home/LobbyHero";
-import { StudentPass } from "@/components/home/StudentPass";
 import { PremiumPathwayBrowser } from "@/components/home/PremiumPathwayBrowser";
-import { HomeBooks } from "@/components/home/HomeBooks";
-import { HomeLeagues } from "@/components/home/HomeLeagues";
-import { HomeFeaturesMore, HomeFeaturesTop } from "@/components/home/HomeFeatures";
+import { HomeFeaturesTop } from "@/components/home/HomeFeatures";
+import { HomeExplore } from "@/components/home/HomeExplore";
 import { HomeNeedHelp } from "@/components/home/HomeNeedHelp";
-import { HomeBodyMap } from "@/components/home/HomeBodyMap";
 import { GuideMe } from "@/components/avatar/GuideMe";
 import { HomeTestimonials } from "@/components/home/HomeTestimonials";
 import { HomeFounder } from "@/components/home/HomeFounder";
-import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import { Ur } from "@/components/Ur";
 import "./daily-challenge/daily-challenge.css";
 import "./home-lobby.css";
@@ -141,8 +137,6 @@ export default function HomePage() {
 
       <GuideMe />
 
-      <HomeBodyMapSection />
-
       <HomeFeaturesTop />
 
       <section data-pna-home-flagship="daily-clinical-challenge-v2" className="hdc" aria-labelledby="pna-daily-flagship-title">
@@ -176,13 +170,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <HomeFeaturesMore />
-
-      <HomeLeagues />
-
-      <HomeBooks />
-
-      <StudentPass />
+      <HomeExplore />
 
       <HomeFounder />
 
@@ -190,10 +178,4 @@ export default function HomePage() {
 
     </>
   );
-}
-
-/** The body map's condition list comes from the static catalogue file (not bundled into the worker); the page itself stays static. */
-async function HomeBodyMapSection() {
-  const conditionCatalog = await loadConditionCatalog();
-  return <HomeBodyMap items={conditionCatalog.map(({ slug, name, area, type, stages }) => ({ slug, name, area, type, stages }))} />;
 }

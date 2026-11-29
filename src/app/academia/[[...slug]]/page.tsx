@@ -13,6 +13,7 @@ import { courseSlug, roman, type UniCourse, type UniYear } from "@/lib/universit
 import { Crest } from "@/components/university/Crest";
 import { Admission } from "@/components/university/Admission";
 import { UniProgress } from "@/components/university/UniProgress";
+import { CourseOutline } from "@/components/university/CourseOutline";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -226,10 +227,12 @@ function CourseSection({ year: y, course: c }: { year: UniYear; course: UniCours
         <div className="uni-course-grid">
           <div>
             <h3 className="uni-h3">Course outline</h3>
-            <ol className="uni-units">
-              {c.units.map((u, ui) => (
-                <li key={u.title} className="uni-unit">
-                  <p className="uni-unit-head"><span className="uni-unit-n">Unit {ui + 1}</span><strong>{u.title}</strong></p>
+            <CourseOutline
+              units={c.units.map((u) => ({
+                title: u.title,
+                ready: u.topics.filter((t) => t.href).length,
+                total: u.topics.length,
+                body: (
                   <ul className="uni-topics">
                     {u.topics.map((t) => (
                       <li key={t.t} className="uni-topic" {...(t.lesson ? { "data-uni-lesson": t.lesson } : {})}>
@@ -249,9 +252,9 @@ function CourseSection({ year: y, course: c }: { year: UniYear; course: UniCours
                       </li>
                     ))}
                   </ul>
-                </li>
-              ))}
-            </ol>
+                ),
+              }))}
+            />
           </div>
           <aside className="uni-aside">
             <section className="uni-panel" aria-label={`${c.code} learning outcomes`}>

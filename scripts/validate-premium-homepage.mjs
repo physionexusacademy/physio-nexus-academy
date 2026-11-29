@@ -34,6 +34,7 @@ const guideCss=read("src/components/avatar/guide-me.css");
 const learnPage=read("src/app/learn/page.tsx");
 const skillsPage=read("src/app/skills/page.tsx");
 const flagshipCss=read("src/components/home/home-flagships.css");
+const exploreHome=read("src/components/home/HomeExplore.tsx");
 const booksRow=read("src/components/home/HomeBooks.tsx");
 const bookIds=[...read("src/lib/books.ts").matchAll(/^\s+id: "([a-z0-9-]+)",/gm)].map(match=>match[1]);
 
@@ -53,8 +54,8 @@ const zones=[
   "Workshops & Professional Growth","I Need Physiotherapy"
 ];
 const tests={
-  academyLobbyStructure:home.includes("<LobbyHero")&&home.includes("<HomeNeedHelp />")&&home.includes("<HomeFeaturesTop />")&&home.includes("<HomeFeaturesMore />")&&home.includes("<StudentPass />")&&home.includes('<PremiumPathwayBrowser showAtlas={atlasPublished} />'),
-  lobbyOrder:(()=>{const at=(needle)=>home.indexOf(needle);const flagship=at('data-pna-home-flagship="daily-clinical-challenge-v2"');const order=[at("<LobbyHero"),at("<PremiumPathwayBrowser"),at("<HomeNeedHelp />"),at("<GuideMe />"),at("<HomeBodyMap"),at("<HomeFeaturesTop />"),flagship,at("<HomeFeaturesMore />"),at("<HomeBooks />"),at("<StudentPass />")];/* the owner's choice: "I'm a student / physiotherapist / I need physiotherapy" comes straight after the hero */return order.every((position,index)=>position>=0&&(index===0||position>order[index-1]));})(),
+  academyLobbyStructure:home.includes("<LobbyHero")&&home.includes("<HomeNeedHelp />")&&home.includes("<HomeFeaturesTop />")&&home.includes("<HomeExplore />")&&home.includes('<PremiumPathwayBrowser showAtlas={atlasPublished} />'),
+  lobbyOrder:(()=>{const at=(needle)=>home.indexOf(needle);const flagship=at('data-pna-home-flagship="daily-clinical-challenge-v2"');const order=[at("<LobbyHero"),at("<PremiumPathwayBrowser"),at("<HomeNeedHelp />"),at("<GuideMe />"),at("<HomeFeaturesTop />"),flagship,at("<HomeExplore />"),at("<HomeFounder />")];/* the owner's choice: "I'm a student / physiotherapist / I need physiotherapy" comes straight after the hero */return order.every((position,index)=>position>=0&&(index===0||position>order[index-1]));})(),
   noDuplicatedFeatureWall:!home.includes("portalActions.map")&&!home.includes("portalGroups.map")&&!home.includes("pna-home-zones"),
   allOriginalPathsPreserved:mandatoryPaths.every(url=>hrefs.includes(url)),
   retiredWeeklyQuizGone:!hrefs.includes("/clinical-quiz")&&!home.includes("/clinical-quiz"),
@@ -67,7 +68,7 @@ const tests={
   // The PNA Teacher's 3D picture is no longer in the hero (the Guide section further down still introduces him); neither is the founder's name or photo.
   heroHasNoTeacherImage:!hero.includes("pna-teacher-poster")&&!hero.includes("pna-hero-photo")&&!hero.includes("<img")&&!hero.includes("lobby-teacher")&&!hero.includes("Sajjad")&&!hero.includes("founder-dr-sajjad")&&!lobbyCss.includes(".lobby-teacher")&&!heroScenes.includes("<img")&&!heroScenes.includes("next/image"),
   // The slideshow shows nine real features, each a link to a page that exists, with nothing to download but markup.
-  heroSlideshowOfFeatures:hero.includes("<HeroSlideshow slides={slides} />")&&(()=>{const links=[...hero.matchAll(/href: "(\/[a-z0-9-]+)"/g)].map(match=>match[1]);return links.length>=9&&new Set(links).size===links.length&&links.every(url=>fs.existsSync(`src/app${url}/page.tsx`));})()&&["/learn","/skills","/virtual-patient","/rehabverse","/manual-therapy","/daily-challenge","/conditions","/symptom-checker","/leagues"].every(url=>hero.includes(`href: "${url}"`)),
+  heroSlideshowOfFeatures:hero.includes("<HeroSlideshow slides={slides} />")&&(()=>{const links=[...hero.matchAll(/href: "(\/[a-z0-9-]+)"/g)].map(match=>match[1]);return links.length>=9&&new Set(links).size===links.length&&links.every(url=>(fs.existsSync(`src/app${url}/page.tsx`)||fs.existsSync(`src/app${url}/[[...slug]]/page.tsx`)));})()&&["/learn","/skills","/virtual-patient","/rehabverse","/manual-therapy","/daily-challenge","/conditions","/symptom-checker","/leagues"].every(url=>hero.includes(`href: "${url}"`)),
   // The slideshow is a proper carousel: plays by itself but stops for hover/focus/touch, a hidden tab, off-screen and reduced motion; arrows, dots, swipe and pause all work.
   heroSlideshowAccessible:heroShow.includes('aria-roledescription="carousel"')&&heroShow.includes('aria-roledescription="slide"')&&heroShow.includes(' aria-hidden="true" inert')&&heroShow.includes("Pause the slideshow")&&heroShow.includes("<HeroShowController />")&&heroShow.includes('aria-label="Pause the slideshow"')&&heroControl.includes('"use client"')&&heroControl.includes("motionReduced")&&heroControl.includes("visibilitychange")&&heroControl.includes("IntersectionObserver")&&heroControl.includes('"ArrowRight"')&&heroControl.includes('"ArrowLeft"')&&heroControl.includes('"pointerup"')&&heroControl.includes('"animationend"')&&heroControl.includes("AbortController")&&heroCss.includes('[data-awake="0"]')&&heroCss.includes("touch-action: pan-y"),
   // The slideshow is sent as ONE html string (nothing for React to receive twice or walk when the page starts: that cost about 260 ms of blocking time on a phone); its controller renders nothing and uses no state.
@@ -75,13 +76,14 @@ const tests={
   // Only the slide on screen animates, and only with transform, opacity and a few small SVG strokes.
   heroMotionIsLight:heroCss.includes(':not([data-pos="idle"])')&&heroCss.includes("@media (prefers-reduced-motion: no-preference)")&&![...heroCss.matchAll(/@keyframes [a-z-]+ \{([^@]*?)\n\}/g)].some(match=>/\b(top|left|right|bottom|width|height|margin|box-shadow|background-position)\s*:/.test(match[1])),
   // The Weekly Leagues are visible on the homepage: a dark glowing panel with the seven tiers, an example league board, the four steps and a link to /leagues.
-  leaguesOnHome:home.includes("<HomeLeagues />")&&home.indexOf("<HomeLeagues />")>home.indexOf("daily-clinical-challenge-v2")&&home.indexOf("<HomeLeagues />")<home.indexOf("<HomeBooks />")&&leaguesHome.includes('data-pna-home-flagship="weekly-leagues-v1"')&&leaguesHome.includes('href="/leagues"')&&leaguesHome.includes("TIERS.map")&&leaguesHome.includes("Example, not real students")&&leaguesHome.includes("lgx-ladder")&&leaguesHome.includes("lgx-steps")&&leaguesCss.includes("prefers-reduced-motion: reduce")&&fs.existsSync("src/app/leagues/page.tsx")&&read("src/app/leagues/page.tsx").includes('id="how"'),
+  // Weekly Leagues, books and the other tools are reached from the one "Explore more" bento on the homepage (the dedicated pages keep their detail).
+  leaguesOnHome:home.includes("<HomeExplore />")&&exploreHome.includes('href: "/leagues"')&&fs.existsSync("src/app/leagues/page.tsx")&&read("src/app/leagues/page.tsx").includes('id="how"'),
   founderOnlyInFounderSection:founderSection.includes("siteConfig.founder")&&founderSection.includes("founder.photo")&&founderSection.includes('href="/founder"')&&home.includes("<HomeFounder />")&&home.indexOf("<PremiumPathwayBrowser")<home.indexOf("<HomeFounder />")&&!read("src/components/Header.tsx").includes("Sajjad")&&!read("src/components/Header.tsx").includes("founder-dr-sajjad"),
   portraitNotDistorted:jpgSize&&jpgSize.w*5===jpgSize.h*4&&read("src/components/home/home-founder.css").includes("aspect-ratio: 4 / 5")&&read("src/components/home/home-founder.css").includes("object-fit: cover"),
   brandPreserved:header.includes('src="/images/pna-logo.png"')&&hero.includes("Physio Nexus"),
   originalFounderPagesUnaffected:read("src/lib/site-config.ts").includes('photo: "/images/founder-dr-sajjad.jpg"'),
   maleOnlyClinicalArt:artwork.includes("male patient")&&artwork.includes('kind==="care"'),
-  existingProfessionalLearning:home.includes("<HomeTestimonials />")&&read("src/components/home/HomeTestimonials.tsx").includes("/rest/v1/testimonials")&&read("src/components/home/HomeTestimonials.tsx").includes("status=eq.published")&&home.includes("<HomeBooks />"),
+  existingProfessionalLearning:home.includes("<HomeTestimonials />")&&read("src/components/home/HomeTestimonials.tsx").includes("/rest/v1/testimonials")&&read("src/components/home/HomeTestimonials.tsx").includes("status=eq.published")&&home.includes("<HomeExplore />"),
   // The homepage is a prebuilt static page (instant from the edge), not rendered on every visit.
   homepageIsStatic:!home.includes('export const dynamic = "force-dynamic"')&&!home.includes("createPublicClient")&&!home.includes("async function HomePage"),
   premiumChallengeKept:dailyBoard.includes("<HomeTodayBoard />")&&dailyBoard.includes("data-pna-home-today-board")&&!dailyBoard.includes("<details")&&home.includes("<HomeDailyBoard />")&&(home.includes("<DailyChallengeCountdown/>")||home.includes("<DailyChallengeCountdown />"))&&challengeCss.includes(".dc-flagship-countdown"),
@@ -107,7 +109,7 @@ const tests={
   // Every book in the catalogue shows on the homepage, three across, with a small cover thumbnail.
   // The page stays short: no stats strip in the hero, no news block, the Registry sits in the physiotherapist pathway, Student Pass is one button.
   calmerHome:!hero.includes("lobby-stats")&&!home.includes("lobby-news")&&!home.includes("clinical-registry-v1")&&!browser.includes("clinical-registry-v1")&&pass.includes("aria-expanded={open}")&&dailyBoard.includes('className="hdc-today cb"'),
-  booksRowOnHome:home.includes("<HomeBooks />")&&booksRow.includes("BOOKS.slice(0, HOME_BOOK_COUNT).map(")&&booksRow.includes("const HOME_BOOK_COUNT = 3;")&&lobbyCss.includes("grid-template-columns: repeat(3, minmax(0, 1fr))")&&bookIds.length>=3&&bookIds.every(id=>fs.existsSync(`public/images/books/thumbs/${id}.webp`))
+  booksRowOnHome:home.includes("<HomeExplore />")&&exploreHome.includes('href: "/resources"')&&bookIds.length>=3&&bookIds.every(id=>fs.existsSync(`public/images/books/thumbs/${id}.webp`))
 };
 for(const [name,okay] of Object.entries(tests)){
   assert(okay,"PNA homepage validation failed: "+name);

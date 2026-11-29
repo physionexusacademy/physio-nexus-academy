@@ -5,7 +5,7 @@ import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import { VP_TOTAL_PATIENTS as VP_CASE_COUNT } from "@/lib/virtual-patient/links";
 import { LobbySearch } from "./LobbySearch";
 import { HeroSlideshow, type HeroSlide } from "./HeroSlideshow";
-import { sceneConditions, sceneDaily, sceneLeagues, sceneManual, sceneRehab, sceneSkills, sceneSymptom, sceneTeacher, sceneVirtual } from "./hero-scenes";
+import { sceneAcademia, sceneConditions, sceneDaily, sceneLeagues, sceneManual, sceneRehab, sceneSkills, sceneSymptom, sceneTeacher, sceneVirtual } from "./hero-scenes";
 import "./home-hero.css";
 
 /**
@@ -56,6 +56,18 @@ function Word({ text, from, tintStart, tintCount }: { text: string; from: number
 export async function LobbyHero({ atlasPublished }: { atlasPublished: boolean }) {
   const guides = (await loadConditionCatalog()).length;
   const slides: HeroSlide[] = [
+    {
+      id: "academia",
+      href: "/academia",
+      badge: "DPT Year 1 to 5 · Free",
+      title: "PNA Academia",
+      tag: "The whole DPT programme, year by year, taught lecture by lecture.",
+      chips: ["5 years, 40 courses", "Bilingual lectures", "Track your progress"],
+      cta: "Enter PNA Academia",
+      accent: "99 179 255",
+      icon: "learn",
+      scene: sceneAcademia(),
+    },
     {
       id: "teacher",
       href: "/learn",
