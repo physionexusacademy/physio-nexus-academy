@@ -29,14 +29,37 @@ export function HomePostureScan() {
             <p className="hps-fine"><Ur en="A learning screen, not a diagnosis." ur="Seekhne ke liye screen, diagnosis nahi." /></p>
           </div>
           <div className="hps-stage" aria-hidden="true">
-            <i className="hps-floor" /><i className="hps-scan" />
-            <svg viewBox="0 0 160 220" role="presentation" className="hps-fig">
-              <g className="hps-body"><circle cx="80" cy="30" r="14" /><path d="M80 44v54M52 62q28-10 56 0M80 98l-18 48 4 56M80 98l18 48-4 56M52 62l-10 44M108 62l10 44" /></g>
-              <g className="hps-joints"><circle cx="80" cy="30" r="3" /><circle cx="52" cy="62" r="3" /><circle cx="108" cy="62" r="3" /><circle cx="68" cy="98" r="3" /><circle cx="92" cy="98" r="3" /><circle cx="62" cy="146" r="3" /><circle cx="98" cy="146" r="3" /></g>
-            </svg>
+            <div className="hps-hud"><span className="hps-live"><i /> LIVE 3D · 4 VIEWS</span><span className="hps-ang">Turntable</span></div>
+            <i className="hps-aura" /><i className="hps-ring hps-ring-a" /><i className="hps-ring hps-ring-b" /><i className="hps-floor" />
+            <div className="hps-3d">
+              <div className="hps-turn">
+                <svg viewBox="0 0 160 250" role="presentation" className="hps-fig hps-fig-back"><g className="hps-bones"><ellipse cx="80" cy="26" rx="12" ry="14" /><path d="M80 42v8M58 58q22-9 44 0M58 58l-4 40M102 58l4 40M54 98l-6 38M106 98l6 38M70 104h20l8 14q-18 10-36 0z" /></g></svg>
+                <svg viewBox="0 0 160 250" role="presentation" className="hps-fig">
+                  <g className="hps-bones">
+                    <ellipse cx="80" cy="26" rx="12" ry="14" /><path d="M72 40h16M80 40v10" />
+                    <path className="hps-spine" d="M80 50v62" />
+                    <path d="M58 58q22-10 44 0" /><path d="M64 66q16 8 32 0M62 76q18 10 36 0M64 86q16 9 32 0" />
+                    <path d="M58 58l-6 42 -2 40M102 58l6 42 2 40" />
+                    <path d="M66 112q14 8 28 0l6 16q-20 10-40 0z" />
+                    <path d="M68 128l-8 52 4 56M92 128l8 52-4 56" />
+                  </g>
+                  <g className="hps-joints">{[[80, 26], [58, 58], [102, 58], [52, 100], [108, 100], [68, 118], [92, 118], [60, 180], [100, 180], [64, 236], [96, 236]].map(([x, y]) => <circle key={x + "-" + y} cx={x} cy={y} r="3.2" />)}</g>
+                  <g className="hps-vert">{[54, 62, 70, 78, 86, 94, 102, 110].map((y) => <circle key={y} cx="80" cy={y} r="1.8" />)}</g>
+                </svg>
+              </div>
+            </div>
+            <span className="hps-scan" />
             <span className="hps-tag hps-t1">Head 4° ±3</span>
             <span className="hps-tag hps-t2">Shoulders level</span>
             <span className="hps-tag hps-t3">Knees aligned</span>
+            <ul className="hps-bars">
+              {[["Head", 62], ["Shoulders", 88], ["Pelvis", 76], ["Knees", 94]].map(([k, v], i) => (
+                <li key={k as string} style={{ ["--v" as string]: (v as number) / 100, ["--i" as string]: i }}><span>{k}</span><b><i /></b></li>
+              ))}
+            </ul>
+            <ol className="hps-thumbs">
+              {VIEWS.map((v, i) => <li key={v} style={{ ["--i" as string]: i }}><i />{v}</li>)}
+            </ol>
           </div>
         </div>
       </div>
