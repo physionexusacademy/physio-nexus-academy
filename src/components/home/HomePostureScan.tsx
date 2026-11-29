@@ -1,6 +1,7 @@
 import { ArrowRight, Box, ShieldCheck } from "lucide-react";
 import { Ur } from "@/components/Ur";
 import "./home-posture.css";
+import { Home3DSwap } from "./Home3DSwap";
 
 /**
  * Homepage: the Full Posture Scan (four phone views on a 3D skeleton). A dark glowing card with a small animated picture that steps through
@@ -28,6 +29,7 @@ export function HomePostureScan() {
             </div>
             <p className="hps-fine"><Ur en="A learning screen, not a diagnosis." ur="Seekhne ke liye screen, diagnosis nahi." /></p>
           </div>
+          <Home3DSwap kind="skeleton">
           <div className="hps-stage" aria-hidden="true">
             <div className="hps-hud"><span className="hps-live"><i /> LIVE 3D · 4 VIEWS</span><span className="hps-ang">Turntable</span></div>
             <i className="hps-aura" /><i className="hps-ring hps-ring-a" /><i className="hps-ring hps-ring-b" /><i className="hps-floor" />
@@ -61,6 +63,7 @@ export function HomePostureScan() {
               {VIEWS.map((v, i) => <li key={v} style={{ ["--i" as string]: i }}><i />{v}</li>)}
             </ol>
           </div>
+          </Home3DSwap>
         </div>
       </div>
     </section>

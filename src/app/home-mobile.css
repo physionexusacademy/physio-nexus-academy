@@ -1,0 +1,57 @@
+/* Homepage on a phone or small tablet (up to 1000 px wide): tighter sections, swipe rows and shorter cards, so the page is not a long scroll.
+   Loaded after the homepage's other stylesheets. Desktop is not touched. */
+@media (max-width: 1000px) {
+  body .hf { padding: 24px 0 8px; }
+  body .hps { padding: 14px 0 4px; }
+  body .hx3 { padding: 24px 0 16px; }
+  body .hdc { padding-block: 8px; }
+  body .hx3-title { font-size: 1.55rem; }
+  body .hx3-more-label { margin: 18px 0 8px; }
+  /* RehabVerse: less text, the four steps in a 2 x 2 block */
+  body .rvx-top { padding: 16px 14px 4px; gap: 14px; }
+  body .rvx-chips, body .rvx-link { display: none; }
+  body .rvx-lead { margin-top: 10px; font-size: .92rem; line-height: 1.55; }
+  body .rvx-cta { margin-top: 14px; }
+  body .rvx-stage { height: 280px; }
+  body .rvx-flow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; padding: 12px 14px 4px; scrollbar-width: thin; }
+  body .rvx-flow li { flex: 0 0 min(72%, 230px); scroll-snap-align: start; }
+  body .rvx-flow li { padding: 10px; }
+  body .rvx-flow small { display: none; }
+  body .rvx-fine { padding: 8px 14px 14px; }
+  /* Posture scan: copy first, the picture shorter, the four views live in the picture */
+  body .hps-card { padding: 16px; gap: 16px; }
+  body .hps-views, body .hps-fine { display: none; }
+  body .hps-lead { margin-top: 8px; font-size: .92rem; }
+  body .hps-cta { margin-top: 14px; }
+  body .h3d[data-kind="skeleton"] .h3d-3d, body .hps-stage { height: 340px; }
+  /* tools: the three preview cards swipe sideways */
+  body .hx3-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 16px -16px 0; padding: 0 16px 10px; scrollbar-width: thin; }
+  body .hx3-cards > li { flex: 0 0 min(80%, 340px); scroll-snap-align: start; }
+  body .hx3-stage { height: 120px; }
+  body .hx3-card { padding: 12px 14px 14px; }
+  body .hx3-card h3 { font-size: 1.1rem; }
+  body .hx3-quick { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 10px; scrollbar-width: none; }
+  body .hx3-quick::-webkit-scrollbar { display: none; }
+  body .hx3-quick li { flex: none; }
+  body .hx3-quick a { min-height: 44px; padding: 0 14px; font-size: .86rem; }
+  /* PNA Teacher: the animated sample screen is hidden (the card keeps its text and button) */
+  body .hf .hx-teacher .hx-stage { display: none; }
+  body .hf .hx-teacher .hx-ticks { display: none; }
+  /* patient strip: one swipe row */
+  body .hn-list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; margin: 0 -16px; padding: 2px 16px 8px; scrollbar-width: none; }
+  body .hn-list::-webkit-scrollbar { display: none; }
+  body .hn-list > li { flex: 0 0 min(62%, 220px); scroll-snap-align: start; }
+  /* daily challenge: the question track is decoration */
+  body .hdc-track { display: none; }
+  /* founder: the photo, the name, less text */
+  body .hfd-photo { width: min(44%, 170px); }
+  body .hfd-text, body .hfd-quote { display: none; }
+  body .hfd-card { gap: 14px; }
+  /* hero: a shorter intro and no suggestion chips under the search box */
+  body .lobby-lead, body .hw-tag { display: none; }
+  body .lobby-copy-bottom .lobby-search-chips, body .lobby-hero [class*="search-chips"], body .lobby-hero [class*="suggest"] { display: none; }
+}
+@media (max-width: 560px) {
+  body .rvx h3 { font-size: 1.5rem; }
+  body .hps h2 { font-size: 1.6rem; }
+}

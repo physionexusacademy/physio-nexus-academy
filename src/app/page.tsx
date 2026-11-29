@@ -5,6 +5,9 @@ import { HomeDailyBoard } from "@/components/home/HomeDailyBoard";
 import { DailyChallengeCountdown } from "@/components/daily-challenge/DailyChallengeCountdown";
 import { LobbyHero } from "@/components/home/LobbyHero";
 import { HomePostureScan } from "@/components/home/HomePostureScan";
+import { PremiumPathwayBrowser } from "@/components/home/PremiumPathwayBrowser";
+import { HomeExplore } from "@/components/home/HomeExplore";
+import { HomeNeedHelp } from "@/components/home/HomeNeedHelp";
 import { HomeFeaturesTop } from "@/components/home/HomeFeatures";
 import { HomeTestimonials } from "@/components/home/HomeTestimonials";
 import { HomeFounder } from "@/components/home/HomeFounder";
@@ -12,6 +15,7 @@ import { Ur } from "@/components/Ur";
 import "./daily-challenge/daily-challenge.css";
 import "./home-lobby.css";
 import "@/components/home/pathway-tiles.css";
+import "./home-mobile.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Physio Nexus Academy — Physiotherapy Learning in Pakistan" },
@@ -127,6 +131,11 @@ export default function HomePage() {
       />
       <LobbyHero atlasPublished={atlasPublished} />
 
+      {/* "I'm a student / physiotherapist / I need physiotherapy": the first choice a new visitor makes, straight after the hero */}
+      <PremiumPathwayBrowser showAtlas={atlasPublished} />
+
+      <HomeNeedHelp />
+
       <HomeFeaturesTop />
 
       <HomePostureScan />
@@ -161,6 +170,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <HomeExplore />
 
       <HomeFounder />
 

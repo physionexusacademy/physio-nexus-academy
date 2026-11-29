@@ -5,6 +5,7 @@ import { Ur } from "@/components/Ur";
 import "./home-features.css";
 import "./home-flagships.css";
 import "./home-rehabverse.css";
+import { Home3DSwap } from "./Home3DSwap";
 
 /**
  * "What you'll find here" — the things PNA does best, one card each, so a first-time visitor understands the academy in one screen.
@@ -67,6 +68,7 @@ export function HomeFeaturesTop() {
                 <a href="/rehabverse/library" className="rvx-link"><Ur en="Browse the 3D exercise library" ur="3D exercise library dekhein" /> <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
               </div>
 
+              <Home3DSwap kind="rehab">
               <div className="rvx-stage" aria-hidden="true">
                 <div className="rvx-floor" />
                 <i className="rvx-orbit rvx-orbit-a" /><i className="rvx-orbit rvx-orbit-b" /><i className="rvx-aura" />
@@ -108,6 +110,7 @@ export function HomeFeaturesTop() {
                   <span className="rvx-line-ur">Ek bazu aage aur ulti taang peeche barhayein.</span>
                 </div>
               </div>
+              </Home3DSwap>
             </div>
 
             <ol className="rvx-flow" aria-label="How RehabVerse works">

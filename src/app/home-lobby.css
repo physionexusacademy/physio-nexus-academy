@@ -1067,7 +1067,7 @@
 
 
 /* ---------- big hero: fills the first screen, three "start as" doors, a soft aurora and a scroll cue ---------- */
-.lobby-hero { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 26px; min-height: calc(100svh - 72px); padding-block: clamp(28px, 5vw, 56px) 84px; }
+.lobby-hero { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 26px; min-height: clamp(520px, calc(100svh - 72px), 760px); padding-block: clamp(28px, 5vw, 56px) 48px; }
 .lobby-hero > .lobby-hero-grid, .lobby-hero > .lobby-roles-wrap { width: 100%; }
 .lobby-hero::before { content: ""; position: absolute; inset: -25% -10%; z-index: -1; pointer-events: none; background: radial-gradient(40% 36% at 78% 28%, rgba(143, 124, 255, .32), transparent 70%), radial-gradient(38% 34% at 18% 72%, rgba(46, 230, 214, .22), transparent 70%), radial-gradient(30% 28% at 55% 100%, rgba(60, 200, 255, .2), transparent 70%); animation: lobby-aurora 16s ease-in-out infinite alternate; }
 @keyframes lobby-aurora { from { transform: translate3d(-2%, 0, 0) scale(1); } to { transform: translate3d(3%, -3%, 0) scale(1.08); } }
@@ -1083,5 +1083,5 @@
 .lobby-scrollcue { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0; font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #a9bfd6; text-decoration: none; }
 .lobby-scrollcue svg { animation: lobby-bob 1.8s ease-in-out infinite; }
 @keyframes lobby-bob { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(5px); opacity: 1; } }
-@media (max-width: 900px) { .lobby-hero { min-height: 0; padding-bottom: 64px; } .lobby-roles { grid-template-columns: minmax(0, 1fr); } .lobby-roles-label { display: none; } .lobby-role { min-height: 56px; } }
+@media (max-width: 1000px) { .lobby-hero { min-height: 0; padding-block: 28px 32px; } }
 @media (prefers-reduced-motion: reduce) { .lobby-hero::before, .lobby-scrollcue svg { animation: none; } .lobby-role { transition: none; } .lobby-role:hover { transform: none; } }

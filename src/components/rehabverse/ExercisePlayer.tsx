@@ -476,9 +476,11 @@ export type ExercisePlayerProps = {
   autoPlay?: boolean;
   onFail?: () => void;
   className?: string;
+  /** A picture only (no controls, no voice): used where the model is a showpiece, such as the homepage. */
+  bare?: boolean;
 };
 
-export default function ExercisePlayer({ exercise, lang, side: sideProp, reps, autoPlay = true, onFail, className }: ExercisePlayerProps) {
+export default function ExercisePlayer({ exercise, lang, side: sideProp, reps, autoPlay = true, onFail, className, bare = false }: ExercisePlayerProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const roomRef = useRef<ExamRoom | null>(null);
   const rigRef = useRef<Rig | null>(null);
@@ -492,12 +494,14 @@ export default function ExercisePlayer({ exercise, lang, side: sideProp, reps, a
   const [speed, setSpeed] = useState(1);
   const [showMistake, setShowMistake] = useState(false);
   // The voice is ON by default (one setting for every model, remembered): `speaking` is true once this browser lets sound play.
-  const { voice, setVoice, supported: voiceSupported, speaking: speakNow } = useVoice();
+  const { voice, setVoice, supported: voiceSupported, speaking: speakingRaw } = useVoice();
+  const speakNow = !bare && speakingRaw; // a bare player never speaks
   const [line, setLine] = useState<string>("");
   const [breath, setBreath] = useState<"in" | "out" | "hold" | null>(null);
   const [rep, setRep] = useState(1);
   const clock = useRef({ elapsed: 0, last: 0 });
   const speakingRef = useRef(false);
+  const prevBackdrop = useRef<{ bg: THREE.Scene["background"]; fog: THREE.Scene["fog"] } | null>(null);
   /** The repetition paced to the voice (see paceForVoice); null while the voice is off. */
   const pacedRef = useRef<Segment[] | null>(null);
   const speedRef = useRef(1);
@@ -531,6 +535,13 @@ export default function ExercisePlayer({ exercise, lang, side: sideProp, reps, a
         roomRef.current = room;
         if (process.env.NODE_ENV !== "production") (window as unknown as { __pnaRvRoom?: ExamRoom }).__pnaRvRoom = room;
         room.setOutfit("scrubs");
+        if (bare) {
+          // a showpiece on a dark page: a dark backdrop (put back when this player leaves, as the room is shared)
+          const scene = (room as unknown as { scene: THREE.Scene }).scene;
+          prevBackdrop.current = { bg: scene.background, fog: scene.fog };
+          scene.background = new THREE.Color("#0a2447");
+          scene.fog = new THREE.Fog("#0a2447", 7, 14);
+        }
         setStatus("active");
       })
       .catch(() => {
@@ -559,6 +570,12 @@ export default function ExercisePlayer({ exercise, lang, side: sideProp, reps, a
     return () => {
       rigRef.current?.dispose();
       rigRef.current = null;
+      if (prevBackdrop.current && roomRef.current) {
+        const scene = (roomRef.current as unknown as { scene: THREE.Scene }).scene;
+        scene.background = prevBackdrop.current.bg;
+        scene.fog = prevBackdrop.current.fog;
+        prevBackdrop.current = null;
+      }
       releaseRoom(owner);
     };
   }, [activate]);
@@ -754,10 +771,10 @@ export default function ExercisePlayer({ exercise, lang, side: sideProp, reps, a
   const title = text(lang, exercise.name);
 
   return (
-    <figure className={"overflow-hidden rounded-3xl border border-slate-200 bg-[#e8eef3] shadow-[0_24px_60px_-40px_rgba(10,60,90,0.5)] " + (className ?? "")} data-rv-player={exercise.id}>
+    <figure className={"overflow-hidden rounded-3xl border border-slate-200 bg-[#e8eef3] shadow-[0_24px_60px_-40px_rgba(10,60,90,0.5)] " + (className ?? "")} data-rv-player={exercise.id} data-bare={bare ? "1" : undefined}>
       <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
         <div ref={hostRef} className="absolute inset-0" role="img" aria-label={`3D physiotherapist demonstrating ${exercise.name.en}`} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-16 z-10 flex justify-center px-3"><span className="pointer-events-auto"><VoiceHint ur={lang === "ru"} /></span></div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-16 z-10 flex justify-center px-3">{bare ? null : <span className="pointer-events-auto"><VoiceHint ur={lang === "ru"} /></span>}</div>
         {status !== "active" ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#e8eef3]" role="status">
             <span className="text-sm font-bold text-navy-800">{lang === "ru" ? "Physio guide aa rahi hai…" : "Bringing in your physio guide…"} {Math.round(progress * 100)}%</span>
