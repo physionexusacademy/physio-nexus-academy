@@ -2034,6 +2034,14 @@
         {
          "t": "Routes and timing of drugs",
          "lesson": "routes-and-timing-of-drugs"
+        },
+        {
+         "t": "Adverse drug reactions and polypharmacy",
+         "lesson": "polypharmacy-and-adverse-drug-reactions"
+        },
+        {
+         "t": "Antibiotics and antimicrobial resistance",
+         "lesson": "antibiotics-and-antimicrobial-resistance"
         }
        ]
       },
@@ -2059,6 +2067,26 @@
         {
          "t": "Diabetes drugs and exercise",
          "lesson": "diabetes-drugs-and-exercise"
+        },
+        {
+         "t": "Anticoagulants and antiplatelets",
+         "lesson": "anticoagulants-and-antiplatelets-in-rehabilitation"
+        },
+        {
+         "t": "Opioids, tramadol and neuropathic pain drugs",
+         "lesson": "opioids-tramadol-and-neuropathic-pain-drugs"
+        },
+        {
+         "t": "Inhalers and bronchodilators",
+         "lesson": "inhalers-and-bronchodilators-technique"
+        },
+        {
+         "t": "Statins and muscle symptoms",
+         "lesson": "statins-and-muscle-symptoms"
+        },
+        {
+         "t": "Bone health drugs",
+         "lesson": "bone-health-drugs-bisphosphonates-and-denosumab"
         }
        ]
       },
