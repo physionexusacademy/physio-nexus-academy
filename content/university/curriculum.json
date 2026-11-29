@@ -2996,6 +2996,14 @@
         {
          "t": "Parkinson's disease rehabilitation",
          "lesson": "parkinsons-disease-rehabilitation"
+        },
+        {
+         "t": "Acute stroke care and early rehabilitation",
+         "lesson": "acute-stroke-care-and-early-rehabilitation"
+        },
+        {
+         "t": "Upper limb recovery after stroke",
+         "lesson": "upper-limb-recovery-after-stroke"
         }
        ]
       },
