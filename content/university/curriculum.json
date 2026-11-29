@@ -3124,6 +3124,10 @@
         {
          "t": "Gait training with a prosthesis",
          "lesson": "gait-cycle"
+        },
+        {
+         "t": "Prosthetic gait deviations and socket problems",
+         "lesson": "prosthetic-gait-deviations-and-socket-problems"
         }
        ]
       },
@@ -3145,6 +3149,10 @@
         {
          "t": "Children's flat feet and in-toeing",
          "lesson": "paediatric-flat-feet-in-toeing"
+        },
+        {
+         "t": "The diabetic foot: neuropathy, ulcers and offloading",
+         "lesson": "diabetic-foot-neuropathy-ulcers-and-offloading"
         }
        ]
       }
@@ -3198,6 +3206,10 @@
         {
          "t": "Differential duels: shoulder, neck, hip, spine",
          "lesson": "differential-duels-shoulder-neck-hip-spine"
+        },
+        {
+         "t": "Headache and dizziness: differential diagnosis",
+         "lesson": "headache-and-dizziness-differential-diagnosis"
         }
        ]
       },
@@ -3264,6 +3276,10 @@
         {
          "t": "Meta-analysis and forest plots",
          "lesson": "meta-analysis-forest-plots-heterogeneity"
+        },
+        {
+         "t": "Clinical practice guidelines and AGREE II",
+         "lesson": "clinical-practice-guidelines-and-agree-ii"
         }
        ]
       },
@@ -3321,6 +3337,10 @@
         {
          "t": "Qualitative research",
          "lesson": "qualitative-research-for-therapists"
+        },
+        {
+         "t": "Sampling, bias and generalisability",
+         "lesson": "sampling-bias-and-generalisability"
         }
        ]
       },
