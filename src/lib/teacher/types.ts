@@ -116,6 +116,8 @@ export type TeacherArea =
   | "Anatomy"
   | "Physiology"
   | "Biochemistry"
+  | "Pathology"
+  | "Professional Practice"
   | "Exercise Prescription"
   | "Movement Science"
   | "Manual Therapy"

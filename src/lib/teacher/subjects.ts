@@ -78,6 +78,7 @@ export const subjects: Subject[] = [
       { id: "anatomy", title: "Human anatomy", titleUr: "Insani anatomy", areas: ["Anatomy"] },
       { id: "physiology", title: "Human physiology", titleUr: "Insani physiology", areas: ["Physiology"] },
       { id: "biochemistry", title: "Biochemistry", titleUr: "Biochemistry", areas: ["Biochemistry"] },
+      { id: "pathology", title: "Pathology & microbiology", titleUr: "Pathology aur microbiology", areas: ["Pathology"] },
     ],
   },
   {
@@ -195,6 +196,7 @@ export const subjects: Subject[] = [
     icon: "cap", glow: ["#60a5fa", "#8f7cff"],
     units: [
       { id: "exams", title: "Exams & career", titleUr: "Exams aur career", areas: ["Exam & Career"] },
+      { id: "professional", title: "Communication, ethics & practice", titleUr: "Communication, ethics aur practice", areas: ["Professional Practice"] },
       { id: "culture", title: "Pakistan & culture", titleUr: "Pakistan aur culture", areas: ["Culture & Context"] },
     ],
   },
