@@ -41,7 +41,7 @@ export const scapulohumeralRhythm: TeacherLesson = {
         ur: "Patient haath 150° tak uthata hai. Classic 2:1 rhythm ke hisaab se around kitna scapular upward rotation se aaya?",
       },
       options: [
-        { text: { en: "About 50°", ur: "Around 50°" }, correct: true, feedback: { en: "Yes — one-third of 150° is 50° scapular, 100° glenohumeral (as a rough guide).", ur: "Haan — 150° ka ek tihai 50° scapular, 100° glenohumeral (mota andaza)." } },
+        { text: { en: "About 50°", ur: "Around 50°" }, correct: true, feedback: { en: "Yes — one-third of 150° is 50° scapular, 100° glenohumeral (as a rough guide).", ur: "Haan — 150° ka one-third 50° scapular, 100° glenohumeral (mota andaza)." } },
         { text: { en: "About 100°", ur: "Around 100°" }, feedback: { en: "That's the glenohumeral share — the bigger part.", ur: "Yeh glenohumeral ka hissa hai — bara hissa." } },
         { text: { en: "None — the scapula stays still", ur: "Bilkul nahi — scapula ruki rehti hai" }, feedback: { en: "Without scapular rotation you couldn't elevate much beyond about 120°.", ur: "Scapular rotation ke baghair around 120° se zyada elevate nahi kar sakte." } },
       ],

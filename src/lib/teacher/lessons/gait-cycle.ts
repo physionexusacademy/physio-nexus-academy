@@ -38,7 +38,7 @@ export const gaitCycle: TeacherLesson = {
       type: "analogy",
       text: {
         en: "Think of a relay race inside one leg. Each phase hands the job to the next: absorb the landing → carry the body over the foot → push off → swing the leg through → get ready to land. If one runner (one muscle group) is weak, you see the stumble at exactly that handover.",
-        ur: "Ek leg ke andar relay race sochein. Har phase kaam agle ko deta hai: girne ka jhatka jazb karna → body ko foot ke upar le jana → dhakka dena → leg aage jhulana → utarne ki tayyari. Agar ek runner (ek muscle group) weak ho, to theek usi handover par larkharahat nazar aati hai.",
+        ur: "Ek leg ke andar relay race sochein. Har phase kaam agle ko deta hai: girne ka jhatka absorb karna → body ko foot ke upar le jana → dhakka dena → leg aage jhulana → utarne ki tayyari. Agar ek runner (ek muscle group) weak ho, to theek usi handover par larkharahat nazar aati hai.",
       },
     },
     {
@@ -59,7 +59,7 @@ export const gaitCycle: TeacherLesson = {
       ],
       rows: [
         [{ en: "Initial contact", ur: "Initial contact" }, { en: "0%", ur: "0%" }, { en: "Heel meets the ground", ur: "Heel zameen se milti hai" }],
-        [{ en: "Loading response", ur: "Loading response" }, { en: "0–10%", ur: "0–10%" }, { en: "Absorb the shock; accept weight (double support)", ur: "Jhatka jazb; weight accept (double support)" }],
+        [{ en: "Loading response", ur: "Loading response" }, { en: "0–10%", ur: "0–10%" }, { en: "Absorb the shock; accept weight (double support)", ur: "Jhatka absorb; weight accept (double support)" }],
         [{ en: "Mid stance", ur: "Mid stance" }, { en: "10–30%", ur: "10–30%" }, { en: "Body travels over one stable leg", ur: "Body ek mazboot leg ke upar se guzarta hai" }],
         [{ en: "Terminal stance", ur: "Terminal stance" }, { en: "30–50%", ur: "30–50%" }, { en: "Heel rises; body moves ahead of the foot", ur: "Heel uthti hai; body foot se aage" }],
         [{ en: "Pre-swing", ur: "Pre-swing" }, { en: "50–60%", ur: "50–60%" }, { en: "Toe-off; weight shifts to the other leg (double support)", ur: "Toe-off; weight doosri leg par (double support)" }],

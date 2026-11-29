@@ -29,7 +29,7 @@ mistake: **Ignoring new muscle pain in a patient on statins.** Most aches after 
 check: A patient on a diuretic has cramps and dizziness during a hot afternoon session. What is the likely cause? || Diuretic wale patient ko garam dopahar ke session mein cramps aur chakkar hain. Mumkin wajah kya hai?
 ok: Dehydration and low potassium from the diuretic and heat || Diuretic aur garmi se dehydration aur low potassium || Yes — rest, hydrate, cool down and inform the medical team. || Haan — rest, hydrate, thanda karein aur medical team ko batayein.
 no: Too much muscle strength || Bohat zyada muscle strength || Strength does not cause these symptoms. || Strength ye symptoms nahi karti.
-no: A normal response to exercise in everyone || Har kisi mein exercise ka normal response || Dizziness with cramps on a diuretic needs attention. || Diuretic par cramps ke saath chakkar par tawajjoh chahiye.
+no: A normal response to exercise in everyone || Har kisi mein exercise ka normal response || Dizziness with cramps on a diuretic needs attention. || Diuretic par cramps ke saath chakkar par focus chahiye.
 check: What should a patient with angina have available during exercise? || Angina wale patient ke paas exercise ke dauran kya hona chahiye?
 ok: Their GTN spray or tablets || Un ka GTN spray ya tablets || Yes — and know the plan if chest pain occurs. || Haan — aur jaanein ke chest pain ho to plan kya hai.
 no: A heat pack || Heat pack || Heat does not treat angina. || Heat angina ka ilaj nahi.
