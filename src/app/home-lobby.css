@@ -769,7 +769,7 @@
     column-gap: clamp(18px, 2.8vw, 36px);
   }
   .pna-vision-pathways {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .pna-vision-pathway {
     min-height: 280px;
