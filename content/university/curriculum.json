@@ -510,6 +510,22 @@
         {
          "t": "Nucleic acids",
          "lesson": "nucleic-acids"
+        },
+        {
+         "t": "Water, pH and buffers",
+         "lesson": "acid-base-balance"
+        },
+        {
+         "t": "Collagen and elastin",
+         "lesson": "collagen-and-connective-tissue-proteins"
+        },
+        {
+         "t": "Proteoglycans and the cartilage matrix",
+         "lesson": "proteoglycans-and-cartilage-matrix"
+        },
+        {
+         "t": "Muscle proteins: actin, myosin and titin",
+         "lesson": "muscle-contractile-proteins"
         }
        ]
       },
@@ -527,6 +543,14 @@
         {
          "t": "Clinical enzymes",
          "lesson": "clinical-enzymes"
+        },
+        {
+         "t": "Coenzymes and cofactors",
+         "lesson": "coenzymes-and-cofactors"
+        },
+        {
+         "t": "Enzyme inhibition and medicines",
+         "lesson": "enzyme-inhibition-and-drugs"
         }
        ]
       },
@@ -548,6 +572,26 @@
         {
          "t": "Energy systems during exercise",
          "lesson": "energy-systems-during-exercise"
+        },
+        {
+         "t": "Glycogen and gluconeogenesis",
+         "lesson": "glycogen-and-gluconeogenesis"
+        },
+        {
+         "t": "Fat metabolism: beta-oxidation and ketones",
+         "lesson": "fat-metabolism-beta-oxidation"
+        },
+        {
+         "t": "Amino acid metabolism and the urea cycle",
+         "lesson": "amino-acid-metabolism-urea-cycle"
+        },
+        {
+         "t": "Lactate: facts and myths",
+         "lesson": "lactate-facts-and-myths"
+        },
+        {
+         "t": "Fed and fasting states",
+         "lesson": "fed-and-fasting-metabolism"
         }
        ]
       }
