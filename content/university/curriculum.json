@@ -1469,6 +1469,18 @@
         {
          "t": "Tissue healing phases",
          "lesson": "tissue-healing-phases"
+        },
+        {
+         "t": "Bone biomechanics and fracture patterns",
+         "lesson": "bone-biomechanics-and-fracture-patterns"
+        },
+        {
+         "t": "Tendon and ligament viscoelasticity",
+         "lesson": "tendon-and-ligament-viscoelasticity"
+        },
+        {
+         "t": "Tissue load tolerance and overuse injury",
+         "lesson": "load-tolerance-and-overuse-injury"
         }
        ]
       },
@@ -1507,6 +1519,14 @@
         {
          "t": "Workplace assessment",
          "lesson": "workplace-assessment"
+        },
+        {
+         "t": "Spinal loading and lifting mechanics",
+         "lesson": "spinal-loading-and-lifting-mechanics"
+        },
+        {
+         "t": "Work-related musculoskeletal disorders",
+         "lesson": "work-related-msk-disorders"
         }
        ]
       }
@@ -1561,6 +1581,14 @@
         {
          "t": "Sarcopenia, frailty and strength",
          "lesson": "sarcopenia-frailty-strength"
+        },
+        {
+         "t": "Cardiovascular adaptations to training",
+         "lesson": "cardiovascular-adaptations-to-training"
+        },
+        {
+         "t": "High-intensity interval training",
+         "lesson": "high-intensity-interval-training"
         }
        ]
       },
@@ -1578,6 +1606,14 @@
         {
          "t": "Strength training progression",
          "lesson": "strength-training-progression-rpe-rir"
+        },
+        {
+         "t": "Ventilatory threshold and intensity zones",
+         "lesson": "ventilatory-threshold-and-exercise-intensity-zones"
+        },
+        {
+         "t": "Periodisation, tapering and detraining",
+         "lesson": "periodisation-and-detraining"
         }
        ]
       },
@@ -1591,6 +1627,10 @@
         {
          "t": "Exercise stop signs and ward mobilisation",
          "lesson": "exercise-stop-signs-and-ward-mobilisation"
+        },
+        {
+         "t": "Exercise testing and estimating fitness",
+         "lesson": "exercise-testing-and-vo2max-estimation"
         }
        ]
       }
@@ -1627,6 +1667,10 @@
         {
          "t": "Breaking bad news",
          "lesson": "breaking-bad-news"
+        },
+        {
+         "t": "Health literacy and shared decision-making",
+         "lesson": "health-literacy-and-shared-decision-making"
         }
        ]
       },
@@ -1640,6 +1684,14 @@
         {
          "t": "Pacing and graded activity",
          "lesson": "chronic-pain-pacing-graded-activity"
+        },
+        {
+         "t": "Motivational interviewing",
+         "lesson": "motivational-interviewing"
+        },
+        {
+         "t": "Fear-avoidance and pain beliefs",
+         "lesson": "fear-avoidance-and-pain-beliefs"
         }
        ]
       },
@@ -1657,6 +1709,14 @@
         {
          "t": "Prayer positions and rehabilitation",
          "lesson": "prayer-salah-positions-and-rehab"
+        },
+        {
+         "t": "Culture, faith and gender in clinical care",
+         "lesson": "culture-faith-and-gender-in-care"
+        },
+        {
+         "t": "Clinician stress and burnout",
+         "lesson": "clinician-stress-and-burnout"
         }
        ]
       }
