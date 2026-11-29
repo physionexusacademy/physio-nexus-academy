@@ -2654,6 +2654,14 @@
         {
          "t": "Prevention levels",
          "lesson": "prevention-levels"
+        },
+        {
+         "t": "Immunisation and vaccine-preventable disease",
+         "lesson": "immunisation-and-vaccine-preventable-disease"
+        },
+        {
+         "t": "Screening programmes and NCD prevention",
+         "lesson": "screening-programmes-and-ncd-prevention"
         }
        ]
       },
@@ -2684,6 +2692,10 @@
         {
          "t": "Health education",
          "lesson": "health-education"
+        },
+        {
+         "t": "Maternal and child health and malnutrition",
+         "lesson": "maternal-child-health-and-malnutrition-in-pakistan"
         }
        ]
       }
@@ -2737,6 +2749,10 @@
         {
          "t": "Choosing a statistical test",
          "lesson": "choosing-a-statistical-test"
+        },
+        {
+         "t": "Survival analysis and hazard ratios",
+         "lesson": "survival-analysis-and-hazard-ratios"
         }
        ]
       },
@@ -2750,6 +2766,10 @@
         {
          "t": "Sensitivity and specificity",
          "lesson": "sensitivity-specificity"
+        },
+        {
+         "t": "Likelihood ratios and Bayes in diagnosis",
+         "lesson": "likelihood-ratios-and-bayes-in-diagnosis"
         }
        ]
       }
