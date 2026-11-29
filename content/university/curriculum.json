@@ -2840,6 +2840,10 @@
         {
          "t": "Thoracic manipulation for neck pain",
          "lesson": "thoracic-manipulation-neck-pain"
+        },
+        {
+         "t": "Lateral elbow tendinopathy",
+         "lesson": "lateral-elbow-tendinopathy"
         }
        ]
       },
@@ -2861,6 +2865,14 @@
         {
          "t": "Ankle sprain, Ottawa rules and syndesmosis",
          "lesson": "ankle-sprain-ottawa-syndesmosis"
+        },
+        {
+         "t": "Patellofemoral pain",
+         "lesson": "patellofemoral-pain-assessment-and-management"
+        },
+        {
+         "t": "Hip osteoarthritis and femoroacetabular impingement",
+         "lesson": "hip-osteoarthritis-and-femoroacetabular-impingement"
         }
        ]
       },
@@ -2878,6 +2890,14 @@
         {
          "t": "Clinical rules: Canadian C-spine",
          "lesson": "clinical-rules-canadian-c-spine-nexus-wells"
+        },
+        {
+         "t": "Low back pain: guidelines and stratified care",
+         "lesson": "low-back-pain-guidelines-and-stratified-care"
+        },
+        {
+         "t": "Lumbar radicular pain and spinal stenosis",
+         "lesson": "lumbar-radicular-pain-and-spinal-stenosis"
         }
        ]
       }
