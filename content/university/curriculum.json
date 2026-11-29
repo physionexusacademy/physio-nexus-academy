@@ -1217,6 +1217,14 @@
         {
          "t": "Cranial nerves",
          "lesson": "cranial-nerves"
+        },
+        {
+         "t": "Facial nerve and Bell's palsy",
+         "lesson": "facial-nerve-and-bells-palsy"
+        },
+        {
+         "t": "Visual pathway and eye movements",
+         "lesson": "visual-pathway-and-eye-movements"
         }
        ]
       },
@@ -1238,6 +1246,10 @@
         {
          "t": "Spinal cord syndromes",
          "lesson": "spinal-cord-syndromes-brown-sequard"
+        },
+        {
+         "t": "Vertebral canal and spinal nerve roots",
+         "lesson": "vertebral-canal-and-nerve-roots"
         }
        ]
       },
@@ -1263,6 +1275,26 @@
         {
          "t": "Stroke syndromes by artery",
          "lesson": "stroke-syndromes-by-territory"
+        },
+        {
+         "t": "Meninges, CSF and the ventricles",
+         "lesson": "meninges-csf-and-ventricles"
+        },
+        {
+         "t": "Thalamus, hypothalamus and the limbic system",
+         "lesson": "thalamus-hypothalamus-limbic"
+        },
+        {
+         "t": "Speech and language areas: aphasia",
+         "lesson": "speech-language-areas-and-aphasia"
+        },
+        {
+         "t": "Parietal lobe syndromes: neglect and apraxia",
+         "lesson": "parietal-lobe-neglect-and-apraxia"
+        },
+        {
+         "t": "Head injury and concussion",
+         "lesson": "concussion-return-to-play"
         }
        ]
       },
@@ -1313,6 +1345,14 @@
         {
          "t": "Proprioception",
          "lesson": "proprioception"
+        },
+        {
+         "t": "Pain modulation and central sensitisation",
+         "lesson": "central-sensitisation-and-pain-modulation"
+        },
+        {
+         "t": "Sleep physiology",
+         "lesson": "sleep-physiology"
         }
        ]
       },
@@ -1334,6 +1374,22 @@
         {
          "t": "Motor learning and neuroplasticity",
          "lesson": "motor-learning-neuroplasticity"
+        },
+        {
+         "t": "Physiology of spasticity",
+         "lesson": "spasticity-physiology"
+        },
+        {
+         "t": "Motor cortex and movement planning",
+         "lesson": "motor-cortex-and-movement-planning"
+        },
+        {
+         "t": "Attention, memory and cognition in rehabilitation",
+         "lesson": "attention-memory-and-cognition-in-rehab"
+        },
+        {
+         "t": "Synapses and neurotransmitters in neurological disease",
+         "lesson": "synapses-and-neurotransmitters"
         }
        ]
       },
@@ -1364,6 +1420,18 @@
         {
          "t": "Hormones and bone",
          "lesson": "bone-and-calcium-metabolism"
+        },
+        {
+         "t": "Endocrine response to exercise",
+         "lesson": "endocrine-response-to-exercise"
+        },
+        {
+         "t": "Menstrual cycle and training",
+         "lesson": "menstrual-cycle-and-training"
+        },
+        {
+         "t": "Thyroid and adrenal hormones",
+         "lesson": "thyroid-adrenal-hormones"
         }
        ]
       }
