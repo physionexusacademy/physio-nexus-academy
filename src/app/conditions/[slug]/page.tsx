@@ -1,4 +1,5 @@
 import { fitDescription, fitTitle } from "@/lib/seo/text";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { conditionUrl, getCondition, loadConditionCatalog } from "@/lib/conditions/catalog";
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: { absolute: `${title} | PNA` },
     description: fitDescription(item.summary, "Assessment, treatment plan and rehab stages from the PNA Conditions & Treatment Guide."),
     alternates: { canonical: conditionUrl(item.slug) },
-    openGraph: { title, description: item.summary, url: conditionUrl(item.slug), siteName: "Physio Nexus Academy", type: "article", locale: "en_PK" },
+    openGraph: { title, description: item.summary, url: conditionUrl(item.slug), siteName: "Physio Nexus Academy", type: "article", locale: "en_PK", images: DEFAULT_OG_IMAGES },
   };
 }
 

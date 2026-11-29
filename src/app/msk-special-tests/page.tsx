@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, ClipboardList, SearchCheck, ShieldCheck, Stethoscope } from "lucide-react";
 import { mskSpecialTests, mskTestCounts } from "@/lib/msk-special-tests";
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
     title: "MSK Special Tests — Method, Purpose & Positive Signs | PNA",
     description: "Upper-limb, lower-limb, cervical and lumbar special tests: patient position, hand placement, how to apply them and what a positive sign means.",
     url: "https://physionexusacademy.com/msk-special-tests",
-    type: "website",
-  },
+    type: "website", images: DEFAULT_OG_IMAGES
+},
 };
 
 export default function MSKSpecialTestsPage() {

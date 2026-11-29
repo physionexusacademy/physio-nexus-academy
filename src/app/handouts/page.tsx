@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import Link from "next/link";
 import { ArrowRight, FileText } from "lucide-react";
 import { handouts } from "@/lib/handouts";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Free printable patient handouts in English and Roman Urdu: back pain, knee arthritis, joint replacement, falls, pelvic floor, carpal tunnel, ankle and neck.",
   alternates: { canonical: url },
-  openGraph: { title: "Printable Patient Handouts | Physio Nexus Academy", description: "Simple exercise and advice sheets in English and Roman Urdu, ready to print.", url, siteName: "Physio Nexus Academy", type: "website" },
+  openGraph: { title: "Printable Patient Handouts | Physio Nexus Academy", description: "Simple exercise and advice sheets in English and Roman Urdu, ready to print.", url, siteName: "Physio Nexus Academy", type: "website", images: DEFAULT_OG_IMAGES },
   robots: { index: true, follow: true },
 };
 

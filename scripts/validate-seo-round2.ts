@@ -51,6 +51,22 @@ for (const f of ["src/app/opengraph-image.png", "src/app/twitter-image.png"]) {
   ok(b.length < 400 * 1024, `${f} is under 400 KB`);
 }
 
+ok(fs.existsSync(path.join(root, "public/images/pna-og-card.png")) && read("src/lib/seo/og.ts").includes("/images/pna-og-card.png"), "the default preview image is a public file");
+// every page that sets its own openGraph or twitter block lists images (Next replaces the site's block, it does not merge it)
+function walk(dir: string): string[] {
+  return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : /\.(tsx|ts)$/.test(e.name) ? [`${dir}/${e.name}`] : []));
+}
+for (const f of walk("src/app")) {
+  const src = read(f);
+  for (const key of ["openGraph", "twitter"]) {
+    const m = new RegExp(`\\b${key}\\s*:\\s*\\{`).exec(src);
+    if (!m) continue;
+    let depth = 0, i = m.index + m[0].length - 1, end = -1;
+    for (; i < src.length; i++) { if (src[i] === "{") depth++; else if (src[i] === "}" && --depth === 0) { end = i; break; } }
+    ok(end > 0 && /\bimages\s*:/.test(src.slice(m.index, end)), `${f}: its ${key} block lists images`);
+  }
+}
+
 // 4. internal links between lessons
 const concept = lessons.filter((l) => l.kind === "concept");
 const inbound = new Map<string, number>();

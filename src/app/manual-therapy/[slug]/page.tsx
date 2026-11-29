@@ -1,4 +1,5 @@
 import { fitDescription, fitTitle } from "@/lib/seo/text";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import { withSeoOverride } from "@/lib/seo/overrides";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -59,8 +60,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: worldLesson.title + " | Physio Nexus Academy",
       description: worldLesson.summary,
       url: "https://physionexusacademy.com/manual-therapy/" + slug,
-      type: "article",
-    },
+      type: "article", images: DEFAULT_OG_IMAGES
+},
   });
   if (!technique) return {};
 
@@ -86,8 +87,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: pageTitle,
       description: pageDescription,
       url: "https://physionexusacademy.com/manual-therapy/" + technique.slug,
-      type: "article",
-    },
+      type: "article", images: DEFAULT_OG_IMAGES
+},
   });
 }
 

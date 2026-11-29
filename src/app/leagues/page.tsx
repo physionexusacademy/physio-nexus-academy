@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import { Trophy } from "lucide-react";
 import { LeagueGate } from "@/components/student/LeagueGate";
 import { TIERS } from "@/lib/student/league";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   title: "Weekly Physiotherapy Leagues — Earn XP, Rise a Tier",
   description: "Join free weekly physiotherapy leagues: earn XP from lessons, Skills Lab and the Daily Challenge, climb seven tiers from Bronze to Diamond.",
   alternates: { canonical: url },
-  openGraph: { title: "Weekly Physiotherapy Leagues — Earn XP, Rise a Tier | PNA", description: "Join free weekly physiotherapy leagues: earn XP from lessons, Skills Lab and the Daily Challenge, climb seven tiers from Bronze to Diamond.", url, siteName: "Physio Nexus Academy", type: "website" },
+  openGraph: { title: "Weekly Physiotherapy Leagues — Earn XP, Rise a Tier | PNA", description: "Join free weekly physiotherapy leagues: earn XP from lessons, Skills Lab and the Daily Challenge, climb seven tiers from Bronze to Diamond.", url, siteName: "Physio Nexus Academy", type: "website", images: DEFAULT_OG_IMAGES },
 };
 
 const steps = [

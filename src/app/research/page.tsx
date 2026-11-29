@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import { NexusHero } from "@/components/nexus/NexusHero";
 import { Button } from "@/components/ui/Button";
 
@@ -17,8 +18,8 @@ export const metadata: Metadata = {
     description:
       "Research mentoring for physiotherapy students and professionals: questions, literature review, methodology, critical appraisal and ethics.",
     url: pageUrl,
-    type: "website",
-  },
+    type: "website", images: DEFAULT_OG_IMAGES
+},
 };
 
 const supportAreas = [

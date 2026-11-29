@@ -1,4 +1,5 @@
 import { fitDescription, fitTitle } from "@/lib/seo/text";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import { withSeoOverride } from "@/lib/seo/overrides";
 import { ReviewedBy } from "@/components/ReviewedBy";
 import type { Metadata } from "next";
@@ -36,8 +37,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: { absolute: `${fitTitle(lesson.title, 40)} | PNA Teacher` },
     description,
     alternates: { canonical: url },
-    openGraph: { title: `${lesson.title} — Explained Simply`, description, url, type: "article", siteName: "Physio Nexus Academy", locale: "en_PK" },
-    twitter: { card: "summary_large_image", title: `${lesson.title} — Explained Simply`, description },
+    openGraph: { title: `${lesson.title} — Explained Simply`, description, url, type: "article", siteName: "Physio Nexus Academy", locale: "en_PK", images: DEFAULT_OG_IMAGES },
+    twitter: { card: "summary_large_image", title: `${lesson.title} — Explained Simply`, description, images: DEFAULT_TWITTER_IMAGES },
   });
 }
 

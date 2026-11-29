@@ -4,6 +4,7 @@
  * manifests that the Cloudflare worker carries. The curriculum is read from disk at build time (src/lib/university/load.ts), never bundled.
  */
 import { fitDescription } from "@/lib/seo/text";
+import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookMarked, BookOpenCheck, CheckCircle2, Clock3, Layers, PersonStanding, PlayCircle, Target, Trophy } from "lucide-react";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: { absolute: "PNA Academia: DPT Year 1 to 5, Every Core Subject | PNA" },
       description: "Study the DPT year by year: 40 core courses from Anatomy to Research, with outlines, learning outcomes, textbooks and PNA Teacher lectures. Free.",
       alternates: { canonical: url },
-      openGraph: { title: "PNA Academia — 5-Year DPT Learning Programme", description: "DPT Year 1 to 5: every core course, outlined and taught.", url, siteName: "Physio Nexus Academy", type: "website" },
+      openGraph: { title: "PNA Academia — 5-Year DPT Learning Programme", description: "DPT Year 1 to 5: every core course, outlined and taught.", url, siteName: "Physio Nexus Academy", type: "website", images: DEFAULT_OG_IMAGES },
     };
   }
   const y = slug[0] === "year" && slug.length === 2 ? (await loadCurriculum()).years.find((x) => String(x.n) === slug[1]) : undefined;
