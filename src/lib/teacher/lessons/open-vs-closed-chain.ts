@@ -169,7 +169,7 @@ export const openVsClosedChain: TeacherLesson = {
       type: "mistake",
       text: {
         en: "A common mistake: \"closed chain = safe, open chain = dangerous\". Both are tools. The real questions are: **how much load, through which range, at what stage of healing**?",
-        ur: "Aam ghalti: \"closed chain = mehfooz, open chain = khatarnak\". Dono auzaar hain. Asal sawal yeh hain: **kitna load, kis range mein, healing ke kis stage par**?",
+        ur: "Aam ghalti: \"closed chain = mehfooz, open chain = khatarnak\". Dono tools hain. Asal sawal yeh hain: **kitna load, kis range mein, healing ke kis stage par**?",
       },
     },
     {
@@ -212,7 +212,7 @@ export const openVsClosedChain: TeacherLesson = {
     },
     {
       en: "Both are tools — choose by load, range and healing stage (e.g. after ACL reconstruction).",
-      ur: "Dono auzaar hain — load, range aur healing stage dekh kar chunein (maslan ACL reconstruction ke baad).",
+      ur: "Dono tools hain — load, range aur healing stage dekh kar chunein (maslan ACL reconstruction ke baad).",
     },
   ],
   flashcards: [

@@ -20,7 +20,7 @@ export const motorLearningNeuroplasticity: TeacherLesson = {
       type: "say",
       text: {
         en: "**Performance** is how well someone does during practice. **Learning** is the relatively permanent change that shows up later — in a **retention** test (days later) or a **transfer** test (a new situation, such as home). Many things that make practice look good actually reduce learning.",
-        ur: "**Performance** practice ke dauraan kitna acha karna hai. **Learning** woh nisbatan pakki change hai jo baad mein dikhti hai — **retention** test mein (kuch din baad) ya **transfer** test mein (nayi situation, jaise ghar). Bohat si cheezein jo practice ko acha dikhati hain asal mein learning kam karti hain.",
+        ur: "**Performance** practice ke dauraan kitna acha karna hai. **Learning** woh relatively pakki change hai jo baad mein dikhti hai — **retention** test mein (kuch din baad) ya **transfer** test mein (nayi situation, jaise ghar). Bohat si cheezein jo practice ko acha dikhati hain asal mein learning kam karti hain.",
       },
       simpler: {
         en: "What matters is what the patient can still do next week at home — not how good it looked in the clinic today.",
@@ -64,7 +64,7 @@ export const motorLearningNeuroplasticity: TeacherLesson = {
       type: "analogy",
       text: {
         en: "Learning to drive only in an empty car park, always the same circle, makes you great in that car park. Driving on different roads, at different times, with surprises, makes you a driver. Patients need the 'different roads' version before they go home.",
-        ur: "Sirf khaali parking mein, hamesha ek hi daira, gaari chalana seekhna aap ko us parking ka maahir bana deta hai. Different sarkon par, different waqt, surprises ke saath chalana aap ko driver banata hai. Patients ko ghar jane se pehle 'mukhtalif sarkon' wala version chahiye.",
+        ur: "Sirf khaali parking mein, hamesha ek hi scope, gaari chalana seekhna aap ko us parking ka maahir bana deta hai. Different sarkon par, different waqt, surprises ke saath chalana aap ko driver banata hai. Patients ko ghar jane se pehle 'mukhtalif sarkon' wala version chahiye.",
       },
     },
     {
@@ -169,7 +169,7 @@ export const motorLearningNeuroplasticity: TeacherLesson = {
     { en: "Neuroplasticity needs specific, repetitive, intense and meaningful practice — plan for far more repetitions than a typical session gives.", ur: "Neuroplasticity ko specific, repetitive, intense aur ba-maani practice chahiye — aam session se kahin zyada repetitions plan karein." },
   ],
   flashcards: [
-    { id: "ml-1", front: { en: "Performance vs learning?", ur: "Performance vs learning?" }, back: { en: "Performance = during practice; learning = relatively permanent change seen on retention or transfer tests.", ur: "Performance = practice ke dauraan; learning = nisbatan pakki change jo retention ya transfer tests par dikhe." } },
+    { id: "ml-1", front: { en: "Performance vs learning?", ur: "Performance vs learning?" }, back: { en: "Performance = during practice; learning = relatively permanent change seen on retention or transfer tests.", ur: "Performance = practice ke dauraan; learning = relatively pakki change jo retention ya transfer tests par dikhe." } },
     { id: "ml-2", front: { en: "Three stages of motor learning?", ur: "Motor learning ke teen stages?" }, back: { en: "Cognitive, associative, autonomous (Fitts & Posner).", ur: "Cognitive, associative, autonomous (Fitts & Posner)." } },
     { id: "ml-3", front: { en: "What is the contextual interference effect?", ur: "Contextual interference effect kya hai?" }, back: { en: "Random/variable practice lowers in-session performance but improves retention and transfer compared with blocked practice.", ur: "Random/variable practice session ki performance kam karti hai lekin blocked ke muqable retention aur transfer behtar." } },
     { id: "ml-4", front: { en: "KR vs KP feedback?", ur: "KR vs KP feedback?" }, back: { en: "Knowledge of results = outcome; knowledge of performance = quality of the movement.", ur: "Knowledge of results = nateeja; knowledge of performance = movement ka maiyaar." } },

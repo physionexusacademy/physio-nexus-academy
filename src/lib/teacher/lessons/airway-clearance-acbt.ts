@@ -127,7 +127,7 @@ export const airwayClearanceAcbt: TeacherLesson = {
       },
       options: [
         { text: { en: "Continue — blood-streaked sputum is common in bronchiectasis", ur: "Jaari rakhein — bronchiectasis mein khoon ki lakeerein aam hain" }, feedback: { en: "Streaks can be common, but a tablespoon of fresh blood is frank haemoptysis.", ur: "Lakeerein aam ho sakti hain, lekin ek chamach taaza khoon wazeh haemoptysis hai." } },
-        { text: { en: "Stop airway clearance, keep them upright and calm, check SpO₂ and get urgent medical review", ur: "Airway clearance rok dein, seedha aur pur-sukoon rakhein, SpO₂ check karein aur foran medical review karwayein" }, correct: true, feedback: { en: "Yes — stop, monitor and escalate. Clearance resumes only when the medical team agrees.", ur: "Haan — rokein, monitor karein aur escalate karein. Clearance tabhi dobara jab medical team ijazat de." } },
+        { text: { en: "Stop airway clearance, keep them upright and calm, check SpO₂ and get urgent medical review", ur: "Airway clearance rok dein, seedha aur calm rakhein, SpO₂ check karein aur foran medical review karwayein" }, correct: true, feedback: { en: "Yes — stop, monitor and escalate. Clearance resumes only when the medical team agrees.", ur: "Haan — rokein, monitor karein aur escalate karein. Clearance tabhi dobara jab medical team ijazat de." } },
         { text: { en: "Add percussion to clear the blood", ur: "Khoon saaf karne ke liye percussion add karein" }, feedback: { en: "Percussion could worsen bleeding.", ur: "Percussion khoon behne ko badtar kar sakta hai." } },
       ],
     },

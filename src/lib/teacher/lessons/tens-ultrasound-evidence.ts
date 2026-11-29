@@ -123,7 +123,7 @@ export const tensUltrasoundEvidence: TeacherLesson = {
       type: "clinic",
       text: {
         en: "Using it well: set a goal ('reduce pain so you can do your walking programme'); teach patients to use their own TENS unit at home during painful activities; time-limit passive treatment in your sessions; and measure the outcome — if function isn't improving, change the plan. Explain this honestly: patients in many clinics expect 'machines', but they deserve to know what will make them better.",
-        ur: "Sahi istemal: goal tay karein ('dard kam karna taake aap walking programme kar sakein'); patients ko sikhayein ke dard wale kaamon mein ghar par apna TENS unit istemal karein; sessions mein passive treatment ka waqt mehdood rakhein; aur nateeja naapein — agar function behtar nahi ho raha to plan badlein. Honesty se samjhayein: bohat se clinics mein patients 'machines' ki tawaqqo rakhte hain, lekin unhein haq hai ke jaanein kya cheez unhein behtar karegi.",
+        ur: "Sahi istemal: goal tay karein ('dard kam karna taake aap walking programme kar sakein'); patients ko sikhayein ke dard wale kaamon mein ghar par apna TENS unit istemal karein; sessions mein passive treatment ka waqt mehdood rakhein; aur nateeja naapein — agar function behtar nahi ho raha to plan badlein. Honesty se samjhayein: bohat se clinics mein patients 'machines' ki expectation rakhte hain, lekin unhein haq hai ke jaanein kya cheez unhein behtar karegi.",
       },
     },
     {

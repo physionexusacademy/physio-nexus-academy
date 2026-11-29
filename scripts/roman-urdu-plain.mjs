@@ -87,6 +87,14 @@ export const PLAIN_RULES = [
   ["ghair-mamooli", "unusual"],
   ["tareeqa-e-kaar", "method"],
   ["barqarar rakh", "maintain kar"],
+  // added 29 Nov 2026 (bookish words found in the Year 1-5 university lectures); "darmiyani" is left alone: it means both "mid" and "moderate"
+  ["reedh ki haddi", "spine"], ["reerh ki haddi", "spine"], ["kulhe ke jor", "hip joint"], ["kulhe ka jor", "hip joint"],
+  ["darja ba darja", "step by step"], ["marhala-war", "phase-wise"], ["ke muqabale mein", "ke comparison mein"], ["ke muqable mein", "ke comparison mein"],
+  ["ek tihai", "one-third"], ["do tihai", "two-thirds"], ["ek chauthai", "one-quarter"], ["teen chauthai", "three-quarters"],
+  ["gumrah kun", "misleading"], ["pas-e-manzar", "background"], ["hikmat-e-amliyan", "strategies"], ["hikmat-e-amli", "strategy"],
+  ["sang-e-meel", "milestone"], ["be-harkati", "immobility"], ["be-sabaati", "instability"], ["nafsiyati-samaji", "psychosocial"],
+  ["pur-sukoon", "calm"], ["ba-maqsad", "meaningful"], ["makhsoos dukhan", "specific tenderness"], ["daurne walon", "runners"],
+  ["daurne wale", "runner"], ["dono jins", "male aur female dono"], ["ghiza ki kami", "malnutrition"], ["pehluon par", "sides par"], ["pehlu par", "side par"], ["pehlu ki taraf", "side ki taraf"], ["pehlu ki movement", "side ki movement"], ["ki faraham", "ki supply"],
   // single words
   ["dono phephre", "dono lungs"], ["phephron", "lungs"], ["phephre", "lung"], ["phephra", "lung"], ["phephde", "lungs"], ["phephda", "lung"],
   ["chhaati", "chest"], ["chhati", "chest"], ["seene", "chest"], ["seena", "chest"],
@@ -99,7 +107,7 @@ export const PLAIN_RULES = [
   ["alamaat", "symptoms"], ["alamat", "sign"], ["munasib", "sahi"], ["hifazati", "protective"], ["hifazat", "protection"],
   ["pindli", "calf"], ["tarteeb", "order"], ["tartib", "order"], ["raftaar", "speed"], ["raftar", "speed"], ["imkaan", "chance"],
   ["maqasid", "goals"], ["maqsad", "goal"], ["ehtiyatein", "precautions"], ["ehtiyat", "caution"], ["mazeed", "aur"],
-  ["razamandi", "consent"], ["darmiyani", "moderate"], ["darmiyana", "moderate"], ["shirkat", "participation"],
+  ["razamandi", "consent"], ["shirkat", "participation"],
   ["musalsal", "lagataar"], ["jild", "skin"], ["hamila", "pregnant"], ["hamal", "pregnancy"],
   ["imaandari", "honesty"], ["imaandar", "honest"], ["nigrani", "monitoring"], ["munhasir", "dependent"],
   ["tashkhees", "diagnosis"], ["jaiza", "review"], ["muddat", "duration"], ["miqdar", "amount"],
@@ -133,6 +141,18 @@ export const PLAIN_RULES = [
   ["dastiyab", "available"], ["markooz", "focused"], ["jadeed", "modern"], ["chunindah", "selected"],
   ["shaffafiyat", "transparency"], ["mantiq", "logic"], ["andaruni", "internal"], ["ittefaq", "agreement"],
   ["ittifaq", "agreement"], ["fisad", "percent"],
+  ["pehluon", "aspects"], ["pehlu", "aspect"], ["karkardagi", "performance"], ["makhsoos", "specific"], ["dukhan", "tenderness"],
+  ["reedh", "spine"], ["reerh", "spine"], ["kulhon", "hips"], ["kulhe", "hip"], ["kulha", "hip"], ["ghizai", "nutritional"], ["ghiza", "diet"],
+  ["tawajjoh", "focus"], ["jins", "gender"], ["shuruaati", "early"], ["daira", "scope"], ["maiyar", "standard"], ["asbaab", "causes"],
+  ["asbab", "causes"], ["auzaar", "tools"], ["jazb", "absorb"], ["azo", "organs"], ["muzir", "harmful"], ["qalil", "kam"], ["izafi", "extra"],
+  ["haftawar", "weekly"], ["ilaaqai", "regional"], ["kunji", "key"], ["mowassar", "effective"], ["jismani", "physical"],
+  ["nafsiyati", "psychological"], ["chaurai", "width"], ["pecheedagiyon", "complications"], ["pecheedagiyan", "complications"],
+  ["nashonuma", "growth"], ["shamooliyat", "inclusion"], ["tawaqqaat", "expectations"], ["tawaqqo", "expectation"], ["ajza", "components"],
+  ["zachgi", "delivery"], ["jarasim", "germs"], ["muntakhib", "selected"], ["taeed", "support"], ["zehni", "mental"],
+  ["hassasiyat", "sensitivity"], ["faraham", "provide"], ["rehnuma", "guide"], ["mukhtari", "autonomy"], ["farogh", "promotion"],
+  ["markazi", "central"], ["paimaish", "measurement"], ["tajrabaati", "experimental"], ["mashkook", "doubtful"], ["maashi", "economic"],
+  ["ikhtilaf", "disagreement"], ["mustanad", "valid"], ["juzwi", "partial"], ["nisbatan", "relatively"], ["mushahida", "observation"],
+  ["tarjeehat", "priorities"], ["paishawarana", "professional"], ["muradifaat", "synonyms"], ["laagat", "cost"], ["haiz", "periods"],
 ];
 
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -133,7 +133,7 @@ export const balanceFallsAssessment: TeacherLesson = {
       type: "evidence",
       text: {
         en: "Exercise that **challenges balance** reduces the rate of falls in community-dwelling older people by about a quarter, and programmes with a high balance challenge and **more than about 3 hours per week** in total have the biggest effect (Sherrington, Cochrane 2019). Walking alone is not enough; strength plus progressive balance practice is the core. Tai chi is also effective.",
-        ur: "**Balance ko challenge** karne wali exercise community mein rehne wale buzurgon mein falls ki rate around ek chauthai kam karti hai, aur zyada balance challenge aur kul mila kar **hafte mein around 3 ghante se zyada** wale programmes ka asar sab se bara hai (Sherrington, Cochrane 2019). Sirf walking kaafi nahi; strength aur progressive balance practice markaz hain. Tai chi bhi effective hai.",
+        ur: "**Balance ko challenge** karne wali exercise community mein rehne wale buzurgon mein falls ki rate around one-quarter kam karti hai, aur zyada balance challenge aur kul mila kar **hafte mein around 3 ghante se zyada** wale programmes ka asar sab se bara hai (Sherrington, Cochrane 2019). Sirf walking kaafi nahi; strength aur progressive balance practice markaz hain. Tai chi bhi effective hai.",
       },
     },
     {
