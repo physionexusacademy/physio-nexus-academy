@@ -3,13 +3,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { AlertTriangle, Eye, EyeOff, Printer, RotateCcw, Save, Trash2 } from "lucide-react";
+import { AlertTriangle, Download, Eye, EyeOff, FileText, Printer, RotateCcw, Save, Share2, Trash2 } from "lucide-react";
 import { useLang } from "@/lib/lang";
 import { band, metricDef, type PostureMetricId } from "@/lib/posture/measures";
 import { BEND_METRICS, REGIONS, bendNotes, compareScans, isSaved, regionSeverity, skeletonPose, summarise, toSaved, type BendMetricId, type Captures, type SavedScan, type ScanView } from "@/lib/posture/scan";
 import { BAND_TEXT, METRIC_TEXT, NEXT_STEPS, type Bi } from "@/lib/posture/text";
 import { BEND_NOTE_TEXT, BEND_TEXT, COMPARE_TEXT, FACTORS, REGION_FACTORS, REGION_TEXT, REPORT_SAFE, SEVERITY_TEXT, VIEW_TEXT, type FactorId } from "@/lib/posture/scan-text";
-import type { ViewerLabels } from "@/components/posture/SkeletonViewer";
+import type { SkeletonApi, ViewerLabels } from "@/components/posture/SkeletonViewer";
+import { PDF_TEXT, directionOf, glanceLines } from "@/lib/posture/report-text";
+import { canSharePdf, downloadPdf, pdfFileName, sharePdf, toJpeg } from "./pdf-client";
 
 const SkeletonViewer = dynamic(() => import("@/components/posture/SkeletonViewer"), { ssr: false, loading: () => <div className="sv-load" aria-busy="true" /> });
 
@@ -30,6 +32,13 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
   const [showPhotos, setShowPhotos] = useState(true);
   const [saved, setSaved] = useState<SavedScan[]>([]);
   const [justSaved, setJustSaved] = useState(false);
+  const [skel, setSkel] = useState<SkeletonApi | null>(null);
+  const [pdfName, setPdfName] = useState("");
+  const [pdfPhotos, setPdfPhotos] = useState(true);
+  const [pdfLang, setPdfLang] = useState<"en" | "ur">(lang === "ur" ? "ur" : "en");
+  const [pdfState, setPdfState] = useState<"idle" | "making" | "done" | "failed">("idle");
+  const [canShare, setCanShare] = useState(false);
+  useEffect(() => { setPdfLang(lang === "ur" ? "ur" : "en"); }, [lang]);
   useEffect(() => { setSaved(loadSaved()); }, []);
 
   const labels: ViewerLabels = {
@@ -48,6 +57,77 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
   const factors = Array.from(new Set(concern.flatMap((r) => REGION_FACTORS[r]))) as FactorId[];
   const skipped = (["front", "side", "back", "bend"] as ScanView[]).filter((v) => !captures[v]?.ok);
   const bend = captures.bend;
+  const glance = useMemo(() => glanceLines({ severities, label: (r) => t(REGION_TEXT[r].label), lang: lang === "ur" ? "ur" : "en" }), [severities, t, lang]);
+
+  const makePdf = async (): Promise<{ bytes: Uint8Array; name: string } | null> => {
+    const L = (b: Bi) => (pdfLang === "ur" ? b.ur : b.en);
+    const { buildReportPdf } = await import("@/lib/posture/report-pdf");
+    const views: [string, number, Bi][] = [["front", 0, { en: "Front", ur: "Saamne" }], ["side", 90, { en: "Side", ur: "Side" }], ["back", 180, { en: "Back", ur: "Peeche" }]];
+    const skeleton: { label: string; jpeg: NonNullable<Awaited<ReturnType<typeof toJpeg>>> }[] = [];
+    for (const [, yaw, name] of views) {
+      const url = skel?.snapshot(yaw);
+      const jpeg = url ? await toJpeg(url, 700, 0.88) : null;
+      if (jpeg) skeleton.push({ label: L(name), jpeg });
+    }
+    const photoList: { label: string; jpeg: NonNullable<Awaited<ReturnType<typeof toJpeg>>> }[] = [];
+    if (pdfPhotos) {
+      for (const v of ["front", "side", "back", "bend"] as ScanView[]) {
+        const url = photos[v];
+        const jpeg = url ? await toJpeg(url, 900, 0.86) : null;
+        if (jpeg) photoList.push({ label: L(VIEW_TEXT[v].name), jpeg });
+      }
+    }
+    const unit = (id: PostureMetricId) => (metricDef(id).unit === "deg" ? "°" : "%");
+    const metrics = metricIds.map((id) => {
+      const c = summary[id]!;
+      const b = band(id, c.value, c.plusMinus);
+      const notes: string[] = [];
+      if (c.sources.length > 1) notes.push(L({ en: "Averaged from the front and back views.", ur: "Saamne aur peeche ke views ka average." }));
+      if (c.disagree) notes.push(L({ en: "The front and back views point in opposite directions, so treat this one as unclear and try again.", ur: "Saamne aur peeche ke views ulti taraf ishara karte hain, is liye isay wazeh na samjhein aur dobara try karein." }));
+      if (c.steady === false) notes.push(L({ en: "The person moved during this capture, so this number is less certain. A repeat scan, standing still, is better.", ur: "Is capture ke dauran shakhs hila, is liye yeh number kam yaqeeni hai. Saakin khare ho kar dobara scan behtar hai." }));
+      const dir = directionOf(id, c.value, c.plusMinus);
+      return { label: L(METRIC_TEXT[id].label), value: `${c.value}${unit(id)}`, margin: `± ${c.plusMinus}${unit(id)}`, band: b, chip: L(BAND_TEXT[b].label), line: L(BAND_TEXT[b].line), direction: dir ? L(dir) : undefined, note: notes.join(" ") || undefined, what: L(METRIC_TEXT[id].what), whatLabel: L(PDF_TEXT.whatLabel) };
+    });
+    const bendRows = bend && bend.ok ? bend.results.map((r) => ({ label: L(BEND_TEXT[r.id as BendMetricId].label), value: `${r.value}${BEND_METRICS[r.id as BendMetricId].unit === "deg" ? "°" : "%"}`, margin: `± ${r.plusMinus}${BEND_METRICS[r.id as BendMetricId].unit === "deg" ? "°" : "%"}`, what: L(BEND_TEXT[r.id as BendMetricId].what) })) : [];
+    const day = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    const bytes = buildReportPdf({
+      title: L(PDF_TEXT.title), subtitle: L(PDF_TEXT.subtitle), brand: "Physio Nexus Academy",
+      patientLabel: L(PDF_TEXT.patient), patientName: pdfName.trim(), dateLabel: L(PDF_TEXT.date), dateText: day,
+      glanceTitle: L(PDF_TEXT.glance), glance: glanceLines({ severities, label: (r) => L(REGION_TEXT[r].label), lang: pdfLang }),
+      skeletonTitle: L(PDF_TEXT.skeleton), skeleton, skeletonNote: L(PDF_TEXT.skeletonNote), legend: [L(SEVERITY_TEXT.stops[0]), L(SEVERITY_TEXT.stops[1]), L(SEVERITY_TEXT.stops[2])],
+      regionsTitle: L(PDF_TEXT.regions),
+      regions: REGIONS.map((r) => { const sv = severities[r]; return { label: L(REGION_TEXT[r].label), sev: sv, chip: sv === null ? L({ en: "Not measured", ur: "Naapa nahi gaya" }) : L(SEVERITY_TEXT.stops[sv]), says: sv === null ? L(SEVERITY_TEXT.unknown) : L(REGION_TEXT[r].says) }; }),
+      photosTitle: L(PDF_TEXT.photos), photos: photoList, photosNote: L(PDF_TEXT.photosNote),
+      numbersTitle: L(PDF_TEXT.numbers), metrics,
+      bendTitle: L(VIEW_TEXT.bend.name), bend: bendRows, bendNotes: bend && bend.ok ? bendNotes(bend).map((n) => L(BEND_NOTE_TEXT[n])) : [],
+      factorsTitle: L(PDF_TEXT.factors), factors: factors.map((f) => ({ label: L(FACTORS[f].label), note: L(FACTORS[f].note) })),
+      nextTitle: L(PDF_TEXT.next), next: NEXT_STEPS.map((n) => `${L(n.text)} physionexusacademy.com${n.href}`),
+      safeTitle: L(PDF_TEXT.safe), safe: L(REPORT_SAFE),
+      limitsTitle: L(PDF_TEXT.limits), limits: PDF_TEXT.limitsList.map(L),
+      footer: L(PDF_TEXT.footer), pageWord: L(PDF_TEXT.page),
+    });
+    return { bytes, name: pdfFileName(pdfName) };
+  };
+  const onDownload = async () => {
+    setPdfState("making");
+    try {
+      const made = await makePdf();
+      if (!made) throw new Error("no file");
+      downloadPdf(made.bytes, made.name);
+      setCanShare(canSharePdf(made.bytes, made.name));
+      setPdfState("done");
+    } catch { setPdfState("failed"); }
+  };
+  const onShare = async () => {
+    setPdfState("making");
+    try {
+      const made = await makePdf();
+      if (!made) throw new Error("no file");
+      await sharePdf(made.bytes, made.name, t(PDF_TEXT.title));
+      setPdfState("done");
+    } catch (error) { setPdfState((error as { name?: string })?.name === "AbortError" ? "idle" : "failed"); }
+  };
+  useEffect(() => { setCanShare(typeof navigator !== "undefined" && typeof navigator.share === "function" && typeof navigator.canShare === "function"); }, []);
 
   const save = () => { const next = [...saved, toSaved(summary)]; if (writeSaved(next)) { setSaved(next.slice(-5)); setJustSaved(true); } };
   const clear = () => { try { window.localStorage.removeItem(STORE); } catch { /* nothing to clear */ } setSaved([]); setJustSaved(false); };
@@ -63,9 +143,16 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
         </p>
       )}
 
+      {glance.length > 0 && (
+        <div className="sc-glance" role="note">
+          <strong>{t(PDF_TEXT.glance)}</strong>
+          <ul>{glance.map((g) => <li key={g}>{g}</li>)}</ul>
+        </div>
+      )}
+
       <div className="sc-grid">
         <div className="sc-fig">
-          <SkeletonViewer pose={pose} severities={severities} labels={labels} />
+          <SkeletonViewer pose={pose} severities={severities} labels={labels} onApi={setSkel} />
           <ul className="sc-legend" aria-label={t({ en: "Colours", ur: "Rang" })}>
             <li><i data-k="0" /> {t(SEVERITY_TEXT.stops[0])}</li>
             <li><i data-k="1" /> {t(SEVERITY_TEXT.stops[1])}</li>
@@ -103,7 +190,7 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
               ))}
             </ul>
           )}
-          <p className="ps-note">{t({ en: "Pictures are shown only on this screen. They are not saved, sent or printed.", ur: "Tasveerein sirf is screen par dikhayi jati hain. Woh save, bheji ya print nahi hotin." })}</p>
+          <p className="ps-note">{t({ en: "Pictures are shown only on this screen. They are not saved or sent anywhere. Only if you download the PDF and choose to include them are they put into that file, on your device.", ur: "Tasveerein sirf is screen par dikhayi jati hain. Woh save ya kahin bheji nahi jatin. Sirf agar aap PDF download karein aur unhein shamil karna chunein to woh us file mein, aap ke device par, daali jati hain." })}</p>
         </div>
       )}
 
@@ -118,6 +205,8 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
               <div className="ps-result-head"><strong>{t(METRIC_TEXT[id].label)}</strong><span className="ps-chip">{t(BAND_TEXT[b].label)}</span></div>
               <p className="ps-value">{c.value}{unit} <span>± {c.plusMinus}{unit}</span></p>
               <p>{t(BAND_TEXT[b].line)}</p>
+              {(() => { const d = directionOf(id, c.value, c.plusMinus); return d ? <p className="sc-dir">{t(d)}</p> : null; })()}
+              {c.steady === false && <p className="ps-note" role="note">{t({ en: "The person moved during this capture, so this number is less certain. A repeat scan, standing still, is better.", ur: "Is capture ke dauran shakhs hila, is liye yeh number kam yaqeeni hai. Saakin khare ho kar dobara scan behtar hai." })}</p>}
               {c.sources.length > 1 && <p className="ps-note">{t({ en: "Averaged from the front and back views.", ur: "Saamne aur peeche ke views ka average." })}</p>}
               {c.disagree && <p className="ps-note" role="note">{t({ en: "The front and back views point in opposite directions, so treat this one as unclear and try again.", ur: "Saamne aur peeche ke views ulti taraf ishara karte hain, isliye ise ghair wazeh samjhein aur dobara koshish karein." })}</p>}
               <details><summary>{t({ en: "What this measures", ur: "Yeh kya naapta hai" })}</summary><p>{t(METRIC_TEXT[id].what)}</p></details>
@@ -173,6 +262,28 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
         <button type="button" className="ps-btn ps-ghost" onClick={save} disabled={justSaved}><Save aria-hidden="true" /> {t({ en: justSaved ? "Saved on this device" : "Save numbers on this device", ur: justSaved ? "Is device par save ho gaya" : "Numbers is device par save karein" })}</button>
         {saved.length > 0 && <button type="button" className="ps-btn ps-ghost" onClick={clear}><Trash2 aria-hidden="true" /> {t({ en: "Delete saved scans", ur: "Save shuda scans mita dein" })}</button>}
       </div>
+
+      <section className="sc-pdf" aria-labelledby="sc-pdf-h">
+        <h3 id="sc-pdf-h"><FileText aria-hidden="true" /> {t(PDF_TEXT.panelTitle)}</h3>
+        <p className="ps-note">{t(PDF_TEXT.panelLead)}</p>
+        <div className="sc-pdf-fields" data-print-hide>
+          <label>{t(PDF_TEXT.nameLabel)}<input id="sc-pdf-name" type="text" inputMode="text" autoComplete="off" maxLength={60} value={pdfName} placeholder={t(PDF_TEXT.namePlace)} onChange={(e) => setPdfName(e.target.value)} /></label>
+          <label>{t(PDF_TEXT.languageLabel)}
+            <select id="sc-pdf-lang" value={pdfLang} onChange={(e) => setPdfLang(e.target.value === "ur" ? "ur" : "en")}>
+              <option value="en">English</option>
+              <option value="ur">Roman Urdu</option>
+            </select>
+          </label>
+          {Object.keys(photos).length > 0 && (
+            <label className="sc-pdf-check"><input id="sc-pdf-photos" type="checkbox" checked={pdfPhotos} onChange={(e) => setPdfPhotos(e.target.checked)} /> <span>{t(PDF_TEXT.includePhotos)}<small>{t(PDF_TEXT.includeHint)}</small></span></label>
+          )}
+        </div>
+        <div className="ps-row" data-print-hide>
+          <button type="button" className="ps-btn" onClick={onDownload} disabled={pdfState === "making"}><Download aria-hidden="true" /> {t(pdfState === "making" ? PDF_TEXT.making : PDF_TEXT.download)}</button>
+          {canShare && <button type="button" className="ps-btn ps-ghost" onClick={onShare} disabled={pdfState === "making"}><Share2 aria-hidden="true" /> {t(PDF_TEXT.share)}</button>}
+        </div>
+        <p className="ps-note" role="status">{pdfState === "done" ? t(PDF_TEXT.done) : pdfState === "failed" ? t(PDF_TEXT.failed) : ""}</p>
+      </section>
 
       <div className="ps-safe"><AlertTriangle aria-hidden="true" /> <span>{t(REPORT_SAFE)}</span></div>
       <h3>{t({ en: "What next", ur: "Ab aage" })}</h3>
