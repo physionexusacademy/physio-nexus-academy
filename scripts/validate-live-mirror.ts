@@ -101,5 +101,15 @@ ok(!/toDataURL|getImageData|captureStream|MediaRecorder/.test(read("src/componen
 const dayPages = ["src/app/rehabverse/me/day/[id]/page.tsx"].filter((f) => fs.existsSync(f));
 for (const f of dayPages) ok(!/LiveMirror|live-body/.test(read(f)), `${f} (server page) must not import the mirror`);
 
+// while the camera check is open only it speaks: the 3D guide behind it is silent and cannot cut its line short
+const rec = read("src/lib/speech/recorded.ts");
+ok(/export function enterStudio/.test(rec) && /export function leaveStudio/.test(rec), "the recorded voice must know when the camera check is open");
+ok(/if \(studios > 0 && !studio\) return \{/.test(rec), "a line from anywhere but the camera check is not played while it is open");
+ok(/if \(studios > 0 && !fromStudio && playback\.studio\) continue;/.test(rec), "a stop from anywhere but the camera check must not cut its instruction short");
+ok(/for \(const playback of \[\.\.\.active\]\) if \(!playback\.studio\) playback\.cancel\(\)/.test(rec), "opening the camera check stops whatever the guide was saying");
+ok(/\{ studio: true \}/.test(read("src/components/rehabverse/formcheck/useSay.ts")), "the camera check's own lines are marked as its own");
+ok(/enterStudio\(\); return leaveStudio;/.test(panel), "the camera check claims the voice while open and gives it back on close");
+ok(/studio: options\.studio/.test(read("src/lib/speech/voices.ts")), "speakText passes the camera check's mark down to the player");
+
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
 console.log(`Live 3D mirror: ${checks} checks passed (axes, smoothing, every exercise cue maps to a body part, lazy and on-device).`);

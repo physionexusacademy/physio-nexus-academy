@@ -22,7 +22,7 @@ export const VOICE_NAME = "George";
 type Clips = { v: number; voice: string; packs: string[]; clips: Record<string, [number, number, number]> };
 /** One piece of a pack to play, in seconds. */
 export type Part = { pack: string; start: number; dur: number };
-export type RecordedPlayback = { cancel: () => void; pause: () => void; resume: () => void; done: Promise<void> };
+export type RecordedPlayback = { cancel: () => void; pause: () => void; resume: () => void; done: Promise<void>; /** spoken by the camera check */ studio?: boolean };
 
 type AudioContextClass = typeof AudioContext;
 const audioContextClass = (): AudioContextClass | null =>
@@ -176,17 +176,37 @@ export async function warmPack(name: string) {
 /* ---------------- playing ---------------- */
 
 const active = new Set<RecordedPlayback>();
-/** Stops whatever is being said. */
-export function cancelRecorded() {
-  for (const playback of [...active]) playback.cancel();
+
+/**
+ * While the camera check is open, ONLY the camera check may speak: the 3D guide, the exercise player and the demonstrations behind it stay silent, and their "stop" or their
+ * next line can no longer cut the camera check's instruction short. Opening it also stops anything already being said. (Subtitles of the others are not affected.)
+ */
+let studios = 0;
+export const studioOpen = () => studios > 0;
+export function enterStudio() {
+  studios++;
+  for (const playback of [...active]) if (!playback.studio) playback.cancel();
+}
+export function leaveStudio() {
+  studios = Math.max(0, studios - 1);
+}
+
+/** Stops whatever is being said (while the camera check is open, a call from anywhere else does not stop the camera check's own line). */
+export function cancelRecorded(fromStudio = false) {
+  for (const playback of [...active]) {
+    if (studios > 0 && !fromStudio && playback.studio) continue;
+    playback.cancel();
+  }
 }
 
 /**
  * Plays the parts one after another. `onStart` fires when sound starts; `onDuration` gives the length of the whole line in seconds
  * (at the speed asked for) so the lips can be spread over it.
  */
-export function playRecording(parts: Part[], options: { rate?: number; onStart?: () => void; onDuration?: (seconds: number) => void } = {}): RecordedPlayback {
-  cancelRecorded(); // one speaker at a time: a new line ends the previous one
+export function playRecording(parts: Part[], options: { rate?: number; onStart?: () => void; onDuration?: (seconds: number) => void; studio?: boolean } = {}): RecordedPlayback {
+  const studio = !!options.studio;
+  if (studios > 0 && !studio) return { cancel: () => undefined, pause: () => undefined, resume: () => undefined, done: Promise.resolve() }; // the camera check is open: stay silent
+  cancelRecorded(studio); // one speaker at a time: a new line ends the previous one
   const c = audio();
   const sources: AudioBufferSourceNode[] = [];
   let cancelled = false;
@@ -215,6 +235,7 @@ export function playRecording(parts: Part[], options: { rate?: number; onStart?:
     pause: () => void c?.suspend().catch(() => undefined),
     resume: () => void c?.resume().catch(() => undefined),
     done,
+    studio,
   };
   if (!c || !parts.length) {
     finish();

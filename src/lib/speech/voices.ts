@@ -52,7 +52,7 @@ export type Playback = {
 };
 
 /** Speaks a plan. `onStart` fires when sound starts; `onDuration` gives the real length of the line in seconds (to spread the lips over it). */
-export function speakPlan(plan: VoicePlan, options: { rate?: number; onStart?: () => void; onDuration?: (seconds: number) => void } = {}): Playback {
+export function speakPlan(plan: VoicePlan, options: { rate?: number; onStart?: () => void; onDuration?: (seconds: number) => void; studio?: boolean } = {}): Playback {
   return playRecording(plan.parts, options);
 }
 
@@ -63,7 +63,7 @@ export function speakPlan(plan: VoicePlan, options: { rate?: number; onStart?: (
 export async function speakText(
   text: string,
   lang: SpeechLang,
-  options: { rate?: number; onStart?: () => void; onEnd?: () => void; onNote?: (note: string | null) => void; isCurrent?: () => boolean } = {},
+  options: { rate?: number; onStart?: () => void; onEnd?: () => void; onNote?: (note: string | null) => void; isCurrent?: () => boolean; /** spoken by the camera check (the only speaker allowed while it is open) */ studio?: boolean } = {},
 ): Promise<Playback | null> {
   if (!supportsSpeech()) {
     options.onEnd?.();
@@ -78,7 +78,7 @@ export async function speakText(
     options.onEnd?.();
     return null;
   }
-  const playback = speakPlan(plan, { rate: options.rate, onStart: options.onStart });
+  const playback = speakPlan(plan, { rate: options.rate, onStart: options.onStart, studio: options.studio });
   void playback.done.then(() => options.onEnd?.());
   return playback;
 }
