@@ -14,7 +14,13 @@ export async function toJpeg(url: string, maxSide = 900, quality = 0.86): Promis
   try {
     const img = new Image();
     img.src = url;
-    await img.decode();
+    // decode() is missing or fails on some phones, so fall back to the load event
+    await new Promise<void>((ok, no) => {
+      if (img.complete && img.naturalWidth) { ok(); return; }
+      img.onload = () => ok();
+      img.onerror = () => no(new Error("picture"));
+      if (typeof img.decode === "function") img.decode().then(ok, () => { /* wait for onload */ });
+    });
     const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
     const w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
     const c = document.createElement("canvas");

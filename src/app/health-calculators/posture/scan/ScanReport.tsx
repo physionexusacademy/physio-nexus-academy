@@ -35,6 +35,7 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
   const [skel, setSkel] = useState<SkeletonApi | null>(null);
   const [pdfName, setPdfName] = useState("");
   const [pdfPhotos, setPdfPhotos] = useState(true);
+  const [missing, setMissing] = useState(false);
   const [pdfLang, setPdfLang] = useState<"en" | "ur">(lang === "ur" ? "ur" : "en");
   const [pdfState, setPdfState] = useState<"idle" | "making" | "done" | "failed">("idle");
   const [canShare, setCanShare] = useState(false);
@@ -65,7 +66,11 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
     const views: [string, number, Bi][] = [["front", 0, { en: "Front", ur: "Saamne" }], ["side", 90, { en: "Side", ur: "Side" }], ["back", 180, { en: "Back", ur: "Peeche" }]];
     const skeleton: { label: string; jpeg: NonNullable<Awaited<ReturnType<typeof toJpeg>>> }[] = [];
     for (const [, yaw, name] of views) {
-      const url = skel?.snapshot(yaw);
+      let url = skel?.snapshot(yaw);
+      for (let tries = 0; !url && tries < 3; tries++) { // the 3D view may still be drawing its first frame
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 150)));
+        url = skel?.snapshot(yaw);
+      }
       const jpeg = url ? await toJpeg(url, 700, 0.88) : null;
       if (jpeg) skeleton.push({ label: L(name), jpeg });
     }
@@ -77,6 +82,8 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
         if (jpeg) photoList.push({ label: L(VIEW_TEXT[v].name), jpeg });
       }
     }
+    const wantedPhotos = pdfPhotos ? (["front", "side", "back", "bend"] as ScanView[]).filter((v) => photos[v]).length : 0;
+    setMissing(skeleton.length < 3 || photoList.length < wantedPhotos);
     const unit = (id: PostureMetricId) => (metricDef(id).unit === "deg" ? "°" : "%");
     const metrics = metricIds.map((id) => {
       const c = summary[id]!;
@@ -282,7 +289,7 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
           <button type="button" className="ps-btn" onClick={onDownload} disabled={pdfState === "making"}><Download aria-hidden="true" /> {t(pdfState === "making" ? PDF_TEXT.making : PDF_TEXT.download)}</button>
           {canShare && <button type="button" className="ps-btn ps-ghost" onClick={onShare} disabled={pdfState === "making"}><Share2 aria-hidden="true" /> {t(PDF_TEXT.share)}</button>}
         </div>
-        <p className="ps-note" role="status">{pdfState === "done" ? t(PDF_TEXT.done) : pdfState === "failed" ? t(PDF_TEXT.failed) : ""}</p>
+        <p className="ps-note" role="status">{pdfState === "done" ? t(PDF_TEXT.done) + (missing ? " " + t(PDF_TEXT.partial) : "") : pdfState === "failed" ? t(PDF_TEXT.failed) : ""}</p>
       </section>
 
       <div className="ps-safe"><AlertTriangle aria-hidden="true" /> <span>{t(REPORT_SAFE)}</span></div>

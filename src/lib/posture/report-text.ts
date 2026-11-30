@@ -115,5 +115,6 @@ export const PDF_TEXT = {
   share: { en: "Share (WhatsApp…)", ur: "Share karein (WhatsApp…)" },
   making: { en: "Making the PDF…", ur: "PDF ban rahi hai…" },
   done: { en: "The PDF was made on this device.", ur: "PDF isi device par bani." },
+  partial: { en: "Some pictures could not be added on this phone. Open this report in Chrome or Safari and try once more.", ur: "Is phone par kuch tasveerein shamil nahi ho sakin. Report Chrome ya Safari mein khol kar dobara koshish karein." },
   failed: { en: "The PDF could not be made. Try again, or use Print.", ur: "PDF nahi ban saki. Dobara koshish karein, ya Print istemal karein." },
 } satisfies Record<string, Bi | Bi[]>;
