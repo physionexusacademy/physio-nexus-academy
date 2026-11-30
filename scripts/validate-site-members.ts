@@ -181,6 +181,9 @@ ok((await gateRequest(req("/learn"), { ...env, MEMBERS_ONLY: "1" }, io(false)))?
   const worker = read("custom-worker.ts");
   const handle = worker.slice(worker.indexOf("async function handle("));
   ok(handle.indexOf("gateRequest(") < handle.indexOf("isGatedAsset(") && /assets\.fetch\(request\)/.test(handle), "after the gate the Worker serves a gated data file from the ASSETS binding");
+  const { isPublicPath } = await import("../src/lib/members/paths.ts");
+  ok(["/api/physio-nexus-ai", "/api/daily-challenge/leaderboard", "/api/resources/abc/download", "/api/book-cover"].every((p) => !isPublicPath(p)), "the AI answers, the daily-challenge data, resource downloads and book covers need an approved member");
+  ok(["/api/verify-certificate", "/api/reminders/unsubscribe", "/members/check"].every(isPublicPath), "certificate checks, e-mail unsubscribe links and the sign-in pages stay open");
   resetGateMemory();
   const denied = await gateRequest(req("/teacher-data/lessons/acid-base-balance.json", {}), { ...env, MEMBERS_ONLY: "1" }, io(true));
   ok(denied?.status === 401, "a data file without the approval cookie gets a plain 401 (no redirect)");
