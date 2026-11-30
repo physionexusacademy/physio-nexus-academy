@@ -1,5 +1,8 @@
 const baseUrl = (process.env.PNA_BASE_URL || "https://physionexusacademy.com").replace(/\/$/, "");
 
+// members-only mode: the deploy's pass (does nothing when PNA_CI_TOKEN is not set)
+const passHeader = process.env.PNA_CI_TOKEN ? { Cookie: `pna_ci=${process.env.PNA_CI_TOKEN}` } : {};
+
 const cases = [
   {
     query: "I want a physiotherapy home visit",
@@ -42,7 +45,7 @@ const cases = [
 for (const testCase of cases) {
   const response = await fetch(`${baseUrl}/api/physio-nexus-ai`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...passHeader },
     body: JSON.stringify({ query: testCase.query }),
     signal: AbortSignal.timeout(20_000),
   });
