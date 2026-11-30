@@ -24,6 +24,7 @@ import openNextWorker from "./.open-next/worker.js";
 import { runReminderJob, type ReminderEnv } from "./src/lib/reminders/job";
 import { backupRobotsTxt, isBackupHost, withBackupHeaders } from "./src/lib/host-policy";
 import { gateRequest, type GateEnv } from "./src/lib/members/worker-gate";
+import { isGatedAsset } from "./src/lib/members/gated-assets";
 // @ts-ignore — re-exported so Wrangler still finds OpenNext's Durable Object classes
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from "./.open-next/worker.js";
 
@@ -95,6 +96,12 @@ async function handle(request: Request, url: URL, env: unknown, ctx: Ctx): Promi
   // members-only mode (switched in Admin > Members access): before any cache or page, anyone who is not an approved member is sent to sign in
   const gated = await gateRequest(request, (env ?? {}) as GateEnv);
   if (gated) return gated;
+  // the content data files (lessons, conditions ...) come to the Worker first so that the gate above covers them (wrangler.jsonc run_worker_first); once past
+  // the gate the Worker serves the file itself from the static assets
+  if (isGatedAsset(url.pathname)) {
+    const assets = (env as { ASSETS?: { fetch: (request: Request) => Promise<Response> } } | null)?.ASSETS;
+    if (assets) return assets.fetch(request);
+  }
   const edgeCache = (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default;
   if (!edgeCache || !cacheable(request, url)) return worker.fetch(request, env, ctx);
 

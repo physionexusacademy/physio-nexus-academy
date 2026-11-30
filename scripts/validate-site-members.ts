@@ -170,4 +170,23 @@ ok((await gateRequest(req("/learn"), { ...env, MEMBERS_ONLY: "1" }, io(false)))?
   ok(!/\["\/", /.test(paths) && !/\["\/learn/.test(paths), "the home page and the lessons are not in the open list");
 }
 
+/* ---------- the content data files are behind the gate too ---------- */
+{
+  const { GATED_ASSET_PREFIXES, isGatedAsset } = await import("../src/lib/members/gated-assets.ts");
+  const wr = read("wrangler.jsonc");
+  const listed = [...(/"run_worker_first":\s*\[([^\]]*)\]/.exec(wr)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  ok(listed.length === GATED_ASSET_PREFIXES.length && GATED_ASSET_PREFIXES.every((p) => listed.includes(p + "*")), "wrangler.jsonc run_worker_first lists exactly the gated content prefixes");
+  ok(["/teacher-data/lessons/x.json", "/conditions-data/x.json", "/manual-therapy-data/x.json", "/skills-data/x.json", "/virtual-patient/cases.json"].every(isGatedAsset), "lesson, condition, chapter, skill and patient-case data are gated");
+  ok(["/images/a.png", "/icons/a.png", "/_next/static/a.js", "/posture-skeleton/skeleton-male.glb", "/sw.js"].every((p) => !isGatedAsset(p)), "pictures, scripts and the skeleton model stay served directly");
+  const worker = read("custom-worker.ts");
+  const handle = worker.slice(worker.indexOf("async function handle("));
+  ok(handle.indexOf("gateRequest(") < handle.indexOf("isGatedAsset(") && /assets\.fetch\(request\)/.test(handle), "after the gate the Worker serves a gated data file from the ASSETS binding");
+  resetGateMemory();
+  const denied = await gateRequest(req("/teacher-data/lessons/acid-base-balance.json", {}), { ...env, MEMBERS_ONLY: "1" }, io(true));
+  ok(denied?.status === 401, "a data file without the approval cookie gets a plain 401 (no redirect)");
+  resetGateMemory();
+  const allowed = await gateRequest(req("/teacher-data/lessons/acid-base-balance.json", { cookie: goodCookie }), { ...env, MEMBERS_ONLY: "1" }, io(true));
+  ok(allowed === null, "a data file with a genuine approval cookie goes on");
+}
+
 console.log(`Members-only website: ${checks} checks passed (signed approval cookie, open addresses, the Worker's decisions, the gate runs before any cache).`);

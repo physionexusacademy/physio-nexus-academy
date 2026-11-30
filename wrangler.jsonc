@@ -17,7 +17,18 @@
   ],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/teacher-data/*",
+      "/conditions-data/*",
+      "/manual-therapy-data/*",
+      "/skills-data/*",
+      "/virtual-patient/*",
+      "/rehabverse-data/*",
+      "/ai-data/*",
+      "/related-data/*",
+      "/daily-content/*"
+    ]
   },
   "services": [
     {
