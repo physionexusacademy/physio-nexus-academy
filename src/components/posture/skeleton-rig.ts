@@ -15,6 +15,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import type { Region, Severity, SkeletonPose } from "@/lib/posture/scan";
+import type { LiveBody, V3 } from "@/lib/formcheck/live-body";
 
 export type Severities = Record<Region, Severity | null>;
 type Meta = { pieces: { name: string; group: string; material?: string; centroid: [number, number, number]; tris: number }[]; joints: Record<string, [number, number, number]> };
@@ -32,8 +33,8 @@ type Piece = { pivot: THREE.Group; group: string; name: string; rest: THREE.Vect
 
 export type SkeletonRig = {
   root: THREE.Group;
-  /** Poses the bones and tints the regions. Cheap: call it whenever the pose or the severities change. */
-  apply: (pose: SkeletonPose, severities: Severities) => void;
+  /** Poses the bones and tints the regions. Cheap: call it whenever the pose or the severities change. `live` (the 3D mirror of the camera check) also turns the arms and legs to the directions seen. */
+  apply: (pose: SkeletonPose, severities: Severities, live?: LiveBody | null) => void;
   dispose: () => void;
 };
 
@@ -92,10 +93,14 @@ export async function loadSkeleton(url = `${BASE}/skeleton-male.glb`): Promise<S
   };
   const J = (k: string): THREE.Vector3 => new THREE.Vector3(...(meta.joints[k] ?? [0, 0, 0]));
   const joint = { hipL: J("hip_l"), hipR: J("hip_r"), kneeL: J("knee_l"), kneeR: J("knee_r"), shoulderL: J("shoulder_l"), shoulderR: J("shoulder_r") };
+  // the limbs' rest directions (straight down) and the turn that takes one to a direction seen by the camera
+  const along = (a: THREE.Vector3, b: THREE.Vector3) => b.clone().sub(a).normalize();
+  const turnTo = (rest: THREE.Vector3, to: V3 | undefined, fallback: THREE.Quaternion) => (to ? new THREE.Quaternion().setFromUnitVectors(rest, new THREE.Vector3(to[0], to[1], to[2]).normalize()) : fallback);
+  const IDENT = new THREE.Quaternion();
 
   /* ---- the pose ---- */
   const Y0 = 0.9, Y1 = 1.75, STEP = 0.005, N = Math.round((Y1 - Y0) / STEP) + 1;
-  const apply = (pose: SkeletonPose, sev: Severities) => {
+  const apply = (pose: SkeletonPose, sev: Severities, live?: LiveBody | null) => {
     const lean = pose.trunkLean * DEG;
     const shiftM = (pose.trunkShift / 100) * 0.38; // shoulders sideways of the hips, metres (positive: the person's left, +x)
     const headM = (pose.headForward / 100) * 0.5; // head forward of the shoulders, metres
@@ -162,6 +167,19 @@ export async function loadSkeleton(url = `${BASE}/skeleton-male.glb`): Promise<S
           const sj = left ? joint.shoulderL : joint.shoulderR;
           const carried = carry(sj, 1.40).p;
           const tilted = rotAbout(carried, new THREE.Quaternion(), carry(new THREE.Vector3(0, 1.395, 0.04), 1.40).p, new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, pose.shoulderTilt * DEG))).p;
+          const upperDir = live?.seg[left ? "armL" : "armR"], foreDir = live?.seg[left ? "foreArmL" : "foreArmR"];
+          if (upperDir || foreDir) {
+            // the 3D mirror: the upper arm turns about the shoulder, the forearm and hand about the elbow
+            const E0 = left ? J("elbow_l") : J("elbow_r"), W0 = left ? J("wrist_l") : J("wrist_r");
+            const qU = turnTo(along(sj, E0), upperDir, IDENT);
+            const qF = turnTo(along(E0, W0), foreDir, qU);
+            const elbow = tilted.clone().add(E0.clone().sub(sj).applyQuaternion(qU));
+            const wrist = elbow.clone().add(W0.clone().sub(E0).applyQuaternion(qF));
+            if (g.startsWith("humerus")) place(piece, tilted.clone().add(c.clone().sub(sj).applyQuaternion(qU)), qU);
+            else if (g.startsWith("forearm")) place(piece, elbow.clone().add(c.clone().sub(E0).applyQuaternion(qF)), qF);
+            else place(piece, wrist.clone().add(c.clone().sub(W0).applyQuaternion(qF)), qF);
+            break;
+          }
           place(piece, c.clone().add(tilted.sub(sj)), new THREE.Quaternion());
           break;
         }
@@ -174,6 +192,19 @@ export async function loadSkeleton(url = `${BASE}/skeleton-male.glb`): Promise<S
         case "femur_l": case "femur_r": case "patella_l": case "patella_r": case "lower_leg_l": case "lower_leg_r": case "foot_l": case "foot_r": {
           const left = g.endsWith("_l"), sgn = left ? 1 : -1;
           const hip = left ? joint.hipL : joint.hipR, knee = left ? joint.kneeL : joint.kneeR;
+          const thighDir = live?.seg[left ? "thighL" : "thighR"], shinDir = live?.seg[left ? "shinL" : "shinR"];
+          if (thighDir || shinDir) {
+            // the 3D mirror: the thigh turns about the hip, the shin about the knee, the foot follows the shin
+            const A0 = left ? J("ankle_l") : J("ankle_r");
+            const qT = turnTo(along(hip, knee), thighDir, IDENT);
+            const qS = turnTo(along(knee, A0), shinDir, qT);
+            const kneeNow = hip.clone().add(knee.clone().sub(hip).applyQuaternion(qT));
+            const ankleNow = kneeNow.clone().add(A0.clone().sub(knee).applyQuaternion(qS));
+            if (g.startsWith("femur") || g.startsWith("patella")) place(piece, hip.clone().add(c.clone().sub(hip).applyQuaternion(qT)), qT);
+            else if (g.startsWith("lower_leg")) place(piece, kneeNow.clone().add(c.clone().sub(knee).applyQuaternion(qS)), qS);
+            else place(piece, ankleNow.clone().add(c.clone().sub(A0).applyQuaternion(qS)), qS);
+            break;
+          }
           const f = (left ? pose.leftKnee : pose.rightKnee) / 100; // knee falling in (positive) or bowing out, share of the leg
           const dx = f * 0.82; // metres
           const kappa = pose.kneeFlex * DEG; // the knee bends: the thigh pitches forward and the shin back by half each, so the foot stays under the hip

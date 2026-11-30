@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
-import { AlertTriangle, BellRing, Camera, CheckCircle2, Eye, EyeOff, Gauge, Ghost, RotateCcw, Settings2, SwitchCamera, Square, Video, Volume2, VolumeX, X } from "lucide-react";
+import { AlertTriangle, BellRing, Camera, CheckCircle2, Box, Eye, EyeOff, Gauge, Ghost, RotateCcw, Settings2, SwitchCamera, Square, Video, Volume2, VolumeX, X } from "lucide-react";
 import { CAMERA_NOTE, GENERAL_LIMITS, STOP_IF_PAINFUL, healthTip, specFor, type CameraSpec, type Side } from "@/lib/formcheck";
 import type { SoftwareRecord } from "@/lib/formcheck/version";
 import type { SessionSummary } from "@/lib/formcheck";
@@ -17,7 +18,13 @@ import { PlacementArt } from "./PlacementArt";
 import { holdLine, repLine, START_LINE } from "@/lib/formcheck/spoken";
 import { useSay } from "./useSay";
 import { useFormCheck, type FormCheckProblem } from "./useFormCheck";
+import { regionsForMetric, type MirrorRegion } from "@/lib/formcheck/live-body";
+import { mirrorAutoOk, rememberMirrorOff } from "@/lib/mirror-policy";
+import type { MirrorApi } from "./LiveMirror";
 import "./camera-studio.css";
+
+// three.js and the skeleton are fetched only when the 3D mirror is on
+const LiveMirror = dynamic(() => import("./LiveMirror"), { ssr: false });
 
 /**
  * The patient's camera form check for one exercise, as a full-screen "studio" that sits above every floating button: set-up (a picture of where the phone goes, the side, one big
@@ -69,7 +76,12 @@ function Panel({ spec, side: initialSide, targetReps, targetHoldSeconds, exercis
   const [sheet, setSheet] = useState(false);
   const [perm, setPerm] = useState<CameraPermission>("unknown");
   const [checkedAgain, setCheckedAgain] = useState(false);
-  const fc = useFormCheck(spec, { tested: side, pass, simple, facing, ghost: showGhost });
+  const mirrorApi = useRef<MirrorApi | null>(null);
+  const flagged = useRef<MirrorRegion[]>([]);
+  const [mirrorOn, setMirrorOn] = useState(false);
+  const [mirrorOffNote, setMirrorOffNote] = useState(false);
+  useEffect(() => { setMirrorOn(mirrorAutoOk()); }, []);
+  const fc = useFormCheck(spec, { tested: side, pass, simple, facing, ghost: showGhost, onFrame: (lm, aspect) => mirrorApi.current?.push(lm, aspect, flagged.current) });
   const phone = usePhoneLevel();
   const { voice, setVoice, unlock } = useVoice();
   const { say, stop: stopSpeaking } = useSay(voice, lang);
@@ -111,6 +123,35 @@ function Panel({ spec, side: initialSide, targetReps, targetHoldSeconds, exercis
     introSpoken.current = true;
     say(intro, "now");
   }, [fc.status, intro, say]);
+
+  // the part of the body the cue on screen is about is coloured on the 3D mirror
+  useEffect(() => {
+    const id = state?.cue?.id;
+    const rule = id ? spec.cues.find((c) => c.id === id) : undefined;
+    flagged.current = rule ? regionsForMetric(rule.metric) : [];
+  }, [state?.cue?.id, spec.cues]);
+
+  // the mirror is a help, never a cost: if the pictures a second fall while it is on, it goes off for the rest of the visit and the check carries on as before
+  const level = fc.health?.level;
+  useEffect(() => {
+    if (!mirrorOn || !live || !level || level === "good") return;
+    const timer = setTimeout(() => { setMirrorOn(false); setMirrorOffNote(true); rememberMirrorOff(); }, 4000);
+    return () => clearTimeout(timer);
+  }, [mirrorOn, live, level]);
+
+  // set-up commands are spoken too ("come a little closer", "stay still"): once the line has stayed for a moment, and the same line not again within 12 seconds
+  const spokenHint = useRef({ text: "", at: 0 });
+  const hintText = state?.hint?.[lang] ?? "";
+  useEffect(() => {
+    if (!live || !hintText) return;
+    const timer = setTimeout(() => {
+      const now = Date.now();
+      if (spokenHint.current.text === hintText && now - spokenHint.current.at < 12000) return;
+      spokenHint.current = { text: hintText, at: now };
+      say(hintText, "skip");
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [live, hintText, say]);
 
   // speak a cue once when it appears (a cue is always on screen as text as well)
   const spokenCue = useRef<string>("");
@@ -240,6 +281,7 @@ function Panel({ spec, side: initialSide, targetReps, targetHoldSeconds, exercis
           <video ref={fc.videoRef} playsInline muted className={(simple ? "invisible " : "") + (facing === "user" ? "-scale-x-100" : "")} aria-label="" />
           <canvas ref={fc.canvasRef} aria-hidden="true" />
           {state ? <AlignmentOverlay state={state} tilt={phone.tilt} /> : null}
+          {live && mirrorOn && state && state.phase !== "setup" ? <div className="fc-mirror" data-pna-formcheck-mirror><LiveMirror apiRef={mirrorApi} onUnavailable={() => { setMirrorOn(false); setMirrorOffNote(true); }} /></div> : null}
           {fc.status === "loading" ? <div className="fc-loading" role="status"><span className="fc-spin" /><T en="Getting the camera ready…" ru="Camera tayyar ho raha hai…" /></div> : null}
           <div className="fc-overlay-text">
             {state?.hint ? <p className="fc-hint" data-tone={state.phase === "calibrating" ? "ok" : undefined} role="status" aria-live="polite">{state.hint[lang]}</p> : null}
@@ -270,7 +312,9 @@ function Panel({ spec, side: initialSide, targetReps, targetHoldSeconds, exercis
                 </>
               )}
               {tip ? <p className="fc-tip" role="status" data-pna-formcheck-speed={fc.health?.level}><Gauge aria-hidden="true" /> <span>{tip[lang]}</span></p> : null}
+              {mirrorOffNote && !mirrorOn ? <p className="fc-note" role="status"><T en="The 3D mirror is off so the counting stays smooth on this phone." ru="3D mirror band hai taake is phone par ginti smooth rahe." /></p> : null}
               <div className="fc-row">
+                <button type="button" className="fc-soft" aria-pressed={mirrorOn} onClick={() => { setMirrorOffNote(false); setMirrorOn(!mirrorOn); }} data-pna-formcheck-mirror-toggle><Box aria-hidden="true" /> {mirrorOn ? <T en="3D mirror on" ru="3D mirror on" /> : <T en="3D mirror" ru="3D mirror" />}</button>
                 <button type="button" className="fc-soft" aria-pressed={voice} onClick={() => { unlock(); setVoice(!voice); if (voice) stopSpeaking(); }}>{voice ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />} {voice ? <T en="Voice on" ru="Awaaz on" /> : <T en="Voice off" ru="Awaaz band" />}</button>
                 <button type="button" className="fc-soft" onClick={() => setSheet(true)} data-pna-formcheck-more><Settings2 aria-hidden="true" /> <T en="More" ru="Aur" /></button>
               </div>

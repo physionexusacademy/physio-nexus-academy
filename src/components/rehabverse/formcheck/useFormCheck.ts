@@ -8,6 +8,7 @@ import { motionReduced } from "@/lib/motion";
 import { trackingHealth, type TrackingHealth } from "@/lib/formcheck/health";
 import { PoseRuntime } from "@/lib/formcheck/browser/runtime";
 import type { SoftwareRecord } from "@/lib/formcheck/version";
+import type { Landmark } from "@/lib/formcheck/types";
 
 /**
  * One camera session on a page: opens the camera and the pose model when `start()` is called, feeds every frame to the engine's FormCheckSession, draws the skeleton,
@@ -15,7 +16,7 @@ import type { SoftwareRecord } from "@/lib/formcheck/version";
  */
 export type FormCheckStatus = "idle" | "loading" | "live" | "error" | "finished";
 export type FormCheckProblem = CameraProblem | "model";
-export type FormCheckOptions = { tested?: Side; pass?: 1 | 2; facing?: "user" | "environment"; simple?: boolean; /** draw the target ghost (the session always works it out) */ ghost?: boolean };
+export type FormCheckOptions = { tested?: Side; pass?: 1 | 2; facing?: "user" | "environment"; simple?: boolean; /** draw the target ghost (the session always works it out) */ ghost?: boolean; /** called with every picture's pose points (the 3D mirror); never stores or sends them */ onFrame?: (landmarks: Landmark[] | null, aspect: number) => void };
 
 export function useFormCheck(spec: CameraSpec, options: FormCheckOptions = {}) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -106,6 +107,7 @@ export function useFormCheck(spec: CameraSpec, options: FormCheckOptions = {}) {
         try {
           const { frame, landmarks } = runtimeRef.current.detect(video, media);
           const next = session.push(frame);
+          optionsRef.current.onFrame?.(landmarks, video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 0.75);
           if (canvasRef.current) drawHud(canvasRef.current, next, landmarks, { mirror, simple: optionsRef.current.simple ?? false, reducedMotion: motionReduced(), now: performance.now(), ghost: optionsRef.current.ghost !== false }, hudRef.current);
           const mark = shown.current;
           const hint = next.hint?.en ?? "";
