@@ -16,6 +16,7 @@ import { AlignmentOverlay } from "./AlignmentOverlay";
 import { CameraPermissionGuide } from "./CameraPermissionGuide";
 import { PlacementArt } from "./PlacementArt";
 import { holdLine, repLine, START_LINE } from "@/lib/formcheck/spoken";
+import { enterStudio, leaveStudio } from "@/lib/speech/recorded";
 import { useSay } from "./useSay";
 import { useFormCheck, type FormCheckProblem } from "./useFormCheck";
 import { regionsForMetric, type MirrorRegion } from "@/lib/formcheck/live-body";
@@ -99,6 +100,9 @@ function Panel({ spec, side: initialSide, targetReps, targetHoldSeconds, exercis
     void cameraPermission().then((state) => { setPerm(state); off = watchCameraPermission(setPerm); });
     return () => off?.();
   }, []);
+
+  // while the studio is open it is the only thing that speaks: the 3D guide behind it goes silent, so its voice never talks over the camera's instructions
+  useEffect(() => { enterStudio(); return leaveStudio; }, []);
 
   // lock the page behind the studio, close on Escape, and hand focus to the studio
   const rootRef = useRef<HTMLDivElement | null>(null);

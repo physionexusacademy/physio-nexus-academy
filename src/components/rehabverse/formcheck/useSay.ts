@@ -20,7 +20,7 @@ export function useSay(on: boolean, lang: "en" | "ru") {
     busy.current = true;
     (window as unknown as { __pnaSpoken?: string[] }).__pnaSpoken?.push(text); // (a test can ask to see what was said; nothing else reads it)
     try {
-      const playback = await speakText(text, langRef.current === "ru" ? "ur" : "en");
+      const playback = await speakText(text, langRef.current === "ru" ? "ur" : "en", { studio: true });
       current.current = playback;
       await playback?.done;
     } catch {
