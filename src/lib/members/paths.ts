@@ -18,11 +18,14 @@ const PREFIXES: [string, string][] = [
   ["/rehabverse/start", "the patient's first assessment checks the patient themselves"],
   ["/auth/", "e-mail link landing"],
 ];
+/** API routes that hand out the site's content or its members' data: they are NOT open, although the rest of /api/ is (webhooks, cron, certificate checks, e-mail links). */
+const GATED_API = ["/api/physio-nexus-ai", "/api/daily-challenge/", "/api/resources/", "/api/book-cover"];
 const EXACT = new Set(["/favicon.ico", "/robots.txt", "/sitemap.xml", "/manifest.webmanifest", "/offline", "/sw.js", "/icon.png", "/apple-icon.png"]);
 
 export const PUBLIC_PREFIXES = PREFIXES.map(([prefix]) => prefix);
 
 export function isPublicPath(pathname: string): boolean {
+  if (GATED_API.some((prefix) => (prefix.endsWith("/") ? pathname.startsWith(prefix) : pathname === prefix || pathname.startsWith(prefix + "/")))) return false;
   if (EXACT.has(pathname) || /^\/sitemap[^/]*\.xml$/.test(pathname)) return true;
   return PREFIXES.some(([prefix]) => (prefix.endsWith("/") ? pathname.startsWith(prefix) : pathname === prefix || pathname.startsWith(prefix + "/")));
 }

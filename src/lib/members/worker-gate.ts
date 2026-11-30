@@ -10,6 +10,7 @@
  */
 import { MEMBER_COOKIE, readCookie, verifyMemberToken } from "./cookie.ts";
 import { isPublicPath } from "./paths.ts";
+import { isGatedAsset } from "./gated-assets.ts";
 
 export type GateEnv = {
   SUPABASE_SERVICE_ROLE_KEY?: string;
@@ -67,7 +68,8 @@ export async function gateRequest(request: Request, env: GateEnv, io: GateIo = {
   const nowSeconds = Math.floor((io.now ?? Date.now)() / 1000);
   if (await verifyMemberToken(secret, readCookie(request.headers.get("cookie"), MEMBER_COOKIE), nowSeconds)) return null;
 
-  if (!isPageRequest(request)) return new Response("Members only. Please sign in.", { status: 401, headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" } });
+  // a data file is never "a page": a person who is not approved gets a plain 401, not a redirect to the sign-in page
+  if (!isPageRequest(request) || isGatedAsset(url.pathname)) return new Response("Members only. Please sign in.", { status: 401, headers: { "cache-control": "no-store", "content-type": "text/plain; charset=utf-8" } });
   const target = new URL("/members/check", url.origin);
   target.searchParams.set("next", url.pathname + url.search);
   return new Response(null, { status: 303, headers: { location: target.toString(), "cache-control": "no-store" } });
