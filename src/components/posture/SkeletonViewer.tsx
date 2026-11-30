@@ -10,10 +10,15 @@ import type { SkeletonPose } from "@/lib/posture/scan";
 import { loadSkeleton, type Severities, type SkeletonRig } from "./skeleton-rig";
 import { motionReduced } from "@/lib/motion";
 
+/** What a parent can ask of the viewer: a still picture of the skeleton turned to an angle (0 front, 90 side, 180 back), on a navy ground, as a JPEG data URL. Used for the PDF report. */
+export type SkeletonApi = { snapshot: (yawDegrees: number) => string | null };
+
 export type ViewerLabels = { front: string; side: string; back: string; spin: string; stop: string; noGl: string; hint: string; loading: string; loadFailed: string };
 const PRESETS = { front: 0, side: 90, back: 180 } as const;
 
-export default function SkeletonViewer({ pose, severities, labels, autoSpin = false, bare = false }: { pose: SkeletonPose; severities: Severities; labels: ViewerLabels; autoSpin?: boolean; bare?: boolean }) {
+export default function SkeletonViewer({ pose, severities, labels, autoSpin = false, bare = false, onApi }: { pose: SkeletonPose; severities: Severities; labels: ViewerLabels; autoSpin?: boolean; bare?: boolean; onApi?: (api: SkeletonApi | null) => void }) {
+  const apiRef = useRef(onApi);
+  apiRef.current = onApi;
   const host = useRef<HTMLDivElement>(null);
   const state = useRef<{ renderer: THREE.WebGLRenderer; scene: THREE.Scene; camera: THREE.PerspectiveCamera; rig: SkeletonRig | null; yaw: number; pitch: number; dirty: boolean; spin: boolean } | null>(null);
   const [rig, setRig] = useState<SkeletonRig | null>(null);
@@ -50,6 +55,29 @@ export default function SkeletonViewer({ pose, severities, labels, autoSpin = fa
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
     const s = { renderer, scene, camera, rig: null as SkeletonRig | null, yaw: 0, pitch: 0, dirty: true, spin: false };
     state.current = s;
+    const snapshot = (yaw: number): string | null => {
+      try {
+        const cur = state.current;
+        if (!cur || !cur.rig) return null;
+        const prev = { yaw: cur.yaw, pitch: cur.pitch };
+        cur.rig.root.rotation.y = (yaw * Math.PI) / 180;
+        cur.rig.root.rotation.x = 0;
+        cur.renderer.render(cur.scene, cur.camera);
+        const src = cur.renderer.domElement;
+        const out = document.createElement("canvas");
+        out.width = src.width; out.height = src.height;
+        const g = out.getContext("2d");
+        if (!g) return null;
+        const bg = g.createRadialGradient(out.width / 2, out.height * 0.4, 10, out.width / 2, out.height * 0.4, Math.max(out.width, out.height) * 0.8);
+        bg.addColorStop(0, "#123b66"); bg.addColorStop(1, "#071a33");
+        g.fillStyle = bg; g.fillRect(0, 0, out.width, out.height);
+        g.drawImage(src, 0, 0);
+        const url = out.toDataURL("image/jpeg", 0.88);
+        cur.yaw = prev.yaw; cur.pitch = prev.pitch; cur.dirty = true; // back to where the visitor had turned it
+        return url;
+      } catch { return null; }
+    };
+    apiRef.current?.({ snapshot });
 
     const fit = () => {
       const w = el.clientWidth || 300, h = el.clientHeight || 420;
@@ -108,6 +136,7 @@ export default function SkeletonViewer({ pose, severities, labels, autoSpin = fa
       renderer.dispose();
       renderer.domElement.remove();
       state.current = null;
+      apiRef.current?.(null);
     };
   }, []);
 

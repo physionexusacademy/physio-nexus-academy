@@ -68,3 +68,20 @@
 .sv-loading{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:16px;text-align:center;color:#b9d3df;font-weight:700}
 .sc-credit{font-size:12px;line-height:1.5;color:#9db9c7;margin:8px 4px 0}
 .sc-credit a{color:#7ff0e4;text-decoration:underline}
+
+/* at a glance, the direction of a signed number, and the PDF panel */
+.sc-glance{margin:14px 0 4px;padding:14px 16px;border-radius:14px;border:1px solid #2c5a78;background:linear-gradient(160deg,#0f2e4d,#0b2036)}
+.sc-glance strong{display:block;margin-bottom:6px;font-size:1rem;color:#9ff3e6}
+.sc-glance ul{margin:0;padding-left:18px;display:grid;gap:4px;color:#dff0f5;line-height:1.5}
+.sc-dir{margin:4px 0 0;font-weight:800;color:#2ee6d6}
+.sc-pdf{margin:22px 0 6px;padding:16px;border-radius:16px;border:1px solid #2c5a78;background:#0b2036}
+.sc-pdf h3{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.sc-pdf h3 svg{width:20px;height:20px;color:#2ee6d6}
+.sc-pdf-fields{display:grid;gap:12px;margin:12px 0}
+.sc-pdf-fields label{display:grid;gap:6px;font-weight:700;color:#dff0f5}
+.sc-pdf-fields input[type=text],.sc-pdf-fields select{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #2c5a78;background:#0f2e4d;color:#eaf6ff;font:inherit}
+.sc-pdf-fields input:focus-visible,.sc-pdf-fields select:focus-visible{outline:3px solid #2ee6d6;outline-offset:2px}
+.sc-pdf-check{grid-template-columns:auto 1fr;align-items:start;gap:10px!important}
+.sc-pdf-check input{width:22px;height:22px;margin-top:2px;accent-color:#2ee6d6}
+.sc-pdf-check small{display:block;margin-top:2px;font-weight:400;color:#a9bfd6}
+@media print{.sc-pdf{display:none}}

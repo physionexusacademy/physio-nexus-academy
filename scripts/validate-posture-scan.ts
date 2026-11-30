@@ -225,4 +225,64 @@ const make = (view: "front" | "back" | "side", results: { id: string; value: num
   assert.match(build, /const dispose = /); assert.match(viewer, /rig\.dispose\(\)|s\.rig\.dispose\(\)/);
 }
 
+
+/* ---------- the PDF report: the writer, the wording and the wiring ---------- */
+{
+  const { PdfDoc, textWidth, wrap } = await import("../src/lib/posture/pdf-writer.ts");
+  const { buildReportPdf } = await import("../src/lib/posture/report-pdf.ts");
+  const { directionOf, glanceLines, PDF_TEXT } = await import("../src/lib/posture/report-text.ts");
+  const tiny = { bytes: new Uint8Array(Buffer.from("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAIAAgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDgaKKK9o8g/9k=", "base64")), w: 8, h: 8 };
+  const text = (u: Uint8Array) => Buffer.from(u).toString("latin1");
+
+  // the writer: a valid file with correct offsets
+  const d = new PdfDoc({ title: "T", author: "A" });
+  d.addPage(); d.text("Hello (world) 12° ± 3 — ok", 40, 60, { size: 12, bold: true }); d.rect(40, 80, 100, 40, { fill: [1, 0, 0], stroke: [0, 0, 0], radius: 6 }); d.image(tiny, 40, 140, 80, 80);
+  d.addPage(); d.line(10, 10, 100, 100); d.footerOnAll((i) => ({ y: 800, left: "footer", right: "Page " + i }));
+  const pdf = d.bytes(); const src = text(pdf);
+  assert.ok(src.startsWith("%PDF-1.4") && src.trimEnd().endsWith("%%EOF"), "the file starts and ends like a PDF");
+  const startx = Number(/startxref\s+(\d+)/.exec(src)![1]);
+  assert.ok(src.slice(startx).startsWith("xref"), "startxref points at the cross-reference table");
+  const entries = [...src.slice(startx).matchAll(/(\d{10}) 00000 n /g)].map((m) => Number(m[1]));
+  assert.ok(entries.length >= 8 && entries.every((off, i) => src.slice(off).startsWith(String(i + 1) + " 0 obj")), "every object is where the table says it is");
+  assert.ok(/\/Count 2\b/.test(src) && /\/Subtype \/Image/.test(src) && /\/DCTDecode/.test(src), "two pages and a JPEG picture");
+  assert.ok(src.includes("(Hello \\(world\\) 12\xb0 \xb1 3 \x97 ok)"), "brackets are escaped and the degree, plus-minus and dash signs are written in WinAnsi");
+  const narrow = textWidth("one two three", 10);
+  assert.ok(textWidth("Hello", 10) > 20 && wrap("one two three four five six seven", narrow, 10).every((l) => textWidth(l, 10) <= narrow + 0.01), "wrapping keeps every line inside the width");
+
+  // the wording: direction words and the glance
+  assert.equal(directionOf("shoulderTilt", 5.3, 1.1)?.en, "Your left shoulder is higher.", "a positive shoulder tilt says the LEFT shoulder is higher");
+  assert.equal(directionOf("shoulderTilt", -5.3, 1.1)?.en, "Your right shoulder is higher.", "a negative shoulder tilt says the RIGHT shoulder is higher");
+  assert.equal(directionOf("hipTilt", 0.5, 1), null, "a tilt inside its margin of error claims no direction");
+  assert.equal(directionOf("trunkLean", -10.3, 1.5)?.en, "Leaning back.", "a negative trunk lean is leaning back");
+  assert.equal(directionOf("leftKnee", 8, 2)?.en, "The knee falls inwards.", "a positive knee value is falling inwards");
+  assert.equal(directionOf("trunkShift", 10, 2)?.en, "The shoulders sit to your left of the hips.", "a positive trunk shift is to the left");
+  for (const id of ["headForward", "earShoulderAngle", "trunkLean", "standingOffset", "kneeAngle", "shoulderTilt", "hipTilt", "headTilt", "trunkShift", "leftKnee", "rightKnee"] as const) {
+    const dd = directionOf(id, id === "earShoulderAngle" ? 50 : id === "kneeAngle" ? 160 : 25, 1);
+    assert.ok(!dd || (dd.ur.trim().length > 8 && dd.ur !== dd.en), "every direction has Roman Urdu: " + id);
+  }
+  const glance = glanceLines({ severities: { neck: 2, shoulders: 2, trunk: 1, pelvis: 0, leftKnee: 0, rightKnee: null }, label: (r) => r, lang: "en" });
+  assert.ok(glance[0].startsWith("2 areas are worth a closer look") && glance.some((g) => g.startsWith("Not measured")), "the glance counts the regions and names the ones not measured");
+  assert.ok(PDF_TEXT.limitsList.every((b) => b.ur.length > 10 && b.ur !== b.en) && PDF_TEXT.limitsList.some((b) => /provisional/.test(b.en)), "the report's limits are in both languages and say the ranges are provisional");
+
+  // a whole report builds, with and without pictures
+  const base = {
+    title: "T", subtitle: "S", brand: "B", patientLabel: "Name", patientName: "Test", dateLabel: "Date", dateText: "1 January 2027", glanceTitle: "G", glance: ["a"], skeletonTitle: "K", skeleton: [{ label: "Front", jpeg: tiny }], skeletonNote: "n",
+    legend: ["a", "b", "c"] as [string, string, string], regionsTitle: "R", regions: [{ label: "Neck", sev: 2 as const, chip: "x", says: "y" }, { label: "Knee", sev: null, chip: "x", says: "y" }], photosTitle: "P", photos: [{ label: "Front", jpeg: tiny }], photosNote: "n",
+    numbersTitle: "N", metrics: Array.from({ length: 14 }, (_, i) => ({ label: "M" + i, value: "1°", margin: "± 1°", band: "mild" as const, chip: "c", line: "line ".repeat(30), direction: "dir", note: "note", what: "what ".repeat(40), whatLabel: "What" })),
+    bendTitle: "B", bend: [{ label: "x", value: "1", margin: "±1", what: "w" }], bendNotes: ["n"], factorsTitle: "F", factors: [{ label: "a", note: "b" }], nextTitle: "X", next: ["a"], safeTitle: "S", safe: "safe", limitsTitle: "L", limits: ["a"], footer: "f", pageWord: "Page",
+  };
+  const full = text(buildReportPdf(base));
+  const noPics = text(buildReportPdf({ ...base, photos: [], skeleton: [] }));
+  assert.ok(Number(/\/Count (\d+)/.exec(full)![1]) >= 3 && /\/Subtype \/Image/.test(full) && !/\/Subtype \/Image/.test(noPics), "a long report runs to several pages, and the pictures are in the file only when they are given");
+  assert.ok(buildReportPdf(base).length < 200_000, "the report without real photographs is small");
+
+  // the wiring: built on the device, loaded only when asked, never in the Worker, and the pictures are the person's choice
+  const read = (f: string) => fs.readFileSync(f, "utf8");
+  const rep = read("src/app/health-calculators/posture/scan/ScanReport.tsx");
+  assert.ok(/await import\("@\/lib\/posture\/report-pdf"\)/.test(rep) && !/^import .*report-pdf/m.test(rep), "the PDF code is loaded only when Download is pressed");
+  assert.ok(/pdfPhotos/.test(rep) && /includePhotos/.test(rep), "including the pictures is the person's choice");
+  assert.ok(!/fetch\(|sendBeacon|XMLHttpRequest/.test(read("src/lib/posture/pdf-writer.ts") + read("src/lib/posture/report-pdf.ts") + read("src/app/health-calculators/posture/scan/pdf-client.ts")), "the PDF code sends nothing anywhere");
+  assert.ok(!/report-pdf|pdf-writer|pdf-client/.test(read("src/app/health-calculators/posture/scan/page.tsx") + read("src/app/health-calculators/posture/scan/ScanLoader.tsx")), "the server page does not import the PDF code");
+}
+
 console.log("Posture scan checks passed: back view (labels not trusted), forward bend, capture rules, combining four views, severity per region, skeleton pose limits, scan comparison, numbers-only saving, and the pages (honest limits, nothing sent, camera stopped, heavy code kept out of the Worker, camera policy).");

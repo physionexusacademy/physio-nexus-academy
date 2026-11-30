@@ -161,14 +161,14 @@ export const REGIONS: Region[] = ["neck", "shoulders", "trunk", "pelvis", "leftK
 const value = (c: ScanCapture | undefined, id: ScanMetricId): ScanResult | undefined => (c && c.ok ? c.results.find((r) => r.id === id) : undefined);
 
 /** A tilt or shift seen in both the front and the back views is averaged; when the two disagree about the direction, the tool says so rather than choose one. */
-export type Combined = { value: number; plusMinus: number; sources: ScanView[]; disagree: boolean };
+export type Combined = { value: number; plusMinus: number; sources: ScanView[]; disagree: boolean; /** every capture behind this number held still (its frames did not wobble more than the measure allows); unknown when absent */ steady?: boolean };
 function combine(id: PostureMetricId, a: ScanResult | undefined, b: ScanResult | undefined): Combined | undefined {
   if (a && b) {
     const disagree = Math.sign(a.value) !== Math.sign(b.value) && Math.abs(a.value) > a.plusMinus && Math.abs(b.value) > b.plusMinus;
-    return { value: round((a.value + b.value) / 2), plusMinus: round(Math.max(a.plusMinus, b.plusMinus)), sources: ["front", "back"], disagree };
+    return { value: round((a.value + b.value) / 2), plusMinus: round(Math.max(a.plusMinus, b.plusMinus)), sources: ["front", "back"], disagree, steady: a.steady && b.steady };
   }
   const only = a ?? b;
-  return only ? { value: only.value, plusMinus: only.plusMinus, sources: [a ? "front" : "back"], disagree: false } : undefined;
+  return only ? { value: only.value, plusMinus: only.plusMinus, sources: [a ? "front" : "back"], disagree: false, steady: only.steady } : undefined;
 }
 
 export type Summary = {
@@ -182,7 +182,7 @@ export function summarise(captures: Captures): Summary {
   const f = captures.front, b = captures.back, s = captures.side, d = captures.bend;
   const single = (id: PostureMetricId, from: ScanCapture | undefined, view: ScanView): Combined | undefined => {
     const r = value(from, id);
-    return r ? { value: r.value, plusMinus: r.plusMinus, sources: [view], disagree: false } : undefined;
+    return r ? { value: r.value, plusMinus: r.plusMinus, sources: [view], disagree: false, steady: r.steady } : undefined;
   };
   const bend: Summary["bend"] = {};
   if (d && d.ok) for (const r of d.results) bend[r.id as BendMetricId] = r;
