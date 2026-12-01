@@ -17,6 +17,8 @@ const PREFIXES: [string, string][] = [
   ["/rehabverse/me", "the patient's own pages check the patient themselves"],
   ["/rehabverse/start", "the patient's first assessment checks the patient themselves"],
   ["/auth/", "e-mail link landing"],
+  ["/legal/privacy", "the privacy policy must be readable by anyone, and Meta's checker for the WhatsApp Business app opens it without signing in"],
+  ["/legal/terms", "the terms of use, public for the same reason (the other legal pages stay members-only)"],
 ];
 /** API routes that hand out the site's content or its members' data: they are NOT open, although the rest of /api/ is (webhooks, cron, certificate checks, e-mail links). */
 const GATED_API = ["/api/physio-nexus-ai", "/api/daily-challenge/", "/api/resources/", "/api/book-cover"];
