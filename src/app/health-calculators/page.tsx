@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import Link from "next/link";
-import { ArrowRight, Calculator, HeartPulse, ScanLine } from "lucide-react";
+import { ArrowRight, Calculator, HeartPulse, Layers, ScanLine } from "lucide-react";
 
 const url = "https://physionexusacademy.com/health-calculators";
 
@@ -22,6 +22,13 @@ const tools = [
     text: "Four phone views (front, side, back and a forward bend) shown on an illustrative 3D skeleton, each number with its margin of error. Read on your device; nothing is uploaded.",
     tag: "Uses your camera",
     fullLoad: true,
+  },
+  {
+    href: "/anatomy-lens",
+    icon: Layers,
+    title: "Anatomy Lens",
+    text: "Choose a body part, with or without a photo, and see labelled anatomy plates for its bones, ligaments, tendons, muscles and nerves. Your photo stays on your phone.",
+    tag: "10 regions",
   },
   {
     href: "/health-calculators/clinical",
