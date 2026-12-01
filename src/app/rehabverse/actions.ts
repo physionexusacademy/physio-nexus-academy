@@ -121,6 +121,8 @@ export async function registerAction(form: FormData): Promise<ActionResult<{ pen
   } catch (e) {
     return fail(e);
   }
+  // WhatsApp updates only when the person ticked the box (never by default); a failure here never blocks the sign-up
+  if (text(form, "whatsapp") === "on") { try { await rpc("rehab_set_whatsapp", { p_enabled: true }); } catch { /* the patient can switch it on later in their follow-up card */ } }
   await alertClinic("RehabVerse: new account request", "A new RehabVerse account is waiting for your approval. Open the clinician inbox > Account requests (patient details are shown only after you sign in).");
   return { ok: true, pendingApproval: true };
 }
@@ -449,6 +451,16 @@ export async function setFollowupRemindersAction(enabled: boolean): Promise<Acti
   try {
     const result = await rpc<{ remind_email: boolean }>("rehab_set_reminders", { p_enabled: enabled === true });
     return { ok: true, remindEmail: result.remind_email };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+/** Switches the WhatsApp updates on or off for the signed-in patient (their own choice; off also by replying STOP to a message). */
+export async function setWhatsappUpdatesAction(enabled: boolean): Promise<ActionResult<{ whatsappOptin: boolean }>> {
+  try {
+    const result = await rpc<{ whatsapp_optin: boolean }>("rehab_set_whatsapp", { p_enabled: enabled === true });
+    return { ok: true, whatsappOptin: result.whatsapp_optin };
   } catch (e) {
     return fail(e);
   }

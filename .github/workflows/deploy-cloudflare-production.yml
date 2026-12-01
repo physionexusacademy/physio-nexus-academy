@@ -340,6 +340,13 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           # Groq (free tier) for the same chats and the site assistant's written answers. Optional.
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          # WhatsApp Business (Cloud API): RehabVerse updates to patients who ticked the box. All optional: without them nothing is sent (see docs/whatsapp-setup.md).
+          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          WHATSAPP_PHONE_NUMBER_ID: ${{ secrets.WHATSAPP_PHONE_NUMBER_ID }}
+          WHATSAPP_APP_SECRET: ${{ secrets.WHATSAPP_APP_SECRET }}
+          WHATSAPP_VERIFY_TOKEN: ${{ secrets.WHATSAPP_VERIFY_TOKEN }}
+          WHATSAPP_TEMPLATE_NAME: ${{ secrets.WHATSAPP_TEMPLATE_NAME }}
+          WHATSAPP_TEMPLATE_LANG: ${{ secrets.WHATSAPP_TEMPLATE_LANG }}
           PAYMENTS_ENABLED: "false"
         run: |
           # Publish is controlled by the reviewed 35-cover manifest (not a
@@ -383,6 +390,18 @@ jobs:
             printf '%s' "$GROQ_API_KEY" | npx wrangler secret put GROQ_API_KEY
           else
             echo "::warning::GROQ_API_KEY is not configured; Groq is not used."
+          fi
+
+          # WhatsApp updates for RehabVerse patients (the secrets must live in the Worker runtime, never in the build or the browser).
+          if [ -n "${WHATSAPP_TOKEN}" ] && [ -n "${WHATSAPP_PHONE_NUMBER_ID}" ]; then
+            printf '%s' "$WHATSAPP_TOKEN" | npx wrangler secret put WHATSAPP_TOKEN
+            printf '%s' "$WHATSAPP_PHONE_NUMBER_ID" | npx wrangler secret put WHATSAPP_PHONE_NUMBER_ID
+            for name in WHATSAPP_APP_SECRET WHATSAPP_VERIFY_TOKEN WHATSAPP_TEMPLATE_NAME WHATSAPP_TEMPLATE_LANG; do
+              value="${!name}"
+              if [ -n "$value" ]; then printf '%s' "$value" | npx wrangler secret put "$name"; fi
+            done
+          else
+            echo "::warning::WHATSAPP_TOKEN / WHATSAPP_PHONE_NUMBER_ID are not configured; WhatsApp updates are not sent."
           fi
 
           npm run deploy
