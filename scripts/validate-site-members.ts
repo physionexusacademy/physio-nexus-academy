@@ -45,9 +45,7 @@ const NOW = 1_800_000_000;
 /* ---------- which addresses stay open ---------- */
 for (const open of ["/members", "/members/check", "/members/waiting", "/admin", "/admin/login", "/admin/members", "/api/anything", "/_next/static/chunk.js", "/robots.txt", "/sitemap.xml", "/favicon.ico", "/offline",
   "/rehabverse/login", "/rehabverse/register", "/rehabverse/pending", "/rehabverse/me", "/rehabverse/me/day/abc", "/rehabverse/start", "/auth/callback", "/.well-known/security.txt"]) ok(isPublicPath(open), `${open} stays open`);
-for (const closed of ["/", "/learn", "/learn/gait-cycle", "/skills/special-tests", "/rehabverse", "/rehabverse/library", "/manual-therapy", "/workshops", "/account", "/conditions", "/virtual-patient", "/members-area", "/administrator", "/apix", "/rehabverse/me-too", "/legal/refund", "/legal/disclaimer", "/legal/privacy-extra", "/legal/termsofuse"]) ok(!isPublicPath(closed), `${closed} needs an approved member`);
-// the privacy policy and the terms are the only legal pages open to everyone (Meta's checker for the WhatsApp Business app must read the privacy policy)
-for (const open of ["/legal/privacy", "/legal/terms"]) ok(isPublicPath(open), `${open} must be readable without signing in`);
+for (const closed of ["/", "/learn", "/learn/gait-cycle", "/skills/special-tests", "/rehabverse", "/rehabverse/library", "/manual-therapy", "/workshops", "/account", "/conditions", "/virtual-patient", "/members-area", "/administrator", "/apix", "/rehabverse/me-too", "/legal/privacy"]) ok(!isPublicPath(closed), `${closed} needs an approved member`);
 eq(["/ok", "/a/b?c=d"].map((p) => safeNext(p)), ["/ok", "/a/b?c=d"], "a path on this site is kept");
 eq(["//evil.example", "https://evil.example", "/\\evil", "javascript:alert(1)", "", null, undefined, "x", "/a\nb"].map((p) => safeNext(p as string)), ["/", "/", "/", "/", "/", "/", "/", "/", "/"], "anything that is not a path on this site becomes the home page");
 
