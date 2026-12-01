@@ -42,7 +42,7 @@ function BodyMap({ selected, onPick }: { selected: string | null; onPick: (id: s
               type="button"
               className="al-spot"
               data-on={selected === r.id}
-              data-side={i === 0 ? "left" : "right"}
+              data-side={s.side ?? (i === 0 ? "left" : "right")}
               style={{ left: `${s.x}%`, top: `${s.y}%` }}
               onClick={() => onPick(r.id)}
               aria-label={name}

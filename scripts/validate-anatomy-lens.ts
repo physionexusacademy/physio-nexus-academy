@@ -13,11 +13,11 @@ let checks = 0;
 const failures: string[] = [];
 const ok = (c: unknown, m: string) => { checks++; if (!c) failures.push(m); };
 
-ok(REGIONS.length === 6, "six regions");
+ok(REGIONS.length === 10, "ten regions");
 const used = new Set<number>();
 for (const r of REGIONS) {
   ok(r.name.en && r.name.ur && r.blurb.en && r.blurb.ur, `${r.id}: names in both languages`);
-  ok(r.spots.length === 2 && r.spots.every((s) => s.x > 0 && s.x < 100 && s.y > 0 && s.y < 100), `${r.id}: a tap spot on each side of the body map`);
+  ok(r.spots.length >= 1 && r.spots.length <= 2 && r.spots.every((s) => s.x > 0 && s.x < 100 && s.y > 0 && s.y < 100), `${r.id}: one or two tap spots on the body map`);
   for (const layer of LAYERS) {
     const l = r.layers[layer];
     ok(l && l.intro.en.length > 80 && l.intro.ur.length > 80, `${r.id}/${layer}: an introduction in both languages`);
@@ -34,11 +34,14 @@ for (const r of REGIONS) {
     }
   }
   ok(r.problems.length >= 3, `${r.id}: at least three condition links`);
+  ok(new Set(r.spots.map((s) => `${s.x},${s.y}`)).size === r.spots.length, `${r.id}: its tap spots are different`);
   for (const slug of r.problems) {
     ok(fs.existsSync(`public/conditions-data/${slug}.json`), `${r.id}: condition guide ${slug} exists`);
     ok(!!CONDITION_TITLES[slug], `${r.id}: a name for ${slug}`);
   }
 }
+// plates that show the genitals or pelvic organs are never used: this is a tool for everyone, children included
+for (const n of [821, 823, 824, 828, 829, 580, 586, 539]) ok(!used.has(n), `plate ${n} shows the pelvic organs and must not be used`);
 // credits: only the plates in use, all public domain, all with a file and an author
 for (const [n, c] of Object.entries(PLATE_CREDITS)) {
   ok(used.has(Number(n)), `plate ${n} has a credit but is not used`);

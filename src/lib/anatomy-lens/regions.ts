@@ -224,7 +224,6 @@ export const REGIONS: Region[] = [
         plates: [
           plate(344, bi("A slice through the hip joint", "Kulhe ke joint ka cross-section"), ["Femoral nerve", "Femoral artery and vein", "Obturator nerve", "Sciatic nerve", "Piriformis"]),
           plate(432, bi("A slice through the middle of the thigh", "Ran ke beech ka cross-section"), ["Sciatic nerve", "Femoral artery and vein", "Saphenous nerve", "Quadriceps", "Hamstrings", "Femur"]),
-          plate(829, bi("The sacral plexus and the pelvis from the side", "Sacral plexus aur pelvis, side se"), ["Sacral plexus", "Pudendal nerve", "Nerve to coccygeus", "Sympathetic trunk"]),
           plate(548, bi("Arteries of the thigh", "Ran ki nasen"), ["Common femoral artery", "Deep femoral artery", "Superficial femoral artery", "Circumflex branches"]),
         ],
       },
@@ -344,6 +343,218 @@ export const REGIONS: Region[] = [
       },
     },
   },
+  {
+    id: "neck",
+    name: bi("Neck", "Gardan"),
+    blurb: bi("Seven neck bones, their ligaments, muscles and nerves", "Gardan ki saat haddiyan, unke ligaments, muscles aur nerves"),
+    spots: [{ x: 41, y: 14.5, side: "left" }],
+    problems: ["mechanical-neck-pain", "cervical-radiculopathy", "whiplash-associated-disorder", "cervicogenic-headache", "cervical-myelopathy", "cervical-artery-dysfunction"],
+    layers: {
+      bones: {
+        intro: bi(
+          "The neck has seven vertebrae (C1 to C7). The top two are special: the atlas (C1) carries the skull and lets you nod, and the axis (C2) has a peg (the dens) that the atlas turns around, so about half of all head rotation happens there. Each cervical vertebra has a small hole in its side for the vertebral artery.",
+          "Gardan mein saat vertebrae (C1 se C7) hain. Upar ke do khaas hain: atlas (C1) khopri ko uthata hai aur sar hilane deta hai, aur axis (C2) mein ek khoonti (dens) hai jis ke gird atlas ghoomta hai, is liye sar ke ghoomne ka lagbhag aadha hissa wahin hota hai. Har cervical vertebra ke pehlu mein ek chhota sa suraakh hota hai jis se vertebral artery guzarti hai.",
+        ),
+        plates: [
+          plate(86, bi("The first neck bone (atlas)", "Gardan ki pehli haddi (atlas)"), ["Anterior arch", "Posterior arch", "Lateral mass", "Transverse process", "Foramen transversarium", "Groove for the vertebral artery"]),
+          plate(88, bi("The second neck bone (axis), from the side", "Gardan ki doosri haddi (axis), side se"), ["Odontoid process (dens)", "Body", "Spinous process", "Lamina", "Inferior articular process", "Transverse process"]),
+          plate(89, bi("The seventh neck bone (vertebra prominens)", "Gardan ki satvin haddi (vertebra prominens)"), ["Body", "Spinous process", "Transverse process", "Superior articular surface"]),
+        ],
+      },
+      ligaments: {
+        intro: bi(
+          "Strong ligaments hold the skull to the top of the neck and keep the peg of the axis from pressing on the spinal cord: the transverse ligament holds the peg against the atlas, and the alar ligaments limit rotation. These top two joints are held by ligaments more than by bone, which is why they are checked with care after a neck injury.",
+          "Mazboot ligaments khopri ko gardan ke upar ke hisse se jorte hain aur axis ki khoonti ko spinal cord par dabne se rokte hain: transverse ligament khoonti ko atlas ke saath rakhta hai, aur alar ligaments ghoomne ko had mein rakhte hain. Upar ke ye do joints haddi se zyada ligaments par tike hote hain, is liye gardan ki chot ke baad inhein ehtiyat se dekha jata hai.",
+        ),
+        plates: [
+          plate(304, bi("Ligaments at the top of the neck, from the front", "Gardan ke upar ke ligaments, saamne se"), ["Anterior atlanto-occipital membrane", "Anterior atlantoaxial ligament", "Anterior longitudinal ligament", "Joint capsules", "Occipital bone"]),
+          plate(307, bi("The deep ligaments behind the peg", "Khoonti ke peeche ke gehre ligaments"), ["Transverse ligament", "Alar ligaments", "Apical odontoid ligament", "Membrana tectoria", "Posterior longitudinal ligament"]),
+        ],
+      },
+      muscles: {
+        intro: bi(
+          "The sternocleidomastoid turns and tilts the head, and the scalenes lift the top ribs and bend the neck. Deep muscles at the back (the splenius and semispinalis muscles) hold the head up against gravity. Long hours looking down loads these back muscles, and the trapezius and levator scapulae link the neck to the shoulder blade.",
+          "Sternocleidomastoid sar ko ghumata aur jhukata hai, aur scalenes upar ki pasliyan uthate aur gardan ko modte hain. Peeche ke gehre muscles (splenius aur semispinalis) sar ko gravity ke khilaf uthaye rakhte hain. Der tak neeche dekhne se in peeche ke muscles par bojh parta hai, aur trapezius aur levator scapulae gardan ko shoulder blade se jorte hain.",
+        ),
+        plates: [
+          plate(385, bi("Muscles of the neck, from the side", "Gardan ke muscles, side se"), ["Sternocleidomastoid", "Scalenus anterior and medius", "Levator scapulae", "Splenius", "Trapezius", "Omohyoid and sternohyoid"]),
+          plate(378, bi("Muscles of the head, face and neck", "Sar, chehre aur gardan ke muscles"), ["Platysma", "Sternocleidomastoid", "Trapezius", "Masseter", "Occipitalis"]),
+          plate(384, bi("A slice through the neck", "Gardan ka cross-section"), ["Sternocleidomastoid", "Scalenus anterior and medius", "Splenius colli", "Semispinalis capitis", "Trapezius", "6th cervical vertebra"]),
+        ],
+      },
+      nerves: {
+        intro: bi(
+          "The cervical nerves leave the spinal cord between the neck bones. The upper ones form the cervical plexus (skin of the neck and the phrenic nerve to the diaphragm), and the lower ones join the brachial plexus for the arm. The carotid arteries carry blood to the brain at the front of the neck and the vertebral arteries run up through the holes in the neck bones.",
+          "Gardan ke nerves spinal cord se gardan ki haddiyon ke beech se nikalte hain. Upar ke nerves cervical plexus banate hain (gardan ki khaal aur diaphragm ka phrenic nerve), aur neeche ke brachial plexus mein mil kar bazu jate hain. Carotid arteries gardan ke aglay hisse se dimagh ko khoon pahunchati hain, aur vertebral arteries gardan ki haddiyon ke surakhon se oopar jati hain.",
+        ),
+        plates: [
+          plate(794, bi("The cervical plexus and the nerves beside the neck", "Cervical plexus aur gardan ke paas ke nerves"), ["2nd and 3rd cervical nerves", "Hypoglossal nerve", "Vagus nerve", "Internal jugular vein", "Carotid artery", "Scalenus anterior"]),
+          plate(804, bi("Plan of the cervical plexus", "Cervical plexus ka nakshaa"), ["Small occipital nerve", "Great auricular nerve", "Phrenic nerve", "Spinal accessory nerve", "Superficial cervical nerve"]),
+          plate(513, bi("The carotid and vertebral arteries", "Carotid aur vertebral arteries"), ["Common carotid artery", "Internal and external carotid arteries", "Vertebral artery", "Subclavian artery"]),
+          plate(808, bi("The brachial plexus, from the front", "Brachial plexus, saamne se"), ["Brachial plexus", "Long thoracic nerve", "Dorsal scapular nerve", "Phrenic nerve", "Clavicle"]),
+        ],
+      },
+    },
+  },
+  {
+    id: "jaw-head",
+    name: bi("Jaw and head", "Jabra aur sar"),
+    blurb: bi("The skull, the jaw joint and the muscles of chewing", "Khopri, jabre ka joint aur chabane ke muscles"),
+    spots: [{ x: 63, y: 7, side: "right" }],
+    problems: ["cervicogenic-headache", "whiplash-associated-disorder", "vestibular-bppv", "traumatic-brain-injury"],
+    layers: {
+      bones: {
+        intro: bi(
+          "The skull is made of many bones joined by immovable seams (sutures). The lower jaw (mandible) is the only skull bone that moves: its rounded top (the condyle) fits into a hollow of the temporal bone just in front of the ear, forming the temporomandibular joint (TMJ).",
+          "Khopri bohot si haddiyon se bani hai jo na hilne wali sivan (sutures) se jurti hain. Neeche ka jabra (mandible) khopri ki wahid haddi hai jo hilti hai: iska gol upri sira (condyle) kaan ke saamne temporal haddi ke gaddhe mein baithta hai, aur yehi jabre ka joint (TMJ) hai.",
+        ),
+        plates: [
+          plate(188, bi("The skull, from the side", "Khopri, side se"), ["Frontal bone", "Parietal bone", "Temporal bone", "Zygomatic bone", "Maxilla", "Mandible"]),
+          plate(176, bi("The lower jaw (mandible), outer surface", "Neeche ka jabra (mandible), bahar ki satah"), ["Condyle", "Ramus", "Angle", "Coronoid process", "Mandibular notch", "Mental foramen"]),
+        ],
+      },
+      ligaments: {
+        intro: bi(
+          "The jaw joint has a small disc of cartilage between the two bones, which glides forward as the mouth opens. A loose capsule and the lateral ligament hold it together. When the disc does not glide smoothly the joint can click or catch.",
+          "Jabre ke joint mein do haddiyon ke beech cartilage ki ek chhoti disc hoti hai jo munh kholte waqt aage phisalti hai. Dhila capsule aur lateral ligament ise jore rakhte hain. Jab disc saaf nahi phisalti to joint mein click ya atkaav aa sakta hai.",
+        ),
+        plates: [
+          plate(309, bi("The jaw joint, from the side", "Jabre ka joint, side se"), ["Temporal bone", "Zygomatic process", "Mandible", "Lateral ligament", "Joint capsule"]),
+          plate(311, bi("A cut through the jaw joint", "Jabre ke joint ka cross-section"), ["Articular disc", "Articular tubercle", "Mandibular fossa", "Condyle", "Lateral pterygoid muscle"]),
+        ],
+      },
+      muscles: {
+        intro: bi(
+          "Four strong muscles close the jaw: the masseter (cheek) and the temporalis (temple) are the ones you can feel when you clench your teeth, and the two pterygoids work from the inside. The lateral pterygoid pulls the jaw forward and helps open it. Grinding or clenching can tire these muscles and cause jaw and temple pain.",
+          "Chaar mazboot muscles jabre ko band karte hain: masseter (gaal) aur temporalis (kanpati) wo hain jo daant bheenchne par mehsoos hote hain, aur do pterygoid andar se kaam karte hain. Lateral pterygoid jabre ko aage kheenchta aur kholne mein madad karta hai. Daant peesne ya bheenchne se ye muscles thak kar jabre aur kanpati mein dard kar sakte hain.",
+        ),
+        plates: [
+          plate(382, bi("The temporalis muscle (temple)", "Temporalis muscle (kanpati)"), ["Temporalis", "Coronoid process of the mandible", "Zygomatic arch", "Temporal bone"]),
+          plate(176, bi("Where the chewing muscles attach on the jaw", "Jabre par chabane ke muscles kahan lagte hain"), ["Masseter", "Temporalis", "Buccinator", "Platysma", "Mentalis"]),
+          plate(378, bi("Muscles of the head, face and neck", "Sar, chehre aur gardan ke muscles"), ["Masseter", "Temporal fascia", "Orbicularis oris", "Platysma", "Sternocleidomastoid"]),
+        ],
+      },
+      nerves: {
+        intro: bi(
+          "The trigeminal nerve gives feeling to the face and powers the chewing muscles. Its lower (mandibular) branch supplies the jaw, the lower teeth and the chewing muscles, and a branch near the jaw joint, the auriculotemporal nerve, is often the source of pain felt in front of the ear.",
+          "Trigeminal nerve chehre ko ehsaas deta hai aur chabane ke muscles ko taqat. Iski neeche (mandibular) shakh jabre, neeche ke daanton aur chabane ke muscles ko nerve deti hai, aur jabre ke joint ke paas ki ek shakh auriculotemporal nerve aksar kaan ke saamne mehsoos hone wale dard ki wajah hoti hai.",
+        ),
+        plates: [
+          plate(778, bi("The trigeminal nerve and its jaw branches", "Trigeminal nerve aur jabre ki shakhein"), ["Trigeminal ganglion", "Maxillary nerve", "Mandibular nerve", "Auriculotemporal nerve", "Inferior alveolar nerve", "Lingual nerve"]),
+          plate(781, bi("The mandibular nerve in the face", "Chehre mein mandibular nerve"), ["Masseteric nerve", "Auriculotemporal nerve", "Inferior alveolar nerve", "Mental nerve", "Lingual nerve"]),
+        ],
+      },
+    },
+  },
+  {
+    id: "chest",
+    name: bi("Chest and ribs", "Seena aur pasliyan"),
+    blurb: bi("Breastbone, 12 pairs of ribs and the muscles of breathing", "Seene ki haddi, pasliyon ke 12 jore aur saans ke muscles"),
+    spots: [{ x: 50, y: 27, side: "below" }],
+    problems: ["rib-related-pain", "thoracic-spine-pain", "thoracic-outlet-syndrome", "thoracic-serious-pathology", "copd-pulmonary-rehabilitation"],
+    layers: {
+      bones: {
+        intro: bi(
+          "The rib cage is made of the breastbone (sternum), 12 pairs of ribs and the thoracic spine behind. The upper seven pairs join the sternum through their own cartilage, the next three join the cartilage above them, and the last two are \"floating\". It protects the heart and lungs and moves a little with every breath.",
+          "Seene ka dhancha seene ki haddi (sternum), pasliyon ke 12 jore aur peeche ki thoracic reedh se bana hai. Upar ke saat jore apni cartilage ke zariye sternum se jurte hain, agle teen apne oopar ki cartilage se, aur aakhri do \"tairte\" hain. Ye dil aur phephron ki hifazat karta hai aur har saans ke saath thora hilta hai.",
+        ),
+        plates: [
+          plate(112, bi("The rib cage, from the front", "Seene ka dhancha, saamne se"), ["Sternum", "Ribs", "Costal cartilages", "First thoracic vertebra", "First lumbar vertebra"]),
+          plate(115, bi("The breastbone and rib cartilages", "Seene ki haddi aur pasliyon ki cartilage"), ["Manubrium", "Body of the sternum", "Xiphoid process", "True ribs", "False ribs", "Costal cartilages"]),
+        ],
+      },
+      ligaments: {
+        intro: bi(
+          "Each rib joins the spine in two places, at the vertebral body and at its transverse process, held by small radiate and costotransverse ligaments. At the front the ribs join the sternum through cartilage. These joints glide a little with each breath, and a joint that gets stuck can cause sharp, catching pain.",
+          "Har pasli reedh se do jagah jurti hai, vertebra ke body par aur uske transverse process par, chhote radiate aur costotransverse ligaments ke saath. Aage pasliyan cartilage ke zariye sternum se jurti hain. Ye joints har saans ke saath thora phisalte hain, aur agar koi joint atak jaye to tez, atakne wala dard ho sakta hai.",
+        ),
+        plates: [
+          plate(312, bi("Where the ribs join the spine, from the front", "Jahan pasliyan reedh se jurti hain, saamne se"), ["Radiate ligament", "Anterior costotransverse ligaments", "Interarticular ligament", "Intervertebral fibrocartilage", "Anterior longitudinal ligament"]),
+          plate(313, bi("A rib joining the spine, from above", "Reedh se jurti pasli, upar se"), ["Neck of the rib", "Ligament of the neck", "Ligament of the tubercle", "Transverse process", "Articular capsule"]),
+          plate(315, bi("Where the ribs join the breastbone", "Jahan pasliyan seene ki haddi se jurti hain"), ["Radiate sternocostal ligaments", "Interarticular ligament", "Synovial membranes", "Costal cartilages", "Interchondral ligaments"]),
+        ],
+      },
+      muscles: {
+        intro: bi(
+          "The diaphragm, a dome-shaped muscle under the lungs, does most of the work of breathing in. The small intercostal muscles between the ribs help lift and lower them, and the serratus anterior and pectoral muscles lie on the outside. When these muscles are strained, breathing in or twisting can hurt.",
+          "Diaphragm, phephron ke neeche ka gumbad-numa muscle, saans andar lene ka zyada kaam karta hai. Pasliyon ke beech ke chhote intercostal muscles unhein uthane aur girane mein madad karte hain, aur serratus anterior aur pectoral muscles bahar ki taraf hote hain. In muscles par khichao ho to saans lene ya mudne par dard ho sakta hai.",
+        ),
+        plates: [
+          plate(391, bi("The diaphragm, from below", "Diaphragm, neeche se"), ["Central tendon", "Right and left leaflets", "Crura", "Xiphoid process", "Psoas major", "Quadratus lumborum"]),
+          plate(411, bi("The deeper muscles of the chest", "Seene ke gehre muscles"), ["Pectoralis minor", "Serratus anterior", "Intercostal muscles", "Subclavius", "Sternum"]),
+          plate(410, bi("The chest muscle (pectoralis major)", "Seene ka muscle (pectoralis major)"), ["Pectoralis major", "Deltoid", "Clavicle", "Sternum", "Biceps brachii"]),
+        ],
+      },
+      nerves: {
+        intro: bi(
+          "Each rib has an intercostal nerve running along its lower edge, carrying feeling from the skin and moving the small muscles between the ribs. Pain from an irritated intercostal nerve follows the line of a rib around the chest, and a rib that is stuck can feel like it. Chest pain that is new, crushing or comes with breathlessness needs a doctor straight away.",
+          "Har pasli ke neeche ke kinare par ek intercostal nerve chalta hai jo khaal ka ehsaas laata hai aur pasliyon ke beech ke chhote muscles ko hilata hai. Intercostal nerve ke tang hone ka dard pasli ki line ke saath seene ke gird chalta hai. Seene ka naya, kuchalne wala dard ya saans ki taklif ke saath dard ho to foran doctor ko dikhayein.",
+        ),
+        plates: [
+          plate(819, bi("An intercostal nerve", "Ek intercostal nerve"), ["Intercostal nerve", "Posterior division", "Lateral cutaneous branch", "Anterior cutaneous branch", "Sympathetic ganglion"]),
+          plate(799, bi("A spinal nerve and its roots (scheme)", "Spinal nerve aur uski roots (nakshaa)"), ["Spinal nerve", "Posterior nerve root", "Anterior nerve root", "Spinal ganglion", "Sympathetic cord", "Rami communicantes"]),
+        ],
+      },
+    },
+  },
+  {
+    id: "back",
+    name: bi("Back and spine", "Peeth aur reedh"),
+    blurb: bi("Thoracic and lumbar spine, the sacrum and the muscles of the back", "Thoracic aur lumbar reedh, sacrum aur peeth ke muscles"),
+    spots: [{ x: 50, y: 41.5, side: "below" }],
+    problems: ["non-specific-low-back-pain", "lumbar-radiculopathy", "lumbar-spinal-stenosis", "lumbar-spondylolisthesis", "pelvic-girdle-pain", "thoracic-spine-pain", "cauda-equina-syndrome"],
+    layers: {
+      bones: {
+        intro: bi(
+          "Below the neck the spine has 12 thoracic vertebrae (each with ribs), five large lumbar vertebrae that carry most of the body's weight, and the sacrum, a triangular bone that wedges between the two hip bones. The discs between the vertebral bodies act as shock absorbers.",
+          "Gardan ke neeche reedh mein 12 thoracic vertebrae (har ek ke saath pasliyan), paanch bade lumbar vertebrae jo jism ka zyada wazan uthate hain, aur sacrum hai, ek tikoni haddi jo kulhe ki do haddiyon ke beech phansi hoti hai. Vertebrae ke bodies ke beech ki discs jhatke sokhne ka kaam karti hain.",
+        ),
+        plates: [
+          plate(82, bi("A thoracic vertebra, from above", "Ek thoracic vertebra, upar se"), ["Body", "Pedicle", "Lamina", "Transverse process", "Spinous process"]),
+          plate(92, bi("A lumbar vertebra, from the side", "Ek lumbar vertebra, side se"), ["Body", "Pedicle", "Transverse process", "Spinous process", "Superior articular process", "Inferior articular process"]),
+          plate(95, bi("The sacrum, front surface", "Sacrum, aglay hissa"), ["Promontory", "Ala", "Body of the 1st sacral vertebra", "Anterior sacral foramina", "Coccyx"]),
+          plate(97, bi("The sacrum and coccyx, from the side", "Sacrum aur coccyx, side se"), ["Auricular surface", "Sacral tuberosity", "Medial sacral crest", "Cornu of the sacrum", "Coccyx"]),
+        ],
+      },
+      ligaments: {
+        intro: bi(
+          "Long ligaments run along the front (anterior longitudinal) and the back (posterior longitudinal) of the vertebral bodies, and short ligaments (ligamenta flava, interspinous and supraspinous) link the bony arches behind. In the pelvis the sacroiliac, sacrotuberous and sacrospinous ligaments lock the sacrum between the hip bones, which is why the sacroiliac joint hardly moves.",
+          "Lambay ligaments vertebrae ke bodies ke aage (anterior longitudinal) aur peeche (posterior longitudinal) chalte hain, aur chhote ligaments (ligamenta flava, interspinous aur supraspinous) peeche ki haddi ki mehraabon ko jorte hain. Pelvis mein sacroiliac, sacrotuberous aur sacrospinous ligaments sacrum ko kulhe ki haddiyon ke beech jakre rakhte hain, isi liye sacroiliac joint bohot kam hilta hai.",
+        ),
+        plates: [
+          plate(301, bi("Two lumbar vertebrae and their ligaments", "Do lumbar vertebrae aur unke ligaments"), ["Anterior longitudinal ligament", "Posterior longitudinal ligament", "Intervertebral disc", "Ligamenta flava", "Interspinous ligament", "Supraspinous ligament"]),
+          plate(319, bi("Ligaments of the pelvis, from the front", "Pelvis ke ligaments, saamne se"), ["Anterior sacroiliac ligament", "Iliolumbar ligament", "Lumbosacral ligament", "Sacrospinous ligament", "Sacrotuberous ligament"]),
+          plate(320, bi("Ligaments of the pelvis, from behind", "Pelvis ke ligaments, peeche se"), ["Long posterior sacroiliac ligament", "Short posterior sacroiliac ligament", "Iliolumbar ligament", "Sacrospinous ligament", "Sacrotuberous ligament"]),
+        ],
+      },
+      muscles: {
+        intro: bi(
+          "The erector spinae (iliocostalis, longissimus and spinalis) run along both sides of the spine and keep you upright. The small multifidus muscles steady each vertebra, and the quadratus lumborum and psoas lie at the sides and front of the lower back. The thoracolumbar fascia ties all of this together.",
+          "Erector spinae (iliocostalis, longissimus aur spinalis) reedh ke dono taraf chalte hain aur aap ko seedha rakhte hain. Chhote multifidus muscles har vertebra ko sambhalte hain, aur quadratus lumborum aur psoas kamar ke pehlu aur aage hote hain. Thoracolumbar fascia in sab ko jorta hai.",
+        ),
+        plates: [
+          plate(389, bi("The deep muscles of the back (erector spinae)", "Peeth ke gehre muscles (erector spinae)"), ["Iliocostalis", "Longissimus", "Spinalis", "Multifidus", "Semispinalis capitis"]),
+          plate(409, bi("The muscles of the upper back", "Peeth ke upar ke muscles"), ["Trapezius", "Latissimus dorsi", "Rhomboids", "Spine of scapula", "Lumbar triangle"]),
+          plate(388, bi("A slice through the lower back", "Kamar ka cross-section"), ["Sacrospinalis", "Quadratus lumborum", "Psoas major", "Lumbodorsal fascia", "Obliquus externus and internus"]),
+          plate(430, bi("The psoas and the front of the hip and thigh", "Psoas aur kulhe aur ran ka agla hissa"), ["Psoas major", "Quadratus lumborum", "Iliacus", "Rectus femoris", "Sartorius"]),
+        ],
+      },
+      nerves: {
+        intro: bi(
+          "Spinal nerves leave the spinal cord through gaps between the vertebrae. In the lower back they form the lumbar plexus, which supplies the front of the thigh (femoral nerve) and the groin, and joins the sacral nerves to make the sciatic nerve. A disc bulge or narrowing that squeezes a nerve root can send pain, tingling or weakness down the leg.",
+          "Spinal nerves spinal cord se vertebrae ke beech ki jagah se nikalte hain. Kamar mein ye lumbar plexus banate hain jo ran ke agle hisse (femoral nerve) aur groin ko nerve deta hai, aur sacral nerves ke saath mil kar sciatic nerve banata hai. Disc ka ubhaar ya tangi jo nerve root ko dabaye, to dard, jhanjhanahat ya kamzori taang tak utar sakti hai.",
+        ),
+        plates: [
+          plate(796, bi("The spinal cord and its nerve roots", "Spinal cord aur uske nerve roots"), ["Anterior roots", "Posterior roots", "Ligamentum denticulatum", "Spinal nerve", "Dura (opened)"]),
+          plate(822, bi("Plan of the lumbar plexus", "Lumbar plexus ka nakshaa"), ["Iliohypogastric nerve", "Ilioinguinal nerve", "Genitofemoral nerve", "Lateral femoral cutaneous nerve", "Femoral nerve", "Obturator nerve", "Lumbosacral trunk"]),
+          plate(432, bi("A slice through the thigh (the sciatic nerve)", "Ran ka cross-section (sciatic nerve)"), ["Sciatic nerve", "Femoral artery and vein", "Hamstrings", "Quadriceps", "Femur"]),
+        ],
+      },
+    },
+  },
 ];
+
+const ORDER = ["jaw-head", "neck", "shoulder", "chest", "back", "elbow", "wrist-hand", "hip", "knee", "ankle-foot"];
+REGIONS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
 export const REGION_BY_ID: Record<string, Region> = Object.fromEntries(REGIONS.map((r) => [r.id, r]));

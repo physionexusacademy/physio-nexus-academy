@@ -28,7 +28,7 @@ const tools = [
     icon: Layers,
     title: "Anatomy Lens",
     text: "Choose a body part, with or without a photo, and see labelled anatomy plates for its bones, ligaments, tendons, muscles and nerves. Your photo stays on your phone.",
-    tag: "6 regions",
+    tag: "10 regions",
   },
   {
     href: "/health-calculators/clinical",

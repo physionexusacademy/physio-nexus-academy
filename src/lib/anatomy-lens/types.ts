@@ -26,7 +26,7 @@ export type Region = {
   /** one plain line about the region */
   blurb: Bi;
   /** where the tap spots sit on the body map (percent of the map), one per side */
-  spots: { x: number; y: number }[];
+  spots: { x: number; y: number; side?: "left" | "right" | "below" }[];
   layers: Record<Layer, LayerData>;
   /** slugs of the PNA condition guides that start here (public/conditions-data/<slug>.json) */
   problems: string[];

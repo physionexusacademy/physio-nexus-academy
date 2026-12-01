@@ -25,13 +25,15 @@
 .al-pin svg{width:36px;height:36px;fill:#ff5a2e22}
 .al-pick{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:22px;align-items:start}
 @media (max-width:700px){.al-pick{grid-template-columns:1fr}}
-.al-map{position:relative;width:min(320px,100%);margin-inline:auto;aspect-ratio:300/420}
+.al-map{position:relative;width:min(340px,100%);margin-inline:auto;aspect-ratio:300/420}
 .al-map svg{position:absolute;inset:0;width:100%;height:100%}
-.al-spot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#087f80;box-shadow:0 3px 12px #087f8077;cursor:pointer;padding:0}
+.al-spot{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:#087f80;box-shadow:0 2px 8px #087f8077;cursor:pointer;padding:0}
+.al-spot::after{content:"";position:absolute;inset:-9px;border-radius:50%}
 .al-spot[data-on="true"]{background:#e05a2a;box-shadow:0 0 0 5px #e05a2a33,0 3px 12px #e05a2a99}
 .al-spot-name{position:absolute;top:50%;transform:translateY(-50%);font-size:12px;font-weight:800;color:#0a1f3d;background:#ffffffe6;border-radius:8px;padding:2px 6px;white-space:nowrap;pointer-events:none;box-shadow:0 1px 4px #0a1f3d22}
 .al-spot[data-side="left"] .al-spot-name{right:calc(100% + 4px)}
 .al-spot[data-side="right"] .al-spot-name{left:calc(100% + 4px)}
+.al-spot[data-side="below"] .al-spot-name{left:50%;top:calc(100% + 3px);transform:translateX(-50%)}
 .al-spot[data-on="true"] .al-spot-name{background:#e05a2a;color:#fff}
 .al-spot:focus-visible{outline:3px solid #2ee6d6;outline-offset:3px}
 .al-chips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
