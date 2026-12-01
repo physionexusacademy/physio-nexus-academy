@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { BellRing, CalendarClock, CheckCircle2, CircleDashed, Clock, HeartPulse, Radar, Sparkles, TrendingDown, TrendingUp, Minus } from "lucide-react";
-import { setFollowupRemindersAction } from "@/app/rehabverse/actions";
+import { BellRing, CalendarClock, MessageCircle, CheckCircle2, CircleDashed, Clock, HeartPulse, Radar, Sparkles, TrendingDown, TrendingUp, Minus } from "lucide-react";
+import { setFollowupRemindersAction, setWhatsappUpdatesAction } from "@/app/rehabverse/actions";
 import type { History, PatientFollowup } from "@/lib/rehabverse/api-types";
 import { checkinStates, painTrend, TREND_COPY, type CheckinState } from "@/lib/rehabverse/followup";
 import { TIMEPOINT_LABEL } from "@/lib/rehabverse/intake";
@@ -41,6 +41,8 @@ export function FollowUpCard({ next, history, schedule, followup }: { next: Next
   const [pending, start] = useTransition();
   const [on, setOn] = useState(followup?.remind_email ?? true);
   const [note, setNote] = useState("");
+  const [wa, setWa] = useState(followup?.whatsapp_optin ?? false);
+  const [waNote, setWaNote] = useState("");
   const Icon = ICON[next.icon];
   const now = Date.now();
   const logged = (history?.days ?? []).filter((d) => d.submitted_at && d.completion !== "none").slice(-2).reverse();
@@ -87,6 +89,33 @@ export function FollowUpCard({ next, history, schedule, followup }: { next: Next
               : <T en="Add an e-mail address to your account to get reminders." ru="Reminders ke liye apne account mein email address shamil karein." />}
             {note ? <> <b role="status">{note}</b></> : null}
           </p>
+          {followup.has_phone ? (
+            <>
+              <label className="rv-remind-row">
+                <input
+                  type="checkbox"
+                  checked={wa}
+                  disabled={pending}
+                  data-pna-whatsapp-optin
+                  onChange={(e) => {
+                    const value = e.target.checked;
+                    setWa(value);
+                    setWaNote("");
+                    start(async () => {
+                      const r = await setWhatsappUpdatesAction(value);
+                      if (!r.ok) { setWa(!value); setWaNote(lang === "ru" ? "Save nahi ho saka. Dobara koshish karein." : "Could not save. Please try again."); }
+                      else setWaNote(r.whatsappOptin ? (lang === "ru" ? "WhatsApp updates on hain." : "WhatsApp updates are on.") : (lang === "ru" ? "WhatsApp updates band hain." : "WhatsApp updates are off."));
+                    });
+                  }}
+                />
+                <span><MessageCircle className="inline h-4 w-4" aria-hidden="true" /> <T en="WhatsApp me when my programme changes (approved, next day open, paused)" ru="Programme badalne par mujhe WhatsApp karein (approve, agla din khula, pause)" /></span>
+              </label>
+              <p className="rv-remind-note">
+                <T en="Only says that something changed, with a link. It never contains your symptoms or scores. Reply STOP to stop." ru="Sirf itna batata hai ke kuch badla hai, link ke saath. Is mein aap ke symptoms ya scores nahi hote. Band karne ke liye STOP likhein." />
+                {waNote ? <> <b role="status">{waNote}</b></> : null}
+              </p>
+            </>
+          ) : null}
         </div>
       ) : null}
     </section>

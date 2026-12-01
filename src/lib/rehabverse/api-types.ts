@@ -140,7 +140,7 @@ export type PlanExercise = {
 };
 
 /** Reminder e-mail preferences and history for the signed-in patient (rehab_my_followup). */
-export type PatientFollowup = { remind_email: boolean; has_email: boolean; last_reminder_at: string | null };
+export type PatientFollowup = { remind_email: boolean; has_email: boolean; last_reminder_at: string | null; whatsapp_optin?: boolean; has_phone?: boolean };
 /** A patient on a live programme who has gone quiet (rehab_admin_followups). */
 export type AdminFollowup = {
   patient_id: string; reference_code: string; full_name: string; phone: string | null;

@@ -270,6 +270,12 @@ function RegisterForm() {
           <Link href="/legal/privacy" className="font-bold text-teal-700 underline" target="_blank"><T en="Privacy policy" ru="Privacy policy" /></Link>
         </span>
       </label>
+      <label className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3 text-[13px] leading-5 text-slate-700">
+        <input type="checkbox" name="whatsapp" className="mt-1 h-4 w-4 accent-teal-600" />
+        <span>
+          <T en="WhatsApp me updates about my programme (account approved, next day open, a pause). The message only says something changed and has a link: no health details. Reply STOP any time to stop. (Optional)" ru="Mere programme ke updates mujhe WhatsApp par bhejein (account approve, agla din khula, pause). Message mein sirf itna hota hai ke kuch badla hai aur ek link: sehat ki koi tafseel nahi. Kabhi bhi STOP likh kar band karein. (Zaroori nahi)" />
+        </span>
+      </label>
       {message ? <p className="rv-error" role="alert">{message}</p> : null}
       <button type="submit" disabled={pending} className="rv-btn rv-btn-primary w-full"><UserPlus className="h-4 w-4" aria-hidden="true" /> {pending ? (lang === "ru" ? "Request bhej rahe hain…" : "Sending your request…") : <T en="Send my account request" ru="Account ki request bhejein" />}</button>
       <p className="text-center text-sm text-slate-600"><T en="Already registered?" ru="Pehle se registered hain?" /> <Link href="/rehabverse/login" className="font-bold text-teal-700 underline-offset-2 hover:underline"><T en="Sign in" ru="Sign in" /></Link></p>

@@ -1,10 +1,14 @@
 import "server-only";
-import { getPatient } from "./api";
+import { getPatient, rpc } from "./api";
+import { sendWhatsAppTemplate, type WhatsAppEnv } from "./whatsapp";
 
 /**
  * E-mails to a patient about their own programme. They are deliberately plain: they say that something
  * changed and link to the dashboard. They never contain symptoms, scores, notes or the clinician's
  * message — those stay behind the patient's login.
+ *
+ * The same update also goes to the patient's WhatsApp, when they ticked "WhatsApp me updates" and the clinic's WhatsApp Business credentials are set (see whatsapp.ts).
+ * Each channel is independent: a missing e-mail address, a missing key or a failure on one never stops the other, or the clinician's action.
  */
 export type PatientEmailKind = "account_approved" | "account_declined" | "programme_ready" | "next_day_ready" | "paused" | "stopped" | "completed" | "day_opened";
 
@@ -45,7 +49,7 @@ const COPY: Record<PatientEmailKind, { en: [string, string]; ru: [string, string
   },
 };
 
-export async function emailPatient(patientId: string, kind: PatientEmailKind): Promise<void> {
+async function emailOnly(patientId: string, kind: PatientEmailKind): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return;
   try {
@@ -76,4 +80,23 @@ export async function emailPatient(patientId: string, kind: PatientEmailKind): P
   } catch (error) {
     console.error("RehabVerse patient email error:", error);
   }
+}
+
+async function whatsappOnly(patientId: string, kind: PatientEmailKind): Promise<void> {
+  const env = process.env as WhatsAppEnv;
+  if (!env.WHATSAPP_TOKEN || !env.WHATSAPP_PHONE_NUMBER_ID) return;
+  try {
+    const target = await rpc<{ phone: string | null; optin: boolean; language: string | null; first_name: string | null }>("rehab_admin_whatsapp_target", { p_patient_id: patientId });
+    if (!target.optin || !target.phone) return;
+    const [, line] = COPY[kind][target.language === "en" ? "en" : "ru"];
+    const result = await sendWhatsAppTemplate(env, { phone: target.phone, params: [target.first_name || "", line] });
+    if (!result.sent && result.reason === "failed") console.error("RehabVerse WhatsApp failed:", result.status ?? "network");
+  } catch (error) {
+    console.error("RehabVerse WhatsApp error:", error);
+  }
+}
+
+/** Tells the patient about the change: by e-mail and by WhatsApp, each only when it applies. Never throws. */
+export async function emailPatient(patientId: string, kind: PatientEmailKind): Promise<void> {
+  await Promise.all([emailOnly(patientId, kind), whatsappOnly(patientId, kind)]);
 }
