@@ -122,6 +122,7 @@ ok(/\(approx\.\)/.test(read("src/components/anatomy-lens/schematic.ts")), "nerve
 ok(/userData\?\.name/.test(read("src/components/anatomy-lens/engine.ts")), "the engine reads the original node names (the loader drops the colons)");
 ok(/aria-pressed/.test(ui) && /role="status"/.test(ui), "the controls are announced");
 const page = read("src/app/anatomy-lens/page.tsx");
+ok(/dynamic\(\(\) => import\("\.\/AnatomyLens"\), \{\s*ssr: false/.test(read("src/app/anatomy-lens/AnatomyLensLoader.tsx")) && /AnatomyLensLoader/.test(page) && !/from "\.\/AnatomyLens"/.test(page), "the tool is client-only, so three.js and the body-finder stay out of the Worker");
 ok(!/"use client"/.test(page) && /export const metadata/.test(page), "the page is a server page with metadata");
 ok(read("src/app/sitemap.ts").includes('"/anatomy-lens"'), "the page is in the sitemap");
 

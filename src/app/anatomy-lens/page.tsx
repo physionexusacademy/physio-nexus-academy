@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Layers } from "lucide-react";
 import { Ur } from "@/components/Ur";
 import { DEFAULT_OG_IMAGES } from "@/lib/seo/og";
-import AnatomyLens from "./AnatomyLens";
+import AnatomyLensLoader from "./AnatomyLensLoader";
 import "./anatomy-lens.css";
 
 const url = "https://physionexusacademy.com/anatomy-lens";
@@ -25,7 +25,7 @@ export default function Page() {
         <h1><Ur en="Take a photo. See the anatomy drawn on it." ur="Photo khinchein. Us par anatomy draw hoti dekhein." /></h1>
         <p><Ur en="Take a photo of any part of your body and the Anatomy Lens draws real 3D anatomy on it: bones, muscles, tendons and the usual course of nerves, each named. Line it up, turn it, peel the layers. It is a standard anatomy model, not a picture of your own body." ur="Apne jism ke kisi bhi hisse ki photo khinchein aur Anatomy Lens us par asli 3D anatomy draw kar deta hai: haddiyan, muscles, tendons aur nerves ka aam raasta, har ek ke naam ke saath. Lagayein, ghumayein, layers hatayein. Ye ek standard anatomy model hai, aap ke apne jism ki tasveer nahi." /></p>
       </header>
-      <AnatomyLens />
+      <AnatomyLensLoader />
     </div>
   );
 }
