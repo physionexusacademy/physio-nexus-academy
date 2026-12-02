@@ -9,7 +9,7 @@ import { LENS_BY_ID, LENS_REGIONS, VIEWS, type LensRegion } from "@/lib/anatomy-
 import { describe } from "@/lib/anatomy-lens/descriptions";
 import { CONDITION_TITLES } from "@/lib/anatomy-lens/condition-titles";
 import type { Layer, LabelSpot, LensEngine, ModelIndex, Pixel, Side, V3 } from "@/components/anatomy-lens/engine";
-import type { Across, Cand, Pair } from "@/components/anatomy-lens/auto-part";
+import type { Across, Cand, Chain, Pair } from "@/components/anatomy-lens/auto-part";
 import { openCamera, closeCamera } from "@/lib/formcheck/browser/camera";
 import { reloadIfPolicyBlocksCamera } from "@/lib/formcheck/browser/policy-reload";
 import "./anatomy-lens.css";
@@ -88,6 +88,7 @@ export default function AnatomyLens() {
   const [count, setCount] = useState(0);                         // the auto-capture count-down (3, 2, 1), 0 when none
   const [autoCap, setAutoCap] = useState(true);
   const [locked, setLocked] = useState(true);                // while the camera is searching, no anatomy is drawn over the picture
+  const [guide, setGuide] = useState<Pixel[]>([]);            // the joints the camera has found, drawn over the picture so the person can see what it sees
   const [flip, setFlip] = useState(false);                       // the left and right of what the camera found, swapped
 
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -95,7 +96,7 @@ export default function AnatomyLens() {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const keepPlacement = useRef(false);
-  const pendingFit = useRef<{ regionId: string; side: Side; pairs: Pair[]; across?: Across } | null>(null);
+  const pendingFit = useRef<{ regionId: string; side: Side; pairs: Pair[]; across?: Across; chain?: Chain } | null>(null);
   const liveState = useRef({ regionId: null as string | null, side: "left" as Side, view: "front", status: "idle" as string, box: { W: 360, H: 450 }, autoCap: true, flip: false });
   const hold = useRef(0);
   const captureRef = useRef<() => void>(() => {});
@@ -186,7 +187,7 @@ export default function AnatomyLens() {
         eng.fitToView();
         points.current = index;
         const pend = pendingFit.current;
-        if (pend && pend.regionId === region.id && pend.side === side) { pendingFit.current = null; placePairs(side, pend.pairs, pend.across); }
+        if (pend && pend.regionId === region.id && pend.side === side) { pendingFit.current = null; placePairs(side, pend.pairs, pend.across, pend.chain); }
         setStatus("ready");
         later();
       } catch {
@@ -232,7 +233,7 @@ export default function AnatomyLens() {
     return (index.points as Record<string, Record<string, V3>>)[group][key];
   };
   /** lines the anatomy up with the points found in the picture, at once (the model's points are already loaded): used by the live camera, many times a second */
-  const placePairs = (sd: Side, pairs: Pair[], across?: Across) => {
+  const placePairs = (sd: Side, pairs: Pair[], across?: Across, chain?: Chain) => {
     const eng = engineRef.current, idx = points.current;
     if (!eng || !idx) return;
     syncSize(eng);
@@ -243,7 +244,17 @@ export default function AnatomyLens() {
     const used = pairs.flatMap((p) => { const m = pt(p.point); return m ? [{ m, q: p.px, w: p.w }] : []; });
     if (used.length < 2) return;
     eng.fitPoints(used);
-    if (across) {   // and as wide as the person's own limb, hand or trunk
+    // the whole limb: the anatomy bends at the person's joints and is as wide as their silhouette at each of them
+    let warped = false;
+    if (chain && chain.nodes.length >= 2) {
+      const rest = chain.nodes.map((n) => pt(n.point));
+      if (rest.every((r): r is V3 => !!r)) {
+        const ks = eng.setLimbWarp({ rest, target: chain.nodes.map((n) => n.px), widths: chain.widths });
+        warped = !!ks;
+        canvasRef.current?.setAttribute("data-warp", ks ? ks.map((k) => k.toFixed(2)).join(",") : "off");
+      }
+    }
+    if (!warped && across) {   // no limb line to follow (a trunk, a head): as wide as the person's own shoulders and hips, or the silhouette
       const a = pt(across.axis[0]), b = pt(across.axis[1]);
       const joints = (across.joints ?? []).flatMap((j) => { const ja = pt(j.a), jb = pt(j.b); return ja && jb ? [{ a: ja, b: jb, img: j.img }] : []; });
       if (a && b && (joints.length || across.envelope)) canvasRef.current?.setAttribute("data-across", eng.fitAcross([a, b], { joints, envelope: across.envelope }).toFixed(2));   // how much wider (>1) or slimmer (<1) than the standard model
@@ -363,8 +374,8 @@ export default function AnatomyLens() {
     const r = LENS_BY_ID[c.regionId];
     const sd: Side = r.sided ? c.side : side;
     setViewId(c.view);
-    if (r.id === regionId && sd === side && status === "ready") { placePairs(sd, c.pairs, c.across); later(); return; }
-    pendingFit.current = { regionId: r.id, side: sd, pairs: c.pairs, across: c.across };
+    if (r.id === regionId && sd === side && status === "ready") { placePairs(sd, c.pairs, c.across, c.chain); later(); return; }
+    pendingFit.current = { regionId: r.id, side: sd, pairs: c.pairs, across: c.across, chain: c.chain };
     setRegionId(r.id); if (r.sided) setSide(sd);
   };
 
@@ -393,7 +404,7 @@ export default function AnatomyLens() {
       if (stop) { detector.close(); closeCamera(v, stream); return; }
       det = detector;
       engineRef.current?.setQuality(true);
-      let voteKey = "", votes = 0, miss = 0, smooth: Pair[] | null = null, smoothAcross: Across | undefined, smoothKey = "", lockSince = 0, countFrom = 0, shownKey = "", viewVote = "", viewVotes = 0;
+      let voteKey = "", votes = 0, miss = 0, smooth: Pair[] | null = null, smoothAcross: Across | undefined, smoothChain: Chain | undefined, smoothKey = "", lockSince = 0, countFrom = 0, shownKey = "", viewVote = "", viewVotes = 0;
       const cutCount = () => { lockSince = 0; countFrom = 0; setCount(0); };
       setLocked(false);
       let labelAt = 0;
@@ -405,7 +416,7 @@ export default function AnatomyLens() {
           const best = cands[0];
           const now = performance.now();
           if (!best) {
-            if (++miss > 12) { setLocked(false); setLiveMsg(ur ? "Jism ka hissa dhoond raha hai… hath ya jism camera ke saamne laayein." : "Looking for a part of the body… bring a hand or your body into view."); cutCount(); if (shownKey) { shownKey = ""; setSeen([]); } }
+            if (++miss > 12) { setLocked(false); setGuide([]); setLiveMsg(ur ? "Jism ka hissa dhoond raha hai… hath ya jism camera ke saamne laayein. Roshni theek ho, aur joint ke oopar neeche ka hissa bhi nazar aaye (jaise poora bazu)." : "Looking for a part of the body… bring a hand or your body into view, in good light, with the joint above and below the part in the picture (for example the whole arm)."); cutCount(); if (shownKey) { shownKey = ""; setSeen([]); } }
           } else {
             miss = 0;
             const key = best.regionId + ":" + (LENS_BY_ID[best.regionId].sided ? best.side : "");
@@ -414,7 +425,7 @@ export default function AnatomyLens() {
             if (votes >= 4 && key !== curKey && L.status !== "loading" && now > hold.current) {
               cutCount(); smooth = null;
               const r = LENS_BY_ID[best.regionId];
-              pendingFit.current = { regionId: r.id, side: r.sided ? best.side : L.side, pairs: best.pairs, across: best.across };
+              pendingFit.current = { regionId: r.id, side: r.sided ? best.side : L.side, pairs: best.pairs, across: best.across, chain: best.chain };
               setRegionId(r.id); if (r.sided) setSide(best.side);
               setViewId(best.view);
             } else if (L.regionId && L.status === "ready") {
@@ -425,16 +436,22 @@ export default function AnatomyLens() {
                 if (mine.view === viewVote) viewVotes++; else { viewVote = mine.view; viewVotes = 1; }
                 if (viewVotes >= 4 && mine.view !== L.view) { setViewId(mine.view); viewVotes = 0; }
                 const k = r.id + L.side + mine.pairs.length;
-                if (!smooth || smoothKey !== k) { smooth = mine.pairs; smoothKey = k; smoothAcross = mine.across; }
+                if (!smooth || smoothKey !== k) { smooth = mine.pairs; smoothKey = k; smoothAcross = mine.across; smoothChain = mine.chain; }
                 else { const prev: Pair[] = smooth; smooth = mine.pairs.map((p, i) => ({ ...p, px: { x: prev[i].px.x + (p.px.x - prev[i].px.x) * 0.5, y: prev[i].px.y + (p.px.y - prev[i].px.y) * 0.5 } })); }
                 if (smoothAcross && mine.across && smoothAcross !== mine.across) {   // the widths are averaged too, so the anatomy does not breathe from picture to picture
                   const mix = (o: number | undefined, n: number | undefined) => (n === undefined ? o : o === undefined ? n : o + (n - o) * 0.3);
                   const prevA: Across = smoothAcross;
                   smoothAcross = { axis: mine.across.axis, envelope: mix(prevA.envelope, mine.across.envelope), joints: mine.across.joints?.map((j, i) => ({ ...j, img: mix(prevA.joints?.[i]?.img, j.img) ?? j.img })) };
                 }
-                placePairs(L.side, smooth, smoothAcross);
+                if (mine.chain) {   // the joints and the widths are averaged over a few pictures, so the limb does not tremble
+                  const pc = smoothChain;
+                  smoothChain = pc && pc.nodes.length === mine.chain.nodes.length && pc.nodes.every((n, i) => n.point === mine.chain!.nodes[i].point)
+                    ? { nodes: mine.chain.nodes.map((n, i) => ({ point: n.point, px: { x: pc.nodes[i].px.x + (n.px.x - pc.nodes[i].px.x) * 0.5, y: pc.nodes[i].px.y + (n.px.y - pc.nodes[i].px.y) * 0.5 } })), widths: mine.chain.widths?.map((w, i) => (w === undefined ? pc.widths?.[i] : pc.widths?.[i] === undefined ? w : pc.widths[i]! + (w - pc.widths[i]!) * 0.3)) }
+                    : mine.chain;
+                } else smoothChain = undefined;
+                placePairs(L.side, smooth, smoothAcross, smoothChain);
                 setLocked(true);
-                if (now - labelAt > 350) { labelAt = now; later(); }
+                if (now - labelAt > 350) { labelAt = now; later(); setGuide(smoothChain ? smoothChain.nodes.map((n) => n.px) : smooth.map((p) => p.px)); }
                 setLiveMsg(ur ? `${r.name.ur}${r.sided ? (L.side === "left" ? " (left)" : " (right)") : ""}: ${viewText(r.id, mine.view, true)}` : `${r.name.en}${r.sided ? (L.side === "left" ? " (left)" : " (right)") : ""}: ${viewText(r.id, mine.view, false)}`);
                 if (!lockSince) lockSince = now;
                 if (L.autoCap && !countFrom && now - lockSince > 1500) countFrom = now;
@@ -454,7 +471,7 @@ export default function AnatomyLens() {
       };
       tick();
     })();
-    return () => { stop = true; window.clearTimeout(timer); det?.close(); closeCamera(videoRef.current, stream); engineRef.current?.setQuality(false); setCount(0); setSeen([]); setLocked(true); };
+    return () => { stop = true; window.clearTimeout(timer); det?.close(); closeCamera(videoRef.current, stream); engineRef.current?.setQuality(false); setCount(0); setSeen([]); setLocked(true); setGuide([]); };
     // the camera is opened again only when it is switched on or flipped between the back and the front
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [live, facing]);
@@ -607,6 +624,7 @@ export default function AnatomyLens() {
                   <circle cx={l.spot.cx} cy={l.spot.cy} r="3.5" />
                 </g>
               )) : null}
+              {live && guide.length > 1 ? <g className="al-guide"><polyline points={guide.map((g) => `${g.x},${g.y}`).join(" ")} />{guide.map((g, i) => <circle key={i} cx={g.x} cy={g.y} r="4" />)}</g> : null}
               {first ? <circle cx={first.x} cy={first.y} r="9" className="al-mark" /> : null}
             </svg>
             <div className="al-labels">

@@ -89,3 +89,5 @@
 .al-seen{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex-basis:100%;font-size:.85rem}
 .al-chip-s{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--al-line,#b9d2d8);background:#fff;color:#0b2a3b;font-weight:700;cursor:pointer}
 .al-chip-s[aria-pressed="true"]{background:#087f80;border-color:#087f80;color:#fff}
+.al-guide polyline{fill:none;stroke:#5eead4;stroke-width:2;stroke-dasharray:5 4;opacity:.9}
+.al-guide circle{fill:#5eead4;stroke:#0b2a3b;stroke-width:1.5}
