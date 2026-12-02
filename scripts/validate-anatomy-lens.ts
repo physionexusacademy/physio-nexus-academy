@@ -4,6 +4,7 @@ import { CONDITION_TITLES } from "../src/lib/anatomy-lens/condition-titles.ts";
 import { DESCRIPTIONS, describe } from "../src/lib/anatomy-lens/descriptions.ts";
 import { GROUP_KEYS, groupOf } from "../src/lib/anatomy-lens/groups.ts";
 import { tapsFromLandmarks } from "../src/components/anatomy-lens/pose-fit.ts";
+import { allCandidates, handCandidate, headCandidate, poseCandidates, tapsFromHand } from "../src/components/anatomy-lens/auto-part.ts";
 
 /**
  * The Anatomy Lens: real 3D anatomy (BodyParts3D, CC BY 4.0) drawn on the person's own photo. Checks that every model file and every part the page asks for exists, the body points
@@ -109,11 +110,42 @@ const lm2 = Array.from({ length: 33 }, (_, i) => ({ x: i % 2 ? 0.6 : 0.4, y: i <
 const mid = tapsFromLandmarks(lm2, trunk.pose!, false, "left", 100, 100);
 ok(mid && Math.abs(mid[0].x - 50) < 1.5 && Math.abs(mid[0].y - 30) < 1, "the trunk uses the middle of the two shoulders and of the two hips");
 
+// choosing the part by itself (pose and hand candidates)
+const body = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, v: 0 }));
+const setP = (i: number, x: number, y: number) => { body[i] = { x, y, v: 0.99 }; };
+[0, 2, 5, 7, 8].forEach((i) => setP(i, 0.5, 0.12)); setP(11, 0.6, 0.25); setP(12, 0.4, 0.25); setP(23, 0.57, 0.55); setP(24, 0.43, 0.55);
+setP(13, 0.68, 0.38); setP(15, 0.72, 0.5); setP(25, 0.58, 0.75); setP(27, 0.58, 0.92); setP(31, 0.62, 0.96);
+const cands = poseCandidates(body, 600, 1000);
+ok(cands.length >= 5 && cands[0].regionId === "chest", "a whole-body picture offers the chest first and the other parts after it");
+const ids = new Set(cands.map((c) => c.regionId));
+ok(["chest", "shoulder", "elbow", "hip", "knee", "ankle-foot"].every((r) => ids.has(r)), "every joint pair that is seen becomes a candidate part");
+ok(!ids.has("back") && cands.every((c) => c.front), "a person who faces the camera is the front view");
+const away = body.map((p, i) => ([0, 2, 5, 7, 8].includes(i) ? { ...p, v: 0 } : p));
+ok(poseCandidates(away, 600, 1000)[0].regionId === "back" && !poseCandidates(away, 600, 1000)[0].front, "a person with their back to the camera gets the back and spine");
+const legOnly = body.map((p, i) => (i >= 23 && i !== 25 && i !== 27 ? p : { ...p, v: i === 25 || i === 27 ? 0.99 : 0 }));
+const legIds = new Set(poseCandidates(legOnly, 600, 1000).map((c) => c.regionId));
+ok(legIds.has("knee") && !legIds.has("chest") && !legIds.has("shoulder"), "only a leg in the picture gives only the knee");
+const face = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, v: 0 }));
+face[2] = { x: 0.45, y: 0.4, v: 0.99 }; face[5] = { x: 0.55, y: 0.4, v: 0.99 }; face[9] = { x: 0.47, y: 0.55, v: 0.99 }; face[10] = { x: 0.53, y: 0.55, v: 0.99 };
+const head = headCandidate(face, 1000, 1000);
+ok(head && head.regionId === "jaw-head" && head.taps[0].y < 400 && head.taps[1].y > 400 && Math.abs(head.taps[0].x - 500) < 1, "the head is found from the face points, the top above the eyes and the chin below");
+const hand = Array.from({ length: 21 }, (_, i) => ({ x: 0.5, y: 0.8 - i * 0.01 }));
+hand[0] = { x: 0.5, y: 0.8 }; hand[12] = { x: 0.5, y: 0.3 };
+const hc = handCandidate(hand, "Left", 800, 600);
+ok(hc && hc.regionId === "wrist-hand" && hc.side === "right", "a hand the model calls Left is the person's right hand (the model sees a mirror)");
+ok(handCandidate(hand, "Right", 800, 600)?.side === "left", "a hand the model calls Right is the person's left hand");
+hand[12] = { x: 0.5, y: 0.78 };
+ok(tapsFromHand(hand, 800, 600) === null, "a hand that is too small in the picture is not used");
+ok(allCandidates(cands, handCandidate(Object.assign(Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.5 })), { 0: { x: 0.5, y: 0.9 }, 12: { x: 0.5, y: 0.2 } }), "Right", 600, 1000))[0].regionId === "wrist-hand", "a clearly seen hand is chosen before the body");
+ok(fs.statSync("public/formcheck/models/hand_landmarker.task").size > 1_000_000, "the hand model file is in the site files");
+const livePage = read("src/app/anatomy-lens/AnatomyLens.tsx");
+ok(/openCamera/.test(livePage) && !/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB/.test(livePage.replace(/fetch\(MODELS|loadIndex = \(\) => \(indexPromise \?\?= fetch\(MODELS \+ "regions.json"\)/g, "")), "the live camera is read on the phone; nothing is sent or stored");
+
 // files and wiring
 ok(fs.readdirSync("public/anatomy-lens").every((f) => f === "models"), "public/anatomy-lens holds only the model files");
 const ui = read("src/app/anatomy-lens/AnatomyLens.tsx");
 ok(!/from "three"|from "@mediapipe/.test(ui) && !/from "@\/components\/anatomy-lens\/engine"/.test(ui.replace(/import type[^\n]*\n/g, "")), "three.js is not in the first load of the page");
-ok(/import\("@\/components\/anatomy-lens\/engine"\)/.test(ui) && /import\("@\/components\/anatomy-lens\/pose-fit"\)/.test(ui), "the 3D engine and the body-finder are loaded only when used");
+ok(/import\("@\/components\/anatomy-lens\/engine"\)/.test(ui) && /import\("@\/components\/anatomy-lens\/live-detect"\)/.test(ui), "the 3D engine and the body-finder are loaded only when used");
 ok(!/sendBeacon|XMLHttpRequest|FormData|WebSocket|localStorage|sessionStorage/.test(ui) && !/fetch\((?!MODELS)/.test(ui), "the page sends and stores nothing");
 ok(/URL\.createObjectURL/.test(ui) && /URL\.revokeObjectURL/.test(ui), "the photo is only an in-memory object URL and is let go");
 ok(/CC BY 4\.0/.test(ui) && /BodyParts3D/.test(ui) && /Database Center for Life Science/.test(ui), "the page and the saved picture carry the credit");
