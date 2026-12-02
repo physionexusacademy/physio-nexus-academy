@@ -1,67 +1,155 @@
 import { LENS_BY_ID } from "../../lib/anatomy-lens/lens-regions.ts";
 import type { Pixel, Side } from "./engine.ts";
-import { tapsFromLandmarks } from "./pose-fit.ts";
 
 /**
- * Which part of the body is in the camera picture, and where its two anchor points are. Pure functions (no browser), so they are tested in node. The pose model (33 body points)
- * says which joints are seen; the hand model (21 points) says where a hand is. Every part whose two joints are both seen is a candidate, the most prominent (the longest on the
- * picture) first, so the Anatomy Lens can choose the part by itself and line the anatomy up with it.
+ * Which part of the body is in the camera picture, which way it faces, and where its anchor points are. Pure functions (no browser), so they are tested in node.
+ *
+ * The pose model (33 body points) says which joints are seen and, from where the two shoulders lie, whether the person faces the camera, has their back to it or stands side-on.
+ * The hand model (21 points) says where a hand is and, from the order of the knuckles, whether the palm or the back of the hand faces the camera. Every part whose joints are
+ * seen is a candidate, the most prominent (the longest on the picture) first, so the Anatomy Lens can choose the part and the side of it by itself and line the anatomy up with
+ * as many matching points as the part has.
  */
-export type Cand = { regionId: string; side: Side; taps: [Pixel, Pixel]; score: number; front: boolean };
+export type ViewName = "front" | "back" | "left" | "right";
+/** one point of the model (a name from the model's point list, "left.hip" or "mid.chin", or a side-less name that follows the chosen side) and where it is on the picture */
+export type Pair = { point: string; px: Pixel; w?: number };
+export type Cand = { regionId: string; side: Side; view: ViewName; pairs: Pair[]; taps: [Pixel, Pixel]; score: number };
 type P = { x: number; y: number; v: number };
 
-/** the wrist, and the tip of the middle finger, of one hand (21 points); null when the hand is too small or leaves the picture */
-export function tapsFromHand(hand: { x: number; y: number }[] | undefined, W: number, H: number): [Pixel, Pixel] | null {
+const SEEN = 0.5;
+const inside = (p: P | undefined, margin = 0.05): p is P => !!p && p.v >= SEEN && p.x >= -margin && p.x <= 1 + margin && p.y >= -margin && p.y <= 1 + margin;
+const px = (p: P, W: number, H: number): Pixel => ({ x: p.x * W, y: p.y * H });
+const dist = (a: Pixel, b: Pixel) => Math.hypot(a.x - b.x, a.y - b.y);
+const first2 = (pairs: Pair[]): [Pixel, Pixel] => [pairs[0].px, pairs[pairs.length > 1 ? 1 : 0].px];
+
+/** The 21 hand points -> where the palm and the fingers are. `hand` is in normalised picture coordinates. */
+const HAND_PAIRS: [number, string, number][] = [[0, "wrist", 1], [5, "mcp2", 1], [9, "mcp3", 1], [17, "mcp5", 1], [4, "thumbtip", 0.4], [8, "indextip", 0.4], [12, "fingertip", 0.5], [16, "ringtip", 0.4], [20, "pinkytip", 0.4]];
+
+/**
+ * The turn of a hand to the camera: the knuckle of the index finger and the knuckle of the little finger, seen from the wrist, are on one side or the other depending on which
+ * hand it is and which face of it the camera sees. For a right hand with the palm to the camera (fingers up) the index knuckle is to the right of the little one; for a left
+ * hand it is to the left; the back of the hand reverses it. (A right palm and a left back look alike in outline: the hand model's own left/right answer, which looks at the skin, decides between them; the "turn over" button corrects it.)
+ */
+export function palmToCamera(hand: { x: number; y: number }[], side: Side, W: number, H: number): boolean {
+  const w = hand[0], i = hand[5], l = hand[17];
+  const cross = ((i.x - w.x) * W) * ((l.y - w.y) * H) - ((i.y - w.y) * H) * ((l.x - w.x) * W);   // y points down in a picture
+  return side === "right" ? cross < 0 : cross > 0;
+}
+
+/** The hand model's own left/right answer is used as it is (checked on a photo of a left hand with the palm to the camera, and on its mirror image, which the model calls the other hand). */
+export function handCandidate(hand: { x: number; y: number }[] | undefined, label: string | undefined, W: number, H: number): Cand | null {
   if (!hand || hand.length < 21) return null;
   const w = hand[0], tip = hand[12];
-  if ([w, tip].some((p) => !p || p.x < -0.02 || p.x > 1.02 || p.y < -0.02 || p.y > 1.02)) return null;
+  if (hand.some((p) => !p || p.x < -0.02 || p.x > 1.02 || p.y < -0.02 || p.y > 1.02)) return null;
   const a = { x: w.x * W, y: w.y * H }, b = { x: tip.x * W, y: tip.y * H };
-  return Math.hypot(a.x - b.x, a.y - b.y) < Math.min(W, H) * 0.06 ? null : [a, b];
+  const len = dist(a, b);
+  if (len < Math.min(W, H) * 0.06) return null;
+  const side: Side = label === "Left" ? "left" : "right";
+  const pairs = HAND_PAIRS.map(([i, point, wt]) => ({ point, px: { x: hand[i].x * W, y: hand[i].y * H }, w: wt }));
+  return { regionId: "wrist-hand", side, view: palmToCamera(hand, side, W, H) ? "front" : "back", pairs, taps: [a, b], score: (len / Math.min(W, H)) * 1.5 + 0.1 };
 }
 
-/** The hand model calls a hand "Left" as seen in a mirror: for an ordinary (not mirrored) camera picture it is the person's right hand. */
-export function handCandidate(hand: { x: number; y: number }[] | undefined, label: string | undefined, W: number, H: number): Cand | null {
-  const taps = tapsFromHand(hand, W, H);
-  if (!taps) return null;
-  const len = Math.hypot(taps[0].x - taps[1].x, taps[0].y - taps[1].y) / Math.min(W, H);
-  return { regionId: "wrist-hand", side: label === "Left" ? "right" : "left", taps, score: len * 1.5 + 0.1, front: true };
+/** the wrist, and the tip of the middle finger, of one hand (kept for the checks); null when the hand is too small or leaves the picture */
+export function tapsFromHand(hand: { x: number; y: number }[] | undefined, W: number, H: number): [Pixel, Pixel] | null {
+  return handCandidate(hand, "Right", W, H)?.taps ?? null;
 }
 
-const SIDED: string[] = ["shoulder", "elbow", "hip", "knee", "ankle-foot"];
+/**
+ * Which way the person faces the camera, from the two shoulders (the person's left shoulder is on the right of the picture when they face the camera) and the face:
+ *  - the face is seen: front (if the left/right order of the shoulders says otherwise, the model has the two sides swapped: `swap`);
+ *  - the shoulders are well apart: front or back by their order;
+ *  - the shoulders are close (the person stands side-on): the way the nose (or the toes) point says which side the camera sees.
+ */
+export function bodyView(lm: P[], W: number, H: number): { view: ViewName; swap: boolean } | null {
+  const face = [0, 2, 5].filter((i) => lm[i] && lm[i].v >= 0.6).length >= 2;
+  const ls = lm[11], rs = lm[12];
+  const shoulders = inside(ls, 0.3) && inside(rs, 0.3);
+  const sep = shoulders ? (ls.x - rs.x) * W : 0;
+  let scale = shoulders ? Math.hypot((ls.x - rs.x) * W, (ls.y - rs.y) * H) : 0;
+  const hips = inside(lm[23], 0.3) && inside(lm[24], 0.3);
+  if (shoulders && hips) scale = Math.hypot(((ls.x + rs.x) / 2 - (lm[23].x + lm[24].x) / 2) * W, ((ls.y + rs.y) / 2 - (lm[23].y + lm[24].y) / 2) * H);   // the trunk length
+  const wide = shoulders && Math.abs(sep) > 0.28 * Math.max(scale, 1);
+  if (face && (!shoulders || wide)) return { view: "front", swap: shoulders && sep < 0 };
+  if (wide) return { view: sep > 0 ? "front" : "back", swap: false };
+  // side-on: where does the person look? (toward the left of the picture = we see their left side)
+  const mid = shoulders ? ((ls.x + rs.x) / 2) : hips ? (lm[23].x + lm[24].x) / 2 : NaN;
+  if (inside(lm[0]) && Number.isFinite(mid) && Math.abs(lm[0].x - mid) * W > 0.05 * Math.max(scale, W * 0.15)) return { view: lm[0].x < mid ? "left" : "right", swap: false };
+  for (const [heel, toe] of [[29, 31], [30, 32]]) if (inside(lm[heel]) && inside(lm[toe]) && Math.abs(lm[toe].x - lm[heel].x) * W > 0.02 * W) return { view: lm[toe].x < lm[heel].x ? "left" : "right", swap: false };
+  return shoulders || hips || face ? { view: "front", swap: false } : null;
+}
 
-/** The head from the face points of the pose model: the top of the head and the chin are placed along the line from the eyes to the mouth, by the usual proportions of a head. */
+type Spec = { idx: number; point: string; w?: number; optional?: boolean };
+/** what each part is lined up with: the pose point and the model point it matches (a side-less name follows the side of the limb; the right limb's pose points are the left ones + 1) */
+const LIMB: Record<string, Spec[]> = {
+  shoulder: [{ idx: 11, point: "shoulder" }, { idx: 13, point: "elbow" }],
+  elbow: [{ idx: 13, point: "elbow" }, { idx: 15, point: "wrist" }],
+  hip: [{ idx: 23, point: "hip" }, { idx: 25, point: "knee" }],
+  knee: [{ idx: 25, point: "knee" }, { idx: 27, point: "ankle" }],
+  "ankle-foot": [{ idx: 27, point: "ankle" }, { idx: 31, point: "bigtoe" }, { idx: 29, point: "heel", optional: true, w: 0.8 }],
+};
+
+function limbPairs(lm: P[], spec: Spec[], side: Side, W: number, H: number): Pair[] | null {
+  const out: Pair[] = [];
+  for (const s of spec) {
+    const p = lm[s.idx + (side === "right" ? 1 : 0)];
+    if (inside(p)) out.push({ point: s.point, px: px(p, W, H), w: s.w });
+    else if (!s.optional) return null;
+  }
+  return out;
+}
+
+/** the head from the face points: the top of the head and the chin are placed along the line from the eyes to the mouth, by the usual proportions of a head */
 export function headCandidate(lm: P[], W: number, H: number): Cand | null {
-  const ids = [2, 5, 9, 10];
-  if (ids.some((i) => !lm[i] || lm[i].v < 0.5 || lm[i].x < 0 || lm[i].x > 1 || lm[i].y < 0 || lm[i].y > 1)) return null;
-  const ex = ((lm[2].x + lm[5].x) / 2) * W, ey = ((lm[2].y + lm[5].y) / 2) * H;
-  const mx = ((lm[9].x + lm[10].x) / 2) * W, my = ((lm[9].y + lm[10].y) / 2) * H;
-  const d = Math.hypot(mx - ex, my - ey);
+  if ([2, 5, 9, 10].some((i) => !inside(lm[i], 0))) return null;
+  const e = { x: ((lm[2].x + lm[5].x) / 2) * W, y: ((lm[2].y + lm[5].y) / 2) * H };
+  const m = { x: ((lm[9].x + lm[10].x) / 2) * W, y: ((lm[9].y + lm[10].y) / 2) * H };
+  const d = dist(e, m);
   if (d < Math.min(W, H) * 0.03) return null;
-  const ux = (mx - ex) / d, uy = (my - ey) / d;
-  const top = { x: ex - ux * d * 1.8, y: ey - uy * d * 1.8 }, chin = { x: ex + ux * d * 1.8, y: ey + uy * d * 1.8 };
-  return { regionId: "jaw-head", side: "left", taps: [top, chin], score: (d * 3.6) / Math.min(W, H) * 0.9, front: true };
+  const ux = (m.x - e.x) / d, uy = (m.y - e.y) / d;
+  const top = { x: e.x - ux * d * 1.8, y: e.y - uy * d * 1.8 }, chin = { x: e.x + ux * d * 1.8, y: e.y + uy * d * 1.8 };
+  return { regionId: "jaw-head", side: "left", view: "front", pairs: [{ point: "mid.headtop", px: top }, { point: "mid.chin", px: chin }], taps: [top, chin], score: (d * 3.6) / Math.min(W, H) * 0.9 };
 }
 
 export function poseCandidates(lm: P[] | null | undefined, W: number, H: number): Cand[] {
   if (!lm || lm.length < 29) return [];
+  const facing = bodyView(lm, W, H);
+  const view: ViewName = facing?.view ?? "front";
+  const swap = facing?.swap ?? false;
   const m = Math.min(W, H);
-  const faceSeen = [0, 2, 5, 7, 8].some((i) => lm[i] && lm[i].v >= 0.5);
   const out: Cand[] = [];
-  const add = (regionId: string, side: Side, bonus = 1) => {
-    const r = LENS_BY_ID[regionId];
-    if (!r?.pose) return;
-    const taps = tapsFromLandmarks(lm, r.pose, r.sided, side, W, H);
-    if (!taps) return;
-    out.push({ regionId, side, taps, score: (Math.hypot(taps[0].x - taps[1].x, taps[0].y - taps[1].y) / m) * bonus, front: faceSeen });
+  const push = (regionId: string, side: Side, pairs: Pair[] | null, bonus = 1, length?: number) => {
+    if (!pairs || pairs.length < 2) return;
+    const [a, b] = first2(pairs);
+    out.push({ regionId, side, view, pairs, taps: [a, b], score: ((length ?? dist(a, b)) / m) * bonus });
   };
-  add(faceSeen ? "chest" : "back", "left", 1.25);
+  // the trunk: both shoulders and both hips (a side-on trunk is the spine's own view)
+  if ([11, 12, 23, 24].every((i) => inside(lm[i]))) {
+    const [iL, iR, hL, hR] = swap ? [12, 11, 24, 23] : [11, 12, 23, 24];   // a model that has the two sides swapped: its "left" is the person's right
+    const pairs: Pair[] = [{ point: "left.shoulder", px: px(lm[iL], W, H) }, { point: "right.shoulder", px: px(lm[iR], W, H) }, { point: "left.hip", px: px(lm[hL], W, H) }, { point: "right.hip", px: px(lm[hR], W, H) }];
+    if (view === "left" || view === "right") {
+      // side-on the two shoulders lie almost on one another: the picture only gives the length of the trunk (the shoulder middle to the hip middle)
+      const sm = { x: (pairs[0].px.x + pairs[1].px.x) / 2, y: (pairs[0].px.y + pairs[1].px.y) / 2 }, hm = { x: (pairs[2].px.x + pairs[3].px.x) / 2, y: (pairs[2].px.y + pairs[3].px.y) / 2 };
+      push("back", "left", [{ point: "mid.c7", px: sm }, { point: "mid.l5", px: hm }], 1.25);
+    } else {
+      const sm = { x: (pairs[0].px.x + pairs[1].px.x) / 2, y: (pairs[0].px.y + pairs[1].px.y) / 2 }, hm = { x: (pairs[2].px.x + pairs[3].px.x) / 2, y: (pairs[2].px.y + pairs[3].px.y) / 2 };
+      push(view === "back" ? "back" : "chest", "left", pairs, 1.25, dist(sm, hm));   // the trunk is as prominent as it is long
+    }
+  }
+  // the limbs: a side-on person shows the side nearest the camera only
+  for (const id of Object.keys(LIMB)) {
+    for (const side of ["left", "right"] as Side[]) {
+      if (view === "left" && side === "right") continue;
+      if (view === "right" && side === "left") continue;
+      push(id, swap ? (side === "left" ? "right" : "left") : side, limbPairs(lm, LIMB[id], side, W, H));
+    }
+  }
   const head = headCandidate(lm, W, H);
-  if (head) out.push(head);
-  for (const id of SIDED) { add(id, "left"); add(id, "right"); }
+  if (head && view === "front") out.push(head);
   return out.sort((a, b) => b.score - a.score);
 }
 
-/** The candidates of one picture, best first: a hand (when its model sees one) and the parts of the body the pose model sees. At most one entry per part and side. */
+/** The candidates of one picture, best first: a hand (when its model sees one) and the parts of the body the pose model sees. */
 export function allCandidates(pose: Cand[], hand: Cand | null): Cand[] {
   return (hand ? [hand, ...pose] : pose).sort((a, b) => b.score - a.score);
 }
+
+export function regionSided(id: string): boolean { return !!LENS_BY_ID[id]?.sided; }

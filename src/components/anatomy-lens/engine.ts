@@ -222,6 +222,37 @@ export class LensEngine {
     return true;
   }
 
+  /**
+   * Lines several points of the model up with the same points found in the photo (moves, scales and rolls the anatomy; it keeps the turn already chosen): the best fit in the
+   * least-squares sense, each pair weighted. With more than two pairs a rigid part (the palm, the trunk, the foot) is matched as a whole and one badly placed point is
+   * averaged out, instead of everything hanging on one line.
+   */
+  fitPoints(pairs: { m: V3; q: Pixel; w?: number }[]) {
+    if (pairs.length < 2) return false;
+    this.roll = 0; this.scale = 1; this.tx = 0; this.ty = this.H; this.apply();
+    const ms = pairs.map((p) => this.modelToPixel(p.m)), ws = pairs.map((p) => p.w ?? 1);
+    const W = ws.reduce((a, b) => a + b, 0);
+    const mc = { x: ms.reduce((a, p, i) => a + p.x * ws[i], 0) / W, y: ms.reduce((a, p, i) => a + p.y * ws[i], 0) / W };
+    const qc = { x: pairs.reduce((a, p, i) => a + p.q.x * ws[i], 0) / W, y: pairs.reduce((a, p, i) => a + p.q.y * ws[i], 0) / W };
+    let a = 0, b = 0, d = 0;
+    pairs.forEach((p, i) => {
+      const mx = ms[i].x - mc.x, my = ms[i].y - mc.y, qx = p.q.x - qc.x, qy = p.q.y - qc.y;
+      a += ws[i] * (mx * qx + my * qy); b += ws[i] * (mx * qy - my * qx); d += ws[i] * (mx * mx + my * my);
+    });
+    if (d < 1e-9 || Math.hypot(a, b) < 1e-6) { this.fitToView(); return false; }
+    this.scale = Math.hypot(a, b) / d;
+    this.roll = Math.atan2(b, a);
+    this.apply();
+    const cur = this.pointOfCentre(pairs, ws, W);
+    this.tx += qc.x - cur.x; this.ty += qc.y - cur.y;
+    this.apply();
+    return true;
+  }
+  private pointOfCentre(pairs: { m: V3 }[], ws: number[], W: number): Pixel {
+    const ps = pairs.map((p) => this.modelToPixel(p.m));
+    return { x: ps.reduce((a, p, i) => a + p.x * ws[i], 0) / W, y: ps.reduce((a, p, i) => a + p.y * ws[i], 0) / W };
+  }
+
   /** The biggest structures of the layers that are shown, with where to point a label at, in photo pixels. */
   labelSpots(layer: Layer, max = 9): LabelSpot[] {
     this.scene.updateMatrixWorld(true);

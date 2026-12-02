@@ -110,36 +110,52 @@ const lm2 = Array.from({ length: 33 }, (_, i) => ({ x: i % 2 ? 0.6 : 0.4, y: i <
 const mid = tapsFromLandmarks(lm2, trunk.pose!, false, "left", 100, 100);
 ok(mid && Math.abs(mid[0].x - 50) < 1.5 && Math.abs(mid[0].y - 30) < 1, "the trunk uses the middle of the two shoulders and of the two hips");
 
-// choosing the part by itself (pose and hand candidates)
-const body = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, v: 0 }));
-const setP = (i: number, x: number, y: number) => { body[i] = { x, y, v: 0.99 }; };
-[0, 2, 5, 7, 8].forEach((i) => setP(i, 0.5, 0.12)); setP(11, 0.6, 0.25); setP(12, 0.4, 0.25); setP(23, 0.57, 0.55); setP(24, 0.43, 0.55);
-setP(13, 0.68, 0.38); setP(15, 0.72, 0.5); setP(25, 0.58, 0.75); setP(27, 0.58, 0.92); setP(31, 0.62, 0.96);
-const cands = poseCandidates(body, 600, 1000);
-ok(cands.length >= 5 && cands[0].regionId === "chest", "a whole-body picture offers the chest first and the other parts after it");
+// choosing the part by itself, and which face of it the camera sees
+type LmT = { x: number; y: number; v: number };
+const blank = (): LmT[] => Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, v: 0 }));
+const mk = (set: Record<number, [number, number]>): LmT[] => { const l = blank(); for (const [i, [x, y]] of Object.entries(set)) l[Number(i)] = { x, y, v: 0.99 }; return l; };
+const standing: Record<number, [number, number]> = { 11: [0.6, 0.25], 12: [0.4, 0.25], 23: [0.57, 0.55], 24: [0.43, 0.55], 13: [0.68, 0.38], 14: [0.32, 0.38], 15: [0.72, 0.5], 16: [0.28, 0.5], 25: [0.58, 0.75], 26: [0.42, 0.75], 27: [0.58, 0.92], 28: [0.42, 0.92], 29: [0.57, 0.95], 31: [0.62, 0.96], 30: [0.43, 0.95], 32: [0.38, 0.96] };
+const facing = mk({ ...standing, 0: [0.5, 0.12], 2: [0.48, 0.11], 5: [0.52, 0.11], 7: [0.45, 0.12], 8: [0.55, 0.12], 9: [0.49, 0.14], 10: [0.51, 0.14] });
+const cands = poseCandidates(facing, 600, 1000);
+ok(cands.length >= 5 && cands[0].regionId === "chest" && cands[0].view === "front", "a person who faces the camera: the chest first, from the front");
+ok(cands[0].pairs.length === 4 && cands[0].pairs.map((p) => p.point).join() === "left.shoulder,right.shoulder,left.hip,right.hip", "the trunk is matched with both shoulders and both hips");
 const ids = new Set(cands.map((c) => c.regionId));
-ok(["chest", "shoulder", "elbow", "hip", "knee", "ankle-foot"].every((r) => ids.has(r)), "every joint pair that is seen becomes a candidate part");
-ok(!ids.has("back") && cands.every((c) => c.front), "a person who faces the camera is the front view");
-const away = body.map((p, i) => ([0, 2, 5, 7, 8].includes(i) ? { ...p, v: 0 } : p));
-ok(poseCandidates(away, 600, 1000)[0].regionId === "back" && !poseCandidates(away, 600, 1000)[0].front, "a person with their back to the camera gets the back and spine");
-const legOnly = body.map((p, i) => (i >= 23 && i !== 25 && i !== 27 ? p : { ...p, v: i === 25 || i === 27 ? 0.99 : 0 }));
-const legIds = new Set(poseCandidates(legOnly, 600, 1000).map((c) => c.regionId));
-ok(legIds.has("knee") && !legIds.has("chest") && !legIds.has("shoulder"), "only a leg in the picture gives only the knee");
-const face = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, v: 0 }));
-face[2] = { x: 0.45, y: 0.4, v: 0.99 }; face[5] = { x: 0.55, y: 0.4, v: 0.99 }; face[9] = { x: 0.47, y: 0.55, v: 0.99 }; face[10] = { x: 0.53, y: 0.55, v: 0.99 };
+ok(["chest", "shoulder", "elbow", "hip", "knee", "ankle-foot", "jaw-head"].every((r) => ids.has(r)), "every part whose joints are seen is a candidate");
+ok(cands.find((c) => c.regionId === "ankle-foot")!.pairs.length === 3, "the foot is matched with the ankle, the heel and the toe");
+const away = poseCandidates(mk({ ...standing, 11: [0.4, 0.25], 12: [0.6, 0.25], 23: [0.43, 0.55], 24: [0.57, 0.55] }), 600, 1000);
+ok(away[0].regionId === "back" && away[0].view === "back" && away.every((c) => c.view === "back"), "a person with their back to the camera (the left shoulder on the left of the picture): the back, seen from behind");
+ok(!away.some((c) => c.regionId === "jaw-head"), "the head is offered only from the front");
+const swapped = poseCandidates(mk({ ...standing, 11: [0.4, 0.25], 12: [0.6, 0.25], 23: [0.43, 0.55], 24: [0.57, 0.55], 0: [0.5, 0.12], 2: [0.48, 0.11], 5: [0.52, 0.11] }), 600, 1000);
+ok(swapped[0].view === "front" && swapped[0].pairs[0].point === "left.shoulder" && Math.abs(swapped[0].pairs[0].px.x - 360) < 1, "a face to the camera with the model's two sides swapped is still the front, and the sides are put right");
+const sideOn = mk({ 0: [0.4, 0.12], 11: [0.5, 0.25], 12: [0.51, 0.25], 23: [0.5, 0.55], 24: [0.51, 0.55], 25: [0.52, 0.75], 27: [0.52, 0.92], 29: [0.55, 0.95], 31: [0.46, 0.96], 13: [0.52, 0.4], 15: [0.5, 0.52] });
+const sc = poseCandidates(sideOn, 600, 1000);
+ok(sc[0].view === "left" && sc.every((c) => c.view === "left") && sc.some((c) => c.regionId === "back") && !sc.some((c) => c.side === "right" && ["shoulder", "elbow", "hip", "knee", "ankle-foot"].includes(c.regionId)), "a person who looks toward the left of the picture, side-on: their left side, and only the near limbs");
+const sr = poseCandidates(sideOn.map((p, i) => (i === 0 ? { x: 0.62, y: 0.12, v: 0.99 } : p)), 600, 1000);
+ok(sr.length > 0 && sr[0].view === "right", "looking toward the right of the picture: their right side");
+const legOnly = poseCandidates(mk({ 25: [0.5, 0.4], 27: [0.5, 0.8] }), 600, 1000);
+const legIds = new Set(legOnly.map((c) => c.regionId));
+ok(legIds.has("knee") && !legIds.has("chest") && !legIds.has("shoulder") && legOnly.every((c) => c.view === "front"), "only a leg in the picture gives only the knee");
+const face = mk({ 2: [0.45, 0.4], 5: [0.55, 0.4], 9: [0.47, 0.55], 10: [0.53, 0.55] });
 const head = headCandidate(face, 1000, 1000);
 ok(head && head.regionId === "jaw-head" && head.taps[0].y < 400 && head.taps[1].y > 400 && Math.abs(head.taps[0].x - 500) < 1, "the head is found from the face points, the top above the eyes and the chin below");
-const hand = Array.from({ length: 21 }, (_, i) => ({ x: 0.5, y: 0.8 - i * 0.01 }));
-hand[0] = { x: 0.5, y: 0.8 }; hand[12] = { x: 0.5, y: 0.3 };
-const hc = handCandidate(hand, "Left", 800, 600);
-ok(hc && hc.regionId === "wrist-hand" && hc.side === "right", "a hand the model calls Left is the person's right hand (the model sees a mirror)");
-ok(handCandidate(hand, "Right", 800, 600)?.side === "left", "a hand the model calls Right is the person's left hand");
-hand[12] = { x: 0.5, y: 0.78 };
-ok(tapsFromHand(hand, 800, 600) === null, "a hand that is too small in the picture is not used");
-ok(allCandidates(cands, handCandidate(Object.assign(Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.5 })), { 0: { x: 0.5, y: 0.9 }, 12: { x: 0.5, y: 0.2 } }), "Right", 600, 1000))[0].regionId === "wrist-hand", "a clearly seen hand is chosen before the body");
+
+// the hand: which hand, and whether the palm or the back of the hand faces the camera
+const handLm = (indexRight: boolean) => { const h = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.5 })); h[0] = { x: 0.5, y: 0.85 }; h[12] = { x: 0.5, y: 0.35 }; h[5] = { x: indexRight ? 0.6 : 0.4, y: 0.6 }; h[17] = { x: indexRight ? 0.4 : 0.6, y: 0.62 }; h[9] = { x: 0.5, y: 0.58 }; return h; };
+const rp = handCandidate(handLm(true), "Right", 800, 600);      // a right hand with the index knuckle to the right (fingers up) = the palm to the camera
+ok(rp && rp.side === "right" && rp.view === "front", "a right hand, index finger to the right (fingers up): the palm faces the camera");
+ok(handCandidate(handLm(false), "Right", 800, 600)?.view === "back", "the same right hand with the index finger to the left: the back of the hand");
+ok(handCandidate(handLm(false), "Left", 800, 600)?.side === "left" && handCandidate(handLm(false), "Left", 800, 600)?.view === "front", "a left hand, index finger to the left: the palm");
+ok(handCandidate(handLm(true), "Left", 800, 600)?.view === "back", "a left hand, index finger to the right: the back of the hand");
+ok(rp!.pairs.length === 9 && rp!.pairs[0].point === "wrist" && rp!.pairs.some((p) => p.point === "mcp2") && rp!.pairs.some((p) => p.point === "mcp5"), "the hand is matched at the wrist, three knuckles and the five fingertips");
+ok(tapsFromHand(handLm(true).map((p, i) => (i === 12 ? { x: 0.5, y: 0.83 } : p)), 800, 600) === null, "a hand that is too small in the picture is not used");
+ok(handCandidate(handLm(true).map((p, i) => (i === 3 ? { x: 1.4, y: 0.5 } : p)), "Right", 800, 600) === null, "a hand that leaves the picture is not used");
+ok(allCandidates(cands, rp)[0].regionId === "wrist-hand", "a clearly seen hand is chosen before the body");
 ok(fs.statSync("public/formcheck/models/hand_landmarker.task").size > 1_000_000, "the hand model file is in the site files");
 const livePage = read("src/app/anatomy-lens/AnatomyLens.tsx");
 ok(/openCamera/.test(livePage) && !/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB/.test(livePage.replace(/fetch\(MODELS|loadIndex = \(\) => \(indexPromise \?\?= fetch\(MODELS \+ "regions.json"\)/g, "")), "the live camera is read on the phone; nothing is sent or stored");
+const idx = JSON.parse(fs.readFileSync("public/anatomy-lens/models/regions.json", "utf8")).points;
+for (const sd of ["left", "right"]) ok(["wrist", "mcp2", "mcp3", "mcp5", "thumbtip", "indextip", "fingertip", "ringtip", "pinkytip", "heel", "bigtoe", "ankle", "knee", "hip", "shoulder", "elbow"].every((k) => Array.isArray(idx[sd][k]) && idx[sd][k].length === 3), `the ${sd} side has every point the lining-up needs`);
+ok(idx.left.mcp2[0] > idx.left.mcp5[0] && idx.right.mcp2[0] < idx.right.mcp5[0], "the index knuckle lies toward the thumb and the little one away from it, on both hands");
 
 // files and wiring
 ok(fs.readdirSync("public/anatomy-lens").every((f) => f === "models"), "public/anatomy-lens holds only the model files");

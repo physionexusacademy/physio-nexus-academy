@@ -9,7 +9,7 @@ import { LENS_BY_ID, LENS_REGIONS, VIEWS, type LensRegion } from "@/lib/anatomy-
 import { describe } from "@/lib/anatomy-lens/descriptions";
 import { CONDITION_TITLES } from "@/lib/anatomy-lens/condition-titles";
 import type { Layer, LabelSpot, LensEngine, ModelIndex, Pixel, Side, V3 } from "@/components/anatomy-lens/engine";
-import type { Cand } from "@/components/anatomy-lens/auto-part";
+import type { Cand, Pair } from "@/components/anatomy-lens/auto-part";
 import { openCamera, closeCamera } from "@/lib/formcheck/browser/camera";
 import "./anatomy-lens.css";
 
@@ -21,6 +21,11 @@ const LAYER_NAME: Record<Layer, { en: string; ur: string }> = {
   nerves: { en: "Nerves & arteries", ur: "Nerves aur nasen" },
 };
 const LAYERS: Layer[] = ["bones", "ligaments", "muscles", "nerves"];
+const viewText = (regionId: string, view: string, ur: boolean) => {
+  const hand = regionId === "wrist-hand";
+  const t = { front: hand ? ["palm side", "hatheli ki taraf"] : ["front", "saamne se"], back: hand ? ["back of the hand", "hath ki pusht"] : ["back", "peeche se"], left: ["left side", "left side"], right: ["right side", "right side"] }[view] ?? ["", ""];
+  return ur ? t[1] : t[0];
+};
 const TYPE_NAME: Record<string, { en: string; ur: string }> = {
   bone: { en: "Bone", ur: "Haddi" }, muscle: { en: "Muscle", ur: "Muscle" }, ligament: { en: "Ligament", ur: "Ligament" }, tendon: { en: "Tendon", ur: "Tendon" },
   joint: { en: "Disc", ur: "Disc" }, nerve: { en: "Nerve", ur: "Nerve" }, vessel: { en: "Artery", ur: "Nas (artery)" },
@@ -89,8 +94,8 @@ export default function AnatomyLens() {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const keepPlacement = useRef(false);
-  const pendingFit = useRef<{ regionId: string; side: Side; taps: [Pixel, Pixel] } | null>(null);
-  const liveState = useRef({ regionId: null as string | null, side: "left" as Side, status: "idle" as string, box: { W: 360, H: 450 }, autoCap: true, flip: false });
+  const pendingFit = useRef<{ regionId: string; side: Side; pairs: Pair[] } | null>(null);
+  const liveState = useRef({ regionId: null as string | null, side: "left" as Side, view: "front", status: "idle" as string, box: { W: 360, H: 450 }, autoCap: true, flip: false });
   const hold = useRef(0);
   const captureRef = useRef<() => void>(() => {});
   const engineRef = useRef<LensEngine | null>(null);
@@ -123,7 +128,7 @@ export default function AnatomyLens() {
     return () => ro.disconnect();
   }, [photo, liveDim, regionId]);
 
-  liveState.current = { regionId, side, status, box, autoCap, flip };
+  liveState.current = { regionId, side, view: viewId, status, box, autoCap, flip };
 
   const recompute = useCallback(() => {
     const eng = engineRef.current;
@@ -171,7 +176,7 @@ export default function AnatomyLens() {
         eng.fitToView();
         points.current = index;
         const pend = pendingFit.current;
-        if (pend && pend.regionId === region.id && pend.side === side) { pendingFit.current = null; placeTaps(region, side, pend.taps); }
+        if (pend && pend.regionId === region.id && pend.side === side) { pendingFit.current = null; placePairs(side, pend.pairs); }
         setStatus("ready");
         later();
       } catch {
@@ -216,12 +221,17 @@ export default function AnatomyLens() {
     const [group, key] = spec.includes(".") ? spec.split(".") : [side, spec];
     return (index.points as Record<string, Record<string, V3>>)[group][key];
   };
-  /** the same, at once (the model's points are already loaded): used by the live camera, many times a second */
-  const placeTaps = (r: LensRegion, sd: Side, taps: [Pixel, Pixel]) => {
+  /** lines the anatomy up with the points found in the picture, at once (the model's points are already loaded): used by the live camera, many times a second */
+  const placePairs = (sd: Side, pairs: Pair[]) => {
     const eng = engineRef.current, idx = points.current;
     if (!eng || !idx) return;
-    const pt = (spec: string): V3 => { const [group, key] = spec.includes(".") ? spec.split(".") : [sd, spec]; return (idx.points as Record<string, Record<string, V3>>)[group][key]; };
-    eng.fitTwoPoints(pt(r.taps[0].point), pt(r.taps[1].point), taps[0], taps[1]);
+    const pt = (spec: string): V3 | null => {
+      const [group, key] = spec.includes(".") ? spec.split(".") : [sd, spec];
+      return (idx.points as Record<string, Record<string, V3>>)[group]?.[key] ?? null;
+    };
+    const used = pairs.flatMap((p) => { const m = pt(p.point); return m ? [{ m, q: p.px, w: p.w }] : []; });
+    if (used.length < 2) return;
+    eng.fitPoints(used);
     eng.renderNow();
   };
   const applyTaps = async (a: Pixel, b: Pixel) => {
@@ -317,18 +327,27 @@ export default function AnatomyLens() {
     setBusy("");
     const best = cands[0];
     if (!best) { setNote(failed ? (ur ? "Body-finder is phone par shuru nahi ho saka. Do tap istemal karein." : "The body-finder could not start on this phone. Use the two taps instead.") : (ur ? "Is photo mein koi hissa nahi mila. Do tap istemal karein." : "No part of the body was found in this photo. Use the two taps instead.")); return; }
-    chooseCand(best, best.taps);
+    chooseCand(best);
     setNote(ur ? `${LENS_BY_ID[best.regionId].name.ur} mila aur lag gaya. Zarurat ho to ungli se khiskayein ya do ungliyon se bara chhota karein.` : `Found: ${LENS_BY_ID[best.regionId].name.en}. Drag it, or pinch to resize, if it needs a nudge.`);
   };
 
-  /** Makes the found part the chosen part (loading its anatomy if it is another one) and lines it up with the found points. */
-  const chooseCand = (c: Cand, taps: [Pixel, Pixel]) => {
+  /** A hand seen from the other face is the other hand's silhouette: "turn over" swaps the side and the palm/back together; for the rest it only swaps left and right. */
+  const turned = (c: Cand, flipped: boolean): Cand => {
+    if (!flipped) return c;
+    const other = (x: Side): Side => (x === "left" ? "right" : "left");
+    if (c.regionId === "wrist-hand") return { ...c, side: other(c.side), view: c.view === "front" ? "back" : "front" };
+    return LENS_BY_ID[c.regionId].sided ? { ...c, side: other(c.side) } : c;
+  };
+
+  /** Makes the found part the chosen part (loading its anatomy if it is another one), turns the anatomy to the side that faces the camera, and lines it up with the found points. */
+  const chooseCand = (c0: Cand) => {
+    const c = turned(c0, liveState.current.flip);
     const r = LENS_BY_ID[c.regionId];
-    const sd: Side = r.sided ? (liveState.current.flip ? (c.side === "left" ? "right" : "left") : c.side) : side;
-    if (r.id === regionId && sd === side && status === "ready") { placeTaps(r, sd, taps); later(); return; }
-    pendingFit.current = { regionId: r.id, side: sd, taps };
+    const sd: Side = r.sided ? c.side : side;
+    setViewId(c.view);
+    if (r.id === regionId && sd === side && status === "ready") { placePairs(sd, c.pairs); later(); return; }
+    pendingFit.current = { regionId: r.id, side: sd, pairs: c.pairs };
     setRegionId(r.id); if (r.sided) setSide(sd);
-    setViewId(c.front ? "front" : "back");
   };
 
   /* ---- the live camera: finds the part by itself, lines the anatomy up with it, and takes the picture ---- */
@@ -355,7 +374,7 @@ export default function AnatomyLens() {
       if (stop) { detector.close(); closeCamera(v, stream); return; }
       det = detector;
       engineRef.current?.setQuality(true);
-      let voteKey = "", votes = 0, miss = 0, smooth: [Pixel, Pixel] | null = null, smoothKey = "", lockSince = 0, countFrom = 0, shownKey = "";
+      let voteKey = "", votes = 0, miss = 0, smooth: Pair[] | null = null, smoothKey = "", lockSince = 0, countFrom = 0, shownKey = "", viewVote = "", viewVotes = 0;
       const cutCount = () => { lockSince = 0; countFrom = 0; setCount(0); };
       setLocked(false);
       let labelAt = 0;
@@ -363,7 +382,7 @@ export default function AnatomyLens() {
         if (stop) return;
         const L = liveState.current;
         if (v.readyState >= 2 && !document.hidden) {
-          const cands = detector.detect(v, L.box.W, L.box.H).map((c) => (L.flip && LENS_BY_ID[c.regionId].sided ? { ...c, side: (c.side === "left" ? "right" : "left") as Side } : c));
+          const cands = detector.detect(v, L.box.W, L.box.H).map((c) => turned(c, L.flip));
           const best = cands[0];
           const now = performance.now();
           if (!best) {
@@ -376,20 +395,23 @@ export default function AnatomyLens() {
             if (votes >= 4 && key !== curKey && L.status !== "loading" && now > hold.current) {
               cutCount(); smooth = null;
               const r = LENS_BY_ID[best.regionId];
-              pendingFit.current = { regionId: r.id, side: r.sided ? best.side : L.side, taps: best.taps };
+              pendingFit.current = { regionId: r.id, side: r.sided ? best.side : L.side, pairs: best.pairs };
               setRegionId(r.id); if (r.sided) setSide(best.side);
-              setViewId(best.front ? "front" : "back");
+              setViewId(best.view);
             } else if (L.regionId && L.status === "ready") {
               const r = LENS_BY_ID[L.regionId];
               const mine = cands.find((c) => c.regionId === r.id && (!r.sided || c.side === L.side));
               if (mine) {
-                const k = r.id + L.side;
-                if (!smooth || smoothKey !== k) { smooth = mine.taps; smoothKey = k; }
-                else smooth = [{ x: smooth[0].x + (mine.taps[0].x - smooth[0].x) * 0.5, y: smooth[0].y + (mine.taps[0].y - smooth[0].y) * 0.5 }, { x: smooth[1].x + (mine.taps[1].x - smooth[1].x) * 0.5, y: smooth[1].y + (mine.taps[1].y - smooth[1].y) * 0.5 }];
-                placeTaps(r, L.side, smooth);
+                // the face that is toward the camera (front or back, or a side): changed only when four pictures in a row agree
+                if (mine.view === viewVote) viewVotes++; else { viewVote = mine.view; viewVotes = 1; }
+                if (viewVotes >= 4 && mine.view !== L.view) { setViewId(mine.view); viewVotes = 0; }
+                const k = r.id + L.side + mine.pairs.length;
+                if (!smooth || smoothKey !== k) { smooth = mine.pairs; smoothKey = k; }
+                else { const prev: Pair[] = smooth; smooth = mine.pairs.map((p, i) => ({ ...p, px: { x: prev[i].px.x + (p.px.x - prev[i].px.x) * 0.5, y: prev[i].px.y + (p.px.y - prev[i].px.y) * 0.5 } })); }
+                placePairs(L.side, smooth);
                 setLocked(true);
                 if (now - labelAt > 350) { labelAt = now; later(); }
-                setLiveMsg(ur ? `${r.name.ur}: mil gaya` : `${r.name.en}: found`);
+                setLiveMsg(ur ? `${r.name.ur}${r.sided ? (L.side === "left" ? " (left)" : " (right)") : ""}: ${viewText(r.id, mine.view, true)}` : `${r.name.en}${r.sided ? (L.side === "left" ? " (left)" : " (right)") : ""}: ${viewText(r.id, mine.view, false)}`);
                 if (!lockSince) lockSince = now;
                 if (L.autoCap && !countFrom && now - lockSince > 1500) countFrom = now;
                 if (countFrom) {
@@ -581,7 +603,7 @@ export default function AnatomyLens() {
           <div className="al-row al-row-tight" data-pna-anatomy-live>
             <button type="button" className="al-btn" onClick={capture}><Camera aria-hidden="true" /> <Ur en="Capture now" ur="Abhi tasveer lein" /></button>
             <button type="button" className="al-btn al-ghost" onClick={() => setFacing((f) => (f === "environment" ? "user" : "environment"))}><SwitchCamera aria-hidden="true" /> <Ur en="Flip camera" ur="Camera palten" /></button>
-            <button type="button" className="al-btn al-ghost" aria-pressed={flip} onClick={() => setFlip((f) => !f)}><Ur en="Wrong side? Swap left/right" ur="Side ulta? Left/right badlein" /></button>
+            <button type="button" className="al-btn al-ghost" aria-pressed={flip} onClick={() => setFlip((f) => !f)}>{regionId === "wrist-hand" ? <Ur en="Wrong hand or palm/back? Turn over" ur="Ulta hath ya hatheli/pusht? Palten" /> : <Ur en="Wrong side? Swap left/right" ur="Side ulta? Left/right badlein" />}</button>
             <button type="button" className="al-btn al-ghost" onClick={() => setLive(false)}><X aria-hidden="true" /> <Ur en="Close camera" ur="Camera band karein" /></button>
             <label className="al-check"><input type="checkbox" checked={autoCap} onChange={(e) => setAutoCap(e.target.checked)} /> <Ur en="Take the picture by itself when the part is found" ur="Hissa milte hi khud tasveer lein" /></label>
             {seen.length > 1 ? <div className="al-seen" role="group" aria-label={ur ? "Camera ko ye hisse bhi nazar aa rahe hain" : "Other parts the camera sees"}><span><Ur en="Also seen:" ur="Ye bhi nazar aa rahe hain:" /></span>{seen.map((o) => <button key={o.regionId + o.side} type="button" className="al-chip-s" aria-pressed={o.regionId === regionId} onClick={() => { hold.current = performance.now() + 8000; const r = LENS_BY_ID[o.regionId]; pendingFit.current = null; setRegionId(r.id); if (r.sided) setSide(o.side); }}>{ur ? LENS_BY_ID[o.regionId].name.ur : LENS_BY_ID[o.regionId].name.en}</button>)}</div> : null}

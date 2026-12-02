@@ -103,6 +103,14 @@ def points(side):
     p["knee"] = (end(fem, "bottom", 2.5) + end(tib, "top", 2.5)) / 2
     tal = bone("talus", side); p["ankle"] = tal.mean(0)
     toe = bone("distal-phalanx-of-big-toe", side); p["bigtoe"] = toe[toe[:, 2].argmax()]
+    # the rigid parts get more points, so the lining-up uses the whole palm / foot and not one line: the heads of the 2nd, 3rd and 5th metacarpals (the knuckles), the tips of
+    # the five fingers, the heel
+    for slug, name in (("second-metacarpal-bone", "mcp2"), ("third-metacarpal-bone", "mcp3"), ("fifth-metacarpal-bone", "mcp5")):
+        if (slug, side) in BONES: p[name] = end(bone(slug, side), "bottom", 0.8)
+    for slug, name in (("distal-phalanx-of-thumb", "thumbtip"), ("distal-phalanx-of-index-finger", "indextip"), ("distal-phalanx-of-ring-finger", "ringtip"), ("distal-phalanx-of-little-finger", "pinkytip")):
+        if (slug, side) in BONES: p[name] = bone(slug, side)[bone(slug, side)[:, 1].argmin()]
+    if ("calcaneus", side) in BONES:
+        cal = bone("calcaneus", side); p["heel"] = cal[cal[:, 2].argmin()]
     return {k: [round(float(x), 4) for x in v] for k, v in p.items()}
 
 pts = {"left": points("left"), "right": points("right")}
