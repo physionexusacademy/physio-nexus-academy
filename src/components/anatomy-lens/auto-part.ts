@@ -16,7 +16,7 @@ export type Pair = { point: string; px: Pixel; w?: number };
 export type Across = { axis: [string, string]; joints?: { a: string; b: string; img: number }[]; envelope?: number };
 /** a limb as a bending line of joints (shoulder, elbow, wrist, fingertip - or hip, knee, ankle, toe): the model's own joint of that name and where it is in the picture; `widths` are the person's widths (px) at each joint, from the silhouette */
 export type ChainNode = { point: string; px: Pixel };
-export type Chain = { nodes: ChainNode[]; widths?: (number | undefined)[] };
+export type Chain = { nodes: ChainNode[]; widths?: (number | undefined)[]; centers?: (Pixel | undefined)[]; guessed?: boolean };
 export type Cand = { regionId: string; side: Side; view: ViewName; pairs: Pair[]; taps: [Pixel, Pixel]; score: number; across?: Across; chain?: Chain; handCross?: number };
 type P = { x: number; y: number; v: number };
 
@@ -38,11 +38,16 @@ export function acrossDistance(l0: Pixel, l1: Pixel, p: Pixel, q: Pixel): number
  * walk from the line out to both sides until the mask ends. The middle value of the three, in mask pixels; null when the line is not inside the person.
  */
 export function limbWidth(mask: ArrayLike<number>, mw: number, mh: number, a: Pixel, b: Pixel): number | null {
+  return limbProfile(mask, mw, mh, a, b)?.width ?? null;
+}
+
+/** the width of the limb at the middle of a segment, and where the middle of the silhouette is there (mask pixels): the line between two joints runs through the bones, not always down the middle of the flesh */
+export function limbProfile(mask: ArrayLike<number>, mw: number, mh: number, a: Pixel, b: Pixel): { width: number; center: Pixel } | null {
   const L = dist(a, b);
   if (L < 8) return null;
   const nx = -(b.y - a.y) / L, ny = (b.x - a.x) / L;
   const at = (x: number, y: number) => { const ix = Math.round(x), iy = Math.round(y); return ix < 0 || iy < 0 || ix >= mw || iy >= mh ? -1 : mask[iy * mw + ix]; };   // -1: outside the picture
-  const out: number[] = [];
+  const out: { w: number; c: Pixel }[] = [];
   for (const t of [0.4, 0.5, 0.6]) {
     const cx = a.x + (b.x - a.x) * t, cy = a.y + (b.y - a.y) * t;
     if (at(cx, cy) < 0.5) continue;
@@ -51,11 +56,12 @@ export function limbWidth(mask: ArrayLike<number>, mw: number, mh: number, a: Pi
     while (up < reach && at(cx + nx * (up + 1), cy + ny * (up + 1)) >= 0.5) up++;
     while (down < reach && at(cx - nx * (down + 1), cy - ny * (down + 1)) >= 0.5) down++;
     const clipped = at(cx + nx * (up + 1), cy + ny * (up + 1)) < 0 || at(cx - nx * (down + 1), cy - ny * (down + 1)) < 0;   // the person runs out of the picture: not a width
-    if (up < reach && down < reach && !clipped) out.push(up + down + 1);   // a width that runs on to the reach is the body behind the limb, not the limb
+    if (up < reach && down < reach && !clipped) out.push({ w: up + down + 1, c: { x: cx + nx * ((up - down) / 2), y: cy + ny * ((up - down) / 2) } });   // a width that runs on to the reach is the body behind the limb, not the limb
   }
   if (!out.length) return null;
-  out.sort((p, q) => p - q);
-  return out[Math.floor(out.length / 2)];
+  out.sort((p, q) => p.w - q.w);
+  const m = out[Math.floor(out.length / 2)];
+  return { width: m.w, center: m.c };
 }
 
 /** The 21 hand points -> where the palm and the fingers are. `hand` is in normalised picture coordinates. */
@@ -248,7 +254,7 @@ export function forearmElbow(mask: ArrayLike<number>, mw: number, mh: number, wr
   for (let deg = -70; deg <= 70; deg += 5) {
     const ang = back + (deg * Math.PI) / 180;
     let run = 0;
-    for (let r = hand * 0.25; r < hand * 3; r += Math.max(2, hand * 0.03)) { if (at(wrist.x + Math.cos(ang) * r, wrist.y + Math.sin(ang) * r) >= 0.5) run = r; else break; }
+    for (let r = hand * 0.25; r < hand * 3.2; r += Math.max(2, hand * 0.03)) { if (at(wrist.x + Math.cos(ang) * r, wrist.y + Math.sin(ang) * r) >= 0.5) run = r; else break; }
     if (run > bestRun + tol || (run >= bestRun - tol && Math.abs(deg) < Math.abs(bestDeg))) { if (run > bestRun) bestRun = run; bestDeg = deg; }   // the longest run; of equal ones the straightest
   }
   if (bestRun < hand * 0.7) return null;
@@ -263,22 +269,36 @@ export function forearmElbow(mask: ArrayLike<number>, mw: number, mh: number, wr
   const shift = up < hand * 1.5 && down < hand * 1.5 ? (up - down) / 2 : 0;       // the edge of the silhouette on each side, or no shift when one side does not end
   const mx = cx + nx * shift, my = cy + ny * shift;
   const dir = Math.atan2(my - wrist.y, mx - wrist.x);
-  return { x: wrist.x + Math.cos(dir) * hand * 1.5, y: wrist.y + Math.sin(dir) * hand * 1.5 };
+  // the standard forearm is 1.5 hands. A forearm nearer the camera than the hand looks longer: when the silhouette runs on to the edge of the picture (the elbow is out of it)
+  // the forearm is at least that long in the picture, so the elbow is put farther (never beyond 2.8 hands); when the silhouette ends inside the picture the standard length is kept
+  const endX = wrist.x + Math.cos(ang) * (bestRun + Math.max(2, hand * 0.03) * 1.5), endY = wrist.y + Math.sin(ang) * (bestRun + Math.max(2, hand * 0.03) * 1.5);
+  const frameLimited = endX < 0 || endY < 0 || endX * k >= mw || endY * k >= mh || bestRun >= hand * 3;   // out of the picture, or still going when we stopped looking
+  const length = frameLimited ? Math.min(Math.max(bestRun, hand * 1.5), hand * 2.8) : hand * 1.5;
+  return { x: wrist.x + Math.cos(dir) * length, y: wrist.y + Math.sin(dir) * length };
 }
 
-/** The person's width (px) at every joint of a limb's line: the silhouette width at the middle of each segment, and at a joint the average of its two segments. */
-export function chainWidths(mask: ArrayLike<number>, mw: number, mh: number, chain: Chain, W: number): (number | undefined)[] {
+/**
+ * The person's width (px) at every joint of a limb's line, and where the middle of their silhouette is at each joint: the silhouette width at the middle of each segment, and at a
+ * joint the average of its two segments.
+ */
+export function chainProfile(mask: ArrayLike<number>, mw: number, mh: number, chain: Chain, W: number): { widths: (number | undefined)[]; centers: (Pixel | undefined)[] } {
   const k = mw / W;
-  const seg: (number | undefined)[] = [];
+  const seg: ({ width: number; center: Pixel } | undefined)[] = [];
   for (let i = 0; i + 1 < chain.nodes.length; i++) {
     const a = chain.nodes[i].px, b = chain.nodes[i + 1].px;
-    const w = limbWidth(mask, mw, mh, { x: a.x * k, y: a.y * k }, { x: b.x * k, y: b.y * k });
-    seg.push(w === null ? undefined : w / k);
+    const pr = limbProfile(mask, mw, mh, { x: a.x * k, y: a.y * k }, { x: b.x * k, y: b.y * k });
+    seg.push(pr ? { width: pr.width / k, center: { x: pr.center.x / k, y: pr.center.y / k } } : undefined);
   }
-  return chain.nodes.map((_, i) => {
-    const left = i > 0 ? seg[i - 1] : undefined, right = i < seg.length ? seg[i] : undefined;
-    return left !== undefined && right !== undefined ? (left + right) / 2 : left ?? right;
-  });
+  const avg = (p?: Pixel, q?: Pixel): Pixel | undefined => (p && q ? { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 } : p ?? q);
+  return {
+    widths: chain.nodes.map((_, i) => { const l = i > 0 ? seg[i - 1]?.width : undefined, r = i < seg.length ? seg[i]?.width : undefined; return l !== undefined && r !== undefined ? (l + r) / 2 : l ?? r; }),
+    centers: chain.nodes.map((_, i) => avg(i > 0 ? seg[i - 1]?.center : undefined, i < seg.length ? seg[i]?.center : undefined)),
+  };
+}
+
+/** the widths only (kept for the checks) */
+export function chainWidths(mask: ArrayLike<number>, mw: number, mh: number, chain: Chain, W: number): (number | undefined)[] {
+  return chainProfile(mask, mw, mh, chain, W).widths;
 }
 
 export function regionSided(id: string): boolean { return !!LENS_BY_ID[id]?.sided; }
