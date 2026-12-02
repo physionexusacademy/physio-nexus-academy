@@ -11,6 +11,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { SchematicPath } from "./schematic";
 import { groupOf } from "@/lib/anatomy-lens/groups";
+import { WARP_GLSL_BODY, WARP_GLSL_DECL, WARP_MAX_NODES, warpPoint, type V2, type WarpSpec } from "./limb-warp.ts";
 
 export type V3 = [number, number, number];
 export type Layer = "bones" | "ligaments" | "muscles" | "nerves";
@@ -53,6 +54,14 @@ export class LensEngine {
   across = { phi: 0, k: 1 };      // the line (angle in the picture, y up) and how much the anatomy is stretched across it (1 = not at all)
   private widthCache = new Map<string, number | null>();
   private lastFit: { pts: V3[]; ws: number[]; W: number; qc: Pixel } | null = null;
+  /** the limb warp: the anatomy follows the bending line of the person's limb (see limb-warp.ts); null when it is off */
+  private warp: WarpSpec | null = null;
+  private warpU = {
+    uWarpOn: { value: 0 }, uWarpN: { value: 0 },
+    uWarpR: { value: Array.from({ length: WARP_MAX_NODES }, () => new THREE.Vector2()) },
+    uWarpT: { value: Array.from({ length: WARP_MAX_NODES }, () => new THREE.Vector2()) },
+    uWarpK: { value: new Array<number>(WARP_MAX_NODES).fill(1) },
+  };
   private samples: Float32Array | null = null;
   private highlight: string | null = null;
   private visibleLayers = new Set<Layer>(["bones", "muscles", "ligaments"]);
@@ -105,7 +114,9 @@ export class LensEngine {
         node.traverse((o) => { if ((o as THREE.Mesh).isMesh) sources.push(o as THREE.Mesh); });
         for (const src of sources) {
           const mat = new THREE.MeshStandardMaterial({ color: colorFor(meta), roughness: meta.t === "muscle" ? 0.62 : 0.55, metalness: 0, side: THREE.DoubleSide, emissive: 0x000000 });
+          this.attachWarp(mat);
           const mesh = new THREE.Mesh(src.geometry, mat);
+          mesh.frustumCulled = false;   // the warp moves the vertices off the box the geometry came with
           src.matrixWorld.decompose(mesh.position, mesh.quaternion, mesh.scale);
           if (!src.geometry.attributes.normal) src.geometry.computeVertexNormals();
           this.geometries.add(src.geometry);
@@ -136,7 +147,9 @@ export class LensEngine {
       const geo = new THREE.TubeGeometry(curve, 72, p.r, 7, false);
       const meta: PartMeta = { f: -1, n: "", k: p.k, l: p.l, t: p.t, s: "mid" };
       const mat = new THREE.MeshStandardMaterial({ color: colorFor(meta), roughness: 0.45, metalness: 0, emissive: p.t === "nerve" ? 0x3a3000 : 0x300a06 });
+      this.attachWarp(mat);
       const mesh = new THREE.Mesh(geo, mat);
+      mesh.frustumCulled = false;
       this.geometries.add(geo);
       this.model.add(mesh);
       this.entries.push({ mesh, meta, layer: "nerves", base: mat.color.clone(), gk: meta.k, gl: meta.l });
@@ -144,16 +157,36 @@ export class LensEngine {
     this.setLayers(this.visibleLayers);
   }
 
+  /** the box of a structure as it is drawn, in the engine's own frame (x right, y up) like `Box3.setFromObject` */
+  private posedBox(e: Entry): THREE.Box3 {
+    const b = new THREE.Box3();
+    for (const p of this.posed(e)) b.expandByPoint(new THREE.Vector3(p.x, this.H - p.y, 0));
+    return b;
+  }
+
+  /** the structure under a tap when the anatomy is warped: the nearest drawn vertex within reach, the nearest to the viewer among those close by */
+  private pickPosed(px: Pixel): PartMeta | null {
+    let best: { e: Entry; d: number; z: number } | null = null;
+    for (const e of this.entries) {
+      if (!e.mesh.visible) continue;
+      let d = Infinity, z = -Infinity;
+      for (const p of this.posed(e)) { const dd = Math.hypot(p.x - px.x, p.y - px.y); if (dd < d) { d = dd; z = p.z; } }
+      if (d > 20) continue;
+      if (!best || (d < 9 && best.d < 9 ? z > best.z : d < best.d)) best = { e, d, z };
+    }
+    return best ? { ...best.e.meta, k: best.e.gk, l: best.e.gl } : null;
+  }
+
   private clear() {
     for (const e of this.entries) { this.model.remove(e.mesh); (e.mesh.material as THREE.Material).dispose(); }
     for (const g of this.geometries) g.dispose();
-    this.entries = []; this.geometries.clear(); this.highlight = null; this.samples = null; this.widthCache.clear(); this.across = { phi: 0, k: 1 };
+    this.entries = []; this.geometries.clear(); this.highlight = null; this.samples = null; this.widthCache.clear(); this.across = { phi: 0, k: 1 }; this.setWarpOff();
   }
 
   /** Puts the whole region in the middle of the picture at a sensible size. */
   fitToView() {
     this.scale = (Math.min(this.W, this.H) * 0.82) / this.extent;
-    this.tx = this.W / 2; this.ty = this.H / 2; this.roll = 0; this.across = { phi: 0, k: 1 };
+    this.tx = this.W / 2; this.ty = this.H / 2; this.roll = 0; this.across = { phi: 0, k: 1 }; this.setWarpOff();
     this.apply();
   }
 
@@ -177,6 +210,7 @@ export class LensEngine {
     const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw);
     const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), this.pitch);
     this.pivot.quaternion.copy(qx.multiply(qy));
+    if (this.warp) this.refreshWarpMatrices();
     this.axisA.rotation.set(0, 0, this.across.phi); this.axisS.scale.set(1, this.across.k, 1); this.axisB.rotation.set(0, 0, -this.across.phi);
     this.requestRender();
   }
@@ -220,7 +254,7 @@ export class LensEngine {
 
   /** Lines two points of the model up with two points the person marked on the photo: moves, scales and rolls the anatomy (it keeps the turn already chosen). */
   fitTwoPoints(a: V3, b: V3, qa: Pixel, qb: Pixel) {
-    this.across = { phi: 0, k: 1 }; this.roll = 0; this.scale = 1; this.tx = 0; this.ty = this.H; this.apply();   // a neutral place, so modelToPixel gives plain rotated coordinates
+    this.setWarpOff(); this.across = { phi: 0, k: 1 }; this.roll = 0; this.scale = 1; this.tx = 0; this.ty = this.H; this.apply();   // a neutral place, so modelToPixel gives plain rotated coordinates
     const ma = this.modelToPixel(a), mb = this.modelToPixel(b);
     const dm = { x: mb.x - ma.x, y: mb.y - ma.y }, dq = { x: qb.x - qa.x, y: qb.y - qa.y };
     const lm = Math.hypot(dm.x, dm.y), lq = Math.hypot(dq.x, dq.y);
@@ -243,7 +277,7 @@ export class LensEngine {
    */
   fitPoints(pairs: { m: V3; q: Pixel; w?: number }[]) {
     if (pairs.length < 2) return false;
-    this.across = { phi: 0, k: 1 }; this.roll = 0; this.scale = 1; this.tx = 0; this.ty = this.H; this.apply();
+    this.setWarpOff(); this.across = { phi: 0, k: 1 }; this.roll = 0; this.scale = 1; this.tx = 0; this.ty = this.H; this.apply();
     const ms = pairs.map((p) => this.modelToPixel(p.m)), ws = pairs.map((p) => p.w ?? 1);
     const W = ws.reduce((a, b) => a + b, 0);
     const mc = { x: ms.reduce((a, p, i) => a + p.x * ws[i], 0) / W, y: ms.reduce((a, p, i) => a + p.y * ws[i], 0) / W };
@@ -352,13 +386,116 @@ export class LensEngine {
     return k;
   }
 
+  /* ---- the limb warp: the anatomy follows the bending line of the person's limb ---- */
+
+  private attachWarp(mat: THREE.MeshStandardMaterial) {
+    const own = { uToPivot: { value: new THREE.Matrix4() }, uFromPivot: { value: new THREE.Matrix4() } };
+    mat.userData.warp = own;
+    mat.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, this.warpU, own);
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\n" + WARP_GLSL_DECL)
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\n" + WARP_GLSL_BODY);
+    };
+    mat.customProgramCacheKey = () => "pna-limb-warp";
+  }
+
+  private setWarpOff() {
+    this.warp = null;
+    this.warpU.uWarpOn.value = 0;
+  }
+
+  /** the matrices that take a vertex of a mesh to the body-turned frame the warp works in (and back) */
+  private refreshWarpMatrices() {
+    this.pivot.updateMatrix(); this.model.updateMatrix();
+    const base = new THREE.Matrix4().multiplyMatrices(this.pivot.matrix, this.model.matrix);
+    const to = new THREE.Matrix4();
+    for (const e of this.entries) {
+      e.mesh.updateMatrix();
+      to.multiplyMatrices(base, e.mesh.matrix);
+      const w = (e.mesh.material as THREE.Material).userData.warp as { uToPivot: { value: THREE.Matrix4 }; uFromPivot: { value: THREE.Matrix4 } };
+      w.uToPivot.value.copy(to); w.uFromPivot.value.copy(to).invert();
+    }
+  }
+
+  /** a picture point in the same frame as `proj` (the placement undone): metres, y up */
+  private pixelToLocal(p: Pixel): V2 {
+    const X = (p.x - this.tx) / this.scale, Y = (this.ty - p.y) / this.scale;
+    const c = Math.cos(-this.roll), s = Math.sin(-this.roll);
+    return [X * c + Y * s, -X * s + Y * c];
+  }
+  private localToPixel(x: number, y: number): Pixel {
+    const c = Math.cos(-this.roll), s = Math.sin(-this.roll);
+    return { x: (x * c - y * s) * this.scale + this.tx, y: this.ty - (x * s + y * c) * this.scale };
+  }
+
+  /**
+   * Makes the anatomy follow the person's limb: `rest` are model points (their joints, in order along the limb), `target` where those joints are in the picture, `widths` the
+   * person's silhouette width (px) at each joint. Call after the points have been lined up (`fitPoints`). Returns how wide the anatomy was made against the standard model
+   * at each joint (1 = the standard width), or null when the line is too short to follow.
+   */
+  setLimbWarp(spec: { rest: V3[]; target: Pixel[]; widths?: (number | undefined)[] } | null): number[] | null {
+    this.setWarpOff();
+    if (!spec || spec.rest.length < 2 || spec.rest.length !== spec.target.length) { this.apply(); return null; }
+    const keep: number[] = [];
+    let lastR: V2 | null = null, lastT: V2 | null = null;
+    const R: V2[] = [], T: V2[] = [];
+    spec.rest.forEach((m, i) => {
+      const r = this.proj(m), t = this.pixelToLocal(spec.target[i]);
+      // a joint that lies on top of the one before it (a foot seen from the front, two joints in one place) cannot give a direction: left out
+      if (lastR && lastT && (Math.hypot(r[0] - lastR[0], r[1] - lastR[1]) < 0.03 || Math.hypot(t[0] - lastT[0], t[1] - lastT[1]) < 0.02)) return;
+      R.push(r); T.push(t); keep.push(i); lastR = r; lastT = t;
+    });
+    if (R.length < 2 || R.length > WARP_MAX_NODES) { this.apply(); return null; }
+    // the width at each joint: the person's silhouette (a little less, for the skin and fat) against the width of the anatomy's own outline around that segment
+    const segK: (number | undefined)[] = [];
+    for (let i = 0; i + 1 < keep.length; i++) {
+      const w = spec.widths?.[keep[i]], w2 = spec.widths?.[keep[i + 1]];
+      const px = w !== undefined && w2 !== undefined ? (w + w2) / 2 : w ?? w2;
+      const model = this.envelopeWidth(spec.rest[keep[i]], spec.rest[keep[i + 1]], 0.25, 0.75);
+      segK.push(px !== undefined && model && model > 0.02 ? Math.max(0.65, Math.min(1.45, (px * 0.92) / (model * this.scale))) : undefined);
+    }
+    const K = R.map((_, i) => {
+      const a = i > 0 ? segK[i - 1] : undefined, b = i < segK.length ? segK[i] : undefined;
+      return a !== undefined && b !== undefined ? (a + b) / 2 : a ?? b ?? 1;
+    });
+    this.warp = { rest: R, target: T, k: K };
+    this.across = { phi: 0, k: 1 };
+    const u = this.warpU;
+    u.uWarpOn.value = 1; u.uWarpN.value = R.length;
+    for (let i = 0; i < WARP_MAX_NODES; i++) {
+      const j = Math.min(i, R.length - 1);
+      u.uWarpR.value[i].set(R[j][0], R[j][1]); u.uWarpT.value[i].set(T[j][0], T[j][1]); u.uWarpK.value[i] = K[j];
+    }
+    this.apply();
+    return K;
+  }
+
+  get limbWarp(): boolean { return !!this.warp; }
+
+  /** a few vertices of each structure, as they are drawn now: pixel x, y (down) and the depth (larger is nearer the viewer) */
+  private posed(e: Entry): { x: number; y: number; z: number }[] {
+    const pos = e.mesh.geometry.attributes.position;
+    const step = Math.max(1, Math.ceil(pos.count / 90));
+    this.pivot.updateMatrix(); this.model.updateMatrix(); e.mesh.updateMatrix();
+    const m = new THREE.Matrix4().multiplyMatrices(new THREE.Matrix4().multiplyMatrices(this.pivot.matrix, this.model.matrix), e.mesh.matrix);
+    const v = new THREE.Vector3(), out: { x: number; y: number; z: number }[] = [];
+    for (let i = 0; i < pos.count; i += step) {
+      v.fromBufferAttribute(pos, i).applyMatrix4(m);
+      const q: V2 = this.warp ? warpPoint([v.x, v.y], this.warp) : [v.x, v.y];
+      const p = this.localToPixel(q[0], q[1]);
+      out.push({ x: p.x, y: p.y, z: v.z });
+    }
+    return out;
+  }
+
   /** The biggest structures of the layers that are shown, with where to point a label at, in photo pixels. */
   labelSpots(layer: Layer, max = 9): LabelSpot[] {
     this.scene.updateMatrixWorld(true);
     const byKey = new Map<string, { l: string; t: string; box: THREE.Box3; best: number; cx: number; cy: number }>();
     for (const e of this.entries) {
       if (e.layer !== layer || !e.mesh.visible) continue;
-      const box = new THREE.Box3().setFromObject(e.mesh);
+      const box = this.warp ? this.posedBox(e) : new THREE.Box3().setFromObject(e.mesh);
       const area = (box.max.x - box.min.x) * (box.max.y - box.min.y);
       const cur = byKey.get(e.gk);
       if (!cur) byKey.set(e.gk, { l: e.gl, t: e.meta.t, box, best: area, cx: (box.min.x + box.max.x) / 2, cy: (box.min.y + box.max.y) / 2 });
@@ -375,6 +512,7 @@ export class LensEngine {
 
   /** The structure under a point of the photo (the nearest one on top), or null. */
   pick(px: Pixel): PartMeta | null {
+    if (this.warp) return this.pickPosed(px);
     this.scene.updateMatrixWorld(true);
     const ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2((px.x / this.W) * 2 - 1, -((px.y / this.H) * 2 - 1)), this.camera);

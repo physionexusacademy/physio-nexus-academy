@@ -14,7 +14,10 @@ export type ViewName = "front" | "back" | "left" | "right";
 export type Pair = { point: string; px: Pixel; w?: number };
 /** how wide the body part is, so the anatomy can be made as wide: `joints` are pairs of model points and their distance across the part's line in the picture (px); `envelope` is the person's silhouette width (px) */
 export type Across = { axis: [string, string]; joints?: { a: string; b: string; img: number }[]; envelope?: number };
-export type Cand = { regionId: string; side: Side; view: ViewName; pairs: Pair[]; taps: [Pixel, Pixel]; score: number; across?: Across };
+/** a limb as a bending line of joints (shoulder, elbow, wrist, fingertip - or hip, knee, ankle, toe): the model's own joint of that name and where it is in the picture; `widths` are the person's widths (px) at each joint, from the silhouette */
+export type ChainNode = { point: string; px: Pixel };
+export type Chain = { nodes: ChainNode[]; widths?: (number | undefined)[] };
+export type Cand = { regionId: string; side: Side; view: ViewName; pairs: Pair[]; taps: [Pixel, Pixel]; score: number; across?: Across; chain?: Chain; handCross?: number };
 type P = { x: number; y: number; v: number };
 
 const SEEN = 0.5;
@@ -81,7 +84,8 @@ export function handCandidate(hand: { x: number; y: number }[] | undefined, labe
   const pairs = HAND_PAIRS.map(([i, point, wt]) => ({ point, px: { x: hand[i].x * W, y: hand[i].y * H }, w: wt }));
   const P = (i: number): Pixel => ({ x: hand[i].x * W, y: hand[i].y * H });
   const across: Across = { axis: ["wrist", "mcp3"], joints: [{ a: "mcp2", b: "mcp5", img: acrossDistance(P(0), P(9), P(5), P(17)) }] };   // the width of the palm across the knuckles
-  return { regionId: "wrist-hand", side, view: palmToCamera(hand, side, W, H) ? "front" : "back", pairs, taps: [a, b], score: (len / Math.min(W, H)) * 1.5 + 0.1, across };
+  const handCross = ((hand[5].x - hand[0].x) * W) * ((hand[17].y - hand[0].y) * H) - ((hand[5].y - hand[0].y) * H) * ((hand[17].x - hand[0].x) * W);
+  return { regionId: "wrist-hand", side, view: palmToCamera(hand, side, W, H) ? "front" : "back", pairs, taps: [a, b], score: (len / Math.min(W, H)) * 1.5 + 0.1, across, handCross, chain: { nodes: [{ point: "wrist", px: a }, { point: "fingertip", px: b }] } };
 }
 
 /** the wrist, and the tip of the middle finger, of one hand (kept for the checks); null when the hand is too small or leaves the picture */
@@ -112,6 +116,24 @@ export function bodyView(lm: P[], W: number, H: number): { view: ViewName; swap:
   for (const [heel, toe] of [[29, 31], [30, 32]]) if (inside(lm[heel]) && inside(lm[toe]) && Math.abs(lm[toe].x - lm[heel].x) * W > 0.02 * W) return { view: lm[toe].x < lm[heel].x ? "left" : "right", swap: false };
   return shoulders || hips || face ? { view: "front", swap: false } : null;
 }
+
+const ARM_JOINTS: [number, string][] = [[11, "shoulder"], [13, "elbow"], [15, "wrist"]];
+const LEG_JOINTS: [number, string][] = [[23, "hip"], [25, "knee"], [27, "ankle"], [31, "bigtoe"]];
+
+/** the longest run of neighbouring joints that are seen (at least two): the limb as the camera sees it */
+function chainFrom(lm: P[], joints: [number, string][], side: Side, W: number, H: number): Chain | null {
+  const pts = joints.map(([i, point]) => { const p = lm[i + (side === "right" ? 1 : 0)]; return inside(p) ? { point, px: px(p, W, H) } : null; });
+  let best: [number, number] = [0, 0], start = -1;
+  for (let i = 0; i <= pts.length; i++) {
+    if (i < pts.length && pts[i]) { if (start < 0) start = i; }
+    else { if (start >= 0 && i - start > best[1] - best[0]) best = [start, i]; start = -1; }
+  }
+  const run = pts.slice(best[0], best[1]).filter((p): p is ChainNode => !!p);
+  return run.length >= 2 ? { nodes: run } : null;
+}
+
+/** palm to the camera? (the same rule as `palmToCamera`, from the stored knuckle cross product) */
+const palmFacing = (side: Side, cross: number) => (side === "right" ? cross < 0 : cross > 0);
 
 type Spec = { idx: number; point: string; w?: number; optional?: boolean };
 /** what each part is lined up with: the pose point and the model point it matches (a side-less name follows the side of the limb; the right limb's pose points are the left ones + 1) */
@@ -179,6 +201,7 @@ export function poseCandidates(lm: P[] | null | undefined, W: number, H: number)
       const lp = limbPairs(lm, LIMB[id], side, W, H);
       push(id, swap ? (side === "left" ? "right" : "left") : side, lp);
       if (lp && id !== "ankle-foot") out[out.length - 1].across = { axis: [lp[0].point, lp[1].point] };   // the width comes from the silhouette (the segmentation mask)
+      if (lp) { const ch = chainFrom(lm, id === "shoulder" || id === "elbow" ? ARM_JOINTS : LEG_JOINTS, side, W, H); if (ch) out[out.length - 1].chain = ch; }
     }
   }
   const head = headCandidate(lm, W, H);
@@ -186,9 +209,76 @@ export function poseCandidates(lm: P[] | null | undefined, W: number, H: number)
   return out.sort((a, b) => b.score - a.score);
 }
 
-/** The candidates of one picture, best first: a hand (when its model sees one) and the parts of the body the pose model sees. */
+/**
+ * The candidates of one picture, best first: a hand (when its model sees one) and the parts of the body the pose model sees. When the hand is at the end of an arm the pose model
+ * sees, the two are one limb: the hand's wrist and fingertip finish the arm's line (shoulder - elbow - wrist - fingertip), and the pose model's anatomical left/right decides
+ * which hand it is (the hand model's own answer can be wrong), with the palm or back worked out again for that side.
+ */
 export function allCandidates(pose: Cand[], hand: Cand | null): Cand[] {
-  return (hand ? [hand, ...pose] : pose).sort((a, b) => b.score - a.score);
+  if (!hand) return [...pose].sort((a, b) => b.score - a.score);
+  const hw = hand.chain!.nodes[0].px, tip = hand.chain!.nodes[1].px;
+  const reach = Math.max(dist(hw, tip) * 0.9, 24);
+  let owner: Side | null = null;
+  const merged = pose.map((c) => {
+    if (!c.chain || (c.regionId !== "shoulder" && c.regionId !== "elbow")) return c;
+    const last = c.chain.nodes[c.chain.nodes.length - 1];
+    if (last.point !== "wrist" || dist(last.px, hw) > reach) return c;
+    owner = c.side;
+    return { ...c, chain: { nodes: [...c.chain.nodes.slice(0, -1), { point: "wrist", px: hw }, { point: "fingertip", px: tip }] } };
+  });
+  if (!owner) return [hand, ...merged].sort((a, b) => b.score - a.score);
+  const side: Side = owner;
+  const longest = merged.filter((c) => c.side === side && c.chain && c.chain.nodes.some((n) => n.point === "fingertip")).map((c) => c.chain!).sort((a, b) => b.nodes.length - a.nodes.length)[0];
+  const h: Cand = { ...hand, side, view: hand.handCross === undefined ? hand.view : palmFacing(side, hand.handCross) ? "front" : "back", chain: longest ?? hand.chain };
+  return [h, ...merged].sort((a, b) => b.score - a.score);
+}
+
+/**
+ * When only a hand is seen (no elbow from the pose model), the forearm still shows in the silhouette: from the wrist, the longest straight run inside the person, within about
+ * 70 degrees of straight back from the hand, is the forearm's direction. The elbow is put there at the standard forearm length (1.5 hands) so the forearm bends the way theirs does.
+ */
+export function forearmElbow(mask: ArrayLike<number>, mw: number, mh: number, wrist: Pixel, tip: Pixel, W: number, H: number): Pixel | null {
+  const k = mw / W;
+  const hand = dist(wrist, tip);
+  if (hand < 12) return null;
+  const back = Math.atan2(wrist.y - tip.y, wrist.x - tip.x);
+  const at = (x: number, y: number) => { const ix = Math.round(x * k), iy = Math.round(y * k); return ix < 0 || iy < 0 || ix >= mw || iy >= mh ? 0 : mask[iy * mw + ix]; };
+  let bestRun = 0, bestDeg = 999;
+  const tol = hand * 0.04;
+  for (let deg = -70; deg <= 70; deg += 5) {
+    const ang = back + (deg * Math.PI) / 180;
+    let run = 0;
+    for (let r = hand * 0.25; r < hand * 3; r += Math.max(2, hand * 0.03)) { if (at(wrist.x + Math.cos(ang) * r, wrist.y + Math.sin(ang) * r) >= 0.5) run = r; else break; }
+    if (run > bestRun + tol || (run >= bestRun - tol && Math.abs(deg) < Math.abs(bestDeg))) { if (run > bestRun) bestRun = run; bestDeg = deg; }   // the longest run; of equal ones the straightest
+  }
+  if (bestRun < hand * 0.7) return null;
+  // the ray may run along an edge of the forearm: the elbow is put on the middle of the silhouette where the forearm is about as far as the standard length, so the line runs down the middle
+  const ang = back + (bestDeg * Math.PI) / 180;
+  const dd = Math.min(bestRun, hand * 1.5);
+  const cx = wrist.x + Math.cos(ang) * dd, cy = wrist.y + Math.sin(ang) * dd;
+  const nx = -Math.sin(ang), ny = Math.cos(ang);
+  let up = 0, down = 0;
+  while (up < hand * 1.5 && at(cx + nx * (up + 1), cy + ny * (up + 1)) >= 0.5) up++;
+  while (down < hand * 1.5 && at(cx - nx * (down + 1), cy - ny * (down + 1)) >= 0.5) down++;
+  const shift = up < hand * 1.5 && down < hand * 1.5 ? (up - down) / 2 : 0;       // the edge of the silhouette on each side, or no shift when one side does not end
+  const mx = cx + nx * shift, my = cy + ny * shift;
+  const dir = Math.atan2(my - wrist.y, mx - wrist.x);
+  return { x: wrist.x + Math.cos(dir) * hand * 1.5, y: wrist.y + Math.sin(dir) * hand * 1.5 };
+}
+
+/** The person's width (px) at every joint of a limb's line: the silhouette width at the middle of each segment, and at a joint the average of its two segments. */
+export function chainWidths(mask: ArrayLike<number>, mw: number, mh: number, chain: Chain, W: number): (number | undefined)[] {
+  const k = mw / W;
+  const seg: (number | undefined)[] = [];
+  for (let i = 0; i + 1 < chain.nodes.length; i++) {
+    const a = chain.nodes[i].px, b = chain.nodes[i + 1].px;
+    const w = limbWidth(mask, mw, mh, { x: a.x * k, y: a.y * k }, { x: b.x * k, y: b.y * k });
+    seg.push(w === null ? undefined : w / k);
+  }
+  return chain.nodes.map((_, i) => {
+    const left = i > 0 ? seg[i - 1] : undefined, right = i < seg.length ? seg[i] : undefined;
+    return left !== undefined && right !== undefined ? (left + right) / 2 : left ?? right;
+  });
 }
 
 export function regionSided(id: string): boolean { return !!LENS_BY_ID[id]?.sided; }

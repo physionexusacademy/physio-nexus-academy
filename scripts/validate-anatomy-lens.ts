@@ -4,7 +4,8 @@ import { CONDITION_TITLES } from "../src/lib/anatomy-lens/condition-titles.ts";
 import { DESCRIPTIONS, describe } from "../src/lib/anatomy-lens/descriptions.ts";
 import { GROUP_KEYS, groupOf } from "../src/lib/anatomy-lens/groups.ts";
 import { tapsFromLandmarks } from "../src/components/anatomy-lens/pose-fit.ts";
-import { acrossDistance, allCandidates, handCandidate, headCandidate, limbWidth, poseCandidates, tapsFromHand } from "../src/components/anatomy-lens/auto-part.ts";
+import { warpPoint, type WarpSpec } from "../src/components/anatomy-lens/limb-warp.ts";
+import { acrossDistance, allCandidates, chainWidths, forearmElbow, handCandidate, headCandidate, limbWidth, poseCandidates, tapsFromHand } from "../src/components/anatomy-lens/auto-part.ts";
 
 /**
  * The Anatomy Lens: real 3D anatomy (BodyParts3D, CC BY 4.0) drawn on the person's own photo. Checks that every model file and every part the page asks for exists, the body points
@@ -150,7 +151,7 @@ ok(rp!.pairs.length === 9 && rp!.pairs[0].point === "wrist" && rp!.pairs.some((p
 ok(tapsFromHand(handLm(true).map((p, i) => (i === 12 ? { x: 0.5, y: 0.83 } : p)), 800, 600) === null, "a hand that is too small in the picture is not used");
 ok(handCandidate(handLm(true).map((p, i) => (i === 3 ? { x: 1.4, y: 0.5 } : p)), "Right", 800, 600) === null, "a hand that leaves the picture is not used");
 ok(allCandidates(cands, rp)[0].regionId === "wrist-hand", "a clearly seen hand is chosen before the body");
-ok(fs.statSync("public/formcheck/models/hand_landmarker.task").size > 1_000_000, "the hand model file is in the site files");
+ok(fs.statSync("public/formcheck/models/hand_landmarker.task").size > 1_000_000 && fs.statSync("public/formcheck/models/selfie_segmenter.tflite").size > 100_000, "the hand model and the silhouette model are in the site files");
 const livePage = read("src/app/anatomy-lens/AnatomyLens.tsx");
 ok(/openCamera/.test(livePage) && !/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB/.test(livePage.replace(/fetch\(MODELS|loadIndex = \(\) => \(indexPromise \?\?= fetch\(MODELS \+ "regions.json"\)/g, "")), "the live camera is read on the phone; nothing is sent or stored");
 const idx = JSON.parse(fs.readFileSync("public/anatomy-lens/models/regions.json", "utf8")).points;
@@ -174,6 +175,43 @@ ok(tr.across && tr.across.joints!.length === 2 && tr.across.joints![0].img > 100
 const arm = poseCandidates(facing, 600, 1000).find((c) => c.regionId === "elbow")!;
 ok(arm.across && !arm.across.joints && arm.across.axis.join() === "elbow,wrist", "a limb waits for the silhouette width (the segmentation) of the segment between its two joints");
 ok(!poseCandidates(facing, 600, 1000).find((c) => c.regionId === "ankle-foot")!.across, "the foot has no width measure (the picture does not give one)");
+
+// the limb warp: the anatomy follows a bending limb
+const rest: WarpSpec["rest"] = [[0, 0], [0, -1], [0, -2]];            // a straight arm hanging down, metres
+const same: WarpSpec = { rest, target: rest, k: [1, 1, 1] };
+const near = (a: [number, number], b: [number, number], e = 1e-6) => Math.hypot(a[0] - b[0], a[1] - b[1]) < e;
+ok(near(warpPoint([0.1, -0.7], same), [0.1, -0.7]) && near(warpPoint([-0.2, -1.6], same), [-0.2, -1.6]), "a limb that is as the standard model gets no change");
+const moved: WarpSpec = { rest, target: rest.map(([x, y]) => [x + 5, y + 3] as [number, number]), k: [1, 1, 1] };
+ok(near(warpPoint([0.1, -0.7], moved), [5.1, 2.3]), "a limb moved in the picture moves the anatomy with it");
+const bent: WarpSpec = { rest, target: [[0, 0], [0, -1], [1, -1]], k: [1, 1, 1] };   // the forearm turned to point sideways at the elbow
+ok(near(warpPoint([0, -1.5], bent), [0.5, -1]), "a point on the forearm's line goes onto the person's bent forearm");
+ok(near(warpPoint([0, -0.5], bent), [0, -0.5]), "the upper arm is unchanged");
+const side = warpPoint([0.1, -1.5], bent);
+ok(Math.abs(side[1] - -0.9) < 1e-6 && Math.abs(side[0] - 0.5) < 1e-6, "a point to the side of the forearm stays on the same side of it after the bend");
+const wide: WarpSpec = { rest, target: rest, k: [1.4, 1.4, 1.4] };
+ok(near(warpPoint([0.1, -0.7], wide), [0.14, -0.7]), "a limb wider than the standard model makes the anatomy wider across the limb and not longer");
+let jump = 0, prev = warpPoint([0.05, -0.8], bent);
+for (let y = -0.8; y >= -1.2; y -= 0.002) { const q = warpPoint([0.05, y], bent); jump = Math.max(jump, Math.hypot(q[0] - prev[0], q[1] - prev[1])); prev = q; }
+ok(jump < 0.02, "the bend at the joint has no crack: points one step apart stay one step apart");
+const taper: WarpSpec = { rest, target: rest, k: [1, 1.5, 1] };
+ok(warpPoint([0.1, -1], taper)[0] > warpPoint([0.1, -0.5], taper)[0] && near([warpPoint([0.1, -1], taper)[0], 0], [0.15, 0], 1e-6), "the width follows the person's own width at each joint (a thicker elbow, thinner wrist)");
+
+// finding the forearm from the silhouette, and widths along a limb
+const FW = 400, FH = 300;
+const armMask = new Float32Array(FW * FH);
+for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) { const dx = x - 100, dy = y - 150; const along = dx * Math.cos(-0.3) - dy * Math.sin(-0.3), across = dx * Math.sin(-0.3) + dy * Math.cos(-0.3); if (along > 0 && along < 330 && Math.abs(across) < 25) armMask[y * FW + x] = 1; }
+const wrist = { x: 100, y: 150 }, tip = { x: 100 - 60 * Math.cos(-0.3), y: 150 + 60 * Math.sin(-0.3) };
+const elbowFound = forearmElbow(armMask, FW, FH, wrist, tip, FW, FH);
+ok(elbowFound !== null && Math.abs(Math.atan2(elbowFound.y - 150, elbowFound.x - 100) - 0.3) < 0.1 && Math.abs(Math.hypot(elbowFound.x - 100, elbowFound.y - 150) - 90) < 2, "with only a hand seen, the forearm's direction is found in the silhouette and the elbow put at 1.5 hands");
+ok(forearmElbow(new Float32Array(FW * FH), FW, FH, wrist, tip, FW, FH) === null, "no silhouette behind the wrist: no forearm is invented");
+const cw = chainWidths(armMask, FW, FH, { nodes: [{ point: "elbow", px: { x: 100 + 300 * Math.cos(-0.3), y: 150 - 300 * Math.sin(-0.3) } }, { point: "wrist", px: wrist }] }, FW);
+ok(cw.length === 2 && cw.every((w) => w !== undefined && Math.abs(w - 51) < 4), "the widths along a limb are read from the silhouette (51 px here)");
+const handAlone = handCandidate(handLm(true), "Right", 800, 600)!;
+const poseArm = (() => { const l = mk({ 11: [0.7, 0.3], 13: [0.55, 0.5], 15: [0.5, 0.65], 12: [0.3, 0.3], 23: [0.65, 0.8], 24: [0.35, 0.8] }); return l; })();
+const withPose = allCandidates(poseCandidates(poseArm, 800, 600), { ...handAlone, chain: { nodes: [{ point: "wrist", px: { x: 400, y: 390 } }, { point: "fingertip", px: { x: 400, y: 300 } }] } });
+const mergedHand = withPose.find((c) => c.regionId === "wrist-hand")!;
+ok(mergedHand.chain!.nodes.map((n) => n.point).join() === "shoulder,elbow,wrist,fingertip" && mergedHand.side === "left", "a hand at the end of an arm the pose model sees makes one limb line (shoulder, elbow, wrist, fingertip) and takes the arm's anatomical side");
+ok(poseCandidates(poseArm, 800, 600).find((c) => c.regionId === "elbow")!.chain!.nodes.length === 3, "the pose model's arm is a line of three joints");
 
 // files and wiring
 ok(fs.readdirSync("public/anatomy-lens").every((f) => f === "models"), "public/anatomy-lens holds only the model files");
