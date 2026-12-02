@@ -134,7 +134,7 @@ const nextConfig = {
       // Camera: off everywhere except the signed-in patient pages of RehabVerse (/rehabverse/me/...), where the optional camera Form Check runs on the person's own device.
       // 'self' only: a page of another site embedded here can never use it. The microphone stays off everywhere.
       {
-        source: '/((?!rehabverse/me(?:/|$)|health-calculators/posture(?:/|$)).*)',
+        source: '/((?!rehabverse/me(?:/|$)|health-calculators/posture(?:/|$)|anatomy-lens(?:/|$)).*)',
         headers: [{ key: 'Permissions-Policy', value: 'camera=(), microphone=()' }],
       },
       {
@@ -144,6 +144,11 @@ const nextConfig = {
       // The posture screen (public) uses the camera on the person's own device, the same way: 'self' only, the microphone stays off.
       {
         source: '/health-calculators/posture/:path*',
+        headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=()' }],
+      },
+      // The Anatomy Lens live camera (members only) finds the body part in the camera picture on the person's own device: 'self' only, the microphone stays off.
+      {
+        source: '/anatomy-lens',
         headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=()' }],
       },
     ];
