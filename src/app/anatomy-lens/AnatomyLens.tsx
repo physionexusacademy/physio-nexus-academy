@@ -11,6 +11,7 @@ import { CONDITION_TITLES } from "@/lib/anatomy-lens/condition-titles";
 import type { Layer, LabelSpot, LensEngine, ModelIndex, Pixel, Side, V3 } from "@/components/anatomy-lens/engine";
 import type { Across, Cand, Pair } from "@/components/anatomy-lens/auto-part";
 import { openCamera, closeCamera } from "@/lib/formcheck/browser/camera";
+import { reloadIfPolicyBlocksCamera } from "@/lib/formcheck/browser/policy-reload";
 import "./anatomy-lens.css";
 
 const MODELS = "/anatomy-lens/models/";
@@ -104,6 +105,8 @@ export default function AnatomyLens() {
   const gesture = useRef<{ moved: boolean; t0: number; dist0: number; ang0: number; scale0: number; roll0: number; tx0: number; ty0: number; mid0: Pixel } | null>(null);
   const alive = useRef(true);
 
+  // Arriving by an in-app link keeps the previous page's Permissions-Policy (camera off): load this page as its own document once (see permission.ts).
+  useEffect(() => { reloadIfPolicyBlocksCamera(); }, []);
   useEffect(() => { alive.current = true; return () => { alive.current = false; engineRef.current?.dispose(); engineRef.current = null; }; }, []);
   useEffect(() => { setCanShare(typeof navigator !== "undefined" && typeof navigator.canShare === "function"); }, []);
   // the photo lives only in this page's memory: it is never uploaded, and it is let go when replaced or when the page closes
@@ -377,6 +380,7 @@ export default function AnatomyLens() {
       if (!v) return;
       const opened = await openCamera(v, facing);
       if (stop) { closeCamera(v, opened.ok ? opened.camera.stream : null); return; }
+      if (!opened.ok && opened.problem === "policy" && reloadIfPolicyBlocksCamera()) return;   // arrived by an in-app link that kept the previous page's policy (camera off): load this page as its own document
       if (!opened.ok) { setLive(false); setNote(ur ? "Camera nahi khul saka. Browser mein camera ki ijazat dein, ya photo chunein." : "The camera could not open. Allow the camera in your browser, or choose a photo instead."); return; }
       stream = opened.camera.stream;
       setLiveDim({ w: opened.camera.width, h: opened.camera.height });
