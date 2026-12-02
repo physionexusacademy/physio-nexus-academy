@@ -1,71 +1,129 @@
 import fs from "node:fs";
-import { PLATE_CREDITS } from "../src/lib/anatomy-lens/credits.ts";
-import { REGIONS } from "../src/lib/anatomy-lens/regions.ts";
+import { LENS_REGIONS } from "../src/lib/anatomy-lens/lens-regions.ts";
 import { CONDITION_TITLES } from "../src/lib/anatomy-lens/condition-titles.ts";
-import { LAYERS } from "../src/lib/anatomy-lens/types.ts";
+import { DESCRIPTIONS, describe } from "../src/lib/anatomy-lens/descriptions.ts";
+import { GROUP_KEYS, groupOf } from "../src/lib/anatomy-lens/groups.ts";
+import { tapsFromLandmarks } from "../src/components/anatomy-lens/pose-fit.ts";
 
 /**
- * The Anatomy Lens: every plate is a public-domain drawing with a credit record and a file, every region has all four layers in both languages, every condition link exists,
- * the photo never leaves the phone, and the heavy files stay out of the Worker.
+ * The Anatomy Lens: real 3D anatomy (BodyParts3D, CC BY 4.0) drawn on the person's own photo. Checks that every model file and every part the page asks for exists, the body points
+ * the photo is lined up with are there, every muscle/ligament/tendon has a plain explanation, the body-finder's mapping is right, the credit is shown, the photo never leaves the
+ * phone, and the heavy code stays out of the first load.
  */
 const read = (f: string) => fs.readFileSync(f, "utf8");
 let checks = 0;
 const failures: string[] = [];
 const ok = (c: unknown, m: string) => { checks++; if (!c) failures.push(m); };
 
-ok(REGIONS.length === 10, "ten regions");
-const used = new Set<number>();
-for (const r of REGIONS) {
+const DIR = "public/anatomy-lens/models";
+type Part = { f: number; n: string; k: string; l: string; t: string; s: string };
+const index = JSON.parse(read(`${DIR}/regions.json`)) as { credit: string; points: Record<string, Record<string, number[]>>; regions: Record<string, { files: string[]; parts: Part[] }> };
+
+ok(/CC BY 4\.0/.test(index.credit) && /BodyParts3D/.test(index.credit) && /Database Center for Life Science/.test(index.credit), "the credit names BodyParts3D, its owner and CC BY 4.0");
+const MODELS = ["head-neck", "shoulder", "spine-trunk", "elbow-forearm", "wrist-hand", "hip-pelvis", "knee", "ankle-foot"];
+ok(MODELS.every((m) => !!index.regions[m]), "all eight model sets are in the index");
+
+// the glTF files: real binaries, sensible size, and every part's node is in them
+const nodeNames = new Map<string, Set<string>>();
+function glbNodes(file: string): Set<string> {
+  if (nodeNames.has(file)) return nodeNames.get(file)!;
+  const buf = fs.readFileSync(`${DIR}/${file}`);
+  ok(buf.toString("ascii", 0, 4) === "glTF", `${file} is a glTF binary`);
+  const len = buf.readUInt32LE(12);
+  const json = JSON.parse(buf.toString("utf8", 20, 20 + len)) as { nodes: { name?: string; mesh?: number }[] };
+  const set = new Set(json.nodes.filter((n) => n.mesh !== undefined && n.name).map((n) => n.name as string));
+  nodeNames.set(file, set);
+  ok(buf.length < 5_000_000, `${file} is under 5 MB`);
+  return set;
+}
+const SENSITIVE = /prostate|uterus|vagin|penis|testi|ovar|scrot|genital|breast|bladder|rectum|anus|vulva|nipple/i;
+const TYPES = new Set(["bone", "muscle", "ligament", "tendon", "joint"]);
+let totalParts = 0;
+for (const [rid, r] of Object.entries(index.regions)) {
+  ok(r.parts.some((p) => p.t === "bone"), `${rid}: has bones`);
+  ok(r.parts.some((p) => p.t === "muscle") || rid === "head-neck", `${rid}: has muscles`);
+  for (const f of r.files) ok(fs.existsSync(`${DIR}/${f}`), `${rid}: file ${f} exists`);
+  for (const p of r.parts) {
+    totalParts++;
+    ok(r.files[p.f] !== undefined && glbNodes(r.files[p.f]).has(p.n), `${rid}: part ${p.n} is not in ${r.files[p.f]}`);
+    ok(TYPES.has(p.t) && ["left", "right", "mid"].includes(p.s), `${rid}: part ${p.n} has a kind and a side`);
+    ok(!SENSITIVE.test(p.l) && !SENSITIVE.test(p.k), `${rid}: ${p.l} is an organ the tool must not show`);
+    ok(p.l.length > 2 && p.k.length > 2, `${rid}: part ${p.n} has a name`);
+  }
+}
+ok(totalParts > 400, "the parts of every region are listed");
+
+// the body points
+const need = ["shoulder", "elbow", "wrist", "fingertip", "hip", "knee", "ankle", "bigtoe"];
+for (const side of ["left", "right"]) for (const k of need) ok((index.points[side]?.[k] ?? []).length === 3 && index.points[side][k].every(Number.isFinite), `points.${side}.${k}`);
+for (const k of ["c7", "l5", "headtop", "chin"]) ok((index.points.mid?.[k] ?? []).length === 3, `points.mid.${k}`);
+ok(index.points.left.shoulder[0] > 0.05 && index.points.right.shoulder[0] < -0.05, "the person's left is +x");
+ok(index.points.left.hip[1] < index.points.left.shoulder[1] && index.points.left.knee[1] < index.points.left.hip[1] && index.points.left.ankle[1] < index.points.left.knee[1], "joints run down the body in order");
+ok(index.points.mid.headtop[1] > index.points.mid.chin[1] && index.points.mid.chin[1] > index.points.mid.c7[1] - 0.12, "the head points are above the neck points");
+
+// the regions the page offers
+ok(LENS_REGIONS.length === 10 && new Set(LENS_REGIONS.map((r) => r.id)).size === 10, "ten parts of the body");
+for (const r of LENS_REGIONS) {
+  ok(!!index.regions[r.model], `${r.id}: model ${r.model} exists`);
   ok(r.name.en && r.name.ur && r.blurb.en && r.blurb.ur, `${r.id}: names in both languages`);
-  ok(r.spots.length >= 1 && r.spots.length <= 2 && r.spots.every((s) => s.x > 0 && s.x < 100 && s.y > 0 && s.y < 100), `${r.id}: one or two tap spots on the body map`);
-  for (const layer of LAYERS) {
-    const l = r.layers[layer];
-    ok(l && l.intro.en.length > 80 && l.intro.ur.length > 80, `${r.id}/${layer}: an introduction in both languages`);
-    ok(l.plates.length >= 2, `${r.id}/${layer}: at least two plates`);
-    const seen = new Set<number>();
-    for (const p of l.plates) {
-      used.add(p.n);
-      ok(!seen.has(p.n), `${r.id}/${layer}: plate ${p.n} is listed twice`);
-      seen.add(p.n);
-      ok(p.title.en && p.title.ur, `${r.id}/${layer}/${p.n}: a title in both languages`);
-      ok(p.labels.length >= 3 && p.labels.every((x) => x.trim().length > 2), `${r.id}/${layer}/${p.n}: at least three named structures`);
-      ok(fs.existsSync(`public/anatomy-lens/plate-${p.n}.webp`), `${r.id}/${layer}/${p.n}: the picture file exists`);
-      ok(p.w >= 150 && p.h >= 150, `${r.id}/${layer}/${p.n}: the picture has a size`);
-    }
+  ok(r.spots.length >= 1 && r.spots.every((s) => s.x > 0 && s.x < 100 && s.y > 0 && s.y < 100), `${r.id}: a tap spot on the body map`);
+  for (const t of r.taps) {
+    const [group, key] = t.point.includes(".") ? t.point.split(".") : ["left", t.point];
+    ok(!!index.points[group]?.[key] && (!r.sided || !!index.points.right[key] || group === "mid"), `${r.id}: tap point ${t.point} exists`);
+    ok(t.say.en.length > 10 && t.say.ur.length > 10, `${r.id}: the tap is explained in both languages`);
   }
   ok(r.problems.length >= 3, `${r.id}: at least three condition links`);
-  ok(new Set(r.spots.map((s) => `${s.x},${s.y}`)).size === r.spots.length, `${r.id}: its tap spots are different`);
-  for (const slug of r.problems) {
-    ok(fs.existsSync(`public/conditions-data/${slug}.json`), `${r.id}: condition guide ${slug} exists`);
-    ok(!!CONDITION_TITLES[slug], `${r.id}: a name for ${slug}`);
-  }
+  for (const slug of r.problems) ok(fs.existsSync(`public/conditions-data/${slug}.json`) && !!CONDITION_TITLES[slug], `${r.id}: condition ${slug} exists and has a name`);
+  if (r.pose) for (const list of r.pose) ok(list.every((i) => Number.isInteger(i) && i >= 0 && i <= 32), `${r.id}: pose numbers are valid`);
 }
-// plates that show the genitals or pelvic organs are never used: this is a tool for everyone, children included
-for (const n of [821, 823, 824, 828, 829, 580, 586, 539]) ok(!used.has(n), `plate ${n} shows the pelvic organs and must not be used`);
-// credits: only the plates in use, all public domain, all with a file and an author
-for (const [n, c] of Object.entries(PLATE_CREDITS)) {
-  ok(used.has(Number(n)), `plate ${n} has a credit but is not used`);
-  ok(c.licence === "Public domain", `plate ${n}: licence is ${c.licence}, not public domain`);
-  ok(/^Gray\d+\.(png|jpg|gif)$/.test(c.file) && c.artist.length > 3, `plate ${n}: a file name and an author`);
-}
-for (const n of used) ok(!!PLATE_CREDITS[n], `plate ${n} has no credit record`);
-// files: nothing in public/anatomy-lens that is not a credited plate, and each is a reasonable size
-const files = fs.readdirSync("public/anatomy-lens");
-ok(files.every((f) => /^plate-\d+\.webp$/.test(f) && used.has(Number(f.match(/\d+/)![0]))), "only credited plates are in public/anatomy-lens");
-ok(files.every((f) => fs.statSync(`public/anatomy-lens/${f}`).size < 400_000), "every plate file is under 400 KB");
 
-// the page: the photo stays on the phone, three.js and the Worker are not involved
+// every muscle, ligament and tendon the model shows is explained in plain words, in both languages
+const slugs = new Map<string, string>();
+for (const r of Object.values(index.regions)) for (const p of r.parts) if (["muscle", "ligament", "tendon"].includes(p.t)) slugs.set(p.k, p.t);
+for (const [slug, type] of slugs) {
+  ok(!!DESCRIPTIONS[slug], `no explanation for ${type} ${slug}`);
+  const d = describe(slug, type);
+  ok(d.en.length > 20 && d.ur.length > 20, `${slug}: explained in both languages`);
+}
+for (const k of GROUP_KEYS) ok(!!DESCRIPTIONS[k], `no explanation for the group ${k}`);
+for (const t of ["bone", "joint", "nerve", "vessel"]) ok(describe("whatever", t).en.length > 20, `a plain line for ${t}`);
+
+// groups
+ok(groupOf("first-metacarpal-bone", "x").k === "g-metacarpals" && groupOf("distal-phalanx-of-middle-finger", "x").k === "g-finger-bones" && groupOf("third-rib", "x").k === "g-ribs" && groupOf("fifth-lumbar-vertebra", "x").k === "g-lumbar-vertebrae" && groupOf("scaphoid", "Scaphoid").k === "scaphoid", "similar small structures are named together, others keep their name");
+ok(groupOf("atlas", "Atlas").k === "atlas" && groupOf("axis", "Axis").k === "axis", "the atlas and axis keep their own names");
+
+// the body-finder's mapping (BlazePose numbers; the right limb is the left number + 1)
+const lm = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, v: 0.99 }));
+lm[13] = { x: 0.3, y: 0.4, v: 0.99 }; lm[15] = { x: 0.2, y: 0.6, v: 0.99 }; lm[14] = { x: 0.7, y: 0.4, v: 0.99 }; lm[16] = { x: 0.8, y: 0.6, v: 0.99 };
+const elbow = LENS_REGIONS.find((r) => r.id === "elbow")!;
+const left = tapsFromLandmarks(lm, elbow.pose!, true, "left", 1000, 500);
+const right = tapsFromLandmarks(lm, elbow.pose!, true, "right", 1000, 500);
+ok(left && Math.abs(left[0].x - 300) < 1 && Math.abs(left[1].y - 300) < 1, "the left elbow and wrist are found at the right place in pixels");
+ok(right && Math.abs(right[0].x - 700) < 1 && Math.abs(right[1].x - 800) < 1, "the right limb uses the next numbers");
+lm[15].v = 0.2;
+ok(tapsFromLandmarks(lm, elbow.pose!, true, "left", 1000, 500) === null, "a joint that is not seen well is not used");
+lm[15] = { x: 1.4, y: 0.6, v: 0.99 };
+ok(tapsFromLandmarks(lm, elbow.pose!, true, "left", 1000, 500) === null, "a joint outside the picture is not used");
+const trunk = LENS_REGIONS.find((r) => r.id === "chest")!;
+const lm2 = Array.from({ length: 33 }, (_, i) => ({ x: i % 2 ? 0.6 : 0.4, y: i < 20 ? 0.3 : 0.6, v: 0.99 }));
+const mid = tapsFromLandmarks(lm2, trunk.pose!, false, "left", 100, 100);
+ok(mid && Math.abs(mid[0].x - 50) < 1.5 && Math.abs(mid[0].y - 30) < 1, "the trunk uses the middle of the two shoulders and of the two hips");
+
+// files and wiring
+ok(fs.readdirSync("public/anatomy-lens").every((f) => f === "models"), "public/anatomy-lens holds only the model files");
 const ui = read("src/app/anatomy-lens/AnatomyLens.tsx");
-ok(!/\bfetch\(|sendBeacon|XMLHttpRequest|FormData|WebSocket|localStorage|sessionStorage/.test(ui), "the page sends and stores nothing");
+ok(!/from "three"|from "@mediapipe/.test(ui) && !/from "@\/components\/anatomy-lens\/engine"/.test(ui.replace(/import type[^\n]*\n/g, "")), "three.js is not in the first load of the page");
+ok(/import\("@\/components\/anatomy-lens\/engine"\)/.test(ui) && /import\("@\/components\/anatomy-lens\/pose-fit"\)/.test(ui), "the 3D engine and the body-finder are loaded only when used");
+ok(!/sendBeacon|XMLHttpRequest|FormData|WebSocket|localStorage|sessionStorage/.test(ui) && !/fetch\((?!MODELS)/.test(ui), "the page sends and stores nothing");
 ok(/URL\.createObjectURL/.test(ui) && /URL\.revokeObjectURL/.test(ui), "the photo is only an in-memory object URL and is let go");
-ok(!/from "three"|PoseRuntime|mediapipe/i.test(ui), "no 3D or pose model is loaded for this page");
-ok(/loading="lazy"/.test(ui), "plates are loaded lazily");
-ok(/role="tablist"/.test(ui) && /aria-selected/.test(ui), "the layers are real tabs");
-ok(/standard teaching diagrams/.test(ui) && /not a picture of your own body/.test(ui), "the page says they are standard diagrams, not the person's own body");
-ok(/commons\.wikimedia\.org\/wiki\/File:/.test(ui) && /public domain/i.test(ui), "the plates are credited on the page");
+ok(/CC BY 4\.0/.test(ui) && /BodyParts3D/.test(ui) && /Database Center for Life Science/.test(ui), "the page and the saved picture carry the credit");
+ok(/standard adult anatomy model/.test(ui) && /not what is inside YOUR body/.test(ui), "the page says it is a standard model, not the person's own body");
+ok(/\(approx\.\)/.test(read("src/components/anatomy-lens/schematic.ts")), "nerves and arteries are marked as approximate");
+ok(/userData\?\.name/.test(read("src/components/anatomy-lens/engine.ts")), "the engine reads the original node names (the loader drops the colons)");
+ok(/aria-pressed/.test(ui) && /role="status"/.test(ui), "the controls are announced");
 const page = read("src/app/anatomy-lens/page.tsx");
 ok(!/"use client"/.test(page) && /export const metadata/.test(page), "the page is a server page with metadata");
 ok(read("src/app/sitemap.ts").includes('"/anatomy-lens"'), "the page is in the sitemap");
 
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
-console.log(`Anatomy Lens: ${checks} checks passed (public-domain plates with credits, all layers in both languages, links exist, photo stays on the phone).`);
+console.log(`Anatomy Lens: ${checks} checks passed (real 3D anatomy with credit, every part in its file, points, explanations, body-finder mapping, photo stays on the phone).`);

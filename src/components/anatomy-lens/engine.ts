@@ -1,0 +1,264 @@
+/**
+ * The Anatomy Lens engine: draws real 3D anatomy (BodyParts3D, CC BY 4.0) on top of a photo.
+ *
+ * The anatomy is a standard adult male model: it is moved, scaled and turned until it lines up with the photo (two points the person taps, or a body found by the pose model),
+ * so it shows where the structures of that part of the body usually lie. It is not a scan and not the person's own insides.
+ *
+ * Everything is in the PHOTO's pixel space (x right, y down); the 3D scene uses x right, y up, so the conversions live here and nowhere else. The model is in metres, y up,
+ * the person's left on +x, facing +z. Nothing is drawn by itself: the page asks for a render after every change (a still picture, never an animation loop).
+ */
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import type { SchematicPath } from "./schematic";
+import { groupOf } from "@/lib/anatomy-lens/groups";
+
+export type V3 = [number, number, number];
+export type Layer = "bones" | "ligaments" | "muscles" | "nerves";
+export type Side = "left" | "right";
+export type PartMeta = { f: number; n: string; k: string; l: string; t: string; s: "left" | "right" | "mid" };
+export type RegionData = { files: string[]; parts: PartMeta[] };
+export type ModelIndex = { credit: string; points: { left: Record<string, V3>; right: Record<string, V3>; mid: Record<string, V3> }; regions: Record<string, RegionData> };
+export type Pixel = { x: number; y: number };
+export type LabelSpot = { k: string; l: string; t: string; cx: number; cy: number; w: number; h: number; area: number };
+
+export const layerOf = (type: string): Layer => (type === "bone" ? "bones" : type === "muscle" ? "muscles" : type === "nerve" || type === "vessel" ? "nerves" : "ligaments");
+
+const COLOR: Record<string, number> = { bone: 0xe8dcc2, ligament: 0xf1ead4, tendon: 0xf1ead4, joint: 0x86b9cc, nerve: 0xf2d33c, vessel: 0xd8342c };
+const hash = (s: string) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
+function colorFor(meta: PartMeta): THREE.Color {
+  if (meta.t === "muscle") { const c = new THREE.Color(0xb23f3a); c.offsetHSL(((hash(meta.k) % 100) - 50) / 2200, 0, ((hash(meta.k + "x") % 100) - 50) / 900); return c; }
+  return new THREE.Color(COLOR[meta.t] ?? 0xdddddd);
+}
+
+type Entry = { mesh: THREE.Mesh; meta: PartMeta; layer: Layer; base: THREE.Color; gk: string; gl: string };
+
+export class LensEngine {
+  readonly renderer: THREE.WebGLRenderer;
+  private scene = new THREE.Scene();
+  private camera: THREE.OrthographicCamera;
+  private place = new THREE.Group();   // position (px), scale (px per metre), roll
+  private pivot = new THREE.Group();   // the turn of the body (yaw, pitch)
+  private model = new THREE.Group();   // the parts, centred on the pivot
+  private entries: Entry[] = [];
+  private geometries = new Set<THREE.BufferGeometry>();
+  private center = new THREE.Vector3();
+  private extent = 1;
+  private raf = 0;
+  W: number; H: number;
+  tx = 0; ty = 0; scale = 300; roll = 0; yaw = 0; pitch = 0;
+  private highlight: string | null = null;
+  private visibleLayers = new Set<Layer>(["bones", "muscles", "ligaments"]);
+
+  constructor(canvas: HTMLCanvasElement, W: number, H: number) {
+    this.W = W; this.H = H;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power", preserveDrawingBuffer: false });
+    this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    this.renderer.setClearColor(0x000000, 0);
+    this.camera = new THREE.OrthographicCamera(0, W, H, 0, -5000, 5000);
+    this.setSize(W, H);
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x6a7280, 1.25));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-300, 500, 900); this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0xbfd8ff, 0.45); fill.position.set(400, -200, 500); this.scene.add(fill);
+    this.scene.add(this.place); this.place.add(this.pivot); this.pivot.add(this.model);
+  }
+
+  /** A lighter picture while a finger is moving the anatomy (less to draw on a slow phone), the full one when it stops. */
+  setQuality(low: boolean) {
+    this.renderer.setPixelRatio(low ? 1 : Math.min(2, window.devicePixelRatio || 1));
+    this.renderer.setSize(this.W, this.H, false);
+    if (!low) this.requestRender();
+  }
+
+  setSize(W: number, H: number) {
+    this.W = W; this.H = H;
+    this.renderer.setSize(W, H, false);
+    this.camera.left = 0; this.camera.right = W; this.camera.top = H; this.camera.bottom = 0; this.camera.updateProjectionMatrix();
+    this.apply();
+  }
+
+  /** Loads the parts of one region. `side`: which limb to show (the trunk and the head show both sides). */
+  async load(index: ModelIndex, regionId: string, side: Side, base: string, onProgress?: (done: number, total: number) => void) {
+    this.clear();
+    const region = index.regions[regionId];
+    const midline = regionId === "spine-trunk" || regionId === "head-neck";
+    const wanted = region.parts.filter((p) => midline || p.s === side || p.s === "mid");
+    const loader = new GLTFLoader();
+    let done = 0;
+    await Promise.all(region.files.map(async (file, fi) => {
+      const gltf = await loader.loadAsync(base + file);
+      gltf.scene.updateMatrixWorld(true);
+      // the loader drops ":" from node names, so the original name is read from userData
+      const byName = new Map<string, THREE.Object3D>();
+      gltf.scene.traverse((o) => { const n = (o.userData?.name as string | undefined) ?? o.name; if (n) byName.set(n, o); });
+      for (const meta of wanted.filter((p) => p.f === fi)) {
+        const node = byName.get(meta.n);
+        if (!node) continue;
+        const sources: THREE.Mesh[] = [];
+        node.traverse((o) => { if ((o as THREE.Mesh).isMesh) sources.push(o as THREE.Mesh); });
+        for (const src of sources) {
+          const mat = new THREE.MeshStandardMaterial({ color: colorFor(meta), roughness: meta.t === "muscle" ? 0.62 : 0.55, metalness: 0, side: THREE.DoubleSide, emissive: 0x000000 });
+          const mesh = new THREE.Mesh(src.geometry, mat);
+          src.matrixWorld.decompose(mesh.position, mesh.quaternion, mesh.scale);
+          if (!src.geometry.attributes.normal) src.geometry.computeVertexNormals();
+          this.geometries.add(src.geometry);
+          this.model.add(mesh);
+          const grp = groupOf(meta.k, meta.l);
+          this.entries.push({ mesh, meta, layer: layerOf(meta.t), base: mat.color.clone(), gk: grp.k, gl: grp.l });
+        }
+      }
+      onProgress?.(++done, region.files.length);
+    }));
+    const box = new THREE.Box3();   // the model's own size, before it is placed (the parents' scale must not count)
+    for (const e of this.entries) {
+      e.mesh.geometry.computeBoundingBox();
+      e.mesh.updateMatrix();
+      box.union(e.mesh.geometry.boundingBox!.clone().applyMatrix4(e.mesh.matrix));
+    }
+    box.getCenter(this.center);
+    this.extent = Math.max(box.max.y - box.min.y, box.max.x - box.min.x, 0.05);
+    this.model.position.copy(this.center).multiplyScalar(-1);
+    this.setLayers(this.visibleLayers);
+    this.fitToView();
+  }
+
+  /** Adds nerves and arteries drawn as thin tubes (see schematic.ts). Call after load(). */
+  addSchematic(paths: SchematicPath[]) {
+    for (const p of paths) {
+      const curve = new THREE.CatmullRomCurve3(p.pts.map((q) => new THREE.Vector3(q[0], q[1], q[2])), false, "centripetal");
+      const geo = new THREE.TubeGeometry(curve, 72, p.r, 7, false);
+      const meta: PartMeta = { f: -1, n: "", k: p.k, l: p.l, t: p.t, s: "mid" };
+      const mat = new THREE.MeshStandardMaterial({ color: colorFor(meta), roughness: 0.45, metalness: 0, emissive: p.t === "nerve" ? 0x3a3000 : 0x300a06 });
+      const mesh = new THREE.Mesh(geo, mat);
+      this.geometries.add(geo);
+      this.model.add(mesh);
+      this.entries.push({ mesh, meta, layer: "nerves", base: mat.color.clone(), gk: meta.k, gl: meta.l });
+    }
+    this.setLayers(this.visibleLayers);
+  }
+
+  private clear() {
+    for (const e of this.entries) { this.model.remove(e.mesh); (e.mesh.material as THREE.Material).dispose(); }
+    for (const g of this.geometries) g.dispose();
+    this.entries = []; this.geometries.clear(); this.highlight = null;
+  }
+
+  /** Puts the whole region in the middle of the picture at a sensible size. */
+  fitToView() {
+    this.scale = (Math.min(this.W, this.H) * 0.82) / this.extent;
+    this.tx = this.W / 2; this.ty = this.H / 2; this.roll = 0;
+    this.apply();
+  }
+
+  setView(yawDeg: number, pitchDeg = 0) {
+    this.yaw = (yawDeg * Math.PI) / 180; this.pitch = (pitchDeg * Math.PI) / 180;
+    this.apply();
+  }
+
+  setPlacement(p: Partial<{ tx: number; ty: number; scale: number; roll: number }>) {
+    if (p.tx !== undefined) this.tx = p.tx;
+    if (p.ty !== undefined) this.ty = p.ty;
+    if (p.scale !== undefined) this.scale = Math.max(8, Math.min(20000, p.scale));
+    if (p.roll !== undefined) this.roll = p.roll;
+    this.apply();
+  }
+
+  private apply() {
+    this.place.position.set(this.tx, this.H - this.ty, 0);   // y up inside, y down outside
+    this.place.scale.setScalar(this.scale);
+    this.place.rotation.set(0, 0, -this.roll);               // a clockwise roll on the screen
+    const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw);
+    const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), this.pitch);
+    this.pivot.quaternion.copy(qx.multiply(qy));
+    this.requestRender();
+  }
+
+  setLayers(layers: Set<Layer>) {
+    this.visibleLayers = new Set(layers);
+    for (const e of this.entries) e.mesh.visible = layers.has(e.layer);
+    this.requestRender();
+  }
+
+  setHighlight(key: string | null) {
+    this.highlight = key;
+    for (const e of this.entries) {
+      const m = e.mesh.material as THREE.MeshStandardMaterial;
+      if (!key) { m.emissive.setHex(0); m.color.copy(e.base); continue; }
+      if (e.gk === key) { m.emissive.setHex(0x6b5a00); m.color.copy(e.base).lerp(new THREE.Color(0xffe27a), 0.45); }
+      else { m.emissive.setHex(0); m.color.copy(e.base).multiplyScalar(0.55); }
+    }
+    this.requestRender();
+  }
+
+  requestRender() {
+    if (this.raf) return;
+    this.raf = requestAnimationFrame(() => { this.raf = 0; this.renderer.render(this.scene, this.camera); });
+  }
+  renderNow() { cancelAnimationFrame(this.raf); this.raf = 0; this.renderer.render(this.scene, this.camera); }
+
+  /** Where a point of the model is in the photo (pixels). */
+  modelToPixel(p: V3): Pixel {
+    const v = new THREE.Vector3(p[0], p[1], p[2]).sub(this.center).applyQuaternion(this.pivot.quaternion);
+    const c = Math.cos(-this.roll), s = Math.sin(-this.roll);
+    const x = (v.x * c - v.y * s) * this.scale + this.tx;
+    const y = (v.x * s + v.y * c) * this.scale + (this.H - this.ty);
+    return { x, y: this.H - y };
+  }
+
+  /** Lines two points of the model up with two points the person marked on the photo: moves, scales and rolls the anatomy (it keeps the turn already chosen). */
+  fitTwoPoints(a: V3, b: V3, qa: Pixel, qb: Pixel) {
+    this.roll = 0; this.scale = 1; this.tx = 0; this.ty = this.H; this.apply();   // a neutral place, so modelToPixel gives plain rotated coordinates
+    const ma = this.modelToPixel(a), mb = this.modelToPixel(b);
+    const dm = { x: mb.x - ma.x, y: mb.y - ma.y }, dq = { x: qb.x - qa.x, y: qb.y - qa.y };
+    const lm = Math.hypot(dm.x, dm.y), lq = Math.hypot(dq.x, dq.y);
+    if (lm < 1e-6 || lq < 1) { this.fitToView(); return false; }
+    this.scale = lq / (lm / 1);          // modelToPixel at scale 1 already is in "pixels per metre = 1"
+    // angle on the screen (y down): the roll that turns dm onto dq
+    const ang = (v: Pixel) => Math.atan2(v.y, v.x);
+    this.roll = ang(dq) - ang(dm);
+    this.apply();
+    const cur = this.modelToPixel(a);
+    this.tx += qa.x - cur.x; this.ty += qa.y - cur.y;
+    this.apply();
+    return true;
+  }
+
+  /** The biggest structures of the layers that are shown, with where to point a label at, in photo pixels. */
+  labelSpots(layer: Layer, max = 9): LabelSpot[] {
+    this.scene.updateMatrixWorld(true);
+    const byKey = new Map<string, { l: string; t: string; box: THREE.Box3; best: number; cx: number; cy: number }>();
+    for (const e of this.entries) {
+      if (e.layer !== layer || !e.mesh.visible) continue;
+      const box = new THREE.Box3().setFromObject(e.mesh);
+      const area = (box.max.x - box.min.x) * (box.max.y - box.min.y);
+      const cur = byKey.get(e.gk);
+      if (!cur) byKey.set(e.gk, { l: e.gl, t: e.meta.t, box, best: area, cx: (box.min.x + box.max.x) / 2, cy: (box.min.y + box.max.y) / 2 });
+      else { cur.box.union(box); if (area > cur.best) { cur.best = area; cur.cx = (box.min.x + box.max.x) / 2; cur.cy = (box.min.y + box.max.y) / 2; } }
+    }
+    const out: LabelSpot[] = [];
+    for (const [k, v] of byKey) {
+      const w = v.box.max.x - v.box.min.x, h = v.box.max.y - v.box.min.y;
+      if (w < 6 || h < 6) continue;
+      out.push({ k, l: v.l, t: v.t, cx: v.cx, cy: this.H - v.cy, w, h, area: w * h });
+    }
+    return out.filter((o) => o.cx > 0 && o.cx < this.W && o.cy > 0 && o.cy < this.H).sort((a, b) => b.area - a.area).slice(0, max);
+  }
+
+  /** The structure under a point of the photo (the nearest one on top), or null. */
+  pick(px: Pixel): PartMeta | null {
+    this.scene.updateMatrixWorld(true);
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2((px.x / this.W) * 2 - 1, -((px.y / this.H) * 2 - 1)), this.camera);
+    const hit = ray.intersectObjects(this.entries.filter((e) => e.mesh.visible).map((e) => e.mesh), false)[0];
+    const e = hit ? this.entries.find((x) => x.mesh === hit.object) : undefined;
+    return e ? { ...e.meta, k: e.gk, l: e.gl } : null;
+  }
+
+  has(layer: Layer) { return this.entries.some((e) => e.layer === layer); }
+  count() { return this.entries.length; }
+
+  dispose() {
+    cancelAnimationFrame(this.raf);
+    this.clear();
+    this.renderer.dispose();
+  }
+}

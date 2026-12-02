@@ -68,3 +68,7 @@
 # Full Posture Scan: the bones of the 3D skeleton. The files change only when the skeleton is rebuilt, so they are revalidated weekly.
 /posture-skeleton/*
   Cache-Control: public,max-age=604800,stale-while-revalidate=86400
+
+# Anatomy Lens: the 3D anatomy files (BodyParts3D). They change only when the set is rebuilt, so they are revalidated weekly.
+/anatomy-lens/*
+  Cache-Control: public,max-age=604800,stale-while-revalidate=86400

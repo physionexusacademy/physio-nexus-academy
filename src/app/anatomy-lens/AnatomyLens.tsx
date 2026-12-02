@@ -1,220 +1,469 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Camera, ChevronRight, Image as ImageIcon, MapPin, X, ZoomIn } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Camera, ChevronRight, Crosshair, Download, Image as ImageIcon, Loader2, RotateCcw, ScanSearch, Share2, X } from "lucide-react";
 import { Ur } from "@/components/Ur";
 import { useLang } from "@/lib/lang";
-import { REGIONS, REGION_BY_ID } from "@/lib/anatomy-lens/regions";
-import { PLATE_CREDITS } from "@/lib/anatomy-lens/credits";
+import { LENS_BY_ID, LENS_REGIONS, VIEWS, type LensRegion } from "@/lib/anatomy-lens/lens-regions";
+import { describe } from "@/lib/anatomy-lens/descriptions";
 import { CONDITION_TITLES } from "@/lib/anatomy-lens/condition-titles";
-import { LAYERS, type Layer, type Plate } from "@/lib/anatomy-lens/types";
+import type { Layer, LabelSpot, LensEngine, ModelIndex, Pixel, Side, V3 } from "@/components/anatomy-lens/engine";
 import "./anatomy-lens.css";
 
+const MODELS = "/anatomy-lens/models/";
 const LAYER_NAME: Record<Layer, { en: string; ur: string }> = {
   bones: { en: "Bones", ur: "Haddiyan" },
   ligaments: { en: "Ligaments & tendons", ur: "Ligaments aur tendons" },
   muscles: { en: "Muscles", ur: "Muscles" },
-  nerves: { en: "Nerves & vessels", ur: "Nerves aur nasen" },
+  nerves: { en: "Nerves & arteries", ur: "Nerves aur nasen" },
 };
+const LAYERS: Layer[] = ["bones", "ligaments", "muscles", "nerves"];
+const TYPE_NAME: Record<string, { en: string; ur: string }> = {
+  bone: { en: "Bone", ur: "Haddi" }, muscle: { en: "Muscle", ur: "Muscle" }, ligament: { en: "Ligament", ur: "Ligament" }, tendon: { en: "Tendon", ur: "Tendon" },
+  joint: { en: "Disc", ur: "Disc" }, nerve: { en: "Nerve", ur: "Nerve" }, vessel: { en: "Artery", ur: "Nas (artery)" },
+};
+const CREDIT = "Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0), adapted by Physio Nexus Academy.";
 
-/** A simple front-view body to tap. The spots sit on each region (both sides lead to the same region). */
-function BodyMap({ selected, onPick }: { selected: string | null; onPick: (id: string) => void }) {
-  const [lang] = useLang();
-  return (
-    <div className="al-map" role="group" aria-label={lang === "ur" ? "Jism ka nakshaa: hissa chunein" : "Body map: choose a part"}>
-      <svg viewBox="0 0 300 420" aria-hidden="true" focusable="false">
-        <g transform="translate(50 0)" fill="none" stroke="#c9dde4" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="100" cy="36" r="22" fill="#e6f1f5" stroke="none" />
-          <path d="M100 58v14" strokeWidth="14" />
-          <path d="M62 84c10-8 26-10 38-10s28 2 38 10l-6 70c-2 20-6 52-4 74h-56c2-22-2-54-4-74z" fill="#e6f1f5" stroke="none" />
-          <path d="M62 92 40 152 28 208M138 92l22 60 12 56" strokeWidth="19" />
-          <path d="M82 228v76l-2 82M118 228v76l2 82" strokeWidth="27" />
-          <path d="M70 396h24M106 396h24" strokeWidth="14" />
-        </g>
-      </svg>
-      {REGIONS.flatMap((r) =>
-        r.spots.map((s, i) => {
-          const name = lang === "ur" ? r.name.ur : r.name.en;
-          return (
-            <button
-              key={r.id + i}
-              type="button"
-              className="al-spot"
-              data-on={selected === r.id}
-              data-side={s.side ?? (i === 0 ? "left" : "right")}
-              style={{ left: `${s.x}%`, top: `${s.y}%` }}
-              onClick={() => onPick(r.id)}
-              aria-label={name}
-              aria-pressed={selected === r.id}
-            >
-              <span className="al-spot-name" aria-hidden="true">{name.split(" ")[0]}</span>
-            </button>
-          );
-        }),
-      )}
-    </div>
-  );
-}
+type Info = { k: string; l: string; t: string };
+type PlacedLabel = { spot: LabelSpot; x: number; y: number; side: "left" | "right"; w: number };
 
-function PlateCard({ plate, onZoom }: { plate: Plate; onZoom: (p: Plate) => void }) {
-  const [lang] = useLang();
-  const credit = PLATE_CREDITS[plate.n];
-  return (
-    <figure className="al-plate">
-      <button type="button" className="al-plate-img" onClick={() => onZoom(plate)} aria-label={(lang === "ur" ? "Bara karke dekhein: " : "Enlarge: ") + (lang === "ur" ? plate.title.ur : plate.title.en)}>
-        <img src={`/anatomy-lens/plate-${plate.n}.webp`} width={plate.w} height={plate.h} loading="lazy" decoding="async" alt={(lang === "ur" ? plate.title.ur : plate.title.en) + (credit ? " (" + credit.file + ")" : "")} />
-        <span className="al-zoom"><ZoomIn aria-hidden="true" /> <Ur en="Enlarge" ur="Bara karein" /></span>
-      </button>
-      <figcaption>
-        <b>{lang === "ur" ? plate.title.ur : plate.title.en}</b>
-        {plate.labels.length ? (
-          <>
-            <span className="al-look"><Ur en="Look for:" ur="Dhoondein:" /></span>
-            <ul className="al-labels">{plate.labels.map((l) => <li key={l}>{l}</li>)}</ul>
-          </>
-        ) : null}
-      </figcaption>
-    </figure>
-  );
+let indexPromise: Promise<ModelIndex> | null = null;
+const loadIndex = () => (indexPromise ??= fetch(MODELS + "regions.json").then((r) => { if (!r.ok) throw new Error("index"); return r.json() as Promise<ModelIndex>; }).catch((e) => { indexPromise = null; throw e; }));
+
+/** Spreads the labels down the left and right edges, nearest edge first, so none sits on another. */
+function placeLabels(spots: LabelSpot[], W: number, H: number, measure: (t: string) => number): PlacedLabel[] {
+  const out: PlacedLabel[] = [];
+  const gap = 25, top = 14, bottom = H - 14;
+  const room = Math.max(1, Math.floor((bottom - top) / gap) + 1);
+  for (const side of ["left", "right"] as const) {
+    const mine = spots.filter((s) => (s.cx < W / 2) === (side === "left")).sort((a, b) => b.area - a.area).slice(0, room).sort((a, b) => a.cy - b.cy);
+    const ys = mine.map((s) => Math.max(top, Math.min(bottom, s.cy)));
+    for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + gap);        // push down so none touch
+    for (let i = ys.length - 1; i >= 0; i--) ys[i] = Math.min(ys[i], i === ys.length - 1 ? bottom : ys[i + 1] - gap);   // then back up from the bottom edge
+    mine.forEach((s, i) => {
+      const w = Math.min(W * 0.46, measure(s.l) + 16);
+      out.push({ spot: s, y: Math.max(top, ys[i]), x: side === "left" ? 6 : W - 6 - w, side, w });
+    });
+  }
+  return out;
 }
 
 export default function AnatomyLens() {
   const [lang] = useLang();
-  const [regionId, setRegionId] = useState<string | null>(null);
-  const [layer, setLayer] = useState<Layer>("bones");
-  const [photo, setPhoto] = useState<string | null>(null);
-  const [pin, setPin] = useState<{ x: number; y: number } | null>(null);
-  const [zoom, setZoom] = useState<Plate | null>(null);
-  const resultRef = useRef<HTMLDivElement | null>(null);
-  const region = regionId ? REGION_BY_ID[regionId] : null;
+  const ur = lang === "ur";
+  const [regionId, setRegionId] = useState<string | null>(null);   // nothing is loaded until a part is chosen
+  const region = regionId ? LENS_BY_ID[regionId] : null;
+  const [side, setSide] = useState<Side>("left");
+  const [viewId, setViewId] = useState<string>("front");
+  const [yaw, setYaw] = useState(0);
+  const [pitch, setPitch] = useState(0);
+  const [layers, setLayers] = useState<Set<Layer>>(new Set(["bones", "muscles"]));
+  const [opacity, setOpacity] = useState(0.92);
+  const [labelsOn, setLabelsOn] = useState(true);
+  const [photo, setPhoto] = useState<{ url: string; w: number; h: number } | null>(null);
+  const [box, setBox] = useState({ W: 360, H: 450 });
+  const [status, setStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [step, setStep] = useState<0 | 1 | 2>(0);            // 0: not lining up, 1: tap the first point, 2: tap the second
+  const [first, setFirst] = useState<Pixel | null>(null);
+  const [labels, setLabels] = useState<PlacedLabel[]>([]);
+  const [info, setInfo] = useState<Info | null>(null);
+  const [note, setNote] = useState<string>("");
+  const [busy, setBusy] = useState<"" | "pose" | "save">("");
+  const [available, setAvailable] = useState<Record<Layer, boolean>>({ bones: true, ligaments: true, muscles: true, nerves: false });
+  const [canShare, setCanShare] = useState(false);
 
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const engineRef = useRef<LensEngine | null>(null);
+  const measureRef = useRef<CanvasRenderingContext2D | null>(null);
+  const pointers = useRef(new Map<number, Pixel>());
+  const gesture = useRef<{ moved: boolean; t0: number; dist0: number; ang0: number; scale0: number; roll0: number; tx0: number; ty0: number; mid0: Pixel } | null>(null);
+  const alive = useRef(true);
+
+  useEffect(() => { alive.current = true; return () => { alive.current = false; engineRef.current?.dispose(); engineRef.current = null; }; }, []);
+  useEffect(() => { setCanShare(typeof navigator !== "undefined" && typeof navigator.canShare === "function"); }, []);
   // the photo lives only in this page's memory: it is never uploaded, and it is let go when replaced or when the page closes
-  useEffect(() => () => { if (photo) URL.revokeObjectURL(photo); }, [photo]);
+  useEffect(() => () => { if (photo) URL.revokeObjectURL(photo.url); }, [photo]);
+
+  /* ---- the size of the stage follows the photo's shape ---- */
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const fit = () => {
+      const width = Math.max(220, Math.min(el.clientWidth, 720));
+      const ratio = photo ? photo.h / photo.w : 1.25;
+      const maxH = Math.max(280, (typeof window !== "undefined" ? window.innerHeight : 800) * 0.74);
+      let W = width, H = W * ratio;
+      if (H > maxH) { H = maxH; W = H / ratio; }
+      setBox((b) => (Math.abs(b.W - W) < 1 && Math.abs(b.H - H) < 1 ? b : { W: Math.round(W), H: Math.round(H) }));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [photo, regionId]);
+
+  const recompute = useCallback(() => {
+    const eng = engineRef.current;
+    if (!eng || !labelsOn) { setLabels([]); return; }
+    const order: Layer[] = ["nerves", "muscles", "ligaments", "bones"];
+    const top = order.find((l) => layers.has(l) && eng.has(l));
+    if (!top) { setLabels([]); return; }
+    measureRef.current ??= document.createElement("canvas").getContext("2d");
+    const g = measureRef.current;
+    if (g) g.font = "700 12px system-ui, sans-serif";
+    setLabels(placeLabels(eng.labelSpots(top, 8), eng.W, eng.H, (t) => g?.measureText(t).width ?? t.length * 7));
+  }, [labelsOn, layers]);
+  const recomputeRef = useRef(recompute);
+  recomputeRef.current = recompute;
+  const schedule = useRef(0);
+  const later = useCallback(() => { cancelAnimationFrame(schedule.current); schedule.current = requestAnimationFrame(() => recomputeRef.current()); }, []);
+
+  /* ---- the engine: made once the first time it is needed, loaded again for each part and side ---- */
+  const ensureEngine = useCallback(async () => {
+    if (engineRef.current) return engineRef.current;
+    const { LensEngine: Engine } = await import("@/components/anatomy-lens/engine");
+    if (!alive.current || !canvasRef.current) throw new Error("gone");
+    const eng = new Engine(canvasRef.current, box.W, box.H);
+    engineRef.current = eng;
+    canvasRef.current.addEventListener("webglcontextlost", (ev) => { ev.preventDefault(); if (alive.current) setStatus("error"); });
+    return eng;
+  }, [box.W, box.H]);
+
+  useEffect(() => {
+    if (!region) return;
+    let cancelled = false;
+    (async () => {
+      setStatus("loading"); setInfo(null); setStep(0); setFirst(null);
+      try {
+        const [eng, index] = await Promise.all([ensureEngine(), loadIndex()]);
+        if (cancelled) return;
+        await eng.load(index, region.model, side, MODELS);
+        const { schematicFor } = await import("@/components/anatomy-lens/schematic");
+        eng.addSchematic(schematicFor(region.model, side, index.points.left, index.points.right, index.points.mid));
+        if (cancelled) return;
+        const view = VIEWS.find((v) => v.id === viewId) ?? VIEWS[0];
+        eng.setView(view.yaw, view.pitch);
+        setAvailable({ bones: eng.has("bones"), ligaments: eng.has("ligaments"), muscles: eng.has("muscles"), nerves: eng.has("nerves") });
+        eng.setLayers(layers);
+        eng.fitToView();
+        setStatus("ready");
+        later();
+      } catch {
+        if (!cancelled) setStatus("error");
+      }
+    })();
+    return () => { cancelled = true; };
+    // the model is reloaded only when the part or the side changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [regionId, side]);
+
+  // the stage was resized (or the photo changed): the engine follows and keeps the anatomy in the same place on the picture
+  useEffect(() => {
+    const eng = engineRef.current;
+    if (!eng || (eng.W === box.W && eng.H === box.H)) return;
+    const rx = box.W / eng.W, ry = box.H / eng.H;
+    const { tx, ty, scale } = eng;
+    eng.setSize(box.W, box.H);
+    eng.setPlacement({ tx: tx * rx, ty: ty * ry, scale: scale * rx });
+    eng.renderNow();
+    later();
+  }, [box, later]);
+
+  useEffect(() => { engineRef.current?.fitToView(); later(); }, [photo, later]);
+  useEffect(() => { engineRef.current?.setLayers(layers); later(); }, [layers, later, labelsOn]);
+  useEffect(() => { const v = VIEWS.find((x) => x.id === viewId); if (v) { setYaw(v.yaw); setPitch(v.pitch); } }, [viewId]);
+  useEffect(() => { engineRef.current?.setView(yaw, pitch); later(); }, [yaw, pitch, later]);
+  useEffect(() => { engineRef.current?.setHighlight(info?.k ?? null); }, [info]);
+
+  const pickRegion = (id: string) => {
+    const r = LENS_BY_ID[id];
+    setRegionId(id);
+    const v = VIEWS.find((x) => x.yaw === r.view && x.pitch === 0) ?? VIEWS[0];
+    setViewId(v.id);
+    setNote("");
+  };
+
+  /* ---- lining the anatomy up with the photo ---- */
+  const points = useRef<ModelIndex | null>(null);
+  const modelPoint = async (spec: string): Promise<V3> => {
+    const index = points.current ?? (points.current = await loadIndex());
+    const [group, key] = spec.includes(".") ? spec.split(".") : [side, spec];
+    return (index.points as Record<string, Record<string, V3>>)[group][key];
+  };
+  const applyTaps = async (a: Pixel, b: Pixel) => {
+    const eng = engineRef.current;
+    if (!eng || !region) return;
+    const [pa, pb] = [await modelPoint(region.taps[0].point), await modelPoint(region.taps[1].point)];
+    eng.fitTwoPoints(pa, pb, a, b);
+    eng.renderNow();
+    later();
+  };
+  const stagePoint = (e: { clientX: number; clientY: number }): Pixel => {
+    const r = canvasRef.current!.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * box.W, y: ((e.clientY - r.top) / r.height) * box.H };
+  };
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    engineRef.current?.setQuality(true);
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    pointers.current.set(e.pointerId, stagePoint(e));
+    const eng = engineRef.current;
+    if (!eng) return;
+    const pts = [...pointers.current.values()];
+    const mid = pts.length > 1 ? { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 } : pts[0];
+    gesture.current = { moved: false, t0: performance.now(), dist0: pts.length > 1 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0, ang0: pts.length > 1 ? Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) : 0, scale0: eng.scale, roll0: eng.roll, tx0: eng.tx, ty0: eng.ty, mid0: mid };
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const g = gesture.current, eng = engineRef.current;
+    if (!g || !eng || !pointers.current.has(e.pointerId) || step) return;
+    pointers.current.set(e.pointerId, stagePoint(e));
+    const pts = [...pointers.current.values()];
+    if (pts.length === 1) {
+      const dx = pts[0].x - g.mid0.x, dy = pts[0].y - g.mid0.y;
+      if (Math.hypot(dx, dy) > 5) g.moved = true;
+      if (g.moved) eng.setPlacement({ tx: g.tx0 + dx, ty: g.ty0 + dy });
+    } else if (pts.length > 1 && g.dist0 > 0) {
+      g.moved = true;
+      const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      const k = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) / g.dist0;
+      const dAng = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) - g.ang0;
+      // scale and roll about the first midpoint, then follow the midpoint's movement
+      const cx = g.mid0.x - g.tx0, cy = g.mid0.y - g.ty0;
+      const cos = Math.cos(dAng), sin = Math.sin(dAng);
+      const nx = (cx * cos - cy * sin) * k, ny = (cx * sin + cy * cos) * k;
+      eng.setPlacement({ scale: g.scale0 * k, roll: g.roll0 + dAng, tx: mid.x - nx, ty: mid.y - ny });
+    }
+    later();
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    const g = gesture.current;
+    const p = stagePoint(e);
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size === 0) {
+      engineRef.current?.setQuality(false);
+      gesture.current = null;
+      if (g && !g.moved && performance.now() - g.t0 < 450) onTap(p);
+      later();
+    }
+  };
+  const onTap = (p: Pixel) => {
+    if (step === 1) { setFirst(p); setStep(2); return; }
+    if (step === 2 && first) { setStep(0); void applyTaps(first, p); setFirst(null); setNote(""); return; }
+    const hit = engineRef.current?.pick(p);
+    setInfo(hit ? { k: hit.k, l: hit.l, t: hit.t } : null);
+  };
+  const onWheel = (e: React.WheelEvent) => {
+    const eng = engineRef.current;
+    if (!eng || step) return;
+    const p = stagePoint(e);
+    const k = Math.exp(-e.deltaY * 0.0012);
+    eng.setPlacement({ scale: eng.scale * k, tx: p.x - (p.x - eng.tx) * k, ty: p.y - (p.y - eng.ty) * k });
+    later();
+  };
+
+  const autoFit = async () => {
+    const img = imgRef.current;
+    if (!img || !photo || !region) { setNote(ur ? "Pehle photo lagayein." : "Add a photo first."); return; }
+    setBusy("pose"); setNote(ur ? "Aap ke jism ko dhoond raha hai… (pehli baar model download hota hai)" : "Looking for your body… (the first time it downloads a model)");
+    const { poseTaps } = await import("@/components/anatomy-lens/pose-fit");
+    const res = await poseTaps(img, box.W, box.H, region, side);
+    if (!alive.current) return;
+    setBusy("");
+    if (res.ok) { await applyTaps(res.taps[0], res.taps[1]); setNote(ur ? "Lag gaya. Zarurat ho to ungli se khiskayein ya do ungliyon se bara chhota karein." : "Lined up. Drag it, or pinch to resize, if it needs a nudge."); return; }
+    const why = { unsupported: ["This part needs the two taps (the body-finder does not cover it).", "Is hisse ke liye do tap chahiye (body-finder ise nahi dhoondta)."], no_body: ["No body was found. Use the two taps instead.", "Koi jism nahi mila. Do tap istemal karein."], not_visible: ["The joints this part needs are not in the picture. Use the two taps instead.", "Is hisse ke joints photo mein nahi hain. Do tap istemal karein."], failed: ["The body-finder could not start on this phone. Use the two taps instead.", "Body-finder is phone par shuru nahi ho saka. Do tap istemal karein."] }[res.reason];
+    setNote(ur ? why[1] : why[0]);
+  };
+
   const onFile = (file: File | undefined) => {
     if (!file || !file.type.startsWith("image/")) return;
-    setPhoto(URL.createObjectURL(file));
-    setPin(null);
+    const url = URL.createObjectURL(file);
+    const img = new window.Image();
+    img.onload = () => { setPhoto((old) => { if (old) URL.revokeObjectURL(old.url); return { url, w: img.naturalWidth, h: img.naturalHeight }; }); setNote(""); setStep(0); };
+    img.onerror = () => URL.revokeObjectURL(url);
+    img.src = url;
   };
-  const pickRegion = useCallback((id: string) => {
-    setRegionId(id);
-    setLayer("bones");
-    setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-  }, []);
-  useEffect(() => {
-    if (!zoom) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setZoom(null); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [zoom]);
+
+  /* ---- the picture to keep ---- */
+  const makePicture = async (): Promise<Blob | null> => {
+    const eng = engineRef.current;
+    if (!eng) return null;
+    const maxSide = 1600;
+    const k = Math.min(maxSide / Math.max(box.W, box.H), photo ? Math.max(1, Math.min(photo.w, photo.h) / Math.min(box.W, box.H)) : 2);
+    const W = Math.round(box.W * k), H = Math.round(box.H * k);
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H + Math.round(28 * k * 0.8);
+    const g = c.getContext("2d");
+    if (!g) return null;
+    if (photo && imgRef.current) g.drawImage(imgRef.current, 0, 0, W, H);
+    else { const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, "#123b66"); grd.addColorStop(1, "#071a33"); g.fillStyle = grd; g.fillRect(0, 0, W, H); }
+    eng.renderNow();
+    g.globalAlpha = opacity; g.drawImage(eng.renderer.domElement, 0, 0, W, H); g.globalAlpha = 1;
+    if (labelsOn) {
+      g.font = `700 ${Math.round(12 * k)}px system-ui, sans-serif`; g.textBaseline = "middle";
+      for (const l of labels) {
+        const w = l.w * k, x = l.x * k, y = l.y * k;
+        g.strokeStyle = "rgba(255,255,255,.92)"; g.lineWidth = 1.6 * k; g.beginPath();
+        g.moveTo(l.spot.cx * k, l.spot.cy * k); g.lineTo(l.side === "left" ? x + w : x, y); g.stroke();
+        g.fillStyle = "#fff"; g.beginPath(); g.arc(l.spot.cx * k, l.spot.cy * k, 3.5 * k, 0, 7); g.fill();
+        g.fillStyle = "rgba(8,24,48,.88)"; g.beginPath(); g.roundRect(x, y - 11 * k, w, 22 * k, 7 * k); g.fill();
+        g.fillStyle = "#fff"; g.fillText(l.spot.l, x + 8 * k, y, w - 16 * k);
+      }
+    }
+    g.fillStyle = "#071a33"; g.fillRect(0, H, W, c.height - H);
+    g.fillStyle = "#cfe6ee"; g.font = `${Math.round(10.5 * k)}px system-ui, sans-serif`; g.textBaseline = "middle";
+    g.fillText("PNA Anatomy Lens · standard anatomy, not your own body · " + CREDIT, 8 * k, H + (c.height - H) / 2, W - 16 * k);
+    return new Promise((res) => c.toBlob((b) => res(b), "image/jpeg", 0.9));
+  };
+  const save = async (share: boolean) => {
+    setBusy("save");
+    try {
+      const blob = await makePicture();
+      if (!blob) return;
+      const file = new File([blob], `PNA-Anatomy-Lens-${region?.id ?? "anatomy"}.jpg`, { type: "image/jpeg" });
+      if (share && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: "PNA Anatomy Lens" }); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch { /* sharing cancelled */ } finally { setBusy(""); }
+  };
+
+  const toggleLayer = (l: Layer) => setLayers((old) => { const n = new Set(old); if (n.has(l)) n.delete(l); else n.add(l); return n.size ? n : old; });
+  const picked = useMemo(() => (info ? describe(info.k, info.t) : null), [info]);
+  const prompt = region ? (step === 1 ? region.taps[0].say : step === 2 ? region.taps[1].say : null) : null;
 
   return (
     <div className="al-shell">
       <section className="al-card" aria-labelledby="al-s1">
-        <h2 id="al-s1"><span className="al-num">1</span> <Ur en="Add a photo (optional)" ur="Photo lagayein (zaroori nahi)" /></h2>
-        <p className="al-note"><Ur en="Take or choose a photo of the part you want to look at. It stays on your phone and is never uploaded. The photo only helps you mark the spot: it cannot show what is under the skin." ur="Jis hisse ko dekhna hai us ki photo khinchein ya chunein. Wo aap ke phone par hi rehti hai, upload nahi hoti. Photo sirf jagah ka nishan lagane mein madad karti hai: wo khaal ke neeche ka kuch nahi dikha sakti." /></p>
+        <h2 id="al-s1"><span className="al-num">1</span> <Ur en="Your photo" ur="Aap ki photo" /></h2>
+        <p className="al-note"><Ur en="Take or choose a photo of the part you want to look at. The anatomy is drawn on top of it. The photo stays on your phone and is never uploaded." ur="Jis hisse ko dekhna hai us ki photo khinchein ya chunein. Anatomy usi ke upar draw hoti hai. Photo aap ke phone par rehti hai, upload nahi hoti." /></p>
         <div className="al-row">
-          <label className="al-btn">
-            <Camera aria-hidden="true" /> <Ur en="Take a photo" ur="Photo khinchein" />
-            <input type="file" accept="image/*" capture="environment" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
-          </label>
-          <label className="al-btn al-ghost">
-            <ImageIcon aria-hidden="true" /> <Ur en="Choose a photo" ur="Photo chunein" />
-            <input type="file" accept="image/*" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} />
-          </label>
-          {photo ? <button type="button" className="al-btn al-ghost" onClick={() => { setPhoto(null); setPin(null); }}><X aria-hidden="true" /> <Ur en="Remove photo" ur="Photo hatayein" /></button> : null}
+          <label className="al-btn"><Camera aria-hidden="true" /> <Ur en="Take a photo" ur="Photo khinchein" /><input type="file" accept="image/*" capture="environment" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} /></label>
+          <label className="al-btn al-ghost"><ImageIcon aria-hidden="true" /> <Ur en="Choose a photo" ur="Photo chunein" /><input type="file" accept="image/*" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} /></label>
+          {photo ? <button type="button" className="al-btn al-ghost" onClick={() => setPhoto(null)}><X aria-hidden="true" /> <Ur en="Remove photo" ur="Photo hatayein" /></button> : null}
         </div>
-        {photo ? (
-          <div className="al-photo">
-            <p className="al-note"><MapPin aria-hidden="true" className="al-inline" /> <Ur en="Tap the photo where it hurts, or where you want to look." ur="Photo par wahan tap karein jahan dard hai, ya jahan dekhna hai." /></p>
-            <div
-              className="al-photo-frame"
-              role="img"
-              aria-label={lang === "ur" ? "Aap ki photo. Nishan lagane ke liye tap karein." : "Your photo. Tap to place a marker."}
-              onClick={(e) => {
-                const box = e.currentTarget.getBoundingClientRect();
-                setPin({ x: ((e.clientX - box.left) / box.width) * 100, y: ((e.clientY - box.top) / box.height) * 100 });
-              }}
-            >
-              <img src={photo} alt="" />
-              {pin ? <span className="al-pin" style={{ left: `${pin.x}%`, top: `${pin.y}%` }} aria-hidden="true"><MapPin /></span> : null}
-            </div>
-          </div>
-        ) : null}
+        {photo ? <div className="al-thumb-row"><img className="al-thumb" src={photo.url} alt="" /><span><Ur en="Photo added. Now choose the part of the body." ur="Photo lag gayi. Ab jism ka hissa chunein." /></span></div> : null}
       </section>
 
       <section className="al-card" aria-labelledby="al-s2">
         <h2 id="al-s2"><span className="al-num">2</span> <Ur en="Which part of the body?" ur="Jism ka kaunsa hissa?" /></h2>
-        <p className="al-note"><Ur en="Tap the body, or choose from the list. The same part on the left and right side shows the same diagrams." ur="Jism par tap karein ya list se chunein. Left aur right ka ek hi hissa wohi diagrams dikhata hai." /></p>
         <div className="al-pick">
-          <BodyMap selected={regionId} onPick={pickRegion} />
-          <ul className="al-chips">
-            {REGIONS.map((r) => (
-              <li key={r.id}>
-                <button type="button" className="al-chip" data-on={regionId === r.id} aria-pressed={regionId === r.id} onClick={() => pickRegion(r.id)}>
-                  <b>{lang === "ur" ? r.name.ur : r.name.en}</b>
-                  <span>{lang === "ur" ? r.blurb.ur : r.blurb.en}</span>
+          <div className="al-map" role="group" aria-label={ur ? "Jism ka nakshaa: hissa chunein" : "Body map: choose a part"}>
+            <svg viewBox="0 0 300 420" aria-hidden="true" focusable="false">
+              <g transform="translate(50 0)" fill="none" stroke="#c9dde4" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="100" cy="36" r="22" fill="#e6f1f5" stroke="none" />
+                <path d="M100 58v14" strokeWidth="14" />
+                <path d="M62 84c10-8 26-10 38-10s28 2 38 10l-6 70c-2 20-6 52-4 74h-56c2-22-2-54-4-74z" fill="#e6f1f5" stroke="none" />
+                <path d="M62 92 40 152 28 208M138 92l22 60 12 56" strokeWidth="19" />
+                <path d="M82 228v76l-2 82M118 228v76l2 82" strokeWidth="27" />
+                <path d="M70 396h24M106 396h24" strokeWidth="14" />
+              </g>
+            </svg>
+            {LENS_REGIONS.flatMap((r) => r.spots.map((s, i) => {
+              const name = ur ? (s.label?.ur ?? r.name.ur) : (s.label?.en ?? r.name.en);
+              return (
+                <button key={r.id + i} type="button" className="al-spot" data-on={regionId === r.id} data-side={s.side ?? (i === 0 ? "left" : "right")} style={{ left: `${s.x}%`, top: `${s.y}%` }} onClick={() => pickRegion(r.id)} aria-label={ur ? r.name.ur : r.name.en} aria-pressed={regionId === r.id}>
+                  <span className="al-spot-name" aria-hidden="true">{name.split(" ")[0]}</span>
                 </button>
-              </li>
+              );
+            }))}
+          </div>
+          <ul className="al-chips">
+            {LENS_REGIONS.map((r) => (
+              <li key={r.id}><button type="button" className="al-chip" data-on={regionId === r.id} aria-pressed={regionId === r.id} onClick={() => pickRegion(r.id)}><b>{ur ? r.name.ur : r.name.en}</b><span>{ur ? r.blurb.ur : r.blurb.en}</span></button></li>
             ))}
           </ul>
         </div>
       </section>
 
-      <div ref={resultRef} className="al-result-anchor">
-        {region ? (
-          <section className="al-card" aria-labelledby="al-s3" data-pna-anatomy-region={region.id}>
-            <h2 id="al-s3"><span className="al-num">3</span> {lang === "ur" ? region.name.ur : region.name.en}</h2>
-            <div className="al-tabs" role="tablist" aria-label={lang === "ur" ? "Layers" : "Layers"}>
-              {LAYERS.map((l) => (
-                <button key={l} type="button" role="tab" id={`al-tab-${l}`} aria-selected={layer === l} aria-controls="al-panel" className="al-tab" onClick={() => setLayer(l)}>
-                  {lang === "ur" ? LAYER_NAME[l].ur : LAYER_NAME[l].en}
-                </button>
+      {region ? (
+      <section className="al-card" aria-labelledby="al-s3" data-pna-anatomy-region={region.id}>
+        <h2 id="al-s3"><span className="al-num">3</span> {ur ? region.name.ur : region.name.en}</h2>
+
+        <div className="al-controls">
+          {region.sided ? (
+            <div className="al-seg" role="group" aria-label={ur ? "Photo mein kaunsa side hai" : "Which side is in the photo"}>
+              {(["left", "right"] as Side[]).map((s) => (
+                <button key={s} type="button" aria-pressed={side === s} onClick={() => setSide(s)}>{s === "left" ? <Ur en="My left" ur="Mera left" /> : <Ur en="My right" ur="Mera right" />}</button>
               ))}
             </div>
-            <div id="al-panel" role="tabpanel" aria-labelledby={`al-tab-${layer}`}>
-              <p className="al-intro">{lang === "ur" ? region.layers[layer].intro.ur : region.layers[layer].intro.en}</p>
-              <div className="al-plates">
-                {region.layers[layer].plates.map((p) => <PlateCard key={p.n} plate={p} onZoom={setZoom} />)}
-              </div>
-            </div>
-
-            {region.problems.length ? (
-              <div className="al-problems">
-                <h3><Ur en="Common problems that start here" ur="Is jagah ke aam masle" /></h3>
-                <ul>
-                  {region.problems.map((slug) => (
-                    <li key={slug}><Link href={`/conditions/${slug}`}>{CONDITION_TITLES[slug] ?? slug} <ChevronRight aria-hidden="true" /></Link></li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-      </div>
-
-      <p className="al-note"><Ur en="The names printed on the 1918 drawings are old in places. The names listed under each picture use today's names where they differ." ur="1918 ki drawings par chhape kuch naam purane hain. Har tasveer ke neeche likhe naam wahan aaj ke naam hain jahan farq hai." /></p>
-
-      <p className="al-warn"><Ur en="These are standard teaching diagrams of the region. They are not a picture of your own body and they cannot tell what is hurting you. Only an examination can. If you have pain that does not settle, numbness, weakness, fever or a recent injury, see a physiotherapist or doctor." ur="Ye us hisse ke standard taleemi diagrams hain. Ye aap ke apne jism ki tasveer nahi aur ye nahi bata sakte ke aap ko kya taklif hai. Ye sirf muaina bata sakta hai. Agar dard na jaye, sunnpan, kamzori, bukhar ya taaza chot ho to physiotherapist ya doctor ko dikhayein." /></p>
-
-      <details className="al-credits">
-        <summary><Ur en="Picture credits" ur="Tasveeron ke hawale" /></summary>
-        <p><Ur en="Drawings from Gray's Anatomy (20th edition, 1918), by Henry Gray with drawings mainly by Henry Vandyke Carter. They are in the public domain. Taken from Wikimedia Commons." ur="Gray's Anatomy (20th edition, 1918) ki drawings, Henry Gray aur zyadatar Henry Vandyke Carter ki. Ye public domain mein hain. Wikimedia Commons se li gayi hain." /></p>
-        <ul>
-          {Object.entries(PLATE_CREDITS).map(([n, c]) => (
-            <li key={n}><a href={`https://commons.wikimedia.org/wiki/File:${c.file}`} target="_blank" rel="noopener noreferrer">{c.file}</a> — {c.licence}{c.artist ? `, ${c.artist}` : ""}</li>
-          ))}
-        </ul>
-      </details>
-
-      {zoom ? (
-        <div className="al-zoomer" role="dialog" aria-modal="true" aria-label={lang === "ur" ? zoom.title.ur : zoom.title.en} onClick={() => setZoom(null)}>
-          <button type="button" className="al-zoomer-x" aria-label={lang === "ur" ? "Band karein" : "Close"} onClick={() => setZoom(null)}><X aria-hidden="true" /></button>
-          <div className="al-zoomer-scroll" onClick={(e) => e.stopPropagation()}>
-            <img src={`/anatomy-lens/plate-${zoom.n}.webp`} alt={lang === "ur" ? zoom.title.ur : zoom.title.en} style={{ width: Math.min(zoom.w * 2, 1500) }} />
+          ) : null}
+          <div className="al-seg" role="group" aria-label={ur ? "Kis taraf se dekha" : "Seen from"}>
+            {VIEWS.map((v) => <button key={v.id} type="button" aria-pressed={viewId === v.id} onClick={() => setViewId(v.id)}>{ur ? v.name.ur : v.name.en}</button>)}
           </div>
         </div>
-      ) : null}
+
+        <div ref={wrapRef} className="al-stage-wrap">
+          <div className="al-stage" style={{ width: box.W, height: box.H }}>
+            {photo ? <img ref={imgRef} className="al-photo-img" src={photo.url} alt={ur ? "Aap ki photo" : "Your photo"} draggable={false} /> : <div className="al-empty" aria-hidden="true" />}
+            <canvas ref={canvasRef} className="al-canvas" style={{ opacity }} aria-hidden="true" />
+            <svg className="al-labels-svg" width={box.W} height={box.H} aria-hidden="true">
+              {labelsOn && step === 0 ? labels.map((l) => (
+                <g key={l.spot.k} data-on={info?.k === l.spot.k}>
+                  <line x1={l.spot.cx} y1={l.spot.cy} x2={l.side === "left" ? l.x + l.w : l.x} y2={l.y} />
+                  <circle cx={l.spot.cx} cy={l.spot.cy} r="3.5" />
+                </g>
+              )) : null}
+              {first ? <circle cx={first.x} cy={first.y} r="9" className="al-mark" /> : null}
+            </svg>
+            <div className="al-labels">
+              {labelsOn && step === 0 ? labels.map((l) => (
+                <button key={l.spot.k} type="button" className="al-label" data-on={info?.k === l.spot.k} style={{ left: l.x, top: l.y, width: l.w }} onClick={() => setInfo({ k: l.spot.k, l: l.spot.l, t: l.spot.t })}>{l.spot.l}</button>
+              )) : null}
+            </div>
+            <div className="al-hit" data-aligning={step > 0} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onWheel={onWheel} role="img" aria-label={ur ? "Photo aur uske upar anatomy" : "The photo with the anatomy drawn on it"} />
+            {status === "loading" ? <div className="al-loading" role="status"><Loader2 aria-hidden="true" /> <Ur en="Loading the anatomy…" ur="Anatomy load ho rahi hai…" /></div> : null}
+            {status === "error" ? <div className="al-loading" role="alert"><Ur en="The 3D anatomy could not start on this device." ur="3D anatomy is device par shuru nahi ho saki." /></div> : null}
+            {prompt ? <div className="al-prompt" role="status"><b>{step}/2</b> {ur ? prompt.ur : prompt.en}</div> : null}
+          </div>
+        </div>
+
+        {!photo ? <p className="al-note"><Ur en="No photo yet: you can look around the anatomy now, or add a photo above to see it drawn on your own picture." ur="Abhi photo nahi hai: aap abhi anatomy dekh sakte hain, ya oopar photo laga kar apni hi tasveer par draw hoti dekhein." /></p> : null}
+        <div className="al-row al-row-tight">
+          <button type="button" className="al-btn" disabled={status !== "ready" || busy !== ""} onClick={() => { setStep(1); setFirst(null); setNote(""); }}><Crosshair aria-hidden="true" /> <Ur en="Line it up (2 taps)" ur="Photo par lagayein (2 tap)" /></button>
+          {region.pose ? <button type="button" className="al-btn al-ghost" disabled={status !== "ready" || !photo || busy !== ""} onClick={() => void autoFit()}>{busy === "pose" ? <Loader2 aria-hidden="true" className="al-spin" /> : <ScanSearch aria-hidden="true" />} <Ur en="Find my body for me" ur="Mera jism khud dhoondein" /></button> : null}
+          <button type="button" className="al-btn al-ghost" disabled={status !== "ready"} onClick={() => { engineRef.current?.fitToView(); later(); setNote(""); }}><RotateCcw aria-hidden="true" /> <Ur en="Reset" ur="Reset" /></button>
+          {step > 0 ? <button type="button" className="al-btn al-ghost" onClick={() => { setStep(0); setFirst(null); }}><X aria-hidden="true" /> <Ur en="Cancel" ur="Cancel" /></button> : null}
+        </div>
+        {note ? <p className="al-note" role="status">{note}</p> : <p className="al-note"><Ur en="Tap “Line it up”, then tap the two points it asks for on your photo. Drag to move it, pinch to resize and twist, and use the buttons above to turn it (front, back, sides)." ur="“Photo par lagayein” dabayein, phir photo par wo do jagah tap karein jo ye poochta hai. Khiskane ke liye drag, bara chhota aur ghumane ke liye pinch karein, aur oopar ke buttons se ghumayein (saamne, peeche, side)." /></p>}
+
+        <div className="al-controls">
+          <div className="al-seg al-layers" role="group" aria-label={ur ? "Layers" : "Layers"}>
+            {LAYERS.map((l) => <button key={l} type="button" aria-pressed={layers.has(l)} disabled={!available[l]} onClick={() => toggleLayer(l)}>{ur ? LAYER_NAME[l].ur : LAYER_NAME[l].en}</button>)}
+          </div>
+        </div>
+        <div className="al-sliders">
+          <label><span><Ur en="See-through" ur="Dhundla / saaf" /></span><input type="range" min="25" max="100" value={Math.round(opacity * 100)} onChange={(e) => setOpacity(Number(e.target.value) / 100)} /></label>
+          <label><span><Ur en="Turn" ur="Ghumayein" /></span><input type="range" min="-180" max="180" value={yaw * 1} onChange={(e) => { setYaw(Number(e.target.value)); setViewId(""); }} /></label>
+          <label><span><Ur en="Tilt" ur="Jhukayein" /></span><input type="range" min="-90" max="90" value={pitch * 1} onChange={(e) => { setPitch(Number(e.target.value)); setViewId(""); }} /></label>
+          <label className="al-check"><input type="checkbox" checked={labelsOn} onChange={(e) => setLabelsOn(e.target.checked)} /> <span><Ur en="Show names" ur="Naam dikhayein" /></span></label>
+        </div>
+
+        {picked && info ? (
+          <div className="al-info" role="status" data-pna-anatomy-info>
+            <div className="al-info-head"><b>{info.l}</b><span className="al-tag">{ur ? TYPE_NAME[info.t]?.ur : TYPE_NAME[info.t]?.en}</span><button type="button" className="al-x" aria-label={ur ? "Band karein" : "Close"} onClick={() => setInfo(null)}><X aria-hidden="true" /></button></div>
+            <p>{ur ? picked.ur : picked.en}</p>
+          </div>
+        ) : <p className="al-note"><Ur en="Tap a name, or tap the anatomy itself, to see what it is." ur="Kisi naam par ya seedha anatomy par tap karein, pata chalega ye kya hai." /></p>}
+
+        <div className="al-row">
+          <button type="button" className="al-btn" disabled={status !== "ready" || busy !== ""} onClick={() => void save(false)}>{busy === "save" ? <Loader2 aria-hidden="true" className="al-spin" /> : <Download aria-hidden="true" />} <Ur en="Save the picture" ur="Picture save karein" /></button>
+          {canShare ? <button type="button" className="al-btn al-ghost" disabled={status !== "ready" || busy !== ""} onClick={() => void save(true)}><Share2 aria-hidden="true" /> <Ur en="Share (WhatsApp…)" ur="Share karein (WhatsApp…)" /></button> : null}
+        </div>
+
+        {region.problems.length ? (
+          <div className="al-problems">
+            <h3><Ur en="Common problems that start here" ur="Is jagah ke aam masle" /></h3>
+            <ul>{region.problems.map((slug) => <li key={slug}><Link href={`/conditions/${slug}`}>{CONDITION_TITLES[slug] ?? slug} <ChevronRight aria-hidden="true" /></Link></li>)}</ul>
+          </div>
+        ) : null}
+      </section>
+      ) : <p className="al-note al-pick-first"><Ur en="Choose a part of the body above and its anatomy appears here, on your photo." ur="Oopar jism ka hissa chunein, uski anatomy yahan aap ki photo par aa jayegi." /></p>}
+
+      <p className="al-warn"><Ur en="This is a standard adult anatomy model, moved to line up with your photo. It shows where these structures usually lie, not what is inside YOUR body, and it cannot tell what is hurting you. Nerves and arteries are drawn along their usual course only. If you have pain that does not settle, numbness, weakness, fever or a recent injury, see a physiotherapist or doctor." ur="Ye ek standard balig anatomy model hai jo aap ki photo ke mutabiq lagaya gaya hai. Ye dikhata hai ke ye structures aam taur par kahan hote hain, ye nahi ke AAP ke andar kya hai, aur ye nahi bata sakta ke aap ko kya taklif hai. Nerves aur nasen sirf aam raaste par dikhai gayi hain. Dard na jaye, sunnpan, kamzori, bukhar ya taaza chot ho to physiotherapist ya doctor ko dikhayein." /></p>
+      <p className="al-credit">{CREDIT} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener noreferrer">BodyParts3D</a></p>
     </div>
   );
 }

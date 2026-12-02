@@ -91,6 +91,14 @@ export class PoseRuntime {
     return { frame, landmarks };
   }
 
+  /** The pose of one still picture (a canvas): the raw landmarks (normalised to the picture), or null when no person is found. Used by the Anatomy Lens. */
+  detectImage(source: HTMLCanvasElement): Landmark[] | null {
+    const stamp = Math.max(performance.now(), this.lastStamp + 1);
+    this.lastStamp = stamp;
+    const raw = this.pose.detectForVideo(source as unknown as HTMLVideoElement, stamp).landmarks[0];
+    return raw ? raw.map((p) => ({ x: p.x, y: p.y, z: p.z, v: p.visibility ?? 0 })) : null;
+  }
+
   /** The average time one detection took so far, ms (the page offers the lighter model when a phone is slow). */
   get averageMs() { return this.slow.count ? this.slow.total / this.slow.count : 0; }
 

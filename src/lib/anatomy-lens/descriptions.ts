@@ -1,0 +1,95 @@
+import type { Bi } from "./types.ts";
+
+/** What each named structure does, in plain words (English and Roman Urdu). Provisional until a physiotherapist of the clinic has reviewed it. Keys are the structure's slug in the model. */
+const b = (en: string, ur: string): Bi => ({ en, ur });
+export const DESCRIPTIONS: Record<string, Bi> = {
+  "sternocleidomastoid": b("Turns the head to the opposite side and tips it toward the same shoulder; both together bend the neck forward. Often tight with a forward head posture.", "Sar ko doosri taraf ghumata aur usi taraf ke kandhe ki taraf jhukata hai; dono mil kar gardan ko aage modte hain. Sar aage rakhne ki aadat se aksar akar jata hai."),
+  "deltoid": b("The rounded cap of the shoulder. It lifts the arm out to the side, forward and backward.", "Kandhe ki gol topi. Ye bazu ko side, aage aur peeche ki taraf uthata hai."),
+  "supraspinatus": b("A rotator cuff muscle that starts lifting the arm and keeps the ball centred in the socket. Its tendon is the one most often torn or irritated in shoulder pain.", "Rotator cuff ka muscle jo bazu uthane ki shuruat karta hai aur gend ko gaddhe mein rakhta hai. Kandhe ke dard mein sab se zyada isi ka tendon zakhmi ya sooja hota hai."),
+  "infraspinatus": b("A rotator cuff muscle on the back of the shoulder blade that turns the arm outward.", "Rotator cuff ka muscle jo shoulder blade ke peeche hota hai aur bazu ko bahar ki taraf ghumata hai."),
+  "teres-minor": b("A small rotator cuff muscle that helps turn the arm outward and steadies the ball in the socket.", "Chhota rotator cuff muscle jo bazu ko bahar ghumane aur gend ko sambhalne mein madad karta hai."),
+  "subscapularis": b("The rotator cuff muscle on the front of the shoulder blade. It turns the arm inward and holds the front of the joint.", "Shoulder blade ke aglay hisse ka rotator cuff muscle. Bazu ko andar ghumata hai aur joint ka agla hissa sambhalta hai."),
+  "teres-major": b("Pulls the arm down and back and turns it inward. Works with the latissimus dorsi.", "Bazu ko neeche aur peeche kheenchta aur andar ghumata hai. Latissimus dorsi ke saath kaam karta hai."),
+  "levator-scapulae": b("Lifts the shoulder blade and bends the neck to the side. Often tight and sore in neck and shoulder pain.", "Shoulder blade ko uthata aur gardan ko side mein modta hai. Gardan aur kandhe ke dard mein aksar akra hua aur dukhta hua hota hai."),
+  "rhomboid-major": b("Pulls the shoulder blade back toward the spine. Weak or overstretched in a rounded-shoulder posture.", "Shoulder blade ko reedh ki taraf peeche kheenchta hai. Gol kandhon wali posture mein kamzor ya khichha hua hota hai."),
+  "serratus-anterior": b("Holds the shoulder blade flat against the ribs and helps reach forward and overhead. Weakness makes the blade stick out (a winged scapula).", "Shoulder blade ko pasliyon se lagaye rakhta hai aur aage aur oopar pahunchne mein madad karta hai. Kamzori se blade bahar nikal aata hai (winged scapula)."),
+  "trapezius": b("The large muscle from the neck to the middle of the back. It lifts, pulls back and tilts the shoulder blade. The upper part is often tight with stress and desk work.", "Gardan se peeth ke beech tak ka bara muscle. Shoulder blade ko uthata, peeche kheenchta aur ghumata hai. Upar ka hissa tension aur desk ke kaam se aksar akar jata hai."),
+  "erector-spinae": b("The long muscles on both sides of the spine. They straighten the back and keep you upright.", "Reedh ke dono taraf ke lambe muscles. Peeth ko seedha karte aur aap ko khara rakhte hain."),
+  "pectoralis-major": b("The big chest muscle. It brings the arm across the chest and turns it inward.", "Seene ka bara muscle. Bazu ko seene ke samne lata aur andar ghumata hai."),
+  "pectoralis-minor": b("A small muscle under the pectoralis major that pulls the shoulder blade forward and down. Tightness adds to rounded shoulders.", "Pectoralis major ke neeche ka chhota muscle jo shoulder blade ko aage aur neeche kheenchta hai. Akarne se kandhe gol ho jate hain."),
+  "biceps-brachii": b("Bends the elbow and turns the palm up. Its long tendon runs inside the shoulder joint.", "Kohni modta aur hatheli ko oopar ghumata hai. Iska lamba tendon kandhe ke joint ke andar se guzarta hai."),
+  "triceps-brachii": b("The muscle on the back of the upper arm. It straightens the elbow.", "Upper arm ke peeche ka muscle. Kohni ko seedha karta hai."),
+  "brachioradialis": b("Bends the elbow, most when the thumb points up. It forms the bulge on the thumb side of the upper forearm.", "Kohni modta hai, khaas kar jab angootha oopar ho. Forearm ke upar angoothe ki taraf ubhaar banata hai."),
+  "extensor-carpi-radialis-longus": b("Bends the wrist back and tilts it toward the thumb.", "Kalai ko peeche modta aur angoothe ki taraf jhukata hai."),
+  "extensor-carpi-radialis-brevis": b("Bends the wrist back and steadies it when you grip. Its tendon at the outer elbow is the usual site of tennis elbow.", "Kalai ko peeche modta aur pakarte waqt sambhalta hai. Kohni ke bahar iska tendon tennis elbow ki aam jagah hai."),
+  "extensor-carpi-ulnaris": b("Bends the wrist back and tilts it toward the little finger.", "Kalai ko peeche modta aur chhoti ungli ki taraf jhukata hai."),
+  "extensor-digitorum": b("Straightens the fingers and helps extend the wrist. Its tendons are the ones seen on the back of the hand.", "Ungliyan seedhi karta aur kalai peeche modne mein madad karta hai. Hath ke peeche nazar aane wale tendons isi ke hain."),
+  "finger-flexors": b("The deep muscles on the front of the forearm that bend the fingers. Their tendons pass through the carpal tunnel together with the median nerve.", "Forearm ke aglay hisse ke gehre muscles jo ungliyan modte hain. Inke tendons median nerve ke saath carpal tunnel se guzarte hain."),
+  "flexor-carpi-radialis": b("Bends the wrist and tilts it toward the thumb. Its tendon is the landmark next to the wrist pulse.", "Kalai ko modta aur angoothe ki taraf jhukata hai. Iska tendon kalai ki nabz ke paas ki nishani hai."),
+  "palmaris-longus": b("A thin muscle that weakly bends the wrist. Its tendon lies over the median nerve. About one person in seven does not have it.", "Patla muscle jo kalai ko halka modta hai. Iska tendon median nerve ke oopar hota hai. Taqreeban saat mein se ek shakhs mein nahi hota."),
+  "pronator-quadratus": b("A square muscle near the wrist that turns the forearm palm down.", "Kalai ke paas ka chaukor muscle jo forearm ko hatheli neeche ghumata hai."),
+  "supinator": b("Turns the forearm palm up. The deep branch of the radial nerve passes through it.", "Forearm ko hatheli oopar ghumata hai. Radial nerve ki gehri shakh iske andar se guzarti hai."),
+  "gluteus-maximus": b("The largest muscle of the body. It straightens the hip for climbing stairs, standing up and running.", "Jism ka sab se bara muscle. Seedhiyan chadhne, khare hone aur daudne mein kulhe ko seedha karta hai."),
+  "gluteus-medius": b("Holds the pelvis level when you stand on one leg and walk. When it is weak the opposite side of the pelvis drops.", "Ek taang par khare hone aur chalne mein pelvis ko barabar rakhta hai. Kamzor ho to doosri taraf ka pelvis gir jata hai."),
+  "gluteus-minimus": b("A deep muscle under the gluteus medius that helps lift the leg to the side and steady the hip.", "Gluteus medius ke neeche ka gehra muscle jo taang ko side mein uthane aur kulhe ko sambhalne mein madad karta hai."),
+  "iliacus": b("Joins the psoas major to form the iliopsoas, the main muscle that lifts the thigh.", "Psoas major ke saath mil kar iliopsoas banata hai, jo ran ko uthane ka mukhya muscle hai."),
+  "psoas-major": b("Runs from the lower spine to the thigh bone and bends the hip. Tightness can pull on the low back.", "Neeche ki reedh se ran ki haddi tak jata hai aur kulhe ko modta hai. Akarne se kamar par khichao aa sakta hai."),
+  "piriformis": b("A deep muscle behind the hip that turns the thigh outward. The sciatic nerve passes close to it.", "Kulhe ke peeche ka gehra muscle jo ran ko bahar ghumata hai. Sciatic nerve iske bilkul paas se guzarti hai."),
+  "obturator-internus": b("A deep muscle that turns the thigh outward and steadies the hip joint.", "Gehra muscle jo ran ko bahar ghumata aur kulhe ke joint ko sambhalta hai."),
+  "adductor-brevis": b("One of the adductors on the inner thigh. They pull the thigh toward the middle.", "Ran ke andar ke adductors mein se ek. Ye ran ko beech ki taraf kheenchte hain."),
+  "adductor-longus": b("The adductor most often strained in the groin, for example in football and sprinting.", "Wo adductor jo groin mein sab se zyada khichta hai, jaise football aur daud mein."),
+  "adductor-magnus": b("The largest adductor. It pulls the thigh inward and also helps straighten the hip.", "Sab se bara adductor. Ran ko andar kheenchta aur kulhe ko seedha karne mein bhi madad karta hai."),
+  "gracilis": b("A long thin muscle on the inner thigh that pulls the thigh inward and bends the knee.", "Ran ke andar ka lamba patla muscle jo ran ko andar kheenchta aur ghutna modta hai."),
+  "biceps-femoris": b("The outer hamstring. It bends the knee and straightens the hip. Hamstring strains most often happen here.", "Bahar ka hamstring. Ghutna modta aur kulha seedha karta hai. Hamstring ka khichao aksar yahin hota hai."),
+  "semitendinosus": b("An inner hamstring. It bends the knee and straightens the hip.", "Andar ka hamstring. Ghutna modta aur kulha seedha karta hai."),
+  "semimembranosus": b("An inner hamstring lying under the semitendinosus. It bends the knee and straightens the hip.", "Semitendinosus ke neeche ka andar wala hamstring. Ghutna modta aur kulha seedha karta hai."),
+  "quadriceps": b("The four muscles at the front of the thigh that straighten the knee. They join in the quadriceps tendon, the kneecap and the patellar tendon.", "Ran ke aglay hisse ke chaar muscles jo ghutna seedha karte hain. Ye quadriceps tendon, ghutne ki katori aur patellar tendon se jurte hain."),
+  "sartorius": b("The longest muscle of the body. It crosses the thigh from the outer hip to the inner knee and bends the hip and knee (the \"tailor's muscle\").", "Jism ka sab se lamba muscle. Kulhe ke bahar se ghutne ke andar tak ran ko cross karta hai aur kulha aur ghutna modta hai."),
+  "popliteus": b("A small muscle behind the knee that \"unlocks\" the knee when it starts to bend.", "Ghutne ke peeche ka chhota muscle jo ghutna modte waqt use \"unlock\" karta hai."),
+  "gastrocnemius": b("The big calf muscle. It points the foot down and helps bend the knee, and joins the Achilles tendon.", "Pindli ka bara muscle. Pair ko neeche karta aur ghutna modne mein madad karta hai, aur Achilles tendon se jurta hai."),
+  "soleus": b("A deep calf muscle that points the foot down, even with the knee bent. It works all day to keep you standing.", "Pindli ka gehra muscle jo ghutna mura hone par bhi pair ko neeche karta hai. Ye khare rehne ke liye din bhar kaam karta hai."),
+  "plantaris": b("A small thin muscle beside the gastrocnemius with a very long tendon. It helps the calf a little.", "Gastrocnemius ke saath ka chhota patla muscle jis ka tendon bohot lamba hota hai. Pindli ki thori madad karta hai."),
+  "tibialis-anterior": b("Lifts the foot up and turns the sole inward. Weakness gives foot drop.", "Pair ko oopar uthata aur talve ko andar ghumata hai. Kamzori se pair latak jata hai (foot drop)."),
+  "tibialis-posterior": b("Supports the inner arch of the foot and turns the sole inward. Its tendon passes behind the inner ankle bone.", "Pair ki andar ki mehraab ko sahara deta aur talve ko andar ghumata hai. Iska tendon andar ki takhne ki haddi ke peeche se guzarta hai."),
+  "fibularis-longus": b("Turns the sole outward and supports the arch. Its tendon passes behind the outer ankle bone, which is why the outer ankle is easily sprained.", "Talve ko bahar ghumata aur mehraab ko sahara deta hai. Iska tendon bahar ki takhne ki haddi ke peeche se guzarta hai."),
+  "fibularis-brevis": b("Turns the sole outward and steadies the outer ankle. The fifth metatarsal can be pulled off by this tendon in a bad sprain.", "Talve ko bahar ghumata aur bahar ke takhne ko sambhalta hai. Sakht mooch mein is ke tendon se paanchwi metatarsal tut sakti hai."),
+  "extensor-digitorum-longus": b("Lifts the toes and the foot upward.", "Pair ki ungliyon aur pair ko oopar uthata hai."),
+  "flexor-digitorum-longus": b("Curls the toes down and supports the arch.", "Pair ki ungliyan neeche modta aur mehraab ko sahara deta hai."),
+  "flexor-digitorum-brevis": b("A muscle on the sole of the foot that curls the toes and supports the arch.", "Talve ka muscle jo ungliyan modta aur mehraab ko sahara deta hai."),
+  "calcaneal-tendon": b("The Achilles tendon, the strongest tendon in the body. It joins the calf muscles to the heel bone. It can become painful (tendinopathy) or tear.", "Achilles tendon, jism ka sab se mazboot tendon. Ye pindli ke muscles ko edi ki haddi se jorta hai. Is mein dard (tendinopathy) ya phatna ho sakta hai."),
+  "long-plantar-ligament": b("A strong ligament under the foot that helps hold up the arch.", "Pair ke neeche ka mazboot ligament jo mehraab ko thamne mein madad karta hai."),
+  "flexor-retinaculum-of-wrist": b("A strong band across the palm side of the wrist. It forms the roof of the carpal tunnel, through which the median nerve and nine tendons pass.", "Kalai ki hatheli ki taraf ki mazboot patti. Ye carpal tunnel ki chhat banati hai, jis se median nerve aur nau tendons guzarte hain."),
+  "interosseous-membrane-of-forearm": b("A sheet that binds the radius and ulna together and passes force from the hand to the elbow.", "Chadar jo radius aur ulna ko jorti hai aur hath se kohni tak taqat pahunchati hai."),
+  "interosseous-membrane-of-leg": b("A sheet that binds the shin bone and the fibula together.", "Chadar jo pindli ki dono haddiyon (tibia aur fibula) ko jorti hai."),
+  "stylohyoid-ligament": b("A thin ligament from the skull to the hyoid bone in the neck.", "Khopri se gardan ki hyoid haddi tak ka patla ligament."),
+  "intermediate-tendon": b("The tendon in the middle of the digastric muscle under the jaw, held to the hyoid bone.", "Jabre ke neeche ke digastric muscle ke beech ka tendon, jo hyoid haddi se bandha hota hai."),
+  "g-metacarpals": b("The five long bones of the palm. They join the wrist bones to the finger bones, and the thumb one is the most mobile.", "Hatheli ki paanch lambi haddiyan. Ye kalai ki haddiyon ko ungliyon ki haddiyon se jorti hain, aur angoothe wali sab se zyada hilti hai."),
+  "g-finger-bones": b("The small bones of the fingers (phalanges): three in each finger and two in the thumb.", "Ungliyon ki chhoti haddiyan (phalanges): har ungli mein teen aur angoothe mein do."),
+  "g-metatarsals": b("The five long bones of the middle of the foot. They carry weight when you push off, and the second is the one most often stressed.", "Pair ke beech ki paanch lambi haddiyan. Chalte waqt dhakka dene mein wazan uthati hain, aur doosri sab se zyada tangi mehsoos karti hai."),
+  "g-toe-bones": b("The small bones of the toes (phalanges).", "Pair ki ungliyon ki chhoti haddiyan (phalanges)."),
+  "g-cuneiforms": b("Three small wedge-shaped bones in the middle of the foot that form part of the arch.", "Pair ke beech ki teen chhoti kheel-numa haddiyan jo mehraab ka hissa banati hain."),
+  "g-ribs": b("The ribs protect the heart and lungs and move a little with every breath.", "Pasliyan dil aur phephron ko bachati hain aur har saans ke saath thora hilti hain."),
+  "g-thoracic-vertebrae": b("The twelve vertebrae of the mid back. Each carries a pair of ribs, so this part of the spine bends less than the neck and low back.", "Peeth ke beech ki barah vertebrae. Har ek pasliyon ka jora uthati hai, is liye ye hissa gardan aur kamar se kam mudta hai."),
+  "g-lumbar-vertebrae": b("The five large vertebrae of the low back. They carry most of the body's weight and are where most back pain is felt.", "Kamar ki paanch bari vertebrae. Ye jism ka zyada wazan uthati hain aur zyadatar kamar ka dard yahin mehsoos hota hai."),
+  "g-cervical-vertebrae": b("The vertebrae of the neck from C3 to C7. The seventh sticks out at the base of the neck.", "Gardan ki C3 se C7 tak ki vertebrae. Satvin gardan ke neeche ubhri hui mehsoos hoti hai."),
+  "g-discs": b("The discs between the spine bones. They are cushions that absorb shock and let the spine bend. A bulging disc can press on a nerve.", "Reedh ki haddiyon ke beech ki discs. Ye jhatke sokhne wale gadde hain jo reedh ko mudne dete hain. Disc ka ubhaar nerve ko daba sakta hai."),
+};
+
+export const GENERIC: Record<string, Bi> = {
+  bone: b("A bone, drawn where it usually lies. Bones give the body its frame, protect organs and are the levers that muscles pull on.", "Haddi, apni aam jagah par. Haddiyan jism ka dhancha banati, aza ko bachati aur wo leever hain jinhein muscles kheenchte hain."),
+  muscle: b("A muscle, drawn where it usually lies. It shortens to move a joint.", "Muscle, apni aam jagah par. Ye chhota ho kar joint ko hilata hai."),
+  ligament: b("A ligament: a tough band that joins bone to bone and steadies a joint.", "Ligament: mazboot patti jo haddi ko haddi se jorti aur joint ko sambhalti hai."),
+  tendon: b("A tendon: the tough cord that joins a muscle to a bone.", "Tendon: mazboot dori jo muscle ko haddi se jorti hai."),
+  joint: b("An intervertebral disc: a cushion between two spine bones that absorbs shock and lets the spine bend.", "Intervertebral disc: reedh ki do haddiyon ke beech ka gadda jo jhatke sokhta aur reedh ko mudne deta hai."),
+  nerve: b("A nerve. Only the usual course is drawn, as a guide: the real course differs a little from person to person.", "Nerve. Sirf aam raasta ek rehnuma ke taur par dikhaya gaya hai: asli raasta shakhs se shakhs thora alag hota hai."),
+  vessel: b("An artery. Only the usual course is drawn, as a guide.", "Artery. Sirf aam raasta rehnuma ke taur par dikhaya gaya hai."),
+};
+
+/** The words for a structure: its own text when it has one, else a plain line for its kind. */
+export function describe(slug: string, type: string): Bi {
+  const own = DESCRIPTIONS[slug];
+  if (own) return own;
+  if (type === "bone" && /vertebra/.test(slug)) return b("A vertebra, one of the bones of the spine. It protects the spinal cord and carries the weight of the body.", "Vertebra, reedh ki ek haddi. Ye spinal cord ko bachati aur jism ka wazan uthati hai.");
+  if (type === "bone" && /(^|-)rib$/.test(slug)) return b("A rib. The ribs protect the heart and lungs and move a little with every breath.", "Pasli. Pasliyan dil aur phephron ko bachati hain aur har saans ke saath thora hilti hain.");
+  return GENERIC[type] ?? GENERIC.bone;
+}
