@@ -31,7 +31,7 @@ function colorFor(meta: PartMeta): THREE.Color {
   return new THREE.Color(COLOR[meta.t] ?? 0xdddddd);
 }
 
-type Entry = { mesh: THREE.Mesh; meta: PartMeta; layer: Layer; base: THREE.Color; gk: string; gl: string };
+type Entry = { mesh: THREE.Mesh; meta: PartMeta; layer: Layer; base: THREE.Color; gk: string; gl: string; clip?: boolean };
 
 export class LensEngine {
   readonly renderer: THREE.WebGLRenderer;
@@ -52,7 +52,7 @@ export class LensEngine {
   tx = 0; ty = 0; scale = 300; roll = 0; yaw = 0; pitch = 0;
   acrossWanted = 1;               // what the measurement asked for, before it is limited to a sensible range
   across = { phi: 0, k: 1 };      // the line (angle in the picture, y up) and how much the anatomy is stretched across it (1 = not at all)
-  private widthCache = new Map<string, number | null>();
+  private widthCache = new Map<string, { width: number; center: number } | null>();
   private lastFit: { pts: V3[]; ws: number[]; W: number; qc: Pixel } | null = null;
   /** the limb warp: the anatomy follows the bending line of the person's limb (see limb-warp.ts); null when it is off */
   private warp: WarpSpec | null = null;
@@ -61,6 +61,7 @@ export class LensEngine {
     uWarpR: { value: Array.from({ length: WARP_MAX_NODES }, () => new THREE.Vector2()) },
     uWarpT: { value: Array.from({ length: WARP_MAX_NODES }, () => new THREE.Vector2()) },
     uWarpK: { value: new Array<number>(WARP_MAX_NODES).fill(1) },
+    uWarpO: { value: new Array<number>(WARP_MAX_NODES).fill(0) },
   };
   private samples: Float32Array | null = null;
   private highlight: string | null = null;
@@ -217,7 +218,7 @@ export class LensEngine {
 
   setLayers(layers: Set<Layer>) {
     this.visibleLayers = new Set(layers);
-    for (const e of this.entries) e.mesh.visible = layers.has(e.layer);
+    for (const e of this.entries) e.mesh.visible = layers.has(e.layer) && !e.clip;
     this.requestRender();
   }
 
@@ -327,11 +328,16 @@ export class LensEngine {
 
   /** How wide the anatomy is across the line a-b, between the fractions f0 and f1 of the way from a to b, in the picture's frame (metres at scale 1); null when the model is not there. */
   private envelopeWidth(a: V3, b: V3, f0: number, f1: number): number | null {
-    const key = `${this.yaw.toFixed(3)}|${this.pitch.toFixed(3)}|${a.join()}|${b.join()}|${this.entries.length}`;
+    return this.envelopeOf(a, b, f0, f1)?.width ?? null;
+  }
+
+  /** the width of the anatomy across the line a-b there, and where the middle of it lies to the side of the line (along the line's normal, as the warp measures it) */
+  private envelopeOf(a: V3, b: V3, f0: number, f1: number): { width: number; center: number } | null {
+    const key = `${this.yaw.toFixed(3)}|${this.pitch.toFixed(3)}|${a.join()}|${b.join()}|${f0}|${f1}|${this.entries.length}`;
     if (this.widthCache.has(key)) return this.widthCache.get(key)!;
     const [ax, ay] = this.proj(a), [bx, by] = this.proj(b);
     const L = Math.hypot(bx - ax, by - ay);
-    let width: number | null = null;
+    let out: { width: number; center: number } | null = null;
     if (L > 1e-4) {
       const ux = (bx - ax) / L, uy = (by - ay) / L, nx = -uy, ny = ux;
       const R = new THREE.Matrix4().makeRotationFromQuaternion(this.pivot.quaternion);
@@ -344,10 +350,10 @@ export class LensEngine {
         const t = (x * ux + y * uy) / L;
         if (t >= f0 && t <= f1) cs.push(x * nx + y * ny);
       }
-      if (cs.length >= 60) { cs.sort((p, q) => p - q); width = cs[Math.floor(cs.length * 0.985)] - cs[Math.floor(cs.length * 0.015)]; }
+      if (cs.length >= 60) { cs.sort((p, q) => p - q); const lo = cs[Math.floor(cs.length * 0.015)], hi = cs[Math.floor(cs.length * 0.985)]; out = { width: hi - lo, center: (hi + lo) / 2 }; }
     }
-    this.widthCache.set(key, width);
-    return width;
+    this.widthCache.set(key, out);
+    return out;
   }
 
   /**
@@ -401,8 +407,10 @@ export class LensEngine {
   }
 
   private setWarpOff() {
+    const had = !!this.warp;
     this.warp = null;
     this.warpU.uWarpOn.value = 0;
+    if (had) this.clipBeyond(null);
   }
 
   /** the matrices that take a vertex of a mesh to the body-turned frame the warp works in (and back) */
@@ -434,7 +442,7 @@ export class LensEngine {
    * person's silhouette width (px) at each joint. Call after the points have been lined up (`fitPoints`). Returns how wide the anatomy was made against the standard model
    * at each joint (1 = the standard width), or null when the line is too short to follow.
    */
-  setLimbWarp(spec: { rest: V3[]; target: Pixel[]; widths?: (number | undefined)[] } | null): number[] | null {
+  setLimbWarp(spec: { rest: V3[]; target: Pixel[]; widths?: (number | undefined)[]; centers?: (Pixel | undefined)[]; clipStart?: boolean; clipEnd?: boolean } | null): number[] | null {
     this.setWarpOff();
     if (!spec || spec.rest.length < 2 || spec.rest.length !== spec.target.length) { this.apply(); return null; }
     const keep: number[] = [];
@@ -447,28 +455,67 @@ export class LensEngine {
       R.push(r); T.push(t); keep.push(i); lastR = r; lastT = t;
     });
     if (R.length < 2 || R.length > WARP_MAX_NODES) { this.apply(); return null; }
-    // the width at each joint: the person's silhouette (a little less, for the skin and fat) against the width of the anatomy's own outline around that segment
-    const segK: (number | undefined)[] = [];
+    // the width at each joint: the person's silhouette (a little less, for the skin and fat) against the width of the anatomy's own outline around that segment; and the
+    // sideways shift that puts the middle of the anatomy on the middle of the person's silhouette there
+    const segK: (number | undefined)[] = [], segO: (number | undefined)[] = [];
     for (let i = 0; i + 1 < keep.length; i++) {
       const w = spec.widths?.[keep[i]], w2 = spec.widths?.[keep[i + 1]];
       const px = w !== undefined && w2 !== undefined ? (w + w2) / 2 : w ?? w2;
-      const model = this.envelopeWidth(spec.rest[keep[i]], spec.rest[keep[i + 1]], 0.25, 0.75);
-      segK.push(px !== undefined && model && model > 0.02 ? Math.max(0.65, Math.min(1.45, (px * 0.92) / (model * this.scale))) : undefined);
+      const env = this.envelopeOf(spec.rest[keep[i]], spec.rest[keep[i + 1]], 0.25, 0.75);
+      const k = px !== undefined && env && env.width > 0.02 ? Math.max(0.65, Math.min(1.45, (px * 0.92) / (env.width * this.scale))) : undefined;
+      segK.push(k);
+      const c1 = spec.centers?.[keep[i]], c2 = spec.centers?.[keep[i + 1]];
+      const cp = c1 && c2 ? { x: (c1.x + c2.x) / 2, y: (c1.y + c2.y) / 2 } : c1 ?? c2;
+      if (env && cp) {
+        const C = this.pixelToLocal(cp), A = T[i], B = T[i + 1];
+        const Dx = B[0] - A[0], Dy = B[1] - A[1], L = Math.hypot(Dx, Dy) || 1e-9;
+        const mid: V2 = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+        const want = (C[0] - mid[0]) * (-Dy / L) + (C[1] - mid[1]) * (Dx / L);   // how far to the side of the person's line the middle of their limb lies
+        segO.push(Math.max(-0.08, Math.min(0.08, want - env.center * (k ?? 1))));
+      } else segO.push(undefined);
     }
-    const K = R.map((_, i) => {
-      const a = i > 0 ? segK[i - 1] : undefined, b = i < segK.length ? segK[i] : undefined;
-      return a !== undefined && b !== undefined ? (a + b) / 2 : a ?? b ?? 1;
-    });
-    this.warp = { rest: R, target: T, k: K };
+    const node = (arr: (number | undefined)[], i: number, dflt: number) => { const a = i > 0 ? arr[i - 1] : undefined, b = i < arr.length ? arr[i] : undefined; return a !== undefined && b !== undefined ? (a + b) / 2 : a ?? b ?? dflt; };
+    const K = R.map((_, i) => node(segK, i, 1));
+    const O = R.map((_, i) => node(segO, i, 0));
+    this.warp = { rest: R, target: T, k: K, o: O };
     this.across = { phi: 0, k: 1 };
     const u = this.warpU;
     u.uWarpOn.value = 1; u.uWarpN.value = R.length;
     for (let i = 0; i < WARP_MAX_NODES; i++) {
       const j = Math.min(i, R.length - 1);
-      u.uWarpR.value[i].set(R[j][0], R[j][1]); u.uWarpT.value[i].set(T[j][0], T[j][1]); u.uWarpK.value[i] = K[j];
+      u.uWarpR.value[i].set(R[j][0], R[j][1]); u.uWarpT.value[i].set(T[j][0], T[j][1]); u.uWarpK.value[i] = K[j]; u.uWarpO.value[i] = O[j];
     }
+    // structures that lie beyond the ends of the line (the upper arm when only the forearm is in the picture) are left out: they would be drawn on the wrong part of the limb
+    this.clipBeyond(spec.clipStart || spec.clipEnd ? R : null, !!spec.clipStart, !!spec.clipEnd);
     this.apply();
     return K;
+  }
+
+  /** hides the structures whose middle lies beyond the first (`start`) or last (`end`) joint of the model's line (null: shows everything) */
+  private clipBeyond(R: V2[] | null, start = true, end = true) {
+    let total = 0;
+    const cum: number[] = [0];
+    if (R) for (let i = 0; i + 1 < R.length; i++) { total += Math.hypot(R[i + 1][0] - R[i][0], R[i + 1][1] - R[i][1]); cum.push(total); }
+    const v = new THREE.Vector3(), m = new THREE.Matrix4();
+    this.pivot.updateMatrix(); this.model.updateMatrix();
+    for (const e of this.entries) {
+      e.clip = false;
+      if (!R || total < 1e-6) continue;
+      e.mesh.updateMatrix(); e.mesh.geometry.computeBoundingBox();
+      m.multiplyMatrices(new THREE.Matrix4().multiplyMatrices(this.pivot.matrix, this.model.matrix), e.mesh.matrix);
+      e.mesh.geometry.boundingBox!.getCenter(v).applyMatrix4(m);
+      // its place along the line: the nearest segment, and how far along it
+      let best = Infinity, at = 0;
+      for (let i = 0; i + 1 < R.length; i++) {
+        const dx = R[i + 1][0] - R[i][0], dy = R[i + 1][1] - R[i][1], l2 = dx * dx + dy * dy;
+        const t = ((v.x - R[i][0]) * dx + (v.y - R[i][1]) * dy) / l2;
+        const tc = Math.max(0, Math.min(1, t));
+        const d = Math.hypot(v.x - (R[i][0] + dx * tc), v.y - (R[i][1] + dy * tc));
+        if (d < best) { best = d; at = (cum[i] + t * Math.sqrt(l2)) / total; }
+      }
+      e.clip = (start && at < -0.05) || (end && at > 1.05);
+    }
+    this.setLayers(this.visibleLayers);
   }
 
   get limbWarp(): boolean { return !!this.warp; }

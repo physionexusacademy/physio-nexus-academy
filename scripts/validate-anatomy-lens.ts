@@ -199,12 +199,16 @@ ok(warpPoint([0.1, -1], taper)[0] > warpPoint([0.1, -0.5], taper)[0] && near([wa
 // finding the forearm from the silhouette, and widths along a limb
 const FW = 400, FH = 300;
 const armMask = new Float32Array(FW * FH);
-for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) { const dx = x - 100, dy = y - 150; const along = dx * Math.cos(-0.3) - dy * Math.sin(-0.3), across = dx * Math.sin(-0.3) + dy * Math.cos(-0.3); if (along > 0 && along < 330 && Math.abs(across) < 25) armMask[y * FW + x] = 1; }
+for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) { const dx = x - 100, dy = y - 150; const along = dx * Math.cos(-0.3) - dy * Math.sin(-0.3), across = dx * Math.sin(-0.3) + dy * Math.cos(-0.3); if (along > 0 && along < 130 && Math.abs(across) < 25) armMask[y * FW + x] = 1; }
 const wrist = { x: 100, y: 150 }, tip = { x: 100 - 60 * Math.cos(-0.3), y: 150 + 60 * Math.sin(-0.3) };
 const elbowFound = forearmElbow(armMask, FW, FH, wrist, tip, FW, FH);
 ok(elbowFound !== null && Math.abs(Math.atan2(elbowFound.y - 150, elbowFound.x - 100) - 0.3) < 0.1 && Math.abs(Math.hypot(elbowFound.x - 100, elbowFound.y - 150) - 90) < 2, "with only a hand seen, the forearm's direction is found in the silhouette and the elbow put at 1.5 hands");
 ok(forearmElbow(new Float32Array(FW * FH), FW, FH, wrist, tip, FW, FH) === null, "no silhouette behind the wrist: no forearm is invented");
-const cw = chainWidths(armMask, FW, FH, { nodes: [{ point: "elbow", px: { x: 100 + 300 * Math.cos(-0.3), y: 150 - 300 * Math.sin(-0.3) } }, { point: "wrist", px: wrist }] }, FW);
+const longArm = new Float32Array(FW * FH);
+for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) { const dx = x - 100, dy = y - 150; const along = dx * Math.cos(-0.3) - dy * Math.sin(-0.3), across = dx * Math.sin(-0.3) + dy * Math.cos(-0.3); if (along > 0 && Math.abs(across) < 25) longArm[y * FW + x] = 1; }
+const elbowLong = forearmElbow(longArm, FW, FH, wrist, tip, FW, FH);
+ok(elbowLong !== null && Math.hypot(elbowLong.x - 100, elbowLong.y - 150) > 120 && Math.hypot(elbowLong.x - 100, elbowLong.y - 150) <= 60 * 2.8 + 1, "a forearm that runs on to the edge of the picture (nearer the camera than the hand) gets a longer forearm, never beyond 2.8 hands");
+const cw = chainWidths(longArm, FW, FH, { nodes: [{ point: "elbow", px: { x: 100 + 300 * Math.cos(-0.3), y: 150 - 300 * Math.sin(-0.3) } }, { point: "wrist", px: wrist }] }, FW);
 ok(cw.length === 2 && cw.every((w) => w !== undefined && Math.abs(w - 51) < 4), "the widths along a limb are read from the silhouette (51 px here)");
 const handAlone = handCandidate(handLm(true), "Right", 800, 600)!;
 const poseArm = (() => { const l = mk({ 11: [0.7, 0.3], 13: [0.55, 0.5], 15: [0.5, 0.65], 12: [0.3, 0.3], 23: [0.65, 0.8], 24: [0.35, 0.8] }); return l; })();

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, ChevronRight, Crosshair, Download, Image as ImageIcon, Loader2, RotateCcw, ScanSearch, Share2, SwitchCamera, Video, X } from "lucide-react";
+import { Camera, ChevronRight, Crosshair, Move, Download, Image as ImageIcon, Loader2, RotateCcw, ScanSearch, Share2, SwitchCamera, Video, X } from "lucide-react";
 import { Ur } from "@/components/Ur";
 import { useLang } from "@/lib/lang";
 import { LENS_BY_ID, LENS_REGIONS, VIEWS, type LensRegion } from "@/lib/anatomy-lens/lens-regions";
@@ -89,6 +89,7 @@ export default function AnatomyLens() {
   const [autoCap, setAutoCap] = useState(true);
   const [locked, setLocked] = useState(true);                // while the camera is searching, no anatomy is drawn over the picture
   const [guide, setGuide] = useState<Pixel[]>([]);            // the joints the camera has found, drawn over the picture so the person can see what it sees
+  const [adjust, setAdjust] = useState<Chain | null>(null);   // the joints of the limb line, as dots the person can drag onto the real joints
   const [flip, setFlip] = useState(false);                       // the left and right of what the camera found, swapped
 
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -212,6 +213,7 @@ export default function AnatomyLens() {
   }, [box, later]);
 
   useEffect(() => { if (keepPlacement.current) { keepPlacement.current = false; later(); return; } engineRef.current?.fitToView(); later(); }, [photo, later]);
+  useEffect(() => { setAdjust(null); }, [photo, regionId, side, live]);
   useEffect(() => { engineRef.current?.setLayers(layers); later(); }, [layers, later, labelsOn]);
   useEffect(() => { const v = VIEWS.find((x) => x.id === viewId); if (v) { setYaw(v.yaw); setPitch(v.pitch); } }, [viewId]);
   useEffect(() => { engineRef.current?.setView(yaw, pitch); later(); }, [yaw, pitch, later]);
@@ -233,9 +235,11 @@ export default function AnatomyLens() {
     return (index.points as Record<string, Record<string, V3>>)[group][key];
   };
   /** lines the anatomy up with the points found in the picture, at once (the model's points are already loaded): used by the live camera, many times a second */
+  const lastPlaced = useRef<{ sd: Side; pairs: Pair[]; across?: Across; chain?: Chain } | null>(null);
   const placePairs = (sd: Side, pairs: Pair[], across?: Across, chain?: Chain) => {
     const eng = engineRef.current, idx = points.current;
     if (!eng || !idx) return;
+    lastPlaced.current = { sd, pairs, across, chain };
     syncSize(eng);
     const pt = (spec: string): V3 | null => {
       const [group, key] = spec.includes(".") ? spec.split(".") : [sd, spec];
@@ -249,7 +253,9 @@ export default function AnatomyLens() {
     if (chain && chain.nodes.length >= 2) {
       const rest = chain.nodes.map((n) => pt(n.point));
       if (rest.every((r): r is V3 => !!r)) {
-        const ks = eng.setLimbWarp({ rest, target: chain.nodes.map((n) => n.px), widths: chain.widths });
+        const first = chain.nodes[0].point, last = chain.nodes[chain.nodes.length - 1].point;
+        // a line that starts at the elbow or knee leaves out what lies above it (the upper arm, the thigh); one that ends at a fingertip or toe leaves out what lies beyond it
+        const ks = eng.setLimbWarp({ rest, target: chain.nodes.map((n) => n.px), widths: chain.widths, centers: chain.centers, clipStart: first === "elbow" || first === "knee", clipEnd: last === "fingertip" || last === "bigtoe" });
         warped = !!ks;
         canvasRef.current?.setAttribute("data-warp", ks ? ks.map((k) => k.toFixed(2)).join(",") : "off");
       }
@@ -330,6 +336,22 @@ export default function AnatomyLens() {
     const p = stagePoint(e);
     const k = Math.exp(-e.deltaY * 0.0012);
     eng.setPlacement({ scale: eng.scale * k, tx: p.x - (p.x - eng.tx) * k, ty: p.y - (p.y - eng.ty) * k });
+    later();
+  };
+
+  /* ---- correcting the joints by hand: the dots of the limb line can be dragged onto the real joints ---- */
+  const startAdjust = () => {
+    const ch = lastPlaced.current?.chain;
+    if (ch) setAdjust({ ...ch, nodes: ch.nodes.map((n) => ({ ...n, px: { ...n.px } })) });
+  };
+  const dragNode = (i: number, e: React.PointerEvent) => {
+    if (!adjust || !lastPlaced.current) return;
+    const p = stagePoint(e);
+    const nodes = adjust.nodes.map((n, j) => (j === i ? { ...n, px: { x: Math.max(0, Math.min(box.W, p.x)), y: Math.max(0, Math.min(box.H, p.y)) } } : n));
+    const next: Chain = { ...adjust, nodes, centers: undefined };   // the silhouette middle was read for the old place of the joint
+    setAdjust(next);
+    const lp = lastPlaced.current;
+    placePairs(lp.sd, lp.pairs, lp.across, next);
     later();
   };
 
@@ -446,7 +468,7 @@ export default function AnatomyLens() {
                 if (mine.chain) {   // the joints and the widths are averaged over a few pictures, so the limb does not tremble
                   const pc = smoothChain;
                   smoothChain = pc && pc.nodes.length === mine.chain.nodes.length && pc.nodes.every((n, i) => n.point === mine.chain!.nodes[i].point)
-                    ? { nodes: mine.chain.nodes.map((n, i) => ({ point: n.point, px: { x: pc.nodes[i].px.x + (n.px.x - pc.nodes[i].px.x) * 0.5, y: pc.nodes[i].px.y + (n.px.y - pc.nodes[i].px.y) * 0.5 } })), widths: mine.chain.widths?.map((w, i) => (w === undefined ? pc.widths?.[i] : pc.widths?.[i] === undefined ? w : pc.widths[i]! + (w - pc.widths[i]!) * 0.3)) }
+                    ? { nodes: mine.chain.nodes.map((n, i) => ({ point: n.point, px: { x: pc.nodes[i].px.x + (n.px.x - pc.nodes[i].px.x) * 0.5, y: pc.nodes[i].px.y + (n.px.y - pc.nodes[i].px.y) * 0.5 } })), widths: mine.chain.widths?.map((w, i) => (w === undefined ? pc.widths?.[i] : pc.widths?.[i] === undefined ? w : pc.widths[i]! + (w - pc.widths[i]!) * 0.3)), centers: mine.chain.centers?.map((c, i) => (c === undefined ? pc.centers?.[i] : pc.centers?.[i] === undefined ? c : { x: pc.centers[i]!.x + (c.x - pc.centers[i]!.x) * 0.4, y: pc.centers[i]!.y + (c.y - pc.centers[i]!.y) * 0.4 })), guessed: mine.chain.guessed }
                     : mine.chain;
                 } else smoothChain = undefined;
                 placePairs(L.side, smooth, smoothAcross, smoothChain);
@@ -632,6 +654,13 @@ export default function AnatomyLens() {
                 <button key={l.spot.k} type="button" className="al-label" data-on={info?.k === l.spot.k} style={{ left: l.x, top: l.y, width: l.w }} onClick={() => setInfo({ k: l.spot.k, l: l.spot.l, t: l.spot.t })}>{l.spot.l}</button>
               )) : null}
             </div>
+            {adjust && !live ? adjust.nodes.map((n, i) => (
+              <div key={n.point} className="al-handle" style={{ left: n.px.x, top: n.px.y }} role="slider" aria-label={(ur ? "Joint: " : "Joint: ") + n.point} aria-valuenow={Math.round(n.px.x)} tabIndex={0}
+                onPointerDown={(e) => { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); }}
+                onPointerMove={(e) => { if ((e.currentTarget as HTMLElement).hasPointerCapture(e.pointerId)) dragNode(i, e); }}>
+                <span>{n.point}</span>
+              </div>
+            )) : null}
             <div className="al-hit" data-aligning={step > 0} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onWheel={onWheel} role="img" aria-label={ur ? "Photo aur uske upar anatomy" : "The photo with the anatomy drawn on it"} />
             {status === "loading" ? <div className="al-loading" role="status"><Loader2 aria-hidden="true" /> <Ur en="Loading the anatomy…" ur="Anatomy load ho rahi hai…" /></div> : null}
             {status === "error" ? <div className="al-loading" role="alert"><Ur en="The 3D anatomy could not start on this device." ur="3D anatomy is device par shuru nahi ho saki." /></div> : null}
@@ -654,6 +683,7 @@ export default function AnatomyLens() {
         <div className="al-row al-row-tight">
           <button type="button" className="al-btn" disabled={status !== "ready" || busy !== ""} onClick={() => { setStep(1); setFirst(null); setNote(""); }}><Crosshair aria-hidden="true" /> <Ur en="Line it up (2 taps)" ur="Photo par lagayein (2 tap)" /></button>
           {!live ? <button type="button" className="al-btn al-ghost" disabled={status !== "ready" || !photo || busy !== ""} onClick={() => void autoFit()}>{busy === "pose" ? <Loader2 aria-hidden="true" className="al-spin" /> : <ScanSearch aria-hidden="true" />} <Ur en="Find my body for me" ur="Mera jism khud dhoondein" /></button> : null}
+          {!live && lastPlaced.current?.chain ? <button type="button" className="al-btn al-ghost" aria-pressed={!!adjust} onClick={() => (adjust ? setAdjust(null) : startAdjust())}><Move aria-hidden="true" /> {adjust ? <Ur en="Done adjusting" ur="Adjust mukammal" /> : <Ur en="Adjust the joints" ur="Joints theek karein" />}</button> : null}
           <button type="button" className="al-btn al-ghost" disabled={status !== "ready"} onClick={() => { engineRef.current?.fitToView(); later(); setNote(""); }}><RotateCcw aria-hidden="true" /> <Ur en="Reset" ur="Reset" /></button>
           {step > 0 ? <button type="button" className="al-btn al-ghost" onClick={() => { setStep(0); setFirst(null); }}><X aria-hidden="true" /> <Ur en="Cancel" ur="Cancel" /></button> : null}
         </div>

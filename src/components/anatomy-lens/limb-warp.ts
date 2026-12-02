@@ -6,7 +6,8 @@
  * the graphics card (`WARP_GLSL`) for the picture and here for the labels and for tapping a structure; keep the two in step.
  */
 export type V2 = [number, number];
-export type WarpSpec = { rest: V2[]; target: V2[]; k: number[] };
+/** `k`: how much wider (1 = as the model) at each joint; `o`: how far to the side of the person's line (along its normal, metres) the middle of the anatomy is moved at each joint, so it lies down the middle of THEIR limb */
+export type WarpSpec = { rest: V2[]; target: V2[]; k: number[]; o?: number[] };
 export const WARP_MAX_NODES = 5;
 /** How far from a joint (as a share of the segment) the two neighbouring segments are blended, so the bend has no crack. */
 export const WARP_BLEND = 0.18;
@@ -26,8 +27,11 @@ function mapSeg(i: number, q: V2, s: WarpSpec): { p: V2; t: number } {
   const A = s.target[i], B = s.target[i + 1];
   const Dx = B[0] - A[0], Dy = B[1] - A[1];
   const L = Math.sqrt(Dx * Dx + Dy * Dy) || 1e-9;
-  const k = s.k[i] + (s.k[i + 1] - s.k[i]) * clamp(t, 0, 1);                       // the width at this place
-  return { p: [A[0] + Dx * t + (-Dy / L) * cn * k, A[1] + Dy * t + (Dx / L) * cn * k], t };
+  const tc = clamp(t, 0, 1);
+  const k = s.k[i] + (s.k[i + 1] - s.k[i]) * tc;                                   // the width at this place
+  const o = s.o ? s.o[i] + (s.o[i + 1] - s.o[i]) * tc : 0;                          // the sideways shift at this place
+  const side = cn * k + o;
+  return { p: [A[0] + Dx * t + (-Dy / L) * side, A[1] + Dy * t + (Dx / L) * side], t };
 }
 
 /** The point `q` of the model (in the model's own flat frame: metres, y up) moved onto the person's limb. */
@@ -66,6 +70,7 @@ uniform int uWarpN;
 uniform vec2 uWarpR[${WARP_MAX_NODES}];
 uniform vec2 uWarpT[${WARP_MAX_NODES}];
 uniform float uWarpK[${WARP_MAX_NODES}];
+uniform float uWarpO[${WARP_MAX_NODES}];
 uniform mat4 uToPivot;
 uniform mat4 uFromPivot;
 vec2 warpSeg(int i, vec2 q, out float t) {
@@ -76,8 +81,10 @@ vec2 warpSeg(int i, vec2 q, out float t) {
   float cn = dot(q - (a + d * t), n);
   vec2 A = uWarpT[i]; vec2 D = uWarpT[i + 1] - A;
   float L = max(length(D), 1e-9);
-  float k = mix(uWarpK[i], uWarpK[i + 1], clamp(t, 0.0, 1.0));
-  return A + D * t + vec2(-D.y, D.x) / L * (cn * k);
+  float tc = clamp(t, 0.0, 1.0);
+  float k = mix(uWarpK[i], uWarpK[i + 1], tc);
+  float o = mix(uWarpO[i], uWarpO[i + 1], tc);
+  return A + D * t + vec2(-D.y, D.x) / L * (cn * k + o);
 }
 vec2 warpPoint(vec2 q) {
   int n = uWarpN - 1;

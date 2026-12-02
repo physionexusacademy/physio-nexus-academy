@@ -1,4 +1,4 @@
-import { allCandidates, chainWidths, forearmElbow, handCandidate, limbWidth, poseCandidates, type Cand } from "./auto-part.ts";
+import { allCandidates, chainProfile, forearmElbow, handCandidate, limbWidth, poseCandidates, type Cand } from "./auto-part.ts";
 
 /**
  * Live body-finder for the Anatomy Lens camera: reads the camera picture on the phone (the pose model, the hand model for the hand, and a small person-silhouette model for the
@@ -57,9 +57,9 @@ export class LiveDetector {
       let out = c;
       if (c.chain && c.chain.nodes.length === 2 && c.chain.nodes[0].point === "wrist" && c.chain.nodes[1].point === "fingertip") {
         const elbow = forearmElbow(m.data, m.w, m.h, c.chain.nodes[0].px, c.chain.nodes[1].px, W, W * (m.h / m.w));
-        if (elbow) out = { ...c, chain: { nodes: [{ point: "elbow", px: elbow }, ...c.chain.nodes] } };
+        if (elbow) out = { ...c, chain: { nodes: [{ point: "elbow", px: elbow }, ...c.chain.nodes], guessed: true } };
       }
-      if (out.chain) out = { ...out, chain: { ...out.chain, widths: chainWidths(m.data, m.w, m.h, out.chain, W) } };
+      if (out.chain) out = { ...out, chain: { ...out.chain, ...chainProfile(m.data, m.w, m.h, out.chain, W) } };
       if (out.across && !out.across.joints && out.pairs.length >= 2) {
         const k = m.w / W;
         const w = limbWidth(m.data, m.w, m.h, { x: out.pairs[0].px.x * k, y: out.pairs[0].px.y * k }, { x: out.pairs[1].px.x * k, y: out.pairs[1].px.y * k });
