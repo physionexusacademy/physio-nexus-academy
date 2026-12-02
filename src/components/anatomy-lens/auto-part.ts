@@ -109,17 +109,32 @@ export function bodyView(lm: P[], W: number, H: number): { view: ViewName; swap:
   const face = [0, 2, 5].filter((i) => lm[i] && lm[i].v >= 0.6).length >= 2;
   const ls = lm[11], rs = lm[12];
   const shoulders = inside(ls, 0.3) && inside(rs, 0.3);
-  const sep = shoulders ? (ls.x - rs.x) * W : 0;
-  let scale = shoulders ? Math.hypot((ls.x - rs.x) * W, (ls.y - rs.y) * H) : 0;
   const hips = inside(lm[23], 0.3) && inside(lm[24], 0.3);
-  if (shoulders && hips) scale = Math.hypot(((ls.x + rs.x) / 2 - (lm[23].x + lm[24].x) / 2) * W, ((ls.y + rs.y) / 2 - (lm[23].y + lm[24].y) / 2) * H);   // the trunk length
+  // everything is measured against the person's own trunk (from the hips up to the shoulders), not against the picture's up and down, so a person who lies down (on their back, face
+  // down, on a side) or leans is read the same way as one who stands: "across" is the direction that is to the person's left when they face the camera
+  let perp = { x: 1, y: 0 }, scale = 0, sep = 0;
+  if (shoulders) {
+    const sx = (ls.x - rs.x) * W, sy = (ls.y - rs.y) * H;
+    scale = Math.hypot(sx, sy);
+    if (hips) {
+      const ux = ((ls.x + rs.x) / 2 - (lm[23].x + lm[24].x) / 2) * W, uy = ((ls.y + rs.y) / 2 - (lm[23].y + lm[24].y) / 2) * H;
+      const len = Math.hypot(ux, uy) || 1;
+      perp = { x: -uy / len, y: ux / len };                 // upright (up is (0, -1)) this is (1, 0): the right of the picture
+      scale = len;
+    }
+    sep = sx * perp.x + sy * perp.y;
+  }
   const wide = shoulders && Math.abs(sep) > 0.28 * Math.max(scale, 1);
   if (face && (!shoulders || wide)) return { view: "front", swap: shoulders && sep < 0 };
   if (wide) return { view: sep > 0 ? "front" : "back", swap: false };
-  // side-on: where does the person look? (toward the left of the picture = we see their left side)
-  const mid = shoulders ? ((ls.x + rs.x) / 2) : hips ? (lm[23].x + lm[24].x) / 2 : NaN;
-  if (inside(lm[0]) && Number.isFinite(mid) && Math.abs(lm[0].x - mid) * W > 0.05 * Math.max(scale, W * 0.15)) return { view: lm[0].x < mid ? "left" : "right", swap: false };
-  for (const [heel, toe] of [[29, 31], [30, 32]]) if (inside(lm[heel]) && inside(lm[toe]) && Math.abs(lm[toe].x - lm[heel].x) * W > 0.02 * W) return { view: lm[toe].x < lm[heel].x ? "left" : "right", swap: false };
+  // side-on: where does the person look? (across toward the right of their picture frame = we see their right side)
+  const along = (a: P, b: P) => ((a.x - b.x) * W) * perp.x + ((a.y - b.y) * H) * perp.y;
+  if (shoulders && inside(lm[0])) {
+    const m = { x: (ls.x + rs.x) / 2, y: (ls.y + rs.y) / 2, v: 1 };
+    const d = along(lm[0], m);
+    if (Math.abs(d) > 0.05 * Math.max(scale, W * 0.15)) return { view: d < 0 ? "left" : "right", swap: false };
+  }
+  for (const [heel, toe] of [[29, 31], [30, 32]]) if (inside(lm[heel]) && inside(lm[toe]) && Math.abs(along(lm[toe], lm[heel])) > 0.02 * W) return { view: along(lm[toe], lm[heel]) < 0 ? "left" : "right", swap: false };
   return shoulders || hips || face ? { view: "front", swap: false } : null;
 }
 

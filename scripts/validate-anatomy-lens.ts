@@ -4,6 +4,7 @@ import { CONDITION_TITLES } from "../src/lib/anatomy-lens/condition-titles.ts";
 import { DESCRIPTIONS, describe } from "../src/lib/anatomy-lens/descriptions.ts";
 import { GROUP_KEYS, groupOf } from "../src/lib/anatomy-lens/groups.ts";
 import { tapsFromLandmarks } from "../src/components/anatomy-lens/pose-fit.ts";
+import { partsOf } from "../src/components/anatomy-lens/body-parts.ts";
 import { warpPoint, type WarpSpec } from "../src/components/anatomy-lens/limb-warp.ts";
 import { acrossDistance, allCandidates, chainWidths, forearmElbow, handCandidate, headCandidate, limbWidth, poseCandidates, tapsFromHand } from "../src/components/anatomy-lens/auto-part.ts";
 
@@ -140,6 +141,29 @@ const face = mk({ 2: [0.45, 0.4], 5: [0.55, 0.4], 9: [0.47, 0.55], 10: [0.53, 0.
 const head = headCandidate(face, 1000, 1000);
 ok(head && head.regionId === "jaw-head" && head.taps[0].y < 400 && head.taps[1].y > 400 && Math.abs(head.taps[0].x - 500) < 1, "the head is found from the face points, the top above the eyes and the chin below");
 
+// a person lying down (on their back, face down, on a side) or leaning is read like one who stands: the view comes from the person's own trunk, not from the picture's up and down
+const turnBody = (l: LmT[], deg: number) => l.map((p) => { const a = (deg * Math.PI) / 180, x = (p.x - 0.5) * 1000, y = (p.y - 0.5) * 1000; return { x: 0.5 + (x * Math.cos(a) - y * Math.sin(a)) / 1000, y: 0.5 + (x * Math.sin(a) + y * Math.cos(a)) / 1000, v: p.v }; });
+const standFront = mk({ ...standing, 0: [0.5, 0.12], 2: [0.48, 0.11], 5: [0.52, 0.11] });
+const standBack = mk({ ...standing, 11: [0.4, 0.25], 12: [0.6, 0.25], 23: [0.43, 0.55], 24: [0.57, 0.55] });
+for (const deg of [0, 30, 90, 180, -90, -135]) {
+  const f = poseCandidates(turnBody(standFront.map((p) => ({ ...p, x: 0.3 + p.x * 0.4, y: 0.3 + p.y * 0.4 })), deg), 1000, 1000);
+  const b = poseCandidates(turnBody(standBack.map((p) => ({ ...p, x: 0.3 + p.x * 0.4, y: 0.3 + p.y * 0.4 })), deg), 1000, 1000);
+  ok(f.length > 0 && f[0].regionId === "chest" && f[0].view === "front", `a person facing the camera, turned ${deg} degrees in the picture (lying down): still the front`);
+  ok(b.length > 0 && b[0].regionId === "back" && b[0].view === "back", `a person with their back to the camera, turned ${deg} degrees in the picture (lying face down): still the back`);
+}
+
+// the whole body at once: every part the camera finds becomes one part of the body, each limb from its longest line of joints
+const wholeFront = partsOf(poseCandidates(facing, 600, 1000));
+const keys = wholeFront.map((p) => p.key).sort().join();
+ok(keys === "arm-left,arm-right,head,leg-left,leg-right,trunk", "a whole person facing the camera is six parts: head, trunk, two arms, two legs");
+ok(wholeFront.find((p) => p.key === "arm-left")!.chain!.nodes.map((n) => n.point).join() === "shoulder,elbow,wrist" && wholeFront.find((p) => p.key === "leg-right")!.chain!.nodes.map((n) => n.point).join() === "hip,knee,ankle,bigtoe", "an arm is a line shoulder-elbow-wrist and a leg hip-knee-ankle-toe");
+ok(wholeFront.find((p) => p.key === "trunk")!.pairs.length === 4 && wholeFront.every((p) => p.view === "front"), "the trunk is matched at four points and every part is seen from the front");
+const wholeBack = partsOf(poseCandidates(standBack, 600, 1000));
+ok(!wholeBack.some((p) => p.key === "head") && wholeBack.every((p) => p.view === "back") && wholeBack.length === 5, "from behind: five parts (no head), all seen from the back");
+const lying = partsOf(poseCandidates(turnBody(facing.map((p) => ({ ...p, x: 0.3 + p.x * 0.4, y: 0.3 + p.y * 0.4 })), 90), 1000, 1000));
+ok(lying.length >= 5 && lying.every((p) => p.view === "front"), "a person lying on their back (the picture turned a quarter) is the same six parts from the front");
+ok(partsOf([]).length === 0, "nothing found, no parts");
+
 // the hand: which hand, and whether the palm or the back of the hand faces the camera
 const handLm = (indexRight: boolean) => { const h = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.5 })); h[0] = { x: 0.5, y: 0.85 }; h[12] = { x: 0.5, y: 0.35 }; h[5] = { x: indexRight ? 0.6 : 0.4, y: 0.6 }; h[17] = { x: indexRight ? 0.4 : 0.6, y: 0.62 }; h[9] = { x: 0.5, y: 0.58 }; return h; };
 const rp = handCandidate(handLm(true), "Right", 800, 600);      // a right hand with the index knuckle to the right (fingers up) = the palm to the camera
@@ -216,6 +240,9 @@ const withPose = allCandidates(poseCandidates(poseArm, 800, 600), { ...handAlone
 const mergedHand = withPose.find((c) => c.regionId === "wrist-hand")!;
 ok(mergedHand.chain!.nodes.map((n) => n.point).join() === "shoulder,elbow,wrist,fingertip" && mergedHand.side === "left", "a hand at the end of an arm the pose model sees makes one limb line (shoulder, elbow, wrist, fingertip) and takes the arm's anatomical side");
 ok(poseCandidates(poseArm, 800, 600).find((c) => c.regionId === "elbow")!.chain!.nodes.length === 3, "the pose model's arm is a line of three joints");
+const armOnly = partsOf(allCandidates(poseCandidates(poseArm, 800, 600), { ...handAlone, chain: { nodes: [{ point: "wrist", px: { x: 400, y: 390 } }, { point: "fingertip", px: { x: 400, y: 300 } }] } }));
+const armPart = armOnly.find((p) => p.key === "arm-left");
+ok(!!armPart && armPart.chain!.nodes.at(-1)!.point === "fingertip" && armPart.pairs.some((q) => q.point === "mcp2") && armPart.pairs.filter((q) => q.point === "wrist").length === 1, "an arm with a hand at the end is one part: the line of joints to the fingertip, with the hand's knuckle points, nothing twice");
 
 // files and wiring
 ok(fs.readdirSync("public/anatomy-lens").every((f) => f === "models"), "public/anatomy-lens holds only the model files");

@@ -27,7 +27,11 @@ REGIONS = {
     "hip-pelvis": [("hip-pelvis", None), ("supplement-hip-pelvis-muscle", None)],
     "knee":       [("knee", None), ("hip-pelvis", {"femur"}), ("supplement-knee-muscle", None), ("supplement-knee-connective", None)],
     "ankle-foot": [("ankle-foot", None), ("knee", {"tibia", "fibula"}), ("supplement-ankle-foot-muscle", None), ("supplement-ankle-foot-connective", None)],
+    # a whole limb in one set, for the whole-body view where every part is drawn at once: nothing twice, nothing from the midline (the trunk's own set has that)
+    "arm-full": [("shoulder", None), ("supplement-shoulder-muscle", None), ("elbow-forearm", None), ("supplement-elbow-forearm-muscle", None), ("supplement-elbow-forearm-connective", None), ("wrist-hand", None), ("supplement-wrist-hand-muscle", None), ("supplement-wrist-hand-connective", None)],
+    "leg-full": [("hip-pelvis", None), ("supplement-hip-pelvis-muscle", None), ("knee", None), ("supplement-knee-muscle", None), ("supplement-knee-connective", None), ("ankle-foot", None), ("supplement-ankle-foot-muscle", None), ("supplement-ankle-foot-connective", None)],
 }
+LIMB_SETS = {"arm-full", "leg-full"}
 
 MUSCLES = {"sternocleidomastoid"}
 
@@ -132,6 +136,7 @@ out = {"credit": "Anatomy: BodyParts3D © The Database Center for Life Science (
 copied = set()
 for rid, spec in REGIONS.items():
     files, parts = [], []
+    seen = set()
     for fname, keep in spec:
         j, b = load(fname)
         fi = len(files); used = False
@@ -146,6 +151,9 @@ for rid, spec in REGIONS.items():
             if keep is not None and slug not in keep: continue
             c = verts(j, b, n["mesh"]).mean(0)
             side = "left" if c[0] > 0.008 else "right" if c[0] < -0.008 else "mid"
+            if rid in LIMB_SETS:
+                if side == "mid" or (slug, side) in seen: continue
+                seen.add((slug, side))
             parts.append({"f": fi, "n": n["name"], "k": slug, "l": sentence(label), "t": typ, "s": side})
             used = True
         if used:
