@@ -4,7 +4,7 @@ import { CONDITION_TITLES } from "../src/lib/anatomy-lens/condition-titles.ts";
 import { DESCRIPTIONS, describe } from "../src/lib/anatomy-lens/descriptions.ts";
 import { GROUP_KEYS, groupOf } from "../src/lib/anatomy-lens/groups.ts";
 import { tapsFromLandmarks } from "../src/components/anatomy-lens/pose-fit.ts";
-import { allCandidates, handCandidate, headCandidate, poseCandidates, tapsFromHand } from "../src/components/anatomy-lens/auto-part.ts";
+import { acrossDistance, allCandidates, handCandidate, headCandidate, limbWidth, poseCandidates, tapsFromHand } from "../src/components/anatomy-lens/auto-part.ts";
 
 /**
  * The Anatomy Lens: real 3D anatomy (BodyParts3D, CC BY 4.0) drawn on the person's own photo. Checks that every model file and every part the page asks for exists, the body points
@@ -156,6 +156,24 @@ ok(/openCamera/.test(livePage) && !/fetch\(|XMLHttpRequest|sendBeacon|localStora
 const idx = JSON.parse(fs.readFileSync("public/anatomy-lens/models/regions.json", "utf8")).points;
 for (const sd of ["left", "right"]) ok(["wrist", "mcp2", "mcp3", "mcp5", "thumbtip", "indextip", "fingertip", "ringtip", "pinkytip", "heel", "bigtoe", "ankle", "knee", "hip", "shoulder", "elbow"].every((k) => Array.isArray(idx[sd][k]) && idx[sd][k].length === 3), `the ${sd} side has every point the lining-up needs`);
 ok(idx.left.mcp2[0] > idx.left.mcp5[0] && idx.right.mcp2[0] < idx.right.mcp5[0], "the index knuckle lies toward the thumb and the little one away from it, on both hands");
+
+// the width of a limb from the silhouette mask, and of a hand / trunk from its joints
+const MW = 200, MH = 200;
+const band = (x0: number, x1: number) => { const m = new Float32Array(MW * MH); for (let y = 0; y < MH; y++) for (let x = x0; x < x1; x++) m[y * MW + x] = 1; return m; };
+const wLimb = limbWidth(band(80, 120), MW, MH, { x: 100, y: 40 }, { x: 100, y: 160 });
+ok(wLimb !== null && Math.abs(wLimb - 40) <= 2, "a 40 px wide limb is measured as 40 px wide across its line");
+const tilted = (() => { const m = new Float32Array(MW * MH); for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (Math.abs((x - 100) - (y - 100)) * Math.SQRT1_2 <= 15) m[y * MW + x] = 1; return m; })();
+const wTilt = limbWidth(tilted, MW, MH, { x: 70, y: 70 }, { x: 130, y: 130 });
+ok(wTilt !== null && Math.abs(wTilt - 31) <= 3, "the width is measured across the limb's own line, whatever way it leans");
+ok(limbWidth(band(0, 200), MW, MH, { x: 100, y: 40 }, { x: 100, y: 160 }) === null, "a width that runs on to the edge (the body behind the limb) is not taken for the limb");
+ok(limbWidth(band(10, 30), MW, MH, { x: 100, y: 40 }, { x: 100, y: 160 }) === null, "a line outside the person gives no width");
+ok(Math.abs(acrossDistance({ x: 0, y: 100 }, { x: 0, y: 0 }, { x: 10, y: 50 }, { x: 40, y: 80 }) - 30) < 1e-9, "a distance across a vertical line is the sideways part of it");
+ok(rp!.across!.axis.join() === "wrist,mcp3" && rp!.across!.joints![0].a === "mcp2" && rp!.across!.joints![0].img > 0, "the hand carries the width of its palm (knuckle to knuckle) for the lining-up");
+const tr = poseCandidates(facing, 600, 1000)[0];
+ok(tr.across && tr.across.joints!.length === 2 && tr.across.joints![0].img > 100 && tr.across.joints![1].img > 50, "the trunk carries its shoulder width and hip width");
+const arm = poseCandidates(facing, 600, 1000).find((c) => c.regionId === "elbow")!;
+ok(arm.across && !arm.across.joints && arm.across.axis.join() === "elbow,wrist", "a limb waits for the silhouette width (the segmentation) of the segment between its two joints");
+ok(!poseCandidates(facing, 600, 1000).find((c) => c.regionId === "ankle-foot")!.across, "the foot has no width measure (the picture does not give one)");
 
 // files and wiring
 ok(fs.readdirSync("public/anatomy-lens").every((f) => f === "models"), "public/anatomy-lens holds only the model files");

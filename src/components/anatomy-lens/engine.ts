@@ -37,6 +37,9 @@ export class LensEngine {
   private scene = new THREE.Scene();
   private camera: THREE.OrthographicCamera;
   private place = new THREE.Group();   // position (px), scale (px per metre), roll
+  private axisA = new THREE.Group();   // the width of the body part: these three groups stretch the anatomy across one line of the picture (the limb's own line) ...
+  private axisS = new THREE.Group();
+  private axisB = new THREE.Group();   // ... by turning that line onto an axis, scaling across it, and turning it back
   private pivot = new THREE.Group();   // the turn of the body (yaw, pitch)
   private model = new THREE.Group();   // the parts, centred on the pivot
   private entries: Entry[] = [];
@@ -46,6 +49,11 @@ export class LensEngine {
   private raf = 0;
   W: number; H: number;
   tx = 0; ty = 0; scale = 300; roll = 0; yaw = 0; pitch = 0;
+  acrossWanted = 1;               // what the measurement asked for, before it is limited to a sensible range
+  across = { phi: 0, k: 1 };      // the line (angle in the picture, y up) and how much the anatomy is stretched across it (1 = not at all)
+  private widthCache = new Map<string, number | null>();
+  private lastFit: { pts: V3[]; ws: number[]; W: number; qc: Pixel } | null = null;
+  private samples: Float32Array | null = null;
   private highlight: string | null = null;
   private visibleLayers = new Set<Layer>(["bones", "muscles", "ligaments"]);
 
@@ -59,7 +67,7 @@ export class LensEngine {
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x6a7280, 1.25));
     const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-300, 500, 900); this.scene.add(key);
     const fill = new THREE.DirectionalLight(0xbfd8ff, 0.45); fill.position.set(400, -200, 500); this.scene.add(fill);
-    this.scene.add(this.place); this.place.add(this.pivot); this.pivot.add(this.model);
+    this.scene.add(this.place); this.place.add(this.axisA); this.axisA.add(this.axisS); this.axisS.add(this.axisB); this.axisB.add(this.pivot); this.pivot.add(this.model);
   }
 
   /** A lighter picture while a finger is moving the anatomy (less to draw on a slow phone), the full one when it stops. */
@@ -139,13 +147,13 @@ export class LensEngine {
   private clear() {
     for (const e of this.entries) { this.model.remove(e.mesh); (e.mesh.material as THREE.Material).dispose(); }
     for (const g of this.geometries) g.dispose();
-    this.entries = []; this.geometries.clear(); this.highlight = null;
+    this.entries = []; this.geometries.clear(); this.highlight = null; this.samples = null; this.widthCache.clear(); this.across = { phi: 0, k: 1 };
   }
 
   /** Puts the whole region in the middle of the picture at a sensible size. */
   fitToView() {
     this.scale = (Math.min(this.W, this.H) * 0.82) / this.extent;
-    this.tx = this.W / 2; this.ty = this.H / 2; this.roll = 0;
+    this.tx = this.W / 2; this.ty = this.H / 2; this.roll = 0; this.across = { phi: 0, k: 1 };
     this.apply();
   }
 
@@ -169,6 +177,7 @@ export class LensEngine {
     const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), this.yaw);
     const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), this.pitch);
     this.pivot.quaternion.copy(qx.multiply(qy));
+    this.axisA.rotation.set(0, 0, this.across.phi); this.axisS.scale.set(1, this.across.k, 1); this.axisB.rotation.set(0, 0, -this.across.phi);
     this.requestRender();
   }
 
@@ -198,6 +207,11 @@ export class LensEngine {
   /** Where a point of the model is in the photo (pixels). */
   modelToPixel(p: V3): Pixel {
     const v = new THREE.Vector3(p[0], p[1], p[2]).sub(this.center).applyQuaternion(this.pivot.quaternion);
+    if (this.across.k !== 1) {   // stretched across the limb's line
+      const ca = Math.cos(this.across.phi), sa = Math.sin(this.across.phi);
+      const ax = v.x * ca + v.y * sa, ay = (-v.x * sa + v.y * ca) * this.across.k;
+      v.x = ax * ca - ay * sa; v.y = ax * sa + ay * ca;
+    }
     const c = Math.cos(-this.roll), s = Math.sin(-this.roll);
     const x = (v.x * c - v.y * s) * this.scale + this.tx;
     const y = (v.x * s + v.y * c) * this.scale + (this.H - this.ty);
@@ -206,7 +220,7 @@ export class LensEngine {
 
   /** Lines two points of the model up with two points the person marked on the photo: moves, scales and rolls the anatomy (it keeps the turn already chosen). */
   fitTwoPoints(a: V3, b: V3, qa: Pixel, qb: Pixel) {
-    this.roll = 0; this.scale = 1; this.tx = 0; this.ty = this.H; this.apply();   // a neutral place, so modelToPixel gives plain rotated coordinates
+    this.across = { phi: 0, k: 1 }; this.roll = 0; this.scale = 1; this.tx = 0; this.ty = this.H; this.apply();   // a neutral place, so modelToPixel gives plain rotated coordinates
     const ma = this.modelToPixel(a), mb = this.modelToPixel(b);
     const dm = { x: mb.x - ma.x, y: mb.y - ma.y }, dq = { x: qb.x - qa.x, y: qb.y - qa.y };
     const lm = Math.hypot(dm.x, dm.y), lq = Math.hypot(dq.x, dq.y);
@@ -229,7 +243,7 @@ export class LensEngine {
    */
   fitPoints(pairs: { m: V3; q: Pixel; w?: number }[]) {
     if (pairs.length < 2) return false;
-    this.roll = 0; this.scale = 1; this.tx = 0; this.ty = this.H; this.apply();
+    this.across = { phi: 0, k: 1 }; this.roll = 0; this.scale = 1; this.tx = 0; this.ty = this.H; this.apply();
     const ms = pairs.map((p) => this.modelToPixel(p.m)), ws = pairs.map((p) => p.w ?? 1);
     const W = ws.reduce((a, b) => a + b, 0);
     const mc = { x: ms.reduce((a, p, i) => a + p.x * ws[i], 0) / W, y: ms.reduce((a, p, i) => a + p.y * ws[i], 0) / W };
@@ -246,11 +260,96 @@ export class LensEngine {
     const cur = this.pointOfCentre(pairs, ws, W);
     this.tx += qc.x - cur.x; this.ty += qc.y - cur.y;
     this.apply();
+    this.lastFit = { pts: pairs.map((p) => p.m), ws, W, qc };
     return true;
   }
   private pointOfCentre(pairs: { m: V3 }[], ws: number[], W: number): Pixel {
     const ps = pairs.map((p) => this.modelToPixel(p.m));
     return { x: ps.reduce((a, p, i) => a + p.x * ws[i], 0) / W, y: ps.reduce((a, p, i) => a + p.y * ws[i], 0) / W };
+  }
+
+  /** A model point in the picture's own frame before any placement: turned by the body's turn only (y up, metres). */
+  private proj(p: V3): [number, number] {
+    const v = new THREE.Vector3(p[0], p[1], p[2]).sub(this.center).applyQuaternion(this.pivot.quaternion);
+    return [v.x, v.y];
+  }
+
+  /** Model vertices of the bones and muscles (a thinned-out sample, in model space): the envelope of the anatomy, whatever layers are shown. */
+  private envelope(): Float32Array {
+    if (this.samples) return this.samples;
+    const wanted = this.entries.filter((e) => e.layer === "bones" || e.layer === "muscles");
+    let total = 0;
+    for (const e of wanted) total += e.mesh.geometry.attributes.position.count;
+    const step = Math.max(1, Math.ceil(total / 30000));
+    const out: number[] = [];
+    const v = new THREE.Vector3();
+    for (const e of wanted) {
+      e.mesh.updateMatrix();
+      const pos = e.mesh.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i += step) { v.fromBufferAttribute(pos, i).applyMatrix4(e.mesh.matrix); out.push(v.x, v.y, v.z); }
+    }
+    return (this.samples = new Float32Array(out));
+  }
+
+  /** How wide the anatomy is across the line a-b, between the fractions f0 and f1 of the way from a to b, in the picture's frame (metres at scale 1); null when the model is not there. */
+  private envelopeWidth(a: V3, b: V3, f0: number, f1: number): number | null {
+    const key = `${this.yaw.toFixed(3)}|${this.pitch.toFixed(3)}|${a.join()}|${b.join()}|${this.entries.length}`;
+    if (this.widthCache.has(key)) return this.widthCache.get(key)!;
+    const [ax, ay] = this.proj(a), [bx, by] = this.proj(b);
+    const L = Math.hypot(bx - ax, by - ay);
+    let width: number | null = null;
+    if (L > 1e-4) {
+      const ux = (bx - ax) / L, uy = (by - ay) / L, nx = -uy, ny = ux;
+      const R = new THREE.Matrix4().makeRotationFromQuaternion(this.pivot.quaternion);
+      const e = R.elements;
+      const s = this.envelope();
+      const cs: number[] = [];
+      for (let i = 0; i < s.length; i += 3) {
+        const px = s[i] - this.center.x, py = s[i + 1] - this.center.y, pz = s[i + 2] - this.center.z;
+        const x = e[0] * px + e[4] * py + e[8] * pz - ax, y = e[1] * px + e[5] * py + e[9] * pz - ay;
+        const t = (x * ux + y * uy) / L;
+        if (t >= f0 && t <= f1) cs.push(x * nx + y * ny);
+      }
+      if (cs.length >= 60) { cs.sort((p, q) => p - q); width = cs[Math.floor(cs.length * 0.985)] - cs[Math.floor(cs.length * 0.015)]; }
+    }
+    this.widthCache.set(key, width);
+    return width;
+  }
+
+  /**
+   * Fits the anatomy to the width of the person's body part (after the points have been lined up). The along-the-limb size comes from the points; this sets the size ACROSS the
+   * limb's line, so a thin forearm gets thin muscles and a heavy one gets full ones:
+   *  - `joints`: pairs of model points whose distance across the line is known in the picture (the knuckles of a hand, the two shoulders, the two hips): the ratio of the two is the width;
+   *  - `envelope`: the person's silhouette width at the middle of the part, in pixels, against the width of the anatomy's own outline there (a little less than the silhouette, which includes skin and fat).
+   * Returns the stretch used (1 when the width could not be measured in this view, e.g. a trunk seen side-on).
+   */
+  fitAcross(axis: [V3, V3], spec: { joints?: { a: V3; b: V3; img: number }[]; envelope?: number }): number {
+    const [ax, ay] = this.proj(axis[0]), [bx, by] = this.proj(axis[1]);
+    const L = Math.hypot(bx - ax, by - ay);
+    if (L < 1e-4) return 1;
+    const phi = Math.atan2(by - ay, bx - ax);
+    const nx = -(by - ay) / L, ny = (bx - ax) / L;
+    const ks: number[] = [];
+    for (const j of spec.joints ?? []) {
+      const [pax, pay] = this.proj(j.a), [pbx, pby] = this.proj(j.b);
+      const w = Math.abs((pbx - pax) * nx + (pby - pay) * ny);
+      if (w > 0.02 && j.img > 4) ks.push(1 + 0.6 * (j.img / w / this.scale - 1));   // landmarks are noisy: a measurement moves the width only part of the way       // the joints must be clearly apart across the line in this view
+    }
+    if (spec.envelope && spec.envelope > 4) {
+      const w = this.envelopeWidth(axis[0], axis[1], 0.3, 0.7);
+      if (w && w > 0.02) ks.push((spec.envelope * 0.92) / (w * this.scale));
+    }
+    if (!ks.length) return 1;
+    this.acrossWanted = ks.reduce((p, q) => p + q, 0) / ks.length;
+    const k = Math.max(0.7, Math.min(1.35, this.acrossWanted));
+    this.across = { phi, k };
+    this.apply();
+    if (this.lastFit) {   // the stretch is about the middle of the matched points, so they stay where they were put
+      const cur = this.pointOfCentre(this.lastFit.pts.map((m) => ({ m })), this.lastFit.ws, this.lastFit.W);
+      this.tx += this.lastFit.qc.x - cur.x; this.ty += this.lastFit.qc.y - cur.y;
+      this.apply();
+    }
+    return k;
   }
 
   /** The biggest structures of the layers that are shown, with where to point a label at, in photo pixels. */

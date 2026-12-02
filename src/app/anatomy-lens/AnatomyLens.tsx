@@ -9,7 +9,7 @@ import { LENS_BY_ID, LENS_REGIONS, VIEWS, type LensRegion } from "@/lib/anatomy-
 import { describe } from "@/lib/anatomy-lens/descriptions";
 import { CONDITION_TITLES } from "@/lib/anatomy-lens/condition-titles";
 import type { Layer, LabelSpot, LensEngine, ModelIndex, Pixel, Side, V3 } from "@/components/anatomy-lens/engine";
-import type { Cand, Pair } from "@/components/anatomy-lens/auto-part";
+import type { Across, Cand, Pair } from "@/components/anatomy-lens/auto-part";
 import { openCamera, closeCamera } from "@/lib/formcheck/browser/camera";
 import "./anatomy-lens.css";
 
@@ -94,7 +94,7 @@ export default function AnatomyLens() {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const keepPlacement = useRef(false);
-  const pendingFit = useRef<{ regionId: string; side: Side; pairs: Pair[] } | null>(null);
+  const pendingFit = useRef<{ regionId: string; side: Side; pairs: Pair[]; across?: Across } | null>(null);
   const liveState = useRef({ regionId: null as string | null, side: "left" as Side, view: "front", status: "idle" as string, box: { W: 360, H: 450 }, autoCap: true, flip: false });
   const hold = useRef(0);
   const captureRef = useRef<() => void>(() => {});
@@ -130,6 +130,12 @@ export default function AnatomyLens() {
 
   liveState.current = { regionId, side, view: viewId, status, box, autoCap, flip };
 
+  /** The 3D picture must be exactly as big as the stage it lies on, or everything drawn on it is stretched and shifted: made so whenever the engine is used. */
+  const syncSize = (eng: LensEngine) => {
+    const b = liveState.current.box;
+    if (eng.W !== b.W || eng.H !== b.H) eng.setSize(b.W, b.H);
+  };
+
   const recompute = useCallback(() => {
     const eng = engineRef.current;
     if (!eng || !labelsOn) { setLabels([]); return; }
@@ -151,11 +157,11 @@ export default function AnatomyLens() {
     if (engineRef.current) return engineRef.current;
     const { LensEngine: Engine } = await import("@/components/anatomy-lens/engine");
     if (!alive.current || !canvasRef.current) throw new Error("gone");
-    const eng = new Engine(canvasRef.current, box.W, box.H);
+    const eng = new Engine(canvasRef.current, liveState.current.box.W, liveState.current.box.H);   // the stage's size NOW (the one in this closure can be an older one)
     engineRef.current = eng;
     canvasRef.current.addEventListener("webglcontextlost", (ev) => { ev.preventDefault(); if (alive.current) setStatus("error"); });
     return eng;
-  }, [box.W, box.H]);
+  }, []);
 
   useEffect(() => {
     if (!region) return;
@@ -165,6 +171,7 @@ export default function AnatomyLens() {
       try {
         const [eng, index] = await Promise.all([ensureEngine(), loadIndex()]);
         if (cancelled) return;
+        syncSize(eng);
         await eng.load(index, region.model, side, MODELS);
         const { schematicFor } = await import("@/components/anatomy-lens/schematic");
         eng.addSchematic(schematicFor(region.model, side, index.points.left, index.points.right, index.points.mid));
@@ -176,7 +183,7 @@ export default function AnatomyLens() {
         eng.fitToView();
         points.current = index;
         const pend = pendingFit.current;
-        if (pend && pend.regionId === region.id && pend.side === side) { pendingFit.current = null; placePairs(side, pend.pairs); }
+        if (pend && pend.regionId === region.id && pend.side === side) { pendingFit.current = null; placePairs(side, pend.pairs, pend.across); }
         setStatus("ready");
         later();
       } catch {
@@ -222,9 +229,10 @@ export default function AnatomyLens() {
     return (index.points as Record<string, Record<string, V3>>)[group][key];
   };
   /** lines the anatomy up with the points found in the picture, at once (the model's points are already loaded): used by the live camera, many times a second */
-  const placePairs = (sd: Side, pairs: Pair[]) => {
+  const placePairs = (sd: Side, pairs: Pair[], across?: Across) => {
     const eng = engineRef.current, idx = points.current;
     if (!eng || !idx) return;
+    syncSize(eng);
     const pt = (spec: string): V3 | null => {
       const [group, key] = spec.includes(".") ? spec.split(".") : [sd, spec];
       return (idx.points as Record<string, Record<string, V3>>)[group]?.[key] ?? null;
@@ -232,6 +240,12 @@ export default function AnatomyLens() {
     const used = pairs.flatMap((p) => { const m = pt(p.point); return m ? [{ m, q: p.px, w: p.w }] : []; });
     if (used.length < 2) return;
     eng.fitPoints(used);
+    if (across) {   // and as wide as the person's own limb, hand or trunk
+      const a = pt(across.axis[0]), b = pt(across.axis[1]);
+      const joints = (across.joints ?? []).flatMap((j) => { const ja = pt(j.a), jb = pt(j.b); return ja && jb ? [{ a: ja, b: jb, img: j.img }] : []; });
+      if (a && b && (joints.length || across.envelope)) canvasRef.current?.setAttribute("data-across", eng.fitAcross([a, b], { joints, envelope: across.envelope }).toFixed(2));   // how much wider (>1) or slimmer (<1) than the standard model
+      else canvasRef.current?.setAttribute("data-across", "1.00");
+    }
     eng.renderNow();
   };
   const applyTaps = async (a: Pixel, b: Pixel) => {
@@ -320,7 +334,8 @@ export default function AnatomyLens() {
         const c = document.createElement("canvas");
         c.width = Math.round(photo.w * scale); c.height = Math.round(photo.h * scale);
         c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height);
-        cands = det.detect(c, box.W, box.H, true);
+        const bx = liveState.current.box;
+        cands = det.detect(c, bx.W, bx.H, true);
       } finally { det.close(); }
     } catch { failed = true; }
     if (!alive.current) return;
@@ -345,8 +360,8 @@ export default function AnatomyLens() {
     const r = LENS_BY_ID[c.regionId];
     const sd: Side = r.sided ? c.side : side;
     setViewId(c.view);
-    if (r.id === regionId && sd === side && status === "ready") { placePairs(sd, c.pairs); later(); return; }
-    pendingFit.current = { regionId: r.id, side: sd, pairs: c.pairs };
+    if (r.id === regionId && sd === side && status === "ready") { placePairs(sd, c.pairs, c.across); later(); return; }
+    pendingFit.current = { regionId: r.id, side: sd, pairs: c.pairs, across: c.across };
     setRegionId(r.id); if (r.sided) setSide(sd);
   };
 
@@ -374,7 +389,7 @@ export default function AnatomyLens() {
       if (stop) { detector.close(); closeCamera(v, stream); return; }
       det = detector;
       engineRef.current?.setQuality(true);
-      let voteKey = "", votes = 0, miss = 0, smooth: Pair[] | null = null, smoothKey = "", lockSince = 0, countFrom = 0, shownKey = "", viewVote = "", viewVotes = 0;
+      let voteKey = "", votes = 0, miss = 0, smooth: Pair[] | null = null, smoothAcross: Across | undefined, smoothKey = "", lockSince = 0, countFrom = 0, shownKey = "", viewVote = "", viewVotes = 0;
       const cutCount = () => { lockSince = 0; countFrom = 0; setCount(0); };
       setLocked(false);
       let labelAt = 0;
@@ -395,7 +410,7 @@ export default function AnatomyLens() {
             if (votes >= 4 && key !== curKey && L.status !== "loading" && now > hold.current) {
               cutCount(); smooth = null;
               const r = LENS_BY_ID[best.regionId];
-              pendingFit.current = { regionId: r.id, side: r.sided ? best.side : L.side, pairs: best.pairs };
+              pendingFit.current = { regionId: r.id, side: r.sided ? best.side : L.side, pairs: best.pairs, across: best.across };
               setRegionId(r.id); if (r.sided) setSide(best.side);
               setViewId(best.view);
             } else if (L.regionId && L.status === "ready") {
@@ -406,9 +421,14 @@ export default function AnatomyLens() {
                 if (mine.view === viewVote) viewVotes++; else { viewVote = mine.view; viewVotes = 1; }
                 if (viewVotes >= 4 && mine.view !== L.view) { setViewId(mine.view); viewVotes = 0; }
                 const k = r.id + L.side + mine.pairs.length;
-                if (!smooth || smoothKey !== k) { smooth = mine.pairs; smoothKey = k; }
+                if (!smooth || smoothKey !== k) { smooth = mine.pairs; smoothKey = k; smoothAcross = mine.across; }
                 else { const prev: Pair[] = smooth; smooth = mine.pairs.map((p, i) => ({ ...p, px: { x: prev[i].px.x + (p.px.x - prev[i].px.x) * 0.5, y: prev[i].px.y + (p.px.y - prev[i].px.y) * 0.5 } })); }
-                placePairs(L.side, smooth);
+                if (smoothAcross && mine.across && smoothAcross !== mine.across) {   // the widths are averaged too, so the anatomy does not breathe from picture to picture
+                  const mix = (o: number | undefined, n: number | undefined) => (n === undefined ? o : o === undefined ? n : o + (n - o) * 0.3);
+                  const prevA: Across = smoothAcross;
+                  smoothAcross = { axis: mine.across.axis, envelope: mix(prevA.envelope, mine.across.envelope), joints: mine.across.joints?.map((j, i) => ({ ...j, img: mix(prevA.joints?.[i]?.img, j.img) ?? j.img })) };
+                }
+                placePairs(L.side, smooth, smoothAcross);
                 setLocked(true);
                 if (now - labelAt > 350) { labelAt = now; later(); }
                 setLiveMsg(ur ? `${r.name.ur}${r.sided ? (L.side === "left" ? " (left)" : " (right)") : ""}: ${viewText(r.id, mine.view, true)}` : `${r.name.en}${r.sided ? (L.side === "left" ? " (left)" : " (right)") : ""}: ${viewText(r.id, mine.view, false)}`);

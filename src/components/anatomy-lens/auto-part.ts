@@ -12,7 +12,9 @@ import type { Pixel, Side } from "./engine.ts";
 export type ViewName = "front" | "back" | "left" | "right";
 /** one point of the model (a name from the model's point list, "left.hip" or "mid.chin", or a side-less name that follows the chosen side) and where it is on the picture */
 export type Pair = { point: string; px: Pixel; w?: number };
-export type Cand = { regionId: string; side: Side; view: ViewName; pairs: Pair[]; taps: [Pixel, Pixel]; score: number };
+/** how wide the body part is, so the anatomy can be made as wide: `joints` are pairs of model points and their distance across the part's line in the picture (px); `envelope` is the person's silhouette width (px) */
+export type Across = { axis: [string, string]; joints?: { a: string; b: string; img: number }[]; envelope?: number };
+export type Cand = { regionId: string; side: Side; view: ViewName; pairs: Pair[]; taps: [Pixel, Pixel]; score: number; across?: Across };
 type P = { x: number; y: number; v: number };
 
 const SEEN = 0.5;
@@ -20,6 +22,38 @@ const inside = (p: P | undefined, margin = 0.05): p is P => !!p && p.v >= SEEN &
 const px = (p: P, W: number, H: number): Pixel => ({ x: p.x * W, y: p.y * H });
 const dist = (a: Pixel, b: Pixel) => Math.hypot(a.x - b.x, a.y - b.y);
 const first2 = (pairs: Pair[]): [Pixel, Pixel] => [pairs[0].px, pairs[pairs.length > 1 ? 1 : 0].px];
+
+/** The distance between two picture points measured across the line from `l0` to `l1` (px). */
+export function acrossDistance(l0: Pixel, l1: Pixel, p: Pixel, q: Pixel): number {
+  const L = dist(l0, l1);
+  if (L < 1e-6) return 0;
+  return Math.abs(((q.x - p.x) * -(l1.y - l0.y) + (q.y - p.y) * (l1.x - l0.x)) / L);
+}
+
+/**
+ * The width of the person at the middle of a limb segment from a silhouette mask (the pose model's own segmentation, 1 inside the person): at three places along the segment,
+ * walk from the line out to both sides until the mask ends. The middle value of the three, in mask pixels; null when the line is not inside the person.
+ */
+export function limbWidth(mask: ArrayLike<number>, mw: number, mh: number, a: Pixel, b: Pixel): number | null {
+  const L = dist(a, b);
+  if (L < 8) return null;
+  const nx = -(b.y - a.y) / L, ny = (b.x - a.x) / L;
+  const at = (x: number, y: number) => { const ix = Math.round(x), iy = Math.round(y); return ix < 0 || iy < 0 || ix >= mw || iy >= mh ? -1 : mask[iy * mw + ix]; };   // -1: outside the picture
+  const out: number[] = [];
+  for (const t of [0.4, 0.5, 0.6]) {
+    const cx = a.x + (b.x - a.x) * t, cy = a.y + (b.y - a.y) * t;
+    if (at(cx, cy) < 0.5) continue;
+    const reach = L * 0.9;
+    let up = 0, down = 0;
+    while (up < reach && at(cx + nx * (up + 1), cy + ny * (up + 1)) >= 0.5) up++;
+    while (down < reach && at(cx - nx * (down + 1), cy - ny * (down + 1)) >= 0.5) down++;
+    const clipped = at(cx + nx * (up + 1), cy + ny * (up + 1)) < 0 || at(cx - nx * (down + 1), cy - ny * (down + 1)) < 0;   // the person runs out of the picture: not a width
+    if (up < reach && down < reach && !clipped) out.push(up + down + 1);   // a width that runs on to the reach is the body behind the limb, not the limb
+  }
+  if (!out.length) return null;
+  out.sort((p, q) => p - q);
+  return out[Math.floor(out.length / 2)];
+}
 
 /** The 21 hand points -> where the palm and the fingers are. `hand` is in normalised picture coordinates. */
 const HAND_PAIRS: [number, string, number][] = [[0, "wrist", 1], [5, "mcp2", 1], [9, "mcp3", 1], [17, "mcp5", 1], [4, "thumbtip", 0.4], [8, "indextip", 0.4], [12, "fingertip", 0.5], [16, "ringtip", 0.4], [20, "pinkytip", 0.4]];
@@ -45,7 +79,9 @@ export function handCandidate(hand: { x: number; y: number }[] | undefined, labe
   if (len < Math.min(W, H) * 0.06) return null;
   const side: Side = label === "Left" ? "left" : "right";
   const pairs = HAND_PAIRS.map(([i, point, wt]) => ({ point, px: { x: hand[i].x * W, y: hand[i].y * H }, w: wt }));
-  return { regionId: "wrist-hand", side, view: palmToCamera(hand, side, W, H) ? "front" : "back", pairs, taps: [a, b], score: (len / Math.min(W, H)) * 1.5 + 0.1 };
+  const P = (i: number): Pixel => ({ x: hand[i].x * W, y: hand[i].y * H });
+  const across: Across = { axis: ["wrist", "mcp3"], joints: [{ a: "mcp2", b: "mcp5", img: acrossDistance(P(0), P(9), P(5), P(17)) }] };   // the width of the palm across the knuckles
+  return { regionId: "wrist-hand", side, view: palmToCamera(hand, side, W, H) ? "front" : "back", pairs, taps: [a, b], score: (len / Math.min(W, H)) * 1.5 + 0.1, across };
 }
 
 /** the wrist, and the tip of the middle finger, of one hand (kept for the checks); null when the hand is too small or leaves the picture */
@@ -132,6 +168,7 @@ export function poseCandidates(lm: P[] | null | undefined, W: number, H: number)
     } else {
       const sm = { x: (pairs[0].px.x + pairs[1].px.x) / 2, y: (pairs[0].px.y + pairs[1].px.y) / 2 }, hm = { x: (pairs[2].px.x + pairs[3].px.x) / 2, y: (pairs[2].px.y + pairs[3].px.y) / 2 };
       push(view === "back" ? "back" : "chest", "left", pairs, 1.25, dist(sm, hm));   // the trunk is as prominent as it is long
+      out[out.length - 1].across = { axis: ["mid.l5", "mid.c7"], joints: [{ a: "left.shoulder", b: "right.shoulder", img: acrossDistance(hm, sm, pairs[0].px, pairs[1].px) }, { a: "left.hip", b: "right.hip", img: acrossDistance(hm, sm, pairs[2].px, pairs[3].px) }] };
     }
   }
   // the limbs: a side-on person shows the side nearest the camera only
@@ -139,7 +176,9 @@ export function poseCandidates(lm: P[] | null | undefined, W: number, H: number)
     for (const side of ["left", "right"] as Side[]) {
       if (view === "left" && side === "right") continue;
       if (view === "right" && side === "left") continue;
-      push(id, swap ? (side === "left" ? "right" : "left") : side, limbPairs(lm, LIMB[id], side, W, H));
+      const lp = limbPairs(lm, LIMB[id], side, W, H);
+      push(id, swap ? (side === "left" ? "right" : "left") : side, lp);
+      if (lp && id !== "ankle-foot") out[out.length - 1].across = { axis: [lp[0].point, lp[1].point] };   // the width comes from the silhouette (the segmentation mask)
     }
   }
   const head = headCandidate(lm, W, H);
