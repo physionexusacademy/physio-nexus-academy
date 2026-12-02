@@ -1,0 +1,194 @@
+import { LENS_BY_ID } from "../../lib/anatomy-lens/lens-regions.ts";
+import type { Pixel, Side } from "./engine.ts";
+
+/**
+ * Which part of the body is in the camera picture, which way it faces, and where its anchor points are. Pure functions (no browser), so they are tested in node.
+ *
+ * The pose model (33 body points) says which joints are seen and, from where the two shoulders lie, whether the person faces the camera, has their back to it or stands side-on.
+ * The hand model (21 points) says where a hand is and, from the order of the knuckles, whether the palm or the back of the hand faces the camera. Every part whose joints are
+ * seen is a candidate, the most prominent (the longest on the picture) first, so the Anatomy Lens can choose the part and the side of it by itself and line the anatomy up with
+ * as many matching points as the part has.
+ */
+export type ViewName = "front" | "back" | "left" | "right";
+/** one point of the model (a name from the model's point list, "left.hip" or "mid.chin", or a side-less name that follows the chosen side) and where it is on the picture */
+export type Pair = { point: string; px: Pixel; w?: number };
+/** how wide the body part is, so the anatomy can be made as wide: `joints` are pairs of model points and their distance across the part's line in the picture (px); `envelope` is the person's silhouette width (px) */
+export type Across = { axis: [string, string]; joints?: { a: string; b: string; img: number }[]; envelope?: number };
+export type Cand = { regionId: string; side: Side; view: ViewName; pairs: Pair[]; taps: [Pixel, Pixel]; score: number; across?: Across };
+type P = { x: number; y: number; v: number };
+
+const SEEN = 0.5;
+const inside = (p: P | undefined, margin = 0.05): p is P => !!p && p.v >= SEEN && p.x >= -margin && p.x <= 1 + margin && p.y >= -margin && p.y <= 1 + margin;
+const px = (p: P, W: number, H: number): Pixel => ({ x: p.x * W, y: p.y * H });
+const dist = (a: Pixel, b: Pixel) => Math.hypot(a.x - b.x, a.y - b.y);
+const first2 = (pairs: Pair[]): [Pixel, Pixel] => [pairs[0].px, pairs[pairs.length > 1 ? 1 : 0].px];
+
+/** The distance between two picture points measured across the line from `l0` to `l1` (px). */
+export function acrossDistance(l0: Pixel, l1: Pixel, p: Pixel, q: Pixel): number {
+  const L = dist(l0, l1);
+  if (L < 1e-6) return 0;
+  return Math.abs(((q.x - p.x) * -(l1.y - l0.y) + (q.y - p.y) * (l1.x - l0.x)) / L);
+}
+
+/**
+ * The width of the person at the middle of a limb segment from a silhouette mask (the pose model's own segmentation, 1 inside the person): at three places along the segment,
+ * walk from the line out to both sides until the mask ends. The middle value of the three, in mask pixels; null when the line is not inside the person.
+ */
+export function limbWidth(mask: ArrayLike<number>, mw: number, mh: number, a: Pixel, b: Pixel): number | null {
+  const L = dist(a, b);
+  if (L < 8) return null;
+  const nx = -(b.y - a.y) / L, ny = (b.x - a.x) / L;
+  const at = (x: number, y: number) => { const ix = Math.round(x), iy = Math.round(y); return ix < 0 || iy < 0 || ix >= mw || iy >= mh ? -1 : mask[iy * mw + ix]; };   // -1: outside the picture
+  const out: number[] = [];
+  for (const t of [0.4, 0.5, 0.6]) {
+    const cx = a.x + (b.x - a.x) * t, cy = a.y + (b.y - a.y) * t;
+    if (at(cx, cy) < 0.5) continue;
+    const reach = L * 0.9;
+    let up = 0, down = 0;
+    while (up < reach && at(cx + nx * (up + 1), cy + ny * (up + 1)) >= 0.5) up++;
+    while (down < reach && at(cx - nx * (down + 1), cy - ny * (down + 1)) >= 0.5) down++;
+    const clipped = at(cx + nx * (up + 1), cy + ny * (up + 1)) < 0 || at(cx - nx * (down + 1), cy - ny * (down + 1)) < 0;   // the person runs out of the picture: not a width
+    if (up < reach && down < reach && !clipped) out.push(up + down + 1);   // a width that runs on to the reach is the body behind the limb, not the limb
+  }
+  if (!out.length) return null;
+  out.sort((p, q) => p - q);
+  return out[Math.floor(out.length / 2)];
+}
+
+/** The 21 hand points -> where the palm and the fingers are. `hand` is in normalised picture coordinates. */
+const HAND_PAIRS: [number, string, number][] = [[0, "wrist", 1], [5, "mcp2", 1], [9, "mcp3", 1], [17, "mcp5", 1], [4, "thumbtip", 0.4], [8, "indextip", 0.4], [12, "fingertip", 0.5], [16, "ringtip", 0.4], [20, "pinkytip", 0.4]];
+
+/**
+ * The turn of a hand to the camera: the knuckle of the index finger and the knuckle of the little finger, seen from the wrist, are on one side or the other depending on which
+ * hand it is and which face of it the camera sees. For a right hand with the palm to the camera (fingers up) the index knuckle is to the right of the little one; for a left
+ * hand it is to the left; the back of the hand reverses it. (A right palm and a left back look alike in outline: the hand model's own left/right answer, which looks at the skin, decides between them; the "turn over" button corrects it.)
+ */
+export function palmToCamera(hand: { x: number; y: number }[], side: Side, W: number, H: number): boolean {
+  const w = hand[0], i = hand[5], l = hand[17];
+  const cross = ((i.x - w.x) * W) * ((l.y - w.y) * H) - ((i.y - w.y) * H) * ((l.x - w.x) * W);   // y points down in a picture
+  return side === "right" ? cross < 0 : cross > 0;
+}
+
+/** The hand model's own left/right answer is used as it is (checked on a photo of a left hand with the palm to the camera, and on its mirror image, which the model calls the other hand). */
+export function handCandidate(hand: { x: number; y: number }[] | undefined, label: string | undefined, W: number, H: number): Cand | null {
+  if (!hand || hand.length < 21) return null;
+  const w = hand[0], tip = hand[12];
+  if (hand.some((p) => !p || p.x < -0.02 || p.x > 1.02 || p.y < -0.02 || p.y > 1.02)) return null;
+  const a = { x: w.x * W, y: w.y * H }, b = { x: tip.x * W, y: tip.y * H };
+  const len = dist(a, b);
+  if (len < Math.min(W, H) * 0.06) return null;
+  const side: Side = label === "Left" ? "left" : "right";
+  const pairs = HAND_PAIRS.map(([i, point, wt]) => ({ point, px: { x: hand[i].x * W, y: hand[i].y * H }, w: wt }));
+  const P = (i: number): Pixel => ({ x: hand[i].x * W, y: hand[i].y * H });
+  const across: Across = { axis: ["wrist", "mcp3"], joints: [{ a: "mcp2", b: "mcp5", img: acrossDistance(P(0), P(9), P(5), P(17)) }] };   // the width of the palm across the knuckles
+  return { regionId: "wrist-hand", side, view: palmToCamera(hand, side, W, H) ? "front" : "back", pairs, taps: [a, b], score: (len / Math.min(W, H)) * 1.5 + 0.1, across };
+}
+
+/** the wrist, and the tip of the middle finger, of one hand (kept for the checks); null when the hand is too small or leaves the picture */
+export function tapsFromHand(hand: { x: number; y: number }[] | undefined, W: number, H: number): [Pixel, Pixel] | null {
+  return handCandidate(hand, "Right", W, H)?.taps ?? null;
+}
+
+/**
+ * Which way the person faces the camera, from the two shoulders (the person's left shoulder is on the right of the picture when they face the camera) and the face:
+ *  - the face is seen: front (if the left/right order of the shoulders says otherwise, the model has the two sides swapped: `swap`);
+ *  - the shoulders are well apart: front or back by their order;
+ *  - the shoulders are close (the person stands side-on): the way the nose (or the toes) point says which side the camera sees.
+ */
+export function bodyView(lm: P[], W: number, H: number): { view: ViewName; swap: boolean } | null {
+  const face = [0, 2, 5].filter((i) => lm[i] && lm[i].v >= 0.6).length >= 2;
+  const ls = lm[11], rs = lm[12];
+  const shoulders = inside(ls, 0.3) && inside(rs, 0.3);
+  const sep = shoulders ? (ls.x - rs.x) * W : 0;
+  let scale = shoulders ? Math.hypot((ls.x - rs.x) * W, (ls.y - rs.y) * H) : 0;
+  const hips = inside(lm[23], 0.3) && inside(lm[24], 0.3);
+  if (shoulders && hips) scale = Math.hypot(((ls.x + rs.x) / 2 - (lm[23].x + lm[24].x) / 2) * W, ((ls.y + rs.y) / 2 - (lm[23].y + lm[24].y) / 2) * H);   // the trunk length
+  const wide = shoulders && Math.abs(sep) > 0.28 * Math.max(scale, 1);
+  if (face && (!shoulders || wide)) return { view: "front", swap: shoulders && sep < 0 };
+  if (wide) return { view: sep > 0 ? "front" : "back", swap: false };
+  // side-on: where does the person look? (toward the left of the picture = we see their left side)
+  const mid = shoulders ? ((ls.x + rs.x) / 2) : hips ? (lm[23].x + lm[24].x) / 2 : NaN;
+  if (inside(lm[0]) && Number.isFinite(mid) && Math.abs(lm[0].x - mid) * W > 0.05 * Math.max(scale, W * 0.15)) return { view: lm[0].x < mid ? "left" : "right", swap: false };
+  for (const [heel, toe] of [[29, 31], [30, 32]]) if (inside(lm[heel]) && inside(lm[toe]) && Math.abs(lm[toe].x - lm[heel].x) * W > 0.02 * W) return { view: lm[toe].x < lm[heel].x ? "left" : "right", swap: false };
+  return shoulders || hips || face ? { view: "front", swap: false } : null;
+}
+
+type Spec = { idx: number; point: string; w?: number; optional?: boolean };
+/** what each part is lined up with: the pose point and the model point it matches (a side-less name follows the side of the limb; the right limb's pose points are the left ones + 1) */
+const LIMB: Record<string, Spec[]> = {
+  shoulder: [{ idx: 11, point: "shoulder" }, { idx: 13, point: "elbow" }],
+  elbow: [{ idx: 13, point: "elbow" }, { idx: 15, point: "wrist" }],
+  hip: [{ idx: 23, point: "hip" }, { idx: 25, point: "knee" }],
+  knee: [{ idx: 25, point: "knee" }, { idx: 27, point: "ankle" }],
+  "ankle-foot": [{ idx: 27, point: "ankle" }, { idx: 31, point: "bigtoe" }, { idx: 29, point: "heel", optional: true, w: 0.8 }],
+};
+
+function limbPairs(lm: P[], spec: Spec[], side: Side, W: number, H: number): Pair[] | null {
+  const out: Pair[] = [];
+  for (const s of spec) {
+    const p = lm[s.idx + (side === "right" ? 1 : 0)];
+    if (inside(p)) out.push({ point: s.point, px: px(p, W, H), w: s.w });
+    else if (!s.optional) return null;
+  }
+  return out;
+}
+
+/** the head from the face points: the top of the head and the chin are placed along the line from the eyes to the mouth, by the usual proportions of a head */
+export function headCandidate(lm: P[], W: number, H: number): Cand | null {
+  if ([2, 5, 9, 10].some((i) => !inside(lm[i], 0))) return null;
+  const e = { x: ((lm[2].x + lm[5].x) / 2) * W, y: ((lm[2].y + lm[5].y) / 2) * H };
+  const m = { x: ((lm[9].x + lm[10].x) / 2) * W, y: ((lm[9].y + lm[10].y) / 2) * H };
+  const d = dist(e, m);
+  if (d < Math.min(W, H) * 0.03) return null;
+  const ux = (m.x - e.x) / d, uy = (m.y - e.y) / d;
+  const top = { x: e.x - ux * d * 1.8, y: e.y - uy * d * 1.8 }, chin = { x: e.x + ux * d * 1.8, y: e.y + uy * d * 1.8 };
+  return { regionId: "jaw-head", side: "left", view: "front", pairs: [{ point: "mid.headtop", px: top }, { point: "mid.chin", px: chin }], taps: [top, chin], score: (d * 3.6) / Math.min(W, H) * 0.9 };
+}
+
+export function poseCandidates(lm: P[] | null | undefined, W: number, H: number): Cand[] {
+  if (!lm || lm.length < 29) return [];
+  const facing = bodyView(lm, W, H);
+  const view: ViewName = facing?.view ?? "front";
+  const swap = facing?.swap ?? false;
+  const m = Math.min(W, H);
+  const out: Cand[] = [];
+  const push = (regionId: string, side: Side, pairs: Pair[] | null, bonus = 1, length?: number) => {
+    if (!pairs || pairs.length < 2) return;
+    const [a, b] = first2(pairs);
+    out.push({ regionId, side, view, pairs, taps: [a, b], score: ((length ?? dist(a, b)) / m) * bonus });
+  };
+  // the trunk: both shoulders and both hips (a side-on trunk is the spine's own view)
+  if ([11, 12, 23, 24].every((i) => inside(lm[i]))) {
+    const [iL, iR, hL, hR] = swap ? [12, 11, 24, 23] : [11, 12, 23, 24];   // a model that has the two sides swapped: its "left" is the person's right
+    const pairs: Pair[] = [{ point: "left.shoulder", px: px(lm[iL], W, H) }, { point: "right.shoulder", px: px(lm[iR], W, H) }, { point: "left.hip", px: px(lm[hL], W, H) }, { point: "right.hip", px: px(lm[hR], W, H) }];
+    if (view === "left" || view === "right") {
+      // side-on the two shoulders lie almost on one another: the picture only gives the length of the trunk (the shoulder middle to the hip middle)
+      const sm = { x: (pairs[0].px.x + pairs[1].px.x) / 2, y: (pairs[0].px.y + pairs[1].px.y) / 2 }, hm = { x: (pairs[2].px.x + pairs[3].px.x) / 2, y: (pairs[2].px.y + pairs[3].px.y) / 2 };
+      push("back", "left", [{ point: "mid.c7", px: sm }, { point: "mid.l5", px: hm }], 1.25);
+    } else {
+      const sm = { x: (pairs[0].px.x + pairs[1].px.x) / 2, y: (pairs[0].px.y + pairs[1].px.y) / 2 }, hm = { x: (pairs[2].px.x + pairs[3].px.x) / 2, y: (pairs[2].px.y + pairs[3].px.y) / 2 };
+      push(view === "back" ? "back" : "chest", "left", pairs, 1.25, dist(sm, hm));   // the trunk is as prominent as it is long
+      out[out.length - 1].across = { axis: ["mid.l5", "mid.c7"], joints: [{ a: "left.shoulder", b: "right.shoulder", img: acrossDistance(hm, sm, pairs[0].px, pairs[1].px) }, { a: "left.hip", b: "right.hip", img: acrossDistance(hm, sm, pairs[2].px, pairs[3].px) }] };
+    }
+  }
+  // the limbs: a side-on person shows the side nearest the camera only
+  for (const id of Object.keys(LIMB)) {
+    for (const side of ["left", "right"] as Side[]) {
+      if (view === "left" && side === "right") continue;
+      if (view === "right" && side === "left") continue;
+      const lp = limbPairs(lm, LIMB[id], side, W, H);
+      push(id, swap ? (side === "left" ? "right" : "left") : side, lp);
+      if (lp && id !== "ankle-foot") out[out.length - 1].across = { axis: [lp[0].point, lp[1].point] };   // the width comes from the silhouette (the segmentation mask)
+    }
+  }
+  const head = headCandidate(lm, W, H);
+  if (head && view === "front") out.push(head);
+  return out.sort((a, b) => b.score - a.score);
+}
+
+/** The candidates of one picture, best first: a hand (when its model sees one) and the parts of the body the pose model sees. */
+export function allCandidates(pose: Cand[], hand: Cand | null): Cand[] {
+  return (hand ? [hand, ...pose] : pose).sort((a, b) => b.score - a.score);
+}
+
+export function regionSided(id: string): boolean { return !!LENS_BY_ID[id]?.sided; }
