@@ -10,6 +10,7 @@ import { describe } from "@/lib/anatomy-lens/descriptions";
 import { CONDITION_TITLES } from "@/lib/anatomy-lens/condition-titles";
 import type { Layer, LabelSpot, LensEngine, ModelIndex, Pixel, Side, V3 } from "@/components/anatomy-lens/engine";
 import type { Across, Cand, Chain, Pair } from "@/components/anatomy-lens/auto-part";
+import { placeOnRig } from "@/components/anatomy-lens/place-rig";
 import { openCamera, closeCamera } from "@/lib/formcheck/browser/camera";
 import { reloadIfPolicyBlocksCamera } from "@/lib/formcheck/browser/policy-reload";
 import "./anatomy-lens.css";
@@ -88,8 +89,10 @@ export default function AnatomyLens() {
   const [count, setCount] = useState(0);                         // the auto-capture count-down (3, 2, 1), 0 when none
   const [autoCap, setAutoCap] = useState(true);
   const [locked, setLocked] = useState(true);                // while the camera is searching, no anatomy is drawn over the picture
-  const [guide, setGuide] = useState<Pixel[]>([]);            // the joints the camera has found, drawn over the picture so the person can see what it sees
+  const [guide, setGuide] = useState<Pixel[][]>([]);            // the joints the camera has found, drawn over the picture so the person can see what it sees
   const [adjust, setAdjust] = useState<Chain | null>(null);   // the joints of the limb line, as dots the person can drag onto the real joints
+  const [bodyMode, setBodyMode] = useState(true);            // the live camera draws every part of the body it finds at once (head, trunk, arms, legs)
+  const bodyRef = useRef<import("@/components/anatomy-lens/body-rigs").BodyRigs | null>(null);
   const [flip, setFlip] = useState(false);                       // the left and right of what the camera found, swapped
 
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -98,7 +101,7 @@ export default function AnatomyLens() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const keepPlacement = useRef(false);
   const pendingFit = useRef<{ regionId: string; side: Side; pairs: Pair[]; across?: Across; chain?: Chain } | null>(null);
-  const liveState = useRef({ regionId: null as string | null, side: "left" as Side, view: "front", status: "idle" as string, box: { W: 360, H: 450 }, autoCap: true, flip: false });
+  const liveState = useRef({ regionId: null as string | null, side: "left" as Side, view: "front", status: "idle" as string, box: { W: 360, H: 450 }, autoCap: true, flip: false, bodyMode: true, layers: new Set<Layer>() });
   const hold = useRef(0);
   const captureRef = useRef<() => void>(() => {});
   const engineRef = useRef<LensEngine | null>(null);
@@ -133,7 +136,7 @@ export default function AnatomyLens() {
     return () => ro.disconnect();
   }, [photo, liveDim, regionId]);
 
-  liveState.current = { regionId, side, view: viewId, status, box, autoCap, flip };
+  liveState.current = { regionId, side, view: viewId, status, box, autoCap, flip, bodyMode, layers };
 
   /** The 3D picture must be exactly as big as the stage it lies on, or everything drawn on it is stretched and shifted: made so whenever the engine is used. */
   const syncSize = (eng: LensEngine) => {
@@ -141,16 +144,25 @@ export default function AnatomyLens() {
     if (eng.W !== b.W || eng.H !== b.H) eng.setSize(b.W, b.H);
   };
 
+  /** the whole-body drawing is let go and the single part shows again */
+  const leaveBody = () => {
+    if (!bodyRef.current) return;
+    bodyRef.current.dispose(); bodyRef.current = null;
+    engineRef.current?.setVisible(true);
+    engineRef.current?.renderNow();
+  };
+
   const recompute = useCallback(() => {
     const eng = engineRef.current;
     if (!eng || !labelsOn) { setLabels([]); return; }
     const order: Layer[] = ["nerves", "muscles", "ligaments", "bones"];
-    const top = order.find((l) => layers.has(l) && eng.has(l));
+    const src: { has: (l: Layer) => boolean; labelSpots: (l: Layer, n: number) => LabelSpot[] } = bodyRef.current ?? eng;
+    const top = order.find((l) => layers.has(l) && src.has(l));
     if (!top) { setLabels([]); return; }
     measureRef.current ??= document.createElement("canvas").getContext("2d");
     const g = measureRef.current;
     if (g) g.font = "700 12px system-ui, sans-serif";
-    setLabels(placeLabels(eng.labelSpots(top, 8), eng.W, eng.H, (t) => g?.measureText(t).width ?? t.length * 7));
+    setLabels(placeLabels(src.labelSpots(top, bodyRef.current ? 10 : 8), eng.W, eng.H, (t) => g?.measureText(t).width ?? t.length * 7));
   }, [labelsOn, layers]);
   const recomputeRef = useRef(recompute);
   recomputeRef.current = recompute;
@@ -214,13 +226,14 @@ export default function AnatomyLens() {
 
   useEffect(() => { if (keepPlacement.current) { keepPlacement.current = false; later(); return; } engineRef.current?.fitToView(); later(); }, [photo, later]);
   useEffect(() => { setAdjust(null); }, [photo, regionId, side, live]);
-  useEffect(() => { engineRef.current?.setLayers(layers); later(); }, [layers, later, labelsOn]);
+  useEffect(() => { engineRef.current?.setLayers(layers); bodyRef.current?.setLayers(layers); later(); }, [layers, later, labelsOn]);
   useEffect(() => { const v = VIEWS.find((x) => x.id === viewId); if (v) { setYaw(v.yaw); setPitch(v.pitch); } }, [viewId]);
   useEffect(() => { engineRef.current?.setView(yaw, pitch); later(); }, [yaw, pitch, later]);
-  useEffect(() => { engineRef.current?.setHighlight(info?.k ?? null); }, [info]);
+  useEffect(() => { engineRef.current?.setHighlight(info?.k ?? null); bodyRef.current?.setHighlight(info?.k ?? null); }, [info]);
 
   const pickRegion = (id: string) => {
     const r = LENS_BY_ID[id];
+    leaveBody();
     setRegionId(id);
     const v = VIEWS.find((x) => x.yaw === r.view && x.pitch === 0) ?? VIEWS[0];
     setViewId(v.id);
@@ -241,31 +254,10 @@ export default function AnatomyLens() {
     if (!eng || !idx) return;
     lastPlaced.current = { sd, pairs, across, chain };
     syncSize(eng);
-    const pt = (spec: string): V3 | null => {
-      const [group, key] = spec.includes(".") ? spec.split(".") : [sd, spec];
-      return (idx.points as Record<string, Record<string, V3>>)[group]?.[key] ?? null;
-    };
-    const used = pairs.flatMap((p) => { const m = pt(p.point); return m ? [{ m, q: p.px, w: p.w }] : []; });
-    if (used.length < 2) return;
-    eng.fitPoints(used);
-    // the whole limb: the anatomy bends at the person's joints and is as wide as their silhouette at each of them
-    let warped = false;
-    if (chain && chain.nodes.length >= 2) {
-      const rest = chain.nodes.map((n) => pt(n.point));
-      if (rest.every((r): r is V3 => !!r)) {
-        const first = chain.nodes[0].point, last = chain.nodes[chain.nodes.length - 1].point;
-        // a line that starts at the elbow or knee leaves out what lies above it (the upper arm, the thigh); one that ends at a fingertip or toe leaves out what lies beyond it
-        const ks = eng.setLimbWarp({ rest, target: chain.nodes.map((n) => n.px), widths: chain.widths, centers: chain.centers, clipStart: first === "elbow" || first === "knee", clipEnd: last === "fingertip" || last === "bigtoe" });
-        warped = !!ks;
-        canvasRef.current?.setAttribute("data-warp", ks ? ks.map((k) => k.toFixed(2)).join(",") : "off");
-      }
-    }
-    if (!warped && across) {   // no limb line to follow (a trunk, a head): as wide as the person's own shoulders and hips, or the silhouette
-      const a = pt(across.axis[0]), b = pt(across.axis[1]);
-      const joints = (across.joints ?? []).flatMap((j) => { const ja = pt(j.a), jb = pt(j.b); return ja && jb ? [{ a: ja, b: jb, img: j.img }] : []; });
-      if (a && b && (joints.length || across.envelope)) canvasRef.current?.setAttribute("data-across", eng.fitAcross([a, b], { joints, envelope: across.envelope }).toFixed(2));   // how much wider (>1) or slimmer (<1) than the standard model
-      else canvasRef.current?.setAttribute("data-across", "1.00");
-    }
+    const done = placeOnRig(eng, idx, sd, pairs, across, chain);
+    if (!done.placed) return;
+    canvasRef.current?.setAttribute("data-warp", done.warp ? done.warp.map((k) => k.toFixed(2)).join(",") : "off");
+    if (done.across !== null) canvasRef.current?.setAttribute("data-across", done.across.toFixed(2));   // how much wider (>1) or slimmer (<1) than the standard model
     eng.renderNow();
   };
   const applyTaps = async (a: Pixel, b: Pixel) => {
@@ -293,7 +285,7 @@ export default function AnatomyLens() {
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const g = gesture.current, eng = engineRef.current;
-    if (!g || !eng || !pointers.current.has(e.pointerId) || step || live) return;
+    if (!g || !eng || !pointers.current.has(e.pointerId) || step || live || bodyRef.current) return;
     pointers.current.set(e.pointerId, stagePoint(e));
     const pts = [...pointers.current.values()];
     if (pts.length === 1) {
@@ -327,12 +319,12 @@ export default function AnatomyLens() {
   const onTap = (p: Pixel) => {
     if (step === 1) { setFirst(p); setStep(2); return; }
     if (step === 2 && first) { setStep(0); void applyTaps(first, p); setFirst(null); setNote(""); return; }
-    const hit = engineRef.current?.pick(p);
+    const hit = (bodyRef.current ?? engineRef.current)?.pick(p);
     setInfo(hit ? { k: hit.k, l: hit.l, t: hit.t } : null);
   };
   const onWheel = (e: React.WheelEvent) => {
     const eng = engineRef.current;
-    if (!eng || step || live) return;
+    if (!eng || step || live || bodyRef.current) return;
     const p = stagePoint(e);
     const k = Math.exp(-e.deltaY * 0.0012);
     eng.setPlacement({ scale: eng.scale * k, tx: p.x - (p.x - eng.tx) * k, ty: p.y - (p.y - eng.ty) * k });
@@ -359,6 +351,7 @@ export default function AnatomyLens() {
   const autoFit = async () => {
     const img = imgRef.current;
     if (!img || !photo) { setNote(ur ? "Pehle photo lagayein." : "Add a photo first."); return; }
+    leaveBody();
     setBusy("pose"); setNote(ur ? "Aap ke jism ko dhoond raha hai… (pehli baar model download hota hai)" : "Looking for your body… (the first time it downloads the models)");
     let cands: Cand[] = [];
     let failed = false;
@@ -418,9 +411,11 @@ export default function AnatomyLens() {
       stream = opened.camera.stream;
       setLiveDim({ w: opened.camera.width, h: opened.camera.height });
       let detector;
+      let bodyMod: typeof import("@/components/anatomy-lens/body-rigs");
       try {
         const { LiveDetector } = await import("@/components/anatomy-lens/live-detect");
         detector = await LiveDetector.create("lite");
+        bodyMod = await import("@/components/anatomy-lens/body-rigs");
         points.current ??= await loadIndex();
       } catch { if (!stop) { setLive(false); setNote(ur ? "Body-finder is phone par shuru nahi ho saka. Photo chunein ya do tap istemal karein." : "The body-finder could not start on this phone. Choose a photo or use the two taps."); } closeCamera(v, stream); return; }
       if (stop) { detector.close(); closeCamera(v, stream); return; }
@@ -429,14 +424,47 @@ export default function AnatomyLens() {
       let voteKey = "", votes = 0, miss = 0, smooth: Pair[] | null = null, smoothAcross: Across | undefined, smoothChain: Chain | undefined, smoothKey = "", lockSince = 0, countFrom = 0, shownKey = "", viewVote = "", viewVotes = 0;
       const cutCount = () => { lockSince = 0; countFrom = 0; setCount(0); };
       setLocked(false);
-      let labelAt = 0;
+      let labelAt = 0, bmiss = 0, labelAtB = 0;
+      const PART_NAME: Record<string, [string, string]> = { trunk: ["trunk", "seena/peeth"], head: ["head", "sar"], "arm-left": ["left arm", "left bazu"], "arm-right": ["right arm", "right bazu"], "leg-left": ["left leg", "left taang"], "leg-right": ["right leg", "right taang"] };
+      /** the whole-body view: every part the camera finds is drawn at once, each lined up with its own part of the person; returns true when this handled the picture */
+      const bodyStep = (cands: Cand[], now: number, L: typeof liveState.current): boolean => {
+        const eng0 = engineRef.current;
+        if (!eng0 || L.status !== "ready" || !points.current) return true;      // the stage is still loading
+        if (!bodyRef.current) { bodyRef.current = new bodyMod.BodyRigs(eng0.core, points.current, MODELS, L.layers); eng0.setVisible(false); }
+        const parts = bodyMod.partsOf(cands);
+        const drawn = bodyRef.current.update(parts, now);
+        if (drawn.length) {
+          bmiss = 0; setLocked(true);
+          if (now - labelAtB > 350) {
+            labelAtB = now; later();
+            setGuide(parts.map((p) => (p.chain ? p.chain.nodes.map((n) => n.px) : p.pairs.map((q) => q.px))));
+            const b = bodyRef.current;
+            setAvailable({ bones: true, muscles: true, ligaments: b.has("ligaments"), nerves: b.has("nerves") });
+          }
+          const names = drawn.map((k) => PART_NAME[k][ur ? 1 : 0]).join(", ");
+          setLiveMsg(bodyRef.current.loading ? (ur ? `Hisse load ho rahe hain… (${names})` : `Loading parts… (${names})`) : (ur ? `Mil gaye: ${names}` : `Found: ${names}`));
+          if (!lockSince) lockSince = now;
+          if (L.autoCap && !countFrom && now - lockSince > 1800) countFrom = now;
+          if (countFrom) {
+            const left = 3 - Math.floor((now - countFrom) / 1000);
+            if (left <= 0) { cutCount(); captureRef.current(); return true; }
+            setCount((c) => (c === left ? c : left));
+          }
+        } else if (++bmiss > 12) {
+          setLocked(false); setGuide([]); cutCount();
+          setLiveMsg(ur ? "Jism ka hissa dhoond raha hai… jism ya hath camera ke saamne laayein, roshni theek ho, aur joint ke oopar neeche ka hissa bhi nazar aaye (jaise poora bazu ya poori taang)." : "Looking for a part of the body… bring your body or a hand into view, in good light, with the joint above and below the part in the picture (for example the whole arm or leg).");
+        }
+        return true;
+      };
       const tick = () => {
         if (stop) return;
         const L = liveState.current;
         if (v.readyState >= 2 && !document.hidden) {
           const cands = detector.detect(v, L.box.W, L.box.H).map((c) => turned(c, L.flip));
-          const best = cands[0];
           const now = performance.now();
+          if (L.bodyMode && bodyStep(cands, now, L)) { timer = window.setTimeout(tick, 70); return; }
+          if (bodyRef.current) { bodyRef.current.dispose(); bodyRef.current = null; engineRef.current?.setVisible(true); }   // switched back to one part at a time
+          const best = cands[0];
           if (!best) {
             if (++miss > 12) { setLocked(false); setGuide([]); setLiveMsg(ur ? "Jism ka hissa dhoond raha hai… hath ya jism camera ke saamne laayein. Roshni theek ho, aur joint ke oopar neeche ka hissa bhi nazar aaye (jaise poora bazu)." : "Looking for a part of the body… bring a hand or your body into view, in good light, with the joint above and below the part in the picture (for example the whole arm)."); cutCount(); if (shownKey) { shownKey = ""; setSeen([]); } }
           } else {
@@ -473,7 +501,7 @@ export default function AnatomyLens() {
                 } else smoothChain = undefined;
                 placePairs(L.side, smooth, smoothAcross, smoothChain);
                 setLocked(true);
-                if (now - labelAt > 350) { labelAt = now; later(); setGuide(smoothChain ? smoothChain.nodes.map((n) => n.px) : smooth.map((p) => p.px)); }
+                if (now - labelAt > 350) { labelAt = now; later(); setGuide([smoothChain ? smoothChain.nodes.map((n) => n.px) : smooth.map((p) => p.px)]); }
                 setLiveMsg(ur ? `${r.name.ur}${r.sided ? (L.side === "left" ? " (left)" : " (right)") : ""}: ${viewText(r.id, mine.view, true)}` : `${r.name.en}${r.sided ? (L.side === "left" ? " (left)" : " (right)") : ""}: ${viewText(r.id, mine.view, false)}`);
                 if (!lockSince) lockSince = now;
                 if (L.autoCap && !countFrom && now - lockSince > 1500) countFrom = now;
@@ -498,7 +526,7 @@ export default function AnatomyLens() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [live, facing]);
 
-  const startLive = () => { setPhoto(null); setNote(""); setStep(0); setLive(true); if (!regionId) pickRegion("chest"); };
+  const startLive = () => { leaveBody(); setPhoto(null); setNote(""); setStep(0); setLive(true); if (!regionId) pickRegion("chest"); };
   const capture = () => {
     const v = videoRef.current;
     if (!v || !v.videoWidth) return;
@@ -520,7 +548,7 @@ export default function AnatomyLens() {
     if (!file || !file.type.startsWith("image/")) return;
     const url = URL.createObjectURL(file);
     const img = new window.Image();
-    img.onload = () => { setPhoto((old) => { if (old) URL.revokeObjectURL(old.url); return { url, w: img.naturalWidth, h: img.naturalHeight }; }); setNote(""); setStep(0); };
+    img.onload = () => { leaveBody(); setPhoto((old) => { if (old) URL.revokeObjectURL(old.url); return { url, w: img.naturalWidth, h: img.naturalHeight }; }); setNote(""); setStep(0); };
     img.onerror = () => URL.revokeObjectURL(url);
     img.src = url;
   };
@@ -646,7 +674,7 @@ export default function AnatomyLens() {
                   <circle cx={l.spot.cx} cy={l.spot.cy} r="3.5" />
                 </g>
               )) : null}
-              {live && guide.length > 1 ? <g className="al-guide"><polyline points={guide.map((g) => `${g.x},${g.y}`).join(" ")} />{guide.map((g, i) => <circle key={i} cx={g.x} cy={g.y} r="4" />)}</g> : null}
+              {live && guide.length ? <g className="al-guide">{guide.map((line, li) => <g key={li}>{line.length > 1 ? <polyline points={line.map((g) => `${g.x},${g.y}`).join(" ")} /> : null}{line.map((g, i) => <circle key={i} cx={g.x} cy={g.y} r="4" />)}</g>)}</g> : null}
               {first ? <circle cx={first.x} cy={first.y} r="9" className="al-mark" /> : null}
             </svg>
             <div className="al-labels">
@@ -676,15 +704,16 @@ export default function AnatomyLens() {
             <button type="button" className="al-btn al-ghost" onClick={() => setFacing((f) => (f === "environment" ? "user" : "environment"))}><SwitchCamera aria-hidden="true" /> <Ur en="Flip camera" ur="Camera palten" /></button>
             <button type="button" className="al-btn al-ghost" aria-pressed={flip} onClick={() => setFlip((f) => !f)}>{regionId === "wrist-hand" ? <Ur en="Wrong hand or palm/back? Turn over" ur="Ulta hath ya hatheli/pusht? Palten" /> : <Ur en="Wrong side? Swap left/right" ur="Side ulta? Left/right badlein" />}</button>
             <button type="button" className="al-btn al-ghost" onClick={() => setLive(false)}><X aria-hidden="true" /> <Ur en="Close camera" ur="Camera band karein" /></button>
+            <label className="al-check"><input type="checkbox" checked={bodyMode} onChange={(e) => setBodyMode(e.target.checked)} /> <Ur en="Show every part of the body at once" ur="Jism ke saare hisse ek saath dikhayein" /></label>
             <label className="al-check"><input type="checkbox" checked={autoCap} onChange={(e) => setAutoCap(e.target.checked)} /> <Ur en="Take the picture by itself when the part is found" ur="Hissa milte hi khud tasveer lein" /></label>
-            {seen.length > 1 ? <div className="al-seen" role="group" aria-label={ur ? "Camera ko ye hisse bhi nazar aa rahe hain" : "Other parts the camera sees"}><span><Ur en="Also seen:" ur="Ye bhi nazar aa rahe hain:" /></span>{seen.map((o) => <button key={o.regionId + o.side} type="button" className="al-chip-s" aria-pressed={o.regionId === regionId} onClick={() => { hold.current = performance.now() + 8000; const r = LENS_BY_ID[o.regionId]; pendingFit.current = null; setRegionId(r.id); if (r.sided) setSide(o.side); }}>{ur ? LENS_BY_ID[o.regionId].name.ur : LENS_BY_ID[o.regionId].name.en}</button>)}</div> : null}
+            {seen.length > 1 && !bodyMode ? <div className="al-seen" role="group" aria-label={ur ? "Camera ko ye hisse bhi nazar aa rahe hain" : "Other parts the camera sees"}><span><Ur en="Also seen:" ur="Ye bhi nazar aa rahe hain:" /></span>{seen.map((o) => <button key={o.regionId + o.side} type="button" className="al-chip-s" aria-pressed={o.regionId === regionId} onClick={() => { hold.current = performance.now() + 8000; const r = LENS_BY_ID[o.regionId]; pendingFit.current = null; setRegionId(r.id); if (r.sided) setSide(o.side); }}>{ur ? LENS_BY_ID[o.regionId].name.ur : LENS_BY_ID[o.regionId].name.en}</button>)}</div> : null}
           </div>
         ) : null}
         <div className="al-row al-row-tight">
           <button type="button" className="al-btn" disabled={status !== "ready" || busy !== ""} onClick={() => { setStep(1); setFirst(null); setNote(""); }}><Crosshair aria-hidden="true" /> <Ur en="Line it up (2 taps)" ur="Photo par lagayein (2 tap)" /></button>
           {!live ? <button type="button" className="al-btn al-ghost" disabled={status !== "ready" || !photo || busy !== ""} onClick={() => void autoFit()}>{busy === "pose" ? <Loader2 aria-hidden="true" className="al-spin" /> : <ScanSearch aria-hidden="true" />} <Ur en="Find my body for me" ur="Mera jism khud dhoondein" /></button> : null}
           {!live && lastPlaced.current?.chain ? <button type="button" className="al-btn al-ghost" aria-pressed={!!adjust} onClick={() => (adjust ? setAdjust(null) : startAdjust())}><Move aria-hidden="true" /> {adjust ? <Ur en="Done adjusting" ur="Adjust mukammal" /> : <Ur en="Adjust the joints" ur="Joints theek karein" />}</button> : null}
-          <button type="button" className="al-btn al-ghost" disabled={status !== "ready"} onClick={() => { engineRef.current?.fitToView(); later(); setNote(""); }}><RotateCcw aria-hidden="true" /> <Ur en="Reset" ur="Reset" /></button>
+          <button type="button" className="al-btn al-ghost" disabled={status !== "ready"} onClick={() => { leaveBody(); engineRef.current?.fitToView(); later(); setNote(""); }}><RotateCcw aria-hidden="true" /> <Ur en="Reset" ur="Reset" /></button>
           {step > 0 ? <button type="button" className="al-btn al-ghost" onClick={() => { setStep(0); setFirst(null); }}><X aria-hidden="true" /> <Ur en="Cancel" ur="Cancel" /></button> : null}
         </div>
         {note ? <p className="al-note" role="status">{note}</p> : <p className="al-note"><Ur en="Tap “Line it up”, then tap the two points it asks for on your photo. Drag to move it, pinch to resize and twist, and use the buttons above to turn it (front, back, sides)." ur="“Photo par lagayein” dabayein, phir photo par wo do jagah tap karein jo ye poochta hai. Khiskane ke liye drag, bara chhota aur ghumane ke liye pinch karein, aur oopar ke buttons se ghumayein (saamne, peeche, side)." /></p>}

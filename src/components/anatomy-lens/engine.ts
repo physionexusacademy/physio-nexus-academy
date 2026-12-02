@@ -8,7 +8,7 @@
  * the person's left on +x, facing +z. Nothing is drawn by itself: the page asks for a render after every change (a still picture, never an animation loop).
  */
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { SchematicPath } from "./schematic";
 import { groupOf } from "@/lib/anatomy-lens/groups";
 import { WARP_GLSL_BODY, WARP_GLSL_DECL, WARP_MAX_NODES, warpPoint, type V2, type WarpSpec } from "./limb-warp.ts";
@@ -33,10 +33,54 @@ function colorFor(meta: PartMeta): THREE.Color {
 
 type Entry = { mesh: THREE.Mesh; meta: PartMeta; layer: Layer; base: THREE.Color; gk: string; gl: string; clip?: boolean };
 
-export class LensEngine {
+/**
+ * The drawing surface: one canvas, one renderer, one scene with its lights. Several `LensEngine`s (one per part of the body: the trunk, the head, each arm, each leg) can share it,
+ * each placed and warped on its own, so a whole body is drawn at once on one canvas.
+ */
+export class StageCore {
   readonly renderer: THREE.WebGLRenderer;
-  private scene = new THREE.Scene();
-  private camera: THREE.OrthographicCamera;
+  readonly scene = new THREE.Scene();
+  readonly camera: THREE.OrthographicCamera;
+  W: number; H: number;
+  private raf = 0;
+  /** the loaded model files, shared by every body part on this surface (the arm, the leg and the trunk sets reuse the same files), and their geometries, let go with the surface */
+  readonly gltf = new Map<string, Promise<GLTF>>();
+  readonly geometries = new Set<THREE.BufferGeometry>();
+  constructor(canvas: HTMLCanvasElement, W: number, H: number) {
+    this.W = W; this.H = H;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power", preserveDrawingBuffer: false });
+    this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    this.renderer.setClearColor(0x000000, 0);
+    this.camera = new THREE.OrthographicCamera(0, W, H, 0, -5000, 5000);
+    this.setSize(W, H);
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x6a7280, 1.25));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-300, 500, 900); this.scene.add(key);
+    const fill = new THREE.DirectionalLight(0xbfd8ff, 0.45); fill.position.set(400, -200, 500); this.scene.add(fill);
+  }
+  setSize(W: number, H: number) {
+    this.W = W; this.H = H;
+    this.renderer.setSize(W, H, false);
+    this.camera.left = 0; this.camera.right = W; this.camera.top = H; this.camera.bottom = 0; this.camera.updateProjectionMatrix();
+  }
+  setQuality(low: boolean) {
+    this.renderer.setPixelRatio(low ? 1 : Math.min(2, window.devicePixelRatio || 1));
+    this.renderer.setSize(this.W, this.H, false);
+    if (!low) this.requestRender();
+  }
+  requestRender() {
+    if (this.raf) return;
+    this.raf = requestAnimationFrame(() => { this.raf = 0; this.renderer.render(this.scene, this.camera); });
+  }
+  renderNow() { cancelAnimationFrame(this.raf); this.raf = 0; this.renderer.render(this.scene, this.camera); }
+  dispose() { cancelAnimationFrame(this.raf); for (const g of this.geometries) g.dispose(); this.geometries.clear(); this.gltf.clear(); this.renderer.dispose(); }
+}
+
+export class LensEngine {
+  readonly core: StageCore;
+  private readonly ownsCore: boolean;
+  get renderer(): THREE.WebGLRenderer { return this.core.renderer; }
+  private get scene(): THREE.Scene { return this.core.scene; }
+  private get camera(): THREE.OrthographicCamera { return this.core.camera; }
   private place = new THREE.Group();   // position (px), scale (px per metre), roll
   private axisA = new THREE.Group();   // the width of the body part: these three groups stretch the anatomy across one line of the picture (the limb's own line) ...
   private axisS = new THREE.Group();
@@ -67,32 +111,25 @@ export class LensEngine {
   private highlight: string | null = null;
   private visibleLayers = new Set<Layer>(["bones", "muscles", "ligaments"]);
 
-  constructor(canvas: HTMLCanvasElement, W: number, H: number) {
-    this.W = W; this.H = H;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power", preserveDrawingBuffer: false });
-    this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    this.renderer.setClearColor(0x000000, 0);
-    this.camera = new THREE.OrthographicCamera(0, W, H, 0, -5000, 5000);
-    this.setSize(W, H);
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x6a7280, 1.25));
-    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-300, 500, 900); this.scene.add(key);
-    const fill = new THREE.DirectionalLight(0xbfd8ff, 0.45); fill.position.set(400, -200, 500); this.scene.add(fill);
+  /** `target`: a canvas (the engine makes its own drawing surface) or a `StageCore` shared with other engines (this one is one more body part on it). */
+  constructor(target: HTMLCanvasElement | StageCore, W?: number, H?: number) {
+    this.ownsCore = !(target instanceof StageCore);
+    this.core = target instanceof StageCore ? target : new StageCore(target, W ?? 360, H ?? 450);
+    this.W = this.core.W; this.H = this.core.H;
     this.scene.add(this.place); this.place.add(this.axisA); this.axisA.add(this.axisS); this.axisS.add(this.axisB); this.axisB.add(this.pivot); this.pivot.add(this.model);
   }
 
   /** A lighter picture while a finger is moving the anatomy (less to draw on a slow phone), the full one when it stops. */
-  setQuality(low: boolean) {
-    this.renderer.setPixelRatio(low ? 1 : Math.min(2, window.devicePixelRatio || 1));
-    this.renderer.setSize(this.W, this.H, false);
-    if (!low) this.requestRender();
-  }
+  setQuality(low: boolean) { this.core.setQuality(low); }
 
   setSize(W: number, H: number) {
     this.W = W; this.H = H;
-    this.renderer.setSize(W, H, false);
-    this.camera.left = 0; this.camera.right = W; this.camera.top = H; this.camera.bottom = 0; this.camera.updateProjectionMatrix();
+    if (this.ownsCore) this.core.setSize(W, H);
     this.apply();
   }
+
+  /** shows or hides this body part */
+  setVisible(v: boolean) { this.place.visible = v; this.requestRender(); }
 
   /** Loads the parts of one region. `side`: which limb to show (the trunk and the head show both sides). */
   async load(index: ModelIndex, regionId: string, side: Side, base: string, onProgress?: (done: number, total: number) => void) {
@@ -103,7 +140,10 @@ export class LensEngine {
     const loader = new GLTFLoader();
     let done = 0;
     await Promise.all(region.files.map(async (file, fi) => {
-      const gltf = await loader.loadAsync(base + file);
+      const url = base + file;
+      let pending = this.core.gltf.get(url);
+      if (!pending) { pending = loader.loadAsync(url); this.core.gltf.set(url, pending); pending.catch(() => this.core.gltf.delete(url)); }
+      const gltf = await pending;
       gltf.scene.updateMatrixWorld(true);
       // the loader drops ":" from node names, so the original name is read from userData
       const byName = new Map<string, THREE.Object3D>();
@@ -120,7 +160,7 @@ export class LensEngine {
           mesh.frustumCulled = false;   // the warp moves the vertices off the box the geometry came with
           src.matrixWorld.decompose(mesh.position, mesh.quaternion, mesh.scale);
           if (!src.geometry.attributes.normal) src.geometry.computeVertexNormals();
-          this.geometries.add(src.geometry);
+          this.core.geometries.add(src.geometry);   // the surface owns it (other body parts may draw the same one)
           this.model.add(mesh);
           const grp = groupOf(meta.k, meta.l);
           this.entries.push({ mesh, meta, layer: layerOf(meta.t), base: mat.color.clone(), gk: grp.k, gl: grp.l });
@@ -233,11 +273,8 @@ export class LensEngine {
     this.requestRender();
   }
 
-  requestRender() {
-    if (this.raf) return;
-    this.raf = requestAnimationFrame(() => { this.raf = 0; this.renderer.render(this.scene, this.camera); });
-  }
-  renderNow() { cancelAnimationFrame(this.raf); this.raf = 0; this.renderer.render(this.scene, this.camera); }
+  requestRender() { this.core.requestRender(); }
+  renderNow() { this.core.renderNow(); }
 
   /** Where a point of the model is in the photo (pixels). */
   modelToPixel(p: V3): Pixel {
@@ -572,8 +609,8 @@ export class LensEngine {
   count() { return this.entries.length; }
 
   dispose() {
-    cancelAnimationFrame(this.raf);
     this.clear();
-    this.renderer.dispose();
+    this.scene.remove(this.place);
+    if (this.ownsCore) this.core.dispose();
   }
 }
