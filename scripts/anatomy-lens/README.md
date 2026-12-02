@@ -1,13 +1,21 @@
-# Anatomy Lens: where the plates come from
+# Anatomy Lens: where the anatomy comes from
 
-The plates are the public-domain drawings of Gray's Anatomy (20th edition, 1918, mainly by Henry Vandyke Carter), as hosted on Wikimedia Commons (`File:Gray<number>.png`).
-They are free to use with no licence fee and no share-alike condition, and every plate used is listed with its Commons file name, licence and author in `src/lib/anatomy-lens/credits.ts`
-and on the page (Picture credits).
+The Anatomy Lens draws 3D anatomy on a person's own photo. The anatomy is **BodyParts3D 4.0**, © The Database Center for Life Science (DBCLS), licensed under
+**Creative Commons Attribution 4.0 (CC BY 4.0)**: free to use and adapt, including commercially, as long as the credit stays. It was taken from the npm package
+`@somakine/bodyparts3d-musculoskeletal` (a glTF packaging of the same data, also CC BY 4.0).
 
-How the set was made (these scripts are kept for the record; they need network access to Wikimedia and use a generic User-Agent):
-1. `fetch-captions.py` — asks the Commons API for the caption, licence and author of every `Gray<number>` file.
-2. `download-plates.py` — downloads the chosen plates (the list `want` inside).
-3. `build-plates.py` — converts exactly the plates used in `src/lib/anatomy-lens/regions.ts` to WebP in `public/anatomy-lens/`, and writes `credits.ts` and `condition-titles.ts`.
+Every page that shows it carries the credit line (see `CREDIT` in `src/app/anatomy-lens/AnatomyLens.tsx`) and the saved pictures carry it too.
 
-Rules: only plates whose Commons licence is "Public domain" are used (`validate:anatomy-lens` checks this), and plates that show the pelvic organs or genitals are never used (it checks a deny-list too).
-The structure names listed under each picture and the explanations are provisional until a physiotherapist of the clinic has reviewed them.
+## How the model files were made
+```
+npm pack @somakine/bodyparts3d-musculoskeletal        # then extract the .tgz into a new empty folder
+python3 scripts/anatomy-lens/build-models.py <extracted>/package public/anatomy-lens/models
+```
+`build-models.py` copies the glTF files the parts of the body need and writes `regions.json`: for each part the files, every mesh (its name, kind and side) and the body points the photo is
+lined up with (joint centres, fingertip, big toe, C7, L5 ... measured from the meshes themselves).
+
+Not in the data, so drawn by the site along their usual course: the nerves and arteries (`src/components/anatomy-lens/schematic.ts`). They are labelled "(usual course)".
+
+## Rules
+- The names and explanations (`src/lib/anatomy-lens/descriptions.ts`) are provisional until a physiotherapist of the clinic has reviewed them.
+- The photo never leaves the phone: no upload, no storage.
