@@ -8,6 +8,7 @@
  */
 import assert from "node:assert/strict";
 import { createDb, callRpc, withRole } from "./rehabverse-local/db.mjs";
+import { TEST_AI_CONFIG } from "./rehabverse-local/study-fixtures.mjs";
 
 const db = await createDb();
 let checks = 0;
@@ -52,6 +53,7 @@ const LIST = [];
 for (const [s, pattern] of [["3-5", ["ai", "no_ai", "no_ai", "ai"]], ["6-10", ["no_ai", "ai", "ai", "no_ai"]]]) for (let i = 1; i <= 4; i++) LIST.push({ stratum: s, position: i, arm: pattern[i - 1] });
 await rpc(admin, "rehab_admin_study_save", { p_payload: { code: "RV-AI-03", title: "AI-assisted versus standard telerehabilitation", version: "1.0", config: CONFIG, ethics_ref: "ERC/2026/19", ethics_date: "2026-11-01", registry_id: null, consent_version: "C1" } });
 await rpc(admin, "rehab_admin_study_load_sequence", { p_rows: LIST, p_source: "independent" });
+await rpc(admin, "rehab_admin_ai_config_register", TEST_AI_CONFIG);   // a study cannot start recruiting without a registered frozen AI configuration
 await rpc(admin, "rehab_admin_study_set_status", { p_to: "recruiting" });
 const CONSENT = { given: true, method: "in_person_written", version: "C1", obtained_at: new Date(Date.now() - 3600_000).toISOString() };
 const enrol = (p, nprs) => rpc(admin, "rehab_admin_study_enrol", { p_patient_id: p.id, p_screen: { region: "low_back", nprs, answers: { lbp_4_weeks: true } }, p_consent: CONSENT });

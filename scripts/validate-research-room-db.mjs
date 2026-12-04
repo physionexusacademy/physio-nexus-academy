@@ -8,6 +8,7 @@
  */
 import assert from "node:assert/strict";
 import { createDb, callRpc, withRole } from "./rehabverse-local/db.mjs";
+import { TEST_AI_CONFIG } from "./rehabverse-local/study-fixtures.mjs";
 
 const db = await createDb();
 let checks = 0;
@@ -112,6 +113,7 @@ eq((await sql("select public.rehab_study__strata($1::jsonb) as s", [JSON.stringi
 eq((await sql("select public.rehab_study__stratum($1::jsonb, 2) as a, public.rehab_study__stratum($1::jsonb, 5) as b, public.rehab_study__stratum($1::jsonb, 6) as c, public.rehab_study__stratum($1::jsonb, 10) as d", [JSON.stringify(CONFIG)]))[0], { a: null, b: "3-5", c: "6-10", d: "6-10" }, "pain scores map to the right band");
 
 /* ---------- start recruiting: the rules freeze ---------- */
+await rpc(admin, "rehab_admin_ai_config_register", TEST_AI_CONFIG);   // a study cannot start recruiting without a registered frozen AI configuration
 const started = await rpc(admin, "rehab_admin_study_set_status", { p_to: "recruiting" });
 ok(/^[0-9a-f]{64}$/.test(started.hash), "recruiting stores a SHA-256 of the rules");
 await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ title: "A different title now" }) }, /frozen/, "the rules cannot be edited while recruiting");

@@ -173,3 +173,31 @@ export async function pilotAdherenceAction(): Promise<Result<{ released: number;
     return { ok: true, released, done };
   } catch (e) { return fail(e); }
 }
+
+/* ---------- the frozen AI configuration ---------- */
+export type AiConfigHistory = { version: number; config_hash: string; provider: string; model_id: string; reason: string; registered_by: string; created_at: string };
+export type AiGateRow = { id: number; participant_code: string | null; feature: string; endpoint: string; kind: string; reason: string; config_version: number | null; created_at: string };
+
+export async function aiConfigAction(): Promise<Result<{ history: AiConfigHistory[]; log: AiGateRow[] }>> {
+  try {
+    const [history, log] = await Promise.all([rpc<AiConfigHistory[]>("rehab_admin_ai_config_history"), rpc<AiGateRow[]>("rehab_admin_ai_gate_log", { p_limit: 100 })]);
+    return { ok: true, history, log };
+  } catch (e) { return fail(e); }
+}
+
+/**
+ * Registers the configuration that is in the CODE as the next version. The browser sends only the reason: the model id, settings and hashes always come from
+ * trial-config.ts (so nothing can be registered that the code does not actually run), and an invalid configuration (placeholder, alias) is refused here and in the database.
+ */
+export async function registerAiConfigAction(reason: string): Promise<Result<{ version: number; while_recruiting: boolean }>> {
+  try {
+    const { TRIAL_AI_CONFIG: c, validateAiConfig, configHash } = await import("@/lib/rehabverse/ai/trial-config");
+    const problems = validateAiConfig(c);
+    if (problems.length) return { ok: false, error: `The configuration in the code cannot run: ${problems.join(", ")}` };
+    const out = await rpc<{ version: number; while_recruiting: boolean }>("rehab_admin_ai_config_register", {
+      p_version: c.version, p_config_hash: await configHash(c), p_provider: c.provider, p_model_id: c.modelId,
+      p_settings: c.settings, p_prompts: [...c.prompts, ...c.guards], p_reason: String(reason ?? "").trim().slice(0, 500),
+    });
+    return { ok: true, ...out };
+  } catch (e) { return fail(e); }
+}

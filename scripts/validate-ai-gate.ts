@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { runGate, type GateDeps } from "../src/lib/rehabverse/ai-gate-core.ts";
 import { publicAiHiddenFor } from "../src/lib/study-pages.ts";
+import { AI_LIBRARY, AI_PATHS } from "../src/lib/rehabverse/ai-paths.ts";
 
 let checks = 0;
 const failures: string[] = [];
@@ -82,18 +83,9 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 const files = walk("src");
 const PROVIDER = /api\.anthropic\.com|api\.groq\.com|env\??\.AI\b|\bai\.run\(|\.AI\?: AiBinding|\bcallChat\(|\bcallClaude\(|\bcallGroq\(/;
-// the library that talks to the providers (not entry points)
-const LIBRARY = new Set([
-  "src/lib/rehabverse/ai/claude-request.ts", "src/lib/rehabverse/ai/claude.ts", "src/lib/rehabverse/ai/groq-request.ts", "src/lib/rehabverse/ai/groq.ts", "src/lib/rehabverse/ai/model.ts", "src/lib/rehabverse/ai/provider.ts",
-]);
-// every entry point that can reach a model, and the feature it is gated as
-const ENTRY: Record<string, string> = {
-  "src/app/rehabverse/ai-actions.ts": "patientContext(",
-  "src/app/rehabverse/formcheck-actions.ts": "gateAi(\"camera\"",
-  "src/app/admin/(dashboard)/rehabverse/actions.ts": "gateAi(\"staff_polish\"",
-  "src/app/api/physio-nexus-ai/route.ts": "gateAi(\"public_assistant\"",
-  "src/app/api/rehabverse/ai/selftest/route.ts": "gateAi(\"selftest\"",
-};
+const LIBRARY = new Set(AI_LIBRARY);
+// every entry point that can reach a model, and how it is gated (one list: src/lib/rehabverse/ai-paths.ts)
+const ENTRY: Record<string, string> = Object.fromEntries(AI_PATHS.map((p) => [p.file, p.gate]));
 const reaching = files.filter((f) => PROVIDER.test(read(f)) && !f.includes("/node_modules/"));
 for (const f of reaching) {
   const rel = f.replace(/\\/g, "/");

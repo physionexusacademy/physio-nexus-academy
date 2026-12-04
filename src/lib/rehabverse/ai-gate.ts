@@ -27,3 +27,8 @@ export async function gateAi(feature: AiFeature, endpoint: string, options: { pa
   }
   return outcome;
 }
+
+/** The model did not answer (or answered nothing usable) and the scripted conversation carried on: recorded for the audit, with no message text. */
+export async function logAiProviderFailure(feature: AiFeature, endpoint: string, configVersion: number | null): Promise<void> {
+  try { await rpc("rehab_ai_log_event", { p_kind: "provider_fail", p_feature: feature, p_endpoint: endpoint, p_reason: "no_model_answer", p_config_version: configVersion }); } catch { /* the conversation is not held up by the note */ }
+}

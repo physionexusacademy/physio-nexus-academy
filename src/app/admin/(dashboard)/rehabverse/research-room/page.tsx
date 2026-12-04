@@ -6,6 +6,8 @@ import { MonitorPanel } from "@/components/rehabverse/research-room/MonitorPanel
 import { EnrolPanel } from "@/components/rehabverse/research-room/EnrolPanel";
 import { FlowPanel } from "@/components/rehabverse/research-room/FlowPanel";
 import { SequencePanel } from "@/components/rehabverse/research-room/SequencePanel";
+import { AiConfigPanel } from "@/components/rehabverse/research-room/AiConfigPanel";
+import { TRIAL_AI_CONFIG, configHash, validateAiConfig } from "@/lib/rehabverse/ai/trial-config";
 import { StudySetup } from "@/components/rehabverse/research-room/StudySetup";
 import { requireAdmin } from "@/lib/supabase/require-admin";
 
@@ -50,6 +52,7 @@ export default async function ResearchRoom() {
       {study ? <FlowPanel overview={overview} log={log} /> : null}
       {study ? <MonitorPanel progression={study.config.progression} /> : null}
       {study ? <AssessorPanel /> : null}
+      <AiConfigPanel code={{ version: TRIAL_AI_CONFIG.version, provider: TRIAL_AI_CONFIG.provider, modelId: TRIAL_AI_CONFIG.modelId, hash: await configHash(TRIAL_AI_CONFIG), problems: validateAiConfig(TRIAL_AI_CONFIG) }} />
     </div>
   );
 }

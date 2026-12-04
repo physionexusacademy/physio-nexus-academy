@@ -24,8 +24,18 @@ for (const [s, pattern] of [["3-5", ["ai", "no_ai", "no_ai", "ai"]], ["6-10", ["
   for (let i = 1; i <= 8; i++) LIST.push({ stratum: s, position: i, arm: pattern[(i - 1) % 4] });
 }
 
+/** A synthetic frozen AI configuration (the model id is a made-up exact id, not a real one). */
+export const TEST_AI_CONFIG = {
+  p_version: 1, p_config_hash: "a".repeat(64), p_provider: "anthropic", p_model_id: "claude-test-model-20260101",
+  p_settings: { intake: { maxTokens: 380 }, coach: { maxTokens: 420 }, checkin: { maxTokens: 200 } }, p_prompts: [{ file: "prompts.ts", sha256: "b".repeat(64) }], p_reason: "Synthetic configuration for tests",
+};
+export async function registerTestAiConfig(h) {
+  return h.rpc(h.admin, "rehab_admin_ai_config_register", TEST_AI_CONFIG);
+}
+
 /** Opens a recruiting study with the fixed list. `h` carries the validator's helpers: { rpc, admin }. */
 export async function startStudy(h, overrides = {}) {
+  await registerTestAiConfig(h);   // a study cannot start recruiting without a registered frozen AI configuration
   await h.rpc(h.admin, "rehab_admin_study_save", { p_payload: STUDY(overrides) });
   await h.rpc(h.admin, "rehab_admin_study_load_sequence", { p_rows: LIST, p_source: "independent" });
   return h.rpc(h.admin, "rehab_admin_study_set_status", { p_to: "recruiting" });
