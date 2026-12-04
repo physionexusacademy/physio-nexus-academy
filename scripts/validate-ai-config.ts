@@ -21,8 +21,10 @@ ok(modelIdProblem("claude-test-model-20260101", "groq") === "model_does_not_matc
 ok(modelIdProblem("@cf/meta/llama-3.1-8b-instruct", "workers-ai") === null, "an exact Workers AI id is accepted");
 
 /* the shipped configuration fails closed until the owner supplies an id */
-ok(C.modelId === MODEL_ID_PLACEHOLDER, "the shipped configuration still holds the placeholder (the owner supplies the exact id)");
-ok(validateAiConfig(C).includes("model_is_placeholder"), "so the shipped configuration cannot run");
+ok(C.modelId === "claude-haiku-5-5" && C.provider === "anthropic", "the shipped configuration is Claude Haiku 5.5 (the owner confirmed this exact id)");
+ok(validateAiConfig(C).length === 0, "the shipped configuration is valid as a configuration");
+ok((await registeredProblem(C, null)) === "not_registered", "but it cannot run until version 1 is registered in the database (fails closed)");
+ok(validateAiConfig({ ...C, modelId: MODEL_ID_PLACEHOLDER }).includes("model_is_placeholder"), "a placeholder id would still be refused");
 ok(validateAiConfig(withModel("claude-test-model-20260101")).length === 0, "with an exact id the configuration is valid");
 ok(validateAiConfig({ ...withModel("claude-test-model-20260101"), settings: { ...C.settings, coach: { ...C.settings.coach, maxTokens: 5 } } }).includes("settings_invalid_coach"), "bad settings are refused");
 ok(validateAiConfig({ ...withModel("claude-test-model-20260101"), version: 0 }).includes("version_invalid"), "version 0 is refused");
@@ -46,10 +48,10 @@ ok((await registeredProblem(good, { ...reg, config_hash: "0".repeat(64) })) === 
 ok((await registeredProblem({ ...good, settings: { ...good.settings, intake: { ...good.settings.intake, maxTokens: 381 } } }, reg)) === "hash_mismatch", "a changed setting refuses until re-registered");
 
 /* switching the AI later: profiles */
-ok(ACTIVE_AI_PROFILE === "claude" && C.provider === AI_PROFILES[ACTIVE_AI_PROFILE].provider && C.modelId === AI_PROFILES[ACTIVE_AI_PROFILE].modelId, "the shipped configuration is the active profile (still the placeholder: study AI off)");
+ok(ACTIVE_AI_PROFILE === "claude" && C.provider === AI_PROFILES[ACTIVE_AI_PROFILE].provider && C.modelId === AI_PROFILES[ACTIVE_AI_PROFILE].modelId, "the shipped configuration is the active profile (Claude Haiku; not registered yet: study AI off)");
 for (const [name, prof] of Object.entries(AI_PROFILES)) {
   const asConfig = { ...C, ...prof } as TrialAiConfig;
-  const id = prof.modelId === MODEL_ID_PLACEHOLDER ? "claude-test-model-20260101" : prof.modelId;
+  const id = prof.modelId;
   ok(validateAiConfig({ ...asConfig, modelId: id }).length === 0, `profile ${name}: valid once it has an exact id`);
   ok(modelIdProblem(id, prof.provider) === null, `profile ${name}: its id matches its provider`);
 }

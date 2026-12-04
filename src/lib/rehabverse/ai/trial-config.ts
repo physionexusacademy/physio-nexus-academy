@@ -43,7 +43,7 @@ export type AiProfileName = "claude" | "groq";
 export const AI_PROFILES: Record<AiProfileName, Pick<TrialAiConfig, "provider" | "modelId" | "settings">> = {
   claude: {
     provider: "anthropic",
-    modelId: MODEL_ID_PLACEHOLDER,   // Dr. Raza supplies the exact dated id
+    modelId: "claude-haiku-5-5",   // confirmed by the owner 2026-12-04; Anthropic documents every Claude model id as a pinned snapshot (Haiku 5.5: retirement not sooner than 2027-10-07)
     // temperature is null for Anthropic: the provider rejects it, so it is not sent (see src/lib/rehabverse/ai/claude.ts)
     settings: {
       intake: { maxTokens: 380, temperature: null, effort: "medium", timeoutMs: 16000 },
@@ -62,7 +62,7 @@ export const AI_PROFILES: Record<AiProfileName, Pick<TrialAiConfig, "provider" |
     },
   },
 };
-/** Which profile the trial runs on. Still the Claude profile with its placeholder id: the study AI stays OFF until the owner decides and supplies the exact id. */
+/** Which profile the trial runs on: Claude Haiku (owner's decision). The study AI still stays OFF until version 1 is registered in the Research Room: until then the database check says "not_registered". */
 export const ACTIVE_AI_PROFILE: AiProfileName = "claude";
 
 export const TRIAL_AI_CONFIG: TrialAiConfig = {
