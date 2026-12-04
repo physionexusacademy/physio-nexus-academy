@@ -11,9 +11,13 @@ Nothing below is guessed in the code. Each one is a visible placeholder or a swi
 | 5 | Roman Urdu AI inside the trial: yes or no | Language of the AI layer | Feature flag (Step 10) | To be built as OFF unless a validation record exists |
 | 6 | Auto-release of the next programme day: on or off | Identical exposure in both groups | Study config | Current behaviour unchanged until decided |
 | 7 | Consent text, information sheet, provider name for the outside AI | Consent screen (Step 4) | `[CONSENT TEXT: Dr. Raza to supply]` | Placeholder |
-| 8 | Wording of: baseline expectation question (0 to 10), patient ease items (1 to 5), therapist ease item, outside-AI question | Measures (Steps 3 and 5) | `[QUESTIONNAIRE WORDING: Dr. Raza to supply]` | Placeholder shown in the form |
+| 8 | Wording of: baseline expectation question (0 to 10), the ten SUS statements (patient and therapist), outside-AI question in Roman Urdu (English is given) | Measures (Steps 3 and 5) | `[QUESTIONNAIRE WORDING: Dr. Raza to supply]` | Placeholder shown in the form |
 | 9 | McKenzie-based programme content: families, progressions, dose, precautions, stop rules | Step 9 | `[CLINICAL CONTENT: Dr. Raza to supply]` | Structure only; no clinical text written by the developer |
-| 10 | Primary outcome and sample-size decision | Analysis plan | Statistician | All of RMDQ-24, NPRS, PSFS, GROC are recorded at baseline, 2, 6, 12 weeks so any can be primary |
+| 10 | Primary outcome in the study config: it still says RMDQ-24 at week 12, but the plan is **therapist minutes per patient per week** (RMDQ-24, SUS, adherence are secondary). Sample size decision | Analysis plan | Statistician; change the `primary` field in the study config | Export gives minutes per week per participant; nothing is analysed by the app |
 | 11 | Stratification variable: screening pain (current) or the baseline pain score | Allocation strata | Statistician | Currently the screening pain score (same number the recruiter enters once) |
 | 12 | A **staging environment** (own database, own keys, no real patients) | All work and testing so far ran on a local throw-away Postgres | Owner creates a separate Supabase project; developer is given only its keys | None exists. Nothing has touched production |
 | 13 | Who holds production database keys | Developer must not see outcomes by group | Owner | Developer has had no outcome data by group |
+
+| 14 | Who is the key holder (a person outside the clinic and outside the analysis) | Blinding of the analysis | Admin > Research Room > Study roles | Nobody named: nobody can download the coded export |
+| 15 | The polish-with-AI button for Group B: refuse (now) or hide | Clinician screen differs less between groups | Decision by Dr. Raza | Refused with a message and logged |
+| 16 | What happens to a participant's data after they leave the study (kept up to withdrawal / deleted) | Consent text | Consent form | Collection stops at withdrawal; nothing is deleted |

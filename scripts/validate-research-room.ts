@@ -190,7 +190,7 @@ eq(reasonLabel("pain_below_minimum"), "Baseline pain below the minimum", "fixed 
   const requireAssessor = mig2.slice(mig2.indexOf("function public.rehab__require_assessor"), mig2.indexOf("function public.rehab_assessor_queue"));
   ok(/admin cannot be the blinded assessor/.test(mig2) && /role in \('owner', 'admin'\)/.test(requireAssessor) && /raise exception 'rehab: not authorised'/.test(requireAssessor), "database: an admin can never act as the assessor");
   const review = read("src/components/rehabverse/admin/HistoryReview.tsx");
-  ok(/performance\.now\(\) - opened\.current/.test(review) && /aiOrganised \? \{ seconds, \.\.\.counts, note \} : \{ seconds, note \}/.test(review), "history review: the time is recorded for every patient, the AI counts only for an AI history");
+  ok(/performance\.now\(\) - opened\.current/.test(review) && /aiOrganised \? \{ seconds, clockId: clock\.current, \.\.\.counts, note \} : \{ seconds, clockId: clock\.current, note \}/.test(review), "history review: the time is recorded for every patient, the AI counts only for an AI history");
   ok(/via_ai := exists \(select 1 from public\.rehab_ai_conversations/.test(mig2), "database: whether a history was organised by the AI is decided by the database");
   const record = read("src/components/rehabverse/admin/AdminPatientRecord.tsx");
   ok(/<HistoryReview patientId=\{patient\.id\}/.test(record) && /<EngagementPanel patientId=\{patient\.id\} \/>/.test(record), "patient record: shows the review form and the activity record");

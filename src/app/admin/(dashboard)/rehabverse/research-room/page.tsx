@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FlaskConical, ShieldAlert } from "lucide-react";
 import { getStudyLog, getStudyOverview, getStudyQueue } from "@/lib/rehabverse/api";
+import { RolesPanel } from "@/components/rehabverse/research-room/RolesPanel";
 import { AssessorPanel } from "@/components/rehabverse/research-room/AssessorPanel";
 import { MonitorPanel } from "@/components/rehabverse/research-room/MonitorPanel";
 import { EnrolPanel } from "@/components/rehabverse/research-room/EnrolPanel";
@@ -52,6 +53,7 @@ export default async function ResearchRoom() {
       {study ? <FlowPanel overview={overview} log={log} /> : null}
       {study ? <MonitorPanel progression={study.config.progression} /> : null}
       {study ? <AssessorPanel /> : null}
+      {study ? <RolesPanel /> : null}
       <AiConfigPanel code={{ version: TRIAL_AI_CONFIG.version, provider: TRIAL_AI_CONFIG.provider, modelId: TRIAL_AI_CONFIG.modelId, hash: await configHash(TRIAL_AI_CONFIG), problems: validateAiConfig(TRIAL_AI_CONFIG) }} />
     </div>
   );

@@ -206,3 +206,16 @@ export async function registerAiConfigAction(reason: string): Promise<Result<{ v
     return { ok: true, ...out };
   } catch (e) { return fail(e); }
 }
+
+/* ───────────── study roles: the key holder, and the therapist's usability scale ───────────── */
+export type KeyholderRow = { user_id: string; email: string; active: boolean; added_at: string };
+export async function keyholdersAction(): Promise<{ ok: true; rows: KeyholderRow[] } | { ok: false; error: string }> {
+  try { return { ok: true, rows: await rpc<KeyholderRow[]>("rehab_admin_study_keyholders") }; } catch (e) { return fail(e); }
+}
+export async function setKeyholderAction(email: string, active: boolean): Promise<{ ok: true } | { ok: false; error: string }> {
+  try { await rpc("rehab_admin_study_set_keyholder", { p_email: String(email ?? "").trim().slice(0, 200), p_active: active === true }); return { ok: true }; }
+  catch (e) { return e instanceof RehabError ? { ok: false, error: e.message.replace(/^rehab:\s*/, "") } : { ok: false, error: "failed" }; }
+}
+export async function therapistSusAction(answers: number[], language: "en" | "ru"): Promise<{ ok: true; saved: boolean } | { ok: false; error: string }> {
+  try { const r = await rpc<{ saved: boolean }>("rehab_admin_sus_submit", { p_answers: answers, p_language: language === "ru" ? "ru" : "en" }); return { ok: true, saved: r.saved }; } catch (e) { return fail(e); }
+}
