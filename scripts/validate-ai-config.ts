@@ -4,7 +4,7 @@
  */
 import crypto from "node:crypto";
 import fs from "node:fs";
-import { TRIAL_AI_CONFIG as C, MODEL_ID_PLACEHOLDER, modelIdProblem, validateAiConfig, configHash, canonicalJson, registeredProblem, type TrialAiConfig } from "../src/lib/rehabverse/ai/trial-config.ts";
+import { AI_PROFILES, ACTIVE_AI_PROFILE, TRIAL_AI_CONFIG as C, MODEL_ID_PLACEHOLDER, modelIdProblem, validateAiConfig, configHash, canonicalJson, registeredProblem, type TrialAiConfig } from "../src/lib/rehabverse/ai/trial-config.ts";
 import { execFileSync } from "node:child_process";
 
 let checks = 0;
@@ -44,6 +44,21 @@ ok((await registeredProblem(good, { ...reg, version: 2 })) === "version_mismatch
 ok((await registeredProblem(good, { ...reg, model_id: "claude-other-1" })) === "model_mismatch", "another model refuses");
 ok((await registeredProblem(good, { ...reg, config_hash: "0".repeat(64) })) === "hash_mismatch", "another hash refuses");
 ok((await registeredProblem({ ...good, settings: { ...good.settings, intake: { ...good.settings.intake, maxTokens: 381 } } }, reg)) === "hash_mismatch", "a changed setting refuses until re-registered");
+
+/* switching the AI later: profiles */
+ok(ACTIVE_AI_PROFILE === "claude" && C.provider === AI_PROFILES[ACTIVE_AI_PROFILE].provider && C.modelId === AI_PROFILES[ACTIVE_AI_PROFILE].modelId, "the shipped configuration is the active profile (still the placeholder: study AI off)");
+for (const [name, prof] of Object.entries(AI_PROFILES)) {
+  const asConfig = { ...C, ...prof } as TrialAiConfig;
+  const id = prof.modelId === MODEL_ID_PLACEHOLDER ? "claude-test-model-20260101" : prof.modelId;
+  ok(validateAiConfig({ ...asConfig, modelId: id }).length === 0, `profile ${name}: valid once it has an exact id`);
+  ok(modelIdProblem(id, prof.provider) === null, `profile ${name}: its id matches its provider`);
+}
+ok(validateAiConfig({ ...C, ...AI_PROFILES.groq }).length === 0, "the Groq profile is complete as shipped (an inactive option, ready to switch on)");
+ok((await configHash({ ...C, ...AI_PROFILES.groq })) !== (await configHash(C)), "switching the profile gives another hash, so it needs a new registration");
+ok(AI_PROFILES.claude.settings.coach.temperature === null && AI_PROFILES.groq.settings.coach.temperature === 0.4, "Anthropic sends no temperature; Groq's 0.4 is written out, not implied");
+ok(/AI_CHANGE_PROCEDURE/.test(read("src/lib/rehabverse/ai/trial-config.ts")) && fs.existsSync("AI_CHANGE_PROCEDURE.md"), "the change procedure is written down");
+const mdl = read("src/lib/rehabverse/ai/model.ts");
+ok(/isClaudeModel\(model\)/.test(mdl) && /isGroqModel\(model\)/.test(mdl), "callChat routes by the model id: Claude, Groq and Workers AI are all reachable from the frozen path");
 
 /* wiring */
 const model = read("src/lib/rehabverse/ai/model.ts");

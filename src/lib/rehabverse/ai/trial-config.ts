@@ -33,16 +33,41 @@ export type TrialAiConfig = {
   guards: FileRef[];
 };
 
+/**
+ * The AI that can be used in the trial, as named profiles. Changing the AI later (for example adding Claude after starting on Groq) is a one-line change of ACTIVE_AI_PROFILE below,
+ * and then the steps in AI_CHANGE_PROCEDURE.md: a NEW version number, a written reason, registration in the Research Room. Until the new version is registered, every study AI
+ * feature is off (fails closed). Nothing else in the app knows which provider is used: the model id says it ("claude-..." goes to Anthropic, "groq:..." to Groq, "@cf/..." to Cloudflare).
+ * Each profile carries its own settings because the providers differ (Anthropic rejects `temperature`; Groq's default is 0.4, written out here so it is frozen, not implied).
+ */
+export type AiProfileName = "claude" | "groq";
+export const AI_PROFILES: Record<AiProfileName, Pick<TrialAiConfig, "provider" | "modelId" | "settings">> = {
+  claude: {
+    provider: "anthropic",
+    modelId: MODEL_ID_PLACEHOLDER,   // Dr. Raza supplies the exact dated id
+    // temperature is null for Anthropic: the provider rejects it, so it is not sent (see src/lib/rehabverse/ai/claude.ts)
+    settings: {
+      intake: { maxTokens: 380, temperature: null, effort: "medium", timeoutMs: 16000 },
+      coach: { maxTokens: 420, temperature: null, effort: "low", timeoutMs: 16000 },
+      checkin: { maxTokens: 200, temperature: null, effort: "low", timeoutMs: 12000 },
+    },
+  },
+  groq: {
+    provider: "groq",
+    // Groq publishes no dated version of this model (only the plain id) and may retire it with notice: see OPEN_ITEMS.md row 1 and AI_CHANGE_PROCEDURE.md
+    modelId: "groq:openai/gpt-oss-120b",
+    settings: {
+      intake: { maxTokens: 380, temperature: 0.4, effort: null, timeoutMs: 16000 },
+      coach: { maxTokens: 420, temperature: 0.4, effort: null, timeoutMs: 16000 },
+      checkin: { maxTokens: 200, temperature: 0.4, effort: null, timeoutMs: 12000 },
+    },
+  },
+};
+/** Which profile the trial runs on. Still the Claude profile with its placeholder id: the study AI stays OFF until the owner decides and supplies the exact id. */
+export const ACTIVE_AI_PROFILE: AiProfileName = "claude";
+
 export const TRIAL_AI_CONFIG: TrialAiConfig = {
   version: 1,
-  provider: "anthropic",
-  modelId: MODEL_ID_PLACEHOLDER,
-  // temperature is null for Anthropic: the provider rejects it, so it is not sent (see src/lib/rehabverse/ai/claude.ts)
-  settings: {
-    intake: { maxTokens: 380, temperature: null, effort: "medium", timeoutMs: 16000 },
-    coach: { maxTokens: 420, temperature: null, effort: "low", timeoutMs: 16000 },
-    checkin: { maxTokens: 200, temperature: null, effort: "low", timeoutMs: 12000 },
-  },
+  ...AI_PROFILES[ACTIVE_AI_PROFILE],
   prompts: [
     { file: "src/lib/rehabverse/ai/prompts.ts", sha256: "d2ac7235c34d8bb182c1828c48f55da4250a6b6954a49b231ef662517895122b" },
     { file: "src/lib/rehabverse/ai/coach-prompts.ts", sha256: "252c776256159dbb609fe4f7bed8c6a82987994ccd62f008683a5ef307d453c0" },
