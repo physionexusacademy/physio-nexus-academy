@@ -23,3 +23,8 @@ Status after Steps 1 to 9. Each line is intended unless marked "to review".
 | Everything else (therapists, programme, 3D demos, red-flag rules, questionnaires, notifications, enrolment) | Same | Same | Yes |
 
 Not yet compared by screenshot: do this once during the dry run (open the same pages as a Group A and a Group B synthetic participant and compare).
+
+## Added with the interim safety rule and the auto-release decision
+
+* Programme builder: for a study participant the "Auto-release after safe feedback" choice is disabled. Same in both groups.
+* Session review: study participants get a required "I read the pain scores, symptom note and safety flags" tick before a continue decision. Same in both groups.

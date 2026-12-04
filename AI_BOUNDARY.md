@@ -18,7 +18,7 @@ In simple words: **the AI never writes, changes, delays or releases a prescripti
 * Opening the next day (`rehab__release_next`): only three functions can call it, and none is an AI function:
   1. `rehab_admin_review_session`: the physiotherapist's decision;
   2. `rehab_admin_programme_action`: the physiotherapist resuming or changing the programme;
-  3. `rehab_submit_feedback`: the patient's own feedback, released only if the physiotherapist chose the "auto-release" rule for that programme and the feedback is clean (complete, no concerning symptoms, pain at or below the limit). This rule is identical in both groups. Whether to keep auto-release on during the trial is an open decision (OPEN_ITEMS.md).
+  3. `rehab_submit_feedback`: the patient's own feedback, released only if the physiotherapist chose the "auto-release" rule (OFF for every study participant: database triggers refuse it and the frozen study config says `auto_release: false`) for that programme and the feedback is clean (complete, no concerning symptoms, pain at or below the limit). This rule is identical in both groups. Whether to keep auto-release on during the trial is an open decision (OPEN_ITEMS.md).
 * The check-in chat **drafts answers to the same form** as the plain check-in. The patient confirms and submits. The database applies the same safety rules to both. The AI never submits for the patient.
 
 ## How this is checked (it fails if broken)
@@ -30,4 +30,4 @@ In simple words: **the AI never writes, changes, delays or releases a prescripti
 ## Things this does not prove
 
 * It proves the **code paths**. It does not prove a clinician always reads what the AI drafted; the study's accuracy audit (omissions, errors, made-up details) measures that for histories.
-* Auto-release (item 3 above) is a clinician-chosen rule, not AI. If it is judged to be "the system opening the next day", switch it off for the study: that is Dr. Raza's decision (OPEN_ITEMS.md).
+* Auto-release (item 3 above) is a clinician-chosen rule, not AI. Decided by the owner: it is switched OFF for the study (the physiotherapist opens every day) (OPEN_ITEMS.md).

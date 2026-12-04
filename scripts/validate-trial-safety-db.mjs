@@ -104,6 +104,37 @@ await fails(admin, "rehab_admin_study_withdraw", { p_patient_id: a.id, p_scope: 
 await rpc(admin, "rehab_admin_study_withdraw", { p_patient_id: a.id, p_scope: "ai_only", p_reason: "Synthetic: participant asked to stop the AI" });
 eq(await rpc(admin, "rehab_admin_study_patient", { p_patient_id: a.id }).then((x) => [x.withdrawn_ai, x.withdrawn_study]), [true, false], "the staff screen shows the AI-only withdrawal");
 
+/* ---------- automatic release is off; the interim manual safety check ---------- */
+await fails(admin, "rehab_admin_study_save", { p_payload: { ...STUDY(), config: { ...CONFIG, auto_release: true } } }, /automatic release of the next day must be off/, "the study rules cannot turn automatic release on");
+await fails(admin, "rehab_admin_study_save", { p_payload: { ...STUDY(), config: { ...CONFIG, enrolment_language: "anyone" } } }, /enrolment language rule is not valid/, "the English-only rule cannot be changed to something else");
+eq((await rpc(admin, "rehab_admin_study_readiness", {})).auto_release_off, true, "readiness shows that automatic release is off");
+// a patient who already has an auto-release programme when enrolled is switched to clinician approval (and it is audited)
+const late = await register("Synthetic Late", "late@example.com");
+const lateProg = (await sql("insert into public.rehab_programmes (patient_id, title, status, unlock_mode) values ($1, 'Synthetic', 'active', 'auto_after_feedback') returning id", [late.id]))[0].id;
+await enrolParticipant(h, late, 7);
+eq((await sql("select unlock_mode from public.rehab_programmes where id = $1", [lateProg]))[0].unlock_mode, "admin_approval", "enrolment switches an automatic-release programme to clinician approval");
+ok((await sql("select 1 from public.rehab_audit_log where action = 'programme.autorelease_switched_off'")).length === 1, "and the change is in the audit log");
+await assert.rejects(db.query("update public.rehab_programmes set unlock_mode = 'auto_after_feedback' where id = $1", [lateProg]), /automatic release of the next day is off/, "a participant's programme cannot be switched back");
+checks += 1;
+await assert.rejects(db.query("insert into public.rehab_programmes (patient_id, title, status, unlock_mode) values ($1, 'Synthetic', 'draft', 'auto_after_feedback')", [late.id]), /automatic release of the next day is off/, "nor created with it");
+checks += 1;
+const outsider = await register("Synthetic Outside", "outside@example.com");
+await db.query("insert into public.rehab_programmes (patient_id, title, status, unlock_mode) values ($1, 'Synthetic', 'draft', 'auto_after_feedback')", [outsider.id]);
+ok(true, "a patient who is not in the study can still have it (older features untouched)");
+// the feedback path: a clean, low-pain feedback does not open the next day for a participant
+const lp = (await sql("select id from public.rehab_programmes where id = $1", [lateProg]))[0].id;
+const d1 = (await sql("insert into public.rehab_sessions (programme_id, day_number, title, status) values ($1, 1, 'D1', 'awaiting_review') returning id", [lp]))[0].id;
+await sql("insert into public.rehab_sessions (programme_id, day_number, title, status) values ($1, 2, 'D2', 'locked')", [lp]);
+await fails(admin, "rehab_admin_review_session", { p_session_id: d1, p_decision: "progress", p_notes: "x", p_suggestion: { suggestion: "progress" } }, /confirm that you read the pain and symptom answers/, "continuing a participant needs the manual safety check");
+await fails(admin, "rehab_admin_review_session", { p_session_id: d1, p_decision: "progress", p_notes: "x", p_suggestion: { manual_safety_check: false } }, /confirm that you read/, "a false confirmation is refused too");
+eq((await sql("select status from public.rehab_sessions where day_number = 2 and programme_id = $1", [lp]))[0].status, "locked", "the next day stays closed after a refused decision");
+await rpc(admin, "rehab_admin_review_session", { p_session_id: d1, p_decision: "progress", p_notes: "Read the pain and symptom answers", p_suggestion: { manual_safety_check: true } });
+ok(true, "with the confirmation the physiotherapist's decision goes through");
+// a safe decision needs no confirmation
+const d1b = (await sql("insert into public.rehab_sessions (programme_id, day_number, title, status) values ($1, 3, 'D3', 'awaiting_review') returning id", [lp]))[0].id;
+await rpc(admin, "rehab_admin_review_session", { p_session_id: d1b, p_decision: "pause", p_notes: "Pausing to check", p_suggestion: {} });
+ok(true, "pausing needs no confirmation");
+
 /* ---------- the monitor works with a therapist-time primary outcome ---------- */
 const mon = await rpc(admin, "rehab_admin_study_monitor", {});
 eq(mon.study.primary, "rmdq24", "the monitor follows the questionnaire follow-up when the primary outcome is the therapist's time");

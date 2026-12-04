@@ -37,6 +37,8 @@ export const DEFAULT_CONFIG: StudyConfig = {
   outcome_plan: DEFAULT_OUTCOME_PLAN,
   primary: { instrument: THERAPIST_PRIMARY, timepoint: "w12" },
   stop_rules: DEFAULT_STOP_RULES,
+  auto_release: false,
+  enrolment_language: "english_only_until_roman_urdu_validated",
   retention: { years: null, rule: "[CLINICAL CONTENT: Dr. Raza to supply]" },
   target_per_arm: 0,
   notify: { en: "", ru: "" },
@@ -90,6 +92,8 @@ export function checkStudyConfig(c: StudyConfig): string[] {
   for (const r of c.stop_rules ?? []) {
     if (!/^[a-z][a-z0-9_]{1,30}$/.test(r.id) || r.text.trim().length < 5 || (r.threshold !== null && !(INT(r.threshold) && r.threshold >= 0 && r.threshold <= 999))) { out.push(`Stop rule "${r.id}" is not valid.`); break; }
   }
+  if (c.auto_release !== undefined && c.auto_release !== false) out.push("Automatic release of the next day must be off in the trial.");
+  if (c.enrolment_language !== undefined && c.enrolment_language !== "english_only_until_roman_urdu_validated") out.push("The enrolment language rule is not valid.");
   if (c.retention && c.retention.years !== null && !(INT(c.retention.years) && c.retention.years >= 0 && c.retention.years <= 99)) out.push("The retention period must be a whole number of years.");
   if (!INT(c.target_per_arm) || c.target_per_arm < 0 || c.target_per_arm > 5000) out.push("The target per arm must be 0 to 5000 (0 until the sample size is calculated).");
   if (c.ai_model !== undefined && c.ai_model !== "" && !/^(claude-[a-z0-9.-]{3,60}|groq:[\w./-]{3,80}|@cf\/[\w./-]{3,80})$/.test(c.ai_model)) out.push("The locked AI model must be a model id (claude-…, groq:… or @cf/…), or empty for no lock.");

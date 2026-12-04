@@ -244,7 +244,7 @@ export async function aiAuditSaveAction(assessmentId: string, counts: { omission
   } catch (e) { return say(e); }
 }
 export type AiAuditSummary = { audited: number; waiting: number; omissions: number; errors: number; fabrications: number };
-export type Readiness = { study: string | null; status: string | null; primary: string | null; stop_rules_total: number; stop_rules_set: number; retention_years: number | null; consent_version: string | null; ethics_ref: string | null;
+export type Readiness = { study: string | null; status: string | null; primary: string | null; stop_rules_total: number; stop_rules_set: number; retention_years: number | null; auto_release_off?: boolean; english_only_rule?: boolean; consent_version: string | null; ethics_ref: string | null;
   ai_config_registered: boolean; assessor_named: boolean; keyholder_named: boolean; camera_on: boolean; roman_urdu_ai_on: boolean };
 export type FeatureValidations = { records: { feature: string; record: string; created_at: string }[]; on: { camera: boolean; roman_urdu_ai: boolean } };
 export async function readinessAction(): Promise<{ ok: true; readiness: Readiness; features: FeatureValidations; audit: AiAuditSummary } | { ok: false; error: string }> {

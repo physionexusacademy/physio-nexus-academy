@@ -182,7 +182,7 @@ export function ProgrammeBuilder({ assessmentId, programme, assessmentRegions, c
           <label className="rv-label" htmlFor="pb-unlock">Next-day unlock rule</label>
           <select id="pb-unlock" className="rv-input" value={unlock} onChange={(e) => setUnlock(e.target.value as UnlockMode)} disabled={closed}>
             <option value="admin_approval">Physiotherapist approval required (recommended)</option>
-            <option value="auto_after_feedback">Auto-release after safe feedback (my rule)</option>
+            <option value="auto_after_feedback" disabled={inStudy}>{inStudy ? "Auto-release (off for study participants)" : "Auto-release after safe feedback (my rule)"}</option>
           </select>
           <p className="rv-hint">{unlock === "admin_approval" ? "Day N+1 opens only when you review Day N and choose to continue." : `Opens automatically only if all exercises were done, no warning signs or unusual symptoms, and pain never above ${autoPain}/10. Anything else waits for you.`}</p>
         </div>

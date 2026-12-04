@@ -23,6 +23,8 @@ export function ReadinessPanel({ codeProblems }: { codeProblems: string[] }) {
     [r.ai_config_registered, "A frozen AI configuration is registered"],
     [r.primary === "therapist_minutes_per_week", "Primary outcome is the therapist's time per patient per week"],
     [r.stop_rules_total > 0 && r.stop_rules_set === r.stop_rules_total, `Stop rules have wording and thresholds (${r.stop_rules_set} of ${r.stop_rules_total})`],
+    [r.auto_release_off === true, "Automatic release of the next day is off (the physiotherapist opens every day)"],
+    [r.english_only_rule === true, "Enrolment rule: English readers only until the Roman Urdu AI is validated"],
     [r.retention_years !== null && r.retention_years !== undefined, "Data retention period decided"],
     [!!r.consent_version, "Consent version recorded"],
     [!!r.ethics_ref, "Ethics approval recorded"],

@@ -60,7 +60,7 @@ const CONFIG = {
     { id: "pregnant", kind: "exclude", en: "Pregnant", ru: "x" },
   ],
   outcome_plan: [{ instrument: "rmdq24", version: 1, schedule: "standard" }, { instrument: "nprs", version: 1, schedule: "standard" }],
-  stop_rules: [{ id: "serious_related_ae", text: "Synthetic stop rule for tests", threshold: 1 }], primary: { instrument: "rmdq24", timepoint: "w12" }, target_per_arm: 0, notify: { en: "", ru: "" },
+  auto_release: false, enrolment_language: "english_only_until_roman_urdu_validated", stop_rules: [{ id: "serious_related_ae", text: "Synthetic stop rule for tests", threshold: 1 }], primary: { instrument: "rmdq24", timepoint: "w12" }, target_per_arm: 0, notify: { en: "", ru: "" },
 };
 const STUDY = (over = {}) => ({ code: "RV-AI-01", title: "AI-assisted versus standard telerehabilitation", version: "1.0", config: CONFIG, ethics_ref: "ERC/2026/17", ethics_date: "2026-11-01", registry_id: null, consent_version: "C1", ...over });
 // A fixed list: group 3-5 goes ai, no_ai, no_ai, ai, ...; group 6-10 goes no_ai, ai, ai, no_ai, ...

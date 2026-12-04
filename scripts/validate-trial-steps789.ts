@@ -88,5 +88,14 @@ ok(/stop rule/i.test(open) && /key holder/i.test(open) && /Therapist time rules|
 ok(/staging/i.test(read("PRODUCTION_STEPS.md")) && /pna-staging/.test(read("PRODUCTION_STEPS.md")), "PRODUCTION_STEPS.md explains how to create the staging project");
 ok(JSON.stringify(DEFAULT_CONFIG.outcome_plan.map((o) => o.instrument)) === JSON.stringify(["rmdq24"]) && !fs.readdirSync("src/lib/outcomes").some((n) => /nasa|csq|tlx/i.test(n)), "the study plan has the RMDQ-24 only; no NASA-TLX or CSQ-8 was added");
 
+// interim safety rule, auto-release off, English-only enrolment flag
+ok(DEFAULT_CONFIG.auto_release === false && DEFAULT_CONFIG.enrolment_language === "english_only_until_roman_urdu_validated", "the frozen config says auto-release is off and enrolment is English-only until validation");
+ok(checkStudyConfig({ ...DEFAULT_CONFIG, auto_release: true as unknown as false }).length > 0, "a config that turns auto-release on is refused");
+const sr = read("src/components/rehabverse/admin/SessionReview.tsx");
+ok(/manual_safety_check/.test(sr) && /safetyRead/.test(sr) && /Interim safety rule/.test(sr), "session review asks study participants for the safety-read tick and sends it with the decision");
+ok(/disabled=\{inStudy\}/.test(read("src/components/rehabverse/admin/ProgrammeBuilder.tsx")), "auto-release cannot be chosen for a study participant");
+ok(/Interim rule for pain and neurological/.test(open) && /STILL UNDER CONSIDERATION/.test(open), "OPEN_ITEMS.md carries the interim rule and the Roman Urdu decision status");
+ok(fs.existsSync("STAGING_CHECKLIST.md") && fs.existsSync("ROLLBACK_STEPS.md") && /Step 0: production backup/.test(read("PRODUCTION_STEPS.md")), "staging checklist, rollback steps and the backup-first production order exist");
+
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
 console.log(`Trial steps 7 to 9: ${checks} checks passed.`);

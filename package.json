@@ -99,6 +99,7 @@
     "validate:roles-db": "node scripts/validate-roles-db.mjs",
     "validate:trial-app": "node --experimental-strip-types scripts/validate-trial-app.ts",
     "validate:trial-safety-db": "node scripts/validate-trial-safety-db.mjs",
+    "validate:rollbacks-db": "node scripts/validate-rollbacks-db.mjs",
     "validate:trial-steps789": "node --experimental-strip-types scripts/validate-trial-steps789.ts"
   },
   "dependencies": {

@@ -5,6 +5,9 @@
 --     so both groups are treated the same)
 --   * the AI accuracy audit (omissions, errors, fabrications), done separately from the timed review, for AI histories only
 --   * the staff screen can see whether a participant has withdrawn
+--   * automatic release of the next day is OFF for every participant (the physiotherapist opens each day); it is part of the frozen study rules
+--   * an interim manual safety check on each decision that continues the programme, until the researcher supplies the stop-rule thresholds
+--   * an explicit rule: only English readers are enrolled until the Roman Urdu AI is validated
 -- Not applied to production by this file being in the repository: it is applied only after the owner approves it (see PRODUCTION_STEPS.md).
 
 -- ───────────────── the primary outcome and the new study rules ─────────────────
@@ -71,6 +74,13 @@ begin
       end if;
     end loop;
   end if;
+  -- the trial's fixed choices, written into the frozen rules so they cannot be changed quietly
+  if p_config ? 'auto_release' and p_config ->> 'auto_release' is distinct from 'false' then
+    raise exception 'rehab: automatic release of the next day must be off in the trial' using errcode = '22023';
+  end if;
+  if p_config ? 'enrolment_language' and p_config ->> 'enrolment_language' is distinct from 'english_only_until_roman_urdu_validated' then
+    raise exception 'rehab: the enrolment language rule is not valid' using errcode = '22023';
+  end if;
   if p_config ? 'retention' and (jsonb_typeof(p_config -> 'retention') is distinct from 'object'
      or (p_config -> 'retention' ->> 'years' is not null and p_config -> 'retention' ->> 'years' !~ '^[0-9]{1,2}$')) then
     raise exception 'rehab: the retention period must be a whole number of years' using errcode = '22023';
@@ -90,6 +100,12 @@ begin
     if jsonb_typeof(new.config -> 'stop_rules') is distinct from 'array' or jsonb_array_length(new.config -> 'stop_rules') = 0
        or exists (select 1 from jsonb_array_elements(new.config -> 'stop_rules') r where r ->> 'threshold' is null or r ->> 'text' like '%CLINICAL CONTENT%') then
       raise exception 'rehab: every stop rule needs its wording and threshold before recruiting starts' using errcode = '55000';
+    end if;
+    if new.config ->> 'auto_release' is distinct from 'false' then
+      raise exception 'rehab: the study rules must say that automatic release of the next day is off' using errcode = '55000';
+    end if;
+    if new.config ->> 'enrolment_language' is distinct from 'english_only_until_roman_urdu_validated' then
+      raise exception 'rehab: the study rules must state the enrolment language rule' using errcode = '55000';
     end if;
   end if;
   return new;
@@ -230,6 +246,52 @@ language sql stable security definer set search_path = public, pg_temp as $$
 $$;
 revoke all on function public.rehab_my_features() from public, anon;
 grant execute on function public.rehab_my_features() to authenticated, service_role;
+
+-- ───────────────── automatic release is off for participants ─────────────────
+-- The physiotherapist opens every day. A participant's programme cannot use the "auto-release after safe feedback" rule: a programme that has it is switched to the clinician-approval rule
+-- when the participant is enrolled (recorded in the audit log), and a new or edited programme for a participant cannot choose it.
+create or replace function public.rehab_programme_no_autorelease() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if new.unlock_mode <> 'admin_approval' and exists (select 1 from public.rehab_study_allocations a where a.patient_id = new.patient_id) then
+    raise exception 'rehab: automatic release of the next day is off for study participants; the physiotherapist opens each day' using errcode = '22023';
+  end if;
+  return new;
+end $$;
+revoke all on function public.rehab_programme_no_autorelease() from public, anon, authenticated;
+drop trigger if exists rehab_programme_no_autorelease on public.rehab_programmes;
+create trigger rehab_programme_no_autorelease before insert or update of unlock_mode on public.rehab_programmes for each row execute function public.rehab_programme_no_autorelease();
+
+create or replace function public.rehab_allocation_no_autorelease() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare r record;
+begin
+  for r in select id from public.rehab_programmes where patient_id = new.patient_id and unlock_mode <> 'admin_approval' loop
+    update public.rehab_programmes set unlock_mode = 'admin_approval' where id = r.id;
+    perform public.rehab__audit('programme.autorelease_switched_off', 'rehab_programmes', r.id, new.patient_id, jsonb_build_object('reason', 'enrolled in the study'));
+  end loop;
+  return new;
+end $$;
+revoke all on function public.rehab_allocation_no_autorelease() from public, anon, authenticated;
+drop trigger if exists rehab_allocation_no_autorelease on public.rehab_study_allocations;
+create trigger rehab_allocation_no_autorelease before insert on public.rehab_study_allocations for each row execute function public.rehab_allocation_no_autorelease();
+
+-- ───────────────── interim manual safety check (until the stop-rule thresholds are supplied) ─────────────────
+-- A decision that CONTINUES a participant's programme (progress, maintain, regress, modify) must carry the physiotherapist's confirmation that they read the pain scores, the
+-- unusual-symptom note and the safety flags in the feedback. Pausing, reassessing and discontinuing need no confirmation (they are the safe choices).
+create or replace function public.rehab_review_manual_check() returns trigger
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if new.reviewer_id is not null and new.decision in ('progress', 'maintain', 'regress', 'modify')
+     and exists (select 1 from public.rehab_study_allocations a where a.patient_id = new.patient_id)
+     and coalesce(new.suggestion ->> 'manual_safety_check', '') <> 'true' then
+    raise exception 'rehab: confirm that you read the pain and symptom answers in this feedback before continuing a study participant' using errcode = '22023';
+  end if;
+  return new;
+end $$;
+revoke all on function public.rehab_review_manual_check() from public, anon, authenticated;
+drop trigger if exists rehab_review_manual_check on public.rehab_reviews;
+create trigger rehab_review_manual_check before insert on public.rehab_reviews for each row execute function public.rehab_review_manual_check();
 
 -- ───────────────── the AI accuracy audit ─────────────────
 -- A second look at an AI-organised history: the patient's own words beside the AI's summary, and three counts. It is NOT part of the timed review (so it does not add to the
@@ -399,6 +461,8 @@ begin
     'stop_rules_total', coalesce(jsonb_array_length(st.config -> 'stop_rules'), 0),
     'stop_rules_set', coalesce((select count(*) from jsonb_array_elements(st.config -> 'stop_rules') r where r ->> 'threshold' is not null and r ->> 'text' not like '%CLINICAL CONTENT%'), 0),
     'retention_years', st.config -> 'retention' -> 'years',
+    'auto_release_off', st.config ->> 'auto_release' = 'false',
+    'english_only_rule', st.config ->> 'enrolment_language' = 'english_only_until_roman_urdu_validated',
     'consent_version', st.consent_version, 'ethics_ref', st.ethics_ref,
     'ai_config_registered', exists (select 1 from public.rehab_ai_config_log),
     'assessor_named', exists (select 1 from public.rehab_study_assessors where active),

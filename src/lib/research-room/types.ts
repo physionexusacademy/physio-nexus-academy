@@ -21,6 +21,9 @@ export type StudyConfig = {
   primary: { instrument: string; timepoint: "w12" };
   /** Stop rules: the researcher's wording and threshold. Recruiting cannot start while one has no threshold. */
   stop_rules?: StopRule[];
+  /** Fixed trial choices, frozen with the rules: the physiotherapist opens every day (no automatic release), and only English readers are enrolled until the Roman Urdu AI has a validation record. */
+  auto_release?: false;
+  enrolment_language?: "english_only_until_roman_urdu_validated";
   /** How long the data are kept (years) and what happens after: the researcher's decision; empty until decided. */
   retention?: { years: number | null; rule: string };
   target_per_arm: number;
