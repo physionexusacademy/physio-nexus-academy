@@ -71,10 +71,15 @@ export async function closeStudyAction(reason: string): Promise<Result> {
 
 export type EnrolResult = { enrolled: true; arm: "ai" | "no_ai"; stratum: string; full_name: string; phone: string | null; preferred_language: "en" | "ru" } | { enrolled: false; reasons: string[] };
 
+export type BaselineInput = { language: "en" | "ru"; rmdq_answers: boolean[]; expectation: number };
+
 export async function enrolAction(patientId: string, screen: { region: string; nprs: number; answers: Record<string, boolean> },
-  consent: { given: boolean; method: ConsentMethod; version: string; obtained_at: string; witness?: string; note?: string }): Promise<Result<{ result: EnrolResult }>> {
+  consent: { given: boolean; method: ConsentMethod; version: string; obtained_at: string; witness?: string; note?: string },
+  baseline: BaselineInput): Promise<Result<{ result: EnrolResult }>> {
   try {
-    const result = await rpc<EnrolResult>("rehab_admin_study_enrol", { p_patient_id: patientId, p_screen: screen, p_consent: consent });
+    // only the raw answers go to the database: it scores the questionnaires itself, and the arm is never an argument
+    const clean: BaselineInput = { language: baseline.language === "ru" ? "ru" : "en", rmdq_answers: (baseline.rmdq_answers ?? []).map((v) => v === true), expectation: baseline.expectation };
+    const result = await rpc<EnrolResult>("rehab_admin_study_enrol", { p_patient_id: patientId, p_screen: screen, p_consent: consent, p_baseline: clean });
     return { ok: true, result };
   } catch (e) { return fail(e); }
 }
@@ -172,4 +177,86 @@ export async function pilotAdherenceAction(): Promise<Result<{ released: number;
     const done = (sessions ?? []).filter((x) => x.status !== "unlocked").length;
     return { ok: true, released, done };
   } catch (e) { return fail(e); }
+}
+
+/* ---------- the frozen AI configuration ---------- */
+export type AiConfigHistory = { version: number; config_hash: string; provider: string; model_id: string; reason: string; registered_by: string; created_at: string };
+export type AiGateRow = { id: number; participant_code: string | null; feature: string; endpoint: string; kind: string; reason: string; config_version: number | null; created_at: string };
+
+export async function aiConfigAction(): Promise<Result<{ history: AiConfigHistory[]; log: AiGateRow[] }>> {
+  try {
+    const [history, log] = await Promise.all([rpc<AiConfigHistory[]>("rehab_admin_ai_config_history"), rpc<AiGateRow[]>("rehab_admin_ai_gate_log", { p_limit: 100 })]);
+    return { ok: true, history, log };
+  } catch (e) { return fail(e); }
+}
+
+/**
+ * Registers the configuration that is in the CODE as the next version. The browser sends only the reason: the model id, settings and hashes always come from
+ * trial-config.ts (so nothing can be registered that the code does not actually run), and an invalid configuration (placeholder, alias) is refused here and in the database.
+ */
+export async function registerAiConfigAction(reason: string): Promise<Result<{ version: number; while_recruiting: boolean }>> {
+  try {
+    const { TRIAL_AI_CONFIG: c, validateAiConfig, configHash } = await import("@/lib/rehabverse/ai/trial-config");
+    const problems = validateAiConfig(c);
+    if (problems.length) return { ok: false, error: `The configuration in the code cannot run: ${problems.join(", ")}` };
+    const out = await rpc<{ version: number; while_recruiting: boolean }>("rehab_admin_ai_config_register", {
+      p_version: c.version, p_config_hash: await configHash(c), p_provider: c.provider, p_model_id: c.modelId,
+      p_settings: c.settings, p_prompts: [...c.prompts, ...c.guards], p_reason: String(reason ?? "").trim().slice(0, 500),
+    });
+    return { ok: true, ...out };
+  } catch (e) { return fail(e); }
+}
+
+/* ───────────── study roles: the key holder, and the therapist's usability scale ───────────── */
+export type KeyholderRow = { user_id: string; email: string; active: boolean; added_at: string };
+export async function keyholdersAction(): Promise<{ ok: true; rows: KeyholderRow[] } | { ok: false; error: string }> {
+  try { return { ok: true, rows: await rpc<KeyholderRow[]>("rehab_admin_study_keyholders") }; } catch (e) { return fail(e); }
+}
+export async function setKeyholderAction(email: string, active: boolean): Promise<{ ok: true } | { ok: false; error: string }> {
+  try { await rpc("rehab_admin_study_set_keyholder", { p_email: String(email ?? "").trim().slice(0, 200), p_active: active === true }); return { ok: true }; }
+  catch (e) { return e instanceof RehabError ? { ok: false, error: e.message.replace(/^rehab:\s*/, "") } : { ok: false, error: "failed" }; }
+}
+export async function therapistSusAction(answers: number[], language: "en" | "ru"): Promise<{ ok: true; saved: boolean } | { ok: false; error: string }> {
+  try { const r = await rpc<{ saved: boolean }>("rehab_admin_sus_submit", { p_answers: answers, p_language: language === "ru" ? "ru" : "en" }); return { ok: true, saved: r.saved }; } catch (e) { return fail(e); }
+}
+
+/* ───────────── steps 7 to 9: withdrawal by staff, AI accuracy audit, go-live facts, features kept off until validated ───────────── */
+const say = (e: unknown): { ok: false; error: string } => ({ ok: false, error: e instanceof RehabError ? e.message.replace(/^rehab:\s*/, "") : "failed" });
+
+/** Staff record that a participant has withdrawn (a reason is required). The database stops collecting from that moment. */
+export async function withdrawParticipantAction(patientId: string, scope: "ai_only" | "study", reason: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    if (!/^[0-9a-f-]{36}$/i.test(patientId ?? "") || (scope !== "ai_only" && scope !== "study")) return { ok: false, error: "invalid request" };
+    await rpc("rehab_admin_study_withdraw", { p_patient_id: patientId, p_scope: scope, p_reason: String(reason ?? "").trim().slice(0, 500) });
+    return { ok: true };
+  } catch (e) { return say(e); }
+}
+
+export type AiAudit = { omissions: number; errors: number; fabrications: number; note: string | null; created_at: string } | null;
+export async function aiAuditForAction(assessmentId: string): Promise<{ ok: true; audit: AiAudit } | { ok: false; error: string }> {
+  try { return { ok: true, audit: await rpc<AiAudit>("rehab_admin_ai_audit_for", { p_assessment_id: assessmentId }) }; } catch (e) { return say(e); }
+}
+export async function aiAuditSaveAction(assessmentId: string, counts: { omissions: number; errors: number; fabrications: number }, note: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    const n = (v: number) => Math.max(0, Math.min(50, Math.round(Number(v) || 0)));
+    await rpc("rehab_admin_ai_audit_save", { p_assessment_id: assessmentId, p_omissions: n(counts.omissions), p_errors: n(counts.errors), p_fabrications: n(counts.fabrications), p_note: String(note ?? "").slice(0, 500) || null });
+    return { ok: true };
+  } catch (e) { return say(e); }
+}
+export type AiAuditSummary = { audited: number; waiting: number; omissions: number; errors: number; fabrications: number };
+export type Readiness = { study: string | null; status: string | null; primary: string | null; stop_rules_total: number; stop_rules_set: number; retention_years: number | null; auto_release_off?: boolean; english_only_rule?: boolean; consent_version: string | null; ethics_ref: string | null;
+  ai_config_registered: boolean; assessor_named: boolean; keyholder_named: boolean; camera_on: boolean; roman_urdu_ai_on: boolean };
+export type FeatureValidations = { records: { feature: string; record: string; created_at: string }[]; on: { camera: boolean; roman_urdu_ai: boolean } };
+export async function readinessAction(): Promise<{ ok: true; readiness: Readiness; features: FeatureValidations; audit: AiAuditSummary } | { ok: false; error: string }> {
+  try {
+    const [readiness, features, audit] = await Promise.all([rpc<Readiness>("rehab_admin_study_readiness"), rpc<FeatureValidations>("rehab_admin_feature_validations"), rpc<AiAuditSummary>("rehab_admin_ai_audit_summary")]);
+    return { ok: true, readiness, features, audit };
+  } catch (e) { return say(e); }
+}
+export async function addValidationAction(feature: "camera" | "roman_urdu_ai", record: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    if (feature !== "camera" && feature !== "roman_urdu_ai") return { ok: false, error: "invalid request" };
+    await rpc("rehab_admin_feature_validation_add", { p_feature: feature, p_record: String(record ?? "").trim().slice(0, 500) });
+    return { ok: true };
+  } catch (e) { return say(e); }
 }

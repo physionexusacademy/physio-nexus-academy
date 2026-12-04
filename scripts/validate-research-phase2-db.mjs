@@ -9,6 +9,7 @@
  */
 import assert from "node:assert/strict";
 import { createDb, callRpc, withRole } from "./rehabverse-local/db.mjs";
+import { TEST_AI_CONFIG, BASELINE } from "./rehabverse-local/study-fixtures.mjs";
 
 const db = await createDb();
 let checks = 0;
@@ -49,15 +50,16 @@ const CONFIG = {
   regions: ["low_back"], age_min: 18, age_max: 65, min_nprs: 3, strata_cuts: [6],
   eligibility: [{ id: "lbp_4_weeks", kind: "include", en: "Low back pain 4 weeks or more", ru: "x" }, { id: "red_flag", kind: "exclude", en: "Any red flag", ru: "x" }],
   outcome_plan: [{ instrument: "rmdq24", version: 1, schedule: "standard" }, { instrument: "nprs", version: 1, schedule: "standard" }],
-  primary: { instrument: "rmdq24", timepoint: "w12" }, target_per_arm: 0, notify: { en: "", ru: "" },
+  auto_release: false, enrolment_language: "english_only_until_roman_urdu_validated", stop_rules: [{ id: "serious_related_ae", text: "Synthetic stop rule for tests", threshold: 1 }], primary: { instrument: "rmdq24", timepoint: "w12" }, target_per_arm: 0, notify: { en: "", ru: "" },
 };
 const LIST = [];
 for (const [s, pattern] of [["3-5", ["ai", "no_ai", "no_ai", "ai"]], ["6-10", ["no_ai", "ai", "ai", "no_ai"]]]) for (let i = 1; i <= 4; i++) LIST.push({ stratum: s, position: i, arm: pattern[i - 1] });
 await rpc(admin, "rehab_admin_study_save", { p_payload: { code: "RV-AI-02", title: "AI-assisted versus standard telerehabilitation", version: "1.0", config: CONFIG, ethics_ref: "ERC/2026/18", ethics_date: "2026-11-01", registry_id: null, consent_version: "C1" } });
 await rpc(admin, "rehab_admin_study_load_sequence", { p_rows: LIST, p_source: "independent" });
+await rpc(admin, "rehab_admin_ai_config_register", TEST_AI_CONFIG);   // a study cannot start recruiting without a registered frozen AI configuration
 await rpc(admin, "rehab_admin_study_set_status", { p_to: "recruiting" });
 const CONSENT = { given: true, method: "in_person_written", version: "C1", obtained_at: new Date(Date.now() - 3600_000).toISOString() };
-const enrol = (p, nprs) => rpc(admin, "rehab_admin_study_enrol", { p_patient_id: p.id, p_screen: { region: "low_back", nprs, answers: { lbp_4_weeks: true, red_flag: false } }, p_consent: CONSENT });
+const enrol = (p, nprs) => rpc(admin, "rehab_admin_study_enrol", { p_patient_id: p.id, p_screen: { region: "low_back", nprs, answers: { lbp_4_weeks: true, red_flag: false } }, p_consent: CONSENT, p_baseline: BASELINE });
 const pa = await register("Participant A", "pa@example.com");
 const pb = await register("Participant B", "pb@example.com");
 eq((await enrol(pa, 4)).arm, "ai", "participant A is in the AI arm");
@@ -72,8 +74,8 @@ for (const p of [pa, pb]) {
 }
 const summary = async (p) => rpc(admin, "rehab_admin_engagement", { p_patient_id: p.id });
 const sa = await summary(pa), sb = await summary(pb);
-eq([sa.days_opened, sa.exercises_done, sa.feedback_sent, sa.minutes], [1, 1, 1, 2], "the AI-arm participant's day is counted");
-eq([sb.days_opened, sb.exercises_done, sb.feedback_sent, sb.minutes], [1, 1, 1, 2], "the no-AI participant's identical day is counted identically");
+eq([sa.days_opened, sa.exercises_done, sa.feedback_sent, Math.round(Number(sa.minutes))], [1, 1, 1, 2], "the AI-arm participant's day is counted");
+eq([sb.days_opened, sb.exercises_done, sb.feedback_sent, Math.round(Number(sb.minutes))], [1, 1, 1, 2], "the no-AI participant's identical day is counted identically");
 await fails(pa.claims, "rehab_log_engagement", { p_event: "hacked", p_session_id: null, p_exercise: null, p_seconds: null }, /unknown event/, "an unknown event is refused");
 await fails(pa.claims, "rehab_log_engagement", { p_event: "day_opened", p_session_id: "11111111-1111-1111-1111-111111111111", p_exercise: null, p_seconds: null }, /session not found/, "another patient's or a made-up session is refused");
 await fails(pa.claims, "rehab_log_engagement", { p_event: "exercise_done", p_session_id: null, p_exercise: "DROP TABLE", p_seconds: 10 }, /unknown exercise/, "a strange exercise name is refused");
@@ -118,7 +120,7 @@ ok((await saveAs("assessor")).saved === true, "an assessor-collected outcome is 
 eq((await sql("select collected_by from public.rehab_outcome_responses where patient_id = $1 and timepoint = 'w2'", [pa.id]))[0].collected_by, "assessor", "it is marked as collected by the assessor");
 await sqlFails("select public.rehab_outcome_save($1, $2, 'nprs', 1, 'w6', '{}'::jsonb, '{}'::jsonb, 'en', 'robot')", [pa.id, planA.plan_id], /collected_by_check/, "an unknown collector is refused");
 const q2 = await rpc(assessorUser, "rehab_assessor_queue", {});
-eq(q2.participants[0].recorded.map((r) => [r.instrument, r.timepoint, r.collected_by]), [["nprs", "w2", "assessor"]], "the assessor sees what is already recorded");
+eq(q2.participants[0].recorded.map((r) => [r.instrument, r.timepoint, r.collected_by]), [["rmdq24", "baseline", "therapist"], ["nprs", "w2", "assessor"]], "the assessor sees what is already recorded");
 await rpc(admin, "rehab_admin_study_set_assessor", { p_email: "assessor@example.com", p_active: false });
 await fails(assessorUser, "rehab_assessor_queue", {}, /not authorised/, "a removed assessor loses access at once");
 await rpc(admin, "rehab_admin_study_set_assessor", { p_email: "assessor@example.com", p_active: true });

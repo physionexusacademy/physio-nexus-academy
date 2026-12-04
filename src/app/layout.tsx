@@ -21,7 +21,7 @@ import { FX_INIT_SCRIPT } from "@/lib/perf-mode";
 import { MOTION_INIT_SCRIPT } from "@/lib/motion";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { MotionGovernor } from "@/components/MotionGovernor";
-import { PhysioNexusAILauncher } from "@/components/PhysioNexusAILauncher";
+import { StudyAwareAiLauncher } from "@/components/StudyAwareAiLauncher";
 import { FabAutoHide } from "@/components/FabAutoHide";
 import { siteConfig } from "@/lib/site-config";
 import { atlasPublished } from "@/lib/clinical-visual-atlas";
@@ -339,7 +339,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PublicChrome>
           <Footer />
           <WhatsAppButton />
-          <PhysioNexusAILauncher />
+          <StudyAwareAiLauncher />
           <FabAutoHide />
           <MobilePortalNav />
         </PublicChrome>

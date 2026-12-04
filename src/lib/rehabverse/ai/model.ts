@@ -7,6 +7,7 @@ import { callGroq, groqEnabled, groqModel } from "./groq.ts";
 import { isGroqModel } from "./groq-request.ts";
 import { chatProvider } from "./provider.ts";
 import { liveStudyRules } from "@/lib/research-room/live";
+import { TRIAL_AI_CONFIG, validateAiConfig, type AiPurpose } from "./trial-config.ts";
 
 /**
  * The model behind the three chats (intake, coach, check-in). Three routes, tried in order:
@@ -50,8 +51,15 @@ const textOf = (raw: unknown): string => {
 
 export async function callChat(
   messages: ChatMessage[],
-  options: { models?: string[]; maxTokens?: number; temperature?: number; timeoutMs?: number; effort?: "low" | "medium" | "high" } = {},
+  options: { models?: string[]; maxTokens?: number; temperature?: number; timeoutMs?: number; effort?: "low" | "medium" | "high"; purpose?: AiPurpose } = {},
 ): Promise<{ text: string; model: string } | null> {
+  // The study chats name their purpose: they run ONLY on the frozen configuration (one exact model, its settings), never on the fallback chain, and not at all when the
+  // configuration is not valid. Other callers (the public assistant, the staff tools) keep their own options.
+  if (options.purpose) {
+    if (validateAiConfig(TRIAL_AI_CONFIG).length) return null;
+    const s = TRIAL_AI_CONFIG.settings[options.purpose];
+    options = { models: [TRIAL_AI_CONFIG.modelId], maxTokens: s.maxTokens, temperature: s.temperature ?? undefined, timeoutMs: s.timeoutMs, effort: s.effort ?? undefined };
+  }
   // While a study is recruiting with a locked model, the RehabVerse chats use only that model (no fallback to another service), so the
   // intervention stays the same for every participant; if it does not answer, the conversation falls back to the scripted questions.
   const lock = options.models ? null : (await liveStudyRules()).aiModel;

@@ -3,7 +3,8 @@
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, ChevronDown, Info, ShieldAlert, Unlock } from "lucide-react";
-import { overrideUnlockAction, reviewSessionAction } from "@/app/admin/(dashboard)/rehabverse/actions";
+import { useReviewClock } from "./useReviewClock";
+import { closeClockAction, overrideUnlockAction, reviewSessionAction } from "@/app/admin/(dashboard)/rehabverse/actions";
 import type { AdminAiConversation, AdminSessionBundle, ProgrammeStatus, ReviewDecision } from "@/lib/rehabverse/api-types";
 import { chatVersusForm, readCheckinDraft } from "@/lib/rehabverse/ai/checkin-shared";
 import { flagLabel, TIMEPOINT_LABEL } from "@/lib/rehabverse/intake";
@@ -27,7 +28,7 @@ const TONE: Record<Suggestion, string> = {
 const dt = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
 /** `chats`: the patient's check-in assistant conversations (any day); the ones for this day are shown next to the recovery results. */
-export function SessionReview({ bundle, previous, programmeStatus, patientId, chats = [] }: { bundle: AdminSessionBundle; previous: AdminSessionBundle[]; programmeStatus: ProgrammeStatus; patientId: string; chats?: AdminAiConversation[] }) {
+export function SessionReview({ bundle, previous, programmeStatus, patientId, chats = [], inStudy = false }: { bundle: AdminSessionBundle; previous: AdminSessionBundle[]; programmeStatus: ProgrammeStatus; patientId: string; chats?: AdminAiConversation[]; inStudy?: boolean }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const { session, feedback, exercises, completions, observations, reviews } = bundle;
@@ -35,11 +36,13 @@ export function SessionReview({ bundle, previous, programmeStatus, patientId, ch
   const dayChats = chats.filter((c) => c.kind === "feedback" && c.draft.session_id === bundle.session.id);
   const reviewable = session.status === "awaiting_review";
   const [open, setOpen] = useState(reviewable);
+  const clock = useReviewClock("daily_review", session.id, reviewable && open); // the server's clock runs while a day waiting for review is open on screen
   const [decision, setDecision] = useState<Exclude<ReviewDecision, "auto_continue">>(support.decision as Exclude<ReviewDecision, "auto_continue">);
   const [notes, setNotes] = useState("");
   const [message, setMessage] = useState("");
   const [repeat, setRepeat] = useState(false);
   const [override, setOverride] = useState("");
+  const [safetyRead, setSafetyRead] = useState(false);
   const [result, setResult] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const picked = DECISIONS.find((d) => d.id === decision)!;
   const needsResume = ["progress", "maintain", "regress", "modify"].includes(decision) && programmeStatus !== "active";
@@ -47,8 +50,9 @@ export function SessionReview({ bundle, previous, programmeStatus, patientId, ch
 
   const submit = () =>
     start(async () => {
-      const r = await reviewSessionAction(patientId, session.id, decision, notes, message, REPEATING.includes(decision) && repeat, { suggestion: support.suggestion, fired: support.rules.filter((x) => x.fired).map((x) => x.id), provisional: support.provisional.length > 0 });
+      const r = await reviewSessionAction(patientId, session.id, decision, notes, message, REPEATING.includes(decision) && repeat, { suggestion: support.suggestion, fired: support.rules.filter((x) => x.fired).map((x) => x.id), provisional: support.provisional.length > 0, ...(inStudy ? { manual_safety_check: safetyRead } : {}) });
       if (!r.ok) return setResult({ kind: "error", text: r.error === "programme_not_active_resume_first" ? "Resume the programme before continuing." : `Could not save (${r.error}).` });
+      if (clock.current) { await closeClockAction(clock.current, "save"); clock.current = null; }
       setResult({ kind: "ok", text: "Decision saved." });
       router.refresh();
     });
@@ -169,10 +173,16 @@ export function SessionReview({ bundle, previous, programmeStatus, patientId, ch
                 <textarea className="rv-input" rows={3} placeholder="Clinical notes (private — not shown to the patient)" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={3000} aria-label="Clinical notes" />
                 <textarea className="rv-input" rows={3} placeholder="Message to the patient (optional, shown to them)" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={600} aria-label="Message to patient" />
               </div>
+              {inStudy ? (
+                <label className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-[13px]">
+                  <input type="checkbox" checked={safetyRead} onChange={(e) => setSafetyRead(e.target.checked)} className="mt-1 accent-teal-600" />
+                  <span><strong>Interim safety rule (study).</strong> I read the pain scores, the unusual-symptom note and any safety flags in this feedback, including pain that is getting worse and any numbness, weakness, or bladder/bowel/saddle change. If in doubt I will pause or reassess instead of continuing. The numeric thresholds will be added by Dr. Raza.</span>
+                </label>
+              ) : null}
               {departs ? <p className="rounded-lg bg-amber-50 px-3 py-2 text-[12.5px] text-amber-950"><AlertTriangle className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" /> This differs from the decision-support suggestion. That is allowed — it is recorded with your decision; please note your reasoning above.</p> : null}
               {needsResume ? <p className="rounded-lg bg-rose-50 px-3 py-2 text-[12.5px] text-rose-900">The programme is {programmeStatus}. Resume it first (programme controls above), then continue.</p> : null}
               {result ? <p className={"text-[13px] font-semibold " + (result.kind === "ok" ? "text-teal-800" : "text-rose-800")} role={result.kind === "error" ? "alert" : "status"}>{result.text}</p> : null}
-              <button type="button" className="rv-btn rv-btn-primary" disabled={pending || needsResume} onClick={submit}>Save decision — {picked.label.split(" — ")[0]}</button>
+              <button type="button" className="rv-btn rv-btn-primary" disabled={pending || needsResume || (inStudy && !safetyRead && !["pause", "reassess", "discontinue"].includes(decision))} onClick={submit}>Save decision — {picked.label.split(" — ")[0]}</button>
             </fieldset>
           ) : null}
 

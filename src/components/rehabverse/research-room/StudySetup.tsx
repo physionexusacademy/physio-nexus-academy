@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ClipboardCheck, Lock, Plus, Trash2 } from "lucide-react";
 import { closeStudyAction, saveStudyAction, startRecruitingAction } from "@/app/admin/(dashboard)/rehabverse/research-room/actions";
 import { INSTRUMENTS } from "@/lib/outcomes/instruments";
-import { DEFAULT_CONFIG, DEFAULT_PROGRESSION, checkStudyConfig, strataOf, type EligibilityItem, type Region, type StudyConfig, type StudyOverview } from "@/lib/research-room";
+import { DEFAULT_CONFIG, DEFAULT_PROGRESSION, THERAPIST_PRIMARY, checkStudyConfig, strataOf, type EligibilityItem, type Region, type StudyConfig, type StudyOverview } from "@/lib/research-room";
 
 const SOURCE_NOTE = { independent: "Prepared by an independent person", generated: "Generated here (placeholder: not independent)" } as const;
 
@@ -36,7 +36,7 @@ export function StudySetup({ overview }: { overview: StudyOverview }) {
   const toggleInstrument = (id: string, version: number) => {
     const has = config.outcome_plan.some((o) => o.instrument === id);
     const outcome_plan = has ? config.outcome_plan.filter((o) => o.instrument !== id) : [...config.outcome_plan, { instrument: id, version, schedule: "standard" as const }];
-    patch({ outcome_plan, primary: outcome_plan.some((o) => o.instrument === config.primary.instrument) ? config.primary : { ...config.primary, instrument: outcome_plan[0]?.instrument ?? "" } });
+    patch({ outcome_plan, primary: config.primary.instrument === THERAPIST_PRIMARY || outcome_plan.some((o) => o.instrument === config.primary.instrument) ? config.primary : { ...config.primary, instrument: THERAPIST_PRIMARY } });
   };
   const toggleRegion = (r: Region) => patch({ regions: config.regions.includes(r) ? config.regions.filter((x) => x !== r) : [...config.regions, r] });
 
@@ -76,7 +76,7 @@ export function StudySetup({ overview }: { overview: StudyOverview }) {
           <p>Allocation list: {study.sequence_source ? SOURCE_NOTE[study.sequence_source] : "none"}</p>
           <p>AI model: {study.config.ai_model ? <b>{study.config.ai_model} (locked)</b> : "not locked"} · Camera in the AI arm: <b>{study.config.camera ? "yes" : "no"}</b>{study.config.progression ? ` · Pilot criteria: ≥${study.config.progression.recruit_per_month}/month, retention ≥${study.config.progression.retention_pct}%, adherence ≥${study.config.progression.adherence_pct}%, primary outcome ≥${study.config.progression.primary_pct}%` : ""}</p>
           <p className="break-all text-[12px] text-slate-500">Rules fingerprint (SHA-256): <span data-testid="study-hash">{study.frozen_hash}</span></p>
-          <p>Primary outcome: <b>{study.config.primary.instrument.toUpperCase()}</b> at 12 weeks. Pain bands: {strataOf(study.config).join(", ")}. Regions: {study.config.regions.join(", ").replace("_", " ")}. Ages {study.config.age_min} to {study.config.age_max}.</p>
+          <p>Primary outcome: <b>{study.config.primary.instrument === THERAPIST_PRIMARY ? "therapist minutes per patient per week (server clock)" : study.config.primary.instrument.toUpperCase()}</b>. Stop rules: {(study.config.stop_rules ?? []).filter((r) => r.threshold !== null).length} of {(study.config.stop_rules ?? []).length} have a threshold. Retention: {study.config.retention?.years ?? "not decided"} years. Next day opened by the physiotherapist (automatic release {study.config.auto_release === false ? "off" : "not stated"}). Enrolment: {study.config.enrolment_language ? "English readers only until the Roman Urdu AI is validated" : "rule not stated"}. Pain bands: {strataOf(study.config).join(", ")}. Regions: {study.config.regions.join(", ").replace("_", " ")}. Ages {study.config.age_min} to {study.config.age_max}.</p>
           {study.status === "recruiting" ? (
             closing ? (
               <div className="mt-2 space-y-2">
@@ -137,6 +137,8 @@ export function StudySetup({ overview }: { overview: StudyOverview }) {
 
           <fieldset>
             <legend className="rv-label">Outcome measures (the same for both arms)</legend>
+            <label className="mt-1 flex items-start gap-2 rounded-xl border border-teal-300 bg-teal-50 px-3 py-2 text-[13.5px]"><input type="radio" name="primary" className="mt-1" checked={config.primary.instrument === THERAPIST_PRIMARY} onChange={() => patch({ primary: { instrument: THERAPIST_PRIMARY, timepoint: "w12" } })} data-testid="primary-therapist-time" />
+              <span><b>Therapist time per patient per week</b> (primary outcome, measured by the server clock)<span className="block text-[12px] text-slate-500">The questionnaires below are secondary outcomes unless you choose one as primary.</span></span></label>
             <ul className="mt-1 grid gap-1.5 sm:grid-cols-2">
               {INSTRUMENTS.map((inst) => {
                 const on = config.outcome_plan.some((o) => o.instrument === inst.id);
@@ -152,6 +154,23 @@ export function StudySetup({ overview }: { overview: StudyOverview }) {
                 );
               })}
             </ul>
+          </fieldset>
+
+          <fieldset className="rounded-xl border border-slate-200 p-3">
+            <legend className="rv-label px-1">Stop rules and data retention (frozen with the rules)</legend>
+            <p className="text-[12.5px] text-slate-600">Recruiting cannot start until every stop rule has its wording and a threshold. The wording and numbers are the researcher&apos;s.</p>
+            <ul className="mt-2 space-y-2">
+              {(config.stop_rules ?? []).map((r, i) => (
+                <li key={r.id} className="grid gap-2 sm:grid-cols-[1fr_7rem]">
+                  <input className="rv-input" aria-label={`Stop rule ${r.id} wording`} value={r.text} onChange={(e) => patch({ stop_rules: (config.stop_rules ?? []).map((x, j) => (j === i ? { ...x, text: e.target.value } : x)) })} />
+                  <input className="rv-input" type="number" min={0} aria-label={`Stop rule ${r.id} threshold`} placeholder="threshold" value={r.threshold ?? ""} onChange={(e) => patch({ stop_rules: (config.stop_rules ?? []).map((x, j) => (j === i ? { ...x, threshold: e.target.value === "" ? null : Number(e.target.value) } : x)) })} />
+                </li>
+              ))}
+            </ul>
+            <div className="mt-3 grid gap-2 sm:grid-cols-[7rem_1fr]">
+              <input className="rv-input" type="number" min={0} aria-label="Retention in years" placeholder="years" value={config.retention?.years ?? ""} onChange={(e) => patch({ retention: { rule: config.retention?.rule ?? "", years: e.target.value === "" ? null : Number(e.target.value) } })} />
+              <input className="rv-input" aria-label="Deletion rule" value={config.retention?.rule ?? ""} onChange={(e) => patch({ retention: { years: config.retention?.years ?? null, rule: e.target.value } })} />
+            </div>
           </fieldset>
 
           <fieldset className="rounded-xl border border-slate-200 p-3">

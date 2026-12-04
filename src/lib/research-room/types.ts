@@ -17,7 +17,15 @@ export type StudyConfig = {
   strata_cuts: number[];
   eligibility: EligibilityItem[];
   outcome_plan: OutcomePlanItem[];
+  /** The primary outcome: "therapist_minutes_per_week" (measured by the server) or one of the chosen questionnaires. */
   primary: { instrument: string; timepoint: "w12" };
+  /** Stop rules: the researcher's wording and threshold. Recruiting cannot start while one has no threshold. */
+  stop_rules?: StopRule[];
+  /** Fixed trial choices, frozen with the rules: the physiotherapist opens every day (no automatic release), and only English readers are enrolled until the Roman Urdu AI has a validation record. */
+  auto_release?: false;
+  enrolment_language?: "english_only_until_roman_urdu_validated";
+  /** How long the data are kept (years) and what happens after: the researcher's decision; empty until decided. */
+  retention?: { years: number | null; rule: string };
   target_per_arm: number;
   notify: Bilingual;
   /**
@@ -32,6 +40,9 @@ export type StudyConfig = {
 };
 
 /** Feasibility criteria for a pilot: green at or above the value, amber within 10 points below, red further below. */
+export type StopRule = { id: string; text: string; threshold: number | null };
+export const THERAPIST_PRIMARY = "therapist_minutes_per_week";
+
 export type Progression = { recruit_per_month: number; retention_pct: number; adherence_pct: number; primary_pct: number };
 
 export type SequenceRow = { stratum: string; position: number; arm: Arm };
@@ -56,7 +67,7 @@ export type StudyRecord = {
 export type StudyOverview = {
   study: StudyRecord | null;
   list?: { stratum: string; total: number; left: number }[];
-  flow?: { screened: number; excluded: number; declined: number; allocated: number; allocated_ai: number; allocated_no_ai: number; deviations: number };
+  flow?: { screened: number; excluded: number; declined: number; allocated: number; allocated_ai: number | null; allocated_no_ai: number | null; deviations: number };
   exclusion_reasons?: { reason: string; n: number }[];
 };
 
@@ -73,6 +84,6 @@ export type StudyLog = {
 
 export type StudyPatient =
   | { enrolled: false }
-  | { enrolled: true; arm: Arm; stratum: string; allocated_at: string; deviations: { received_ai: "on" | "off"; reason: string; recorded_at: string }[] };
+  | { enrolled: true; arm: Arm; stratum: string; allocated_at: string; withdrawn_ai?: boolean; withdrawn_study?: boolean; deviations: { received_ai: "on" | "off"; reason: string; recorded_at: string }[] };
 
 export type ConsentMethod = "in_person_written" | "remote_recorded" | "verbal_witnessed";

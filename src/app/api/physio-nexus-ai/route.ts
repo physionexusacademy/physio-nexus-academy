@@ -1,4 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { gateAi } from "@/lib/rehabverse/ai-gate";
 import { callClaude, claudeEnabled } from "@/lib/rehabverse/ai/claude";
 import { callChat, externalChain } from "@/lib/rehabverse/ai/model";
 import { groqLastFailure } from "@/lib/rehabverse/ai/groq";
@@ -240,6 +241,10 @@ function isRateLimited(key: string) {
 }
 
 export async function POST(request: Request) {
+  // The public assistant is closed to any account that is enrolled in the study (either group); an anonymous visitor passes. Every refusal is logged by the gate.
+  if (!(await gateAi("public_assistant", "/api/physio-nexus-ai")).allowed) {
+    return json({ error: "This assistant is not available here." }, 403);
+  }
   const clientKey = getClientKey(request);
   if (isRateLimited(clientKey)) {
     return json({ error: "Too many requests. Please wait a minute and try again." }, 429);

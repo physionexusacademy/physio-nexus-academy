@@ -8,6 +8,7 @@
  */
 import assert from "node:assert/strict";
 import { createDb, callRpc, withRole } from "./rehabverse-local/db.mjs";
+import { TEST_AI_CONFIG, BASELINE } from "./rehabverse-local/study-fixtures.mjs";
 
 const db = await createDb();
 let checks = 0;
@@ -59,7 +60,7 @@ const CONFIG = {
     { id: "pregnant", kind: "exclude", en: "Pregnant", ru: "x" },
   ],
   outcome_plan: [{ instrument: "rmdq24", version: 1, schedule: "standard" }, { instrument: "nprs", version: 1, schedule: "standard" }],
-  primary: { instrument: "rmdq24", timepoint: "w12" }, target_per_arm: 0, notify: { en: "", ru: "" },
+  auto_release: false, enrolment_language: "english_only_until_roman_urdu_validated", stop_rules: [{ id: "serious_related_ae", text: "Synthetic stop rule for tests", threshold: 1 }], primary: { instrument: "rmdq24", timepoint: "w12" }, target_per_arm: 0, notify: { en: "", ru: "" },
 };
 const STUDY = (over = {}) => ({ code: "RV-AI-01", title: "AI-assisted versus standard telerehabilitation", version: "1.0", config: CONFIG, ethics_ref: "ERC/2026/17", ethics_date: "2026-11-01", registry_id: null, consent_version: "C1", ...over });
 // A fixed list: group 3-5 goes ai, no_ai, no_ai, ai, ...; group 6-10 goes no_ai, ai, ai, no_ai, ...
@@ -91,7 +92,7 @@ eq(await rpc(admin, "rehab_admin_study_overview", {}), { study: null }, "no stud
 /* ---------- set-up rules ---------- */
 await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ config: { ...CONFIG, strata_cuts: [3] } }) }, /cut points must rise/, "a cut point at or below the lowest score is refused");
 await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ config: { ...CONFIG, age_min: 15 } }) }, /age range/, "under-18 is refused");
-await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ config: { ...CONFIG, primary: { instrument: "ndi", timepoint: "w12" } } }) }, /primary outcome must be one of/, "the primary outcome must be in the plan");
+await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ config: { ...CONFIG, primary: { instrument: "ndi", timepoint: "w12" } } }) }, /primary outcome must be/, "the primary outcome must be in the plan");
 await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ config: { ...CONFIG, eligibility: [{ id: "BAD", kind: "include", en: "Some text here", ru: "" }] } }) }, /eligibility question is not valid/, "an invalid question id is refused");
 const saved = await rpc(admin, "rehab_admin_study_save", { p_payload: STUDY({ ethics_ref: null, ethics_date: null }) });
 ok(saved.created === true, "the draft is created");
@@ -112,6 +113,7 @@ eq((await sql("select public.rehab_study__strata($1::jsonb) as s", [JSON.stringi
 eq((await sql("select public.rehab_study__stratum($1::jsonb, 2) as a, public.rehab_study__stratum($1::jsonb, 5) as b, public.rehab_study__stratum($1::jsonb, 6) as c, public.rehab_study__stratum($1::jsonb, 10) as d", [JSON.stringify(CONFIG)]))[0], { a: null, b: "3-5", c: "6-10", d: "6-10" }, "pain scores map to the right band");
 
 /* ---------- start recruiting: the rules freeze ---------- */
+await rpc(admin, "rehab_admin_ai_config_register", TEST_AI_CONFIG);   // a study cannot start recruiting without a registered frozen AI configuration
 const started = await rpc(admin, "rehab_admin_study_set_status", { p_to: "recruiting" });
 ok(/^[0-9a-f]{64}$/.test(started.hash), "recruiting stores a SHA-256 of the rules");
 await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ title: "A different title now" }) }, /frozen/, "the rules cannot be edited while recruiting");
@@ -127,7 +129,7 @@ const p1 = await register("Participant One", "p1@example.com");
 await fails(admin, "rehab_admin_decide_patient", { p_patient_id: p1.id, p_decision: "approve", p_note: null }, /through study enrolment/, "a plain approval is refused while a study is recruiting");
 
 /* ---------- enrolment and allocation ---------- */
-async function enrol(patient, nprs, extra) { return rpc(admin, "rehab_admin_study_enrol", { p_patient_id: patient.id, p_screen: SCREEN(nprs, extra), p_consent: CONSENT }); }
+async function enrol(patient, nprs, extra) { return rpc(admin, "rehab_admin_study_enrol", { p_patient_id: patient.id, p_screen: SCREEN(nprs, extra), p_consent: CONSENT, p_baseline: BASELINE }); }
 const e1 = await enrol(p1, 4);
 eq([e1.enrolled, e1.arm, e1.stratum], [true, "ai", "3-5"], "participant 1 takes the first row of group 3-5 (ai)");
 const row1 = (await sql("select status, ai_assist, decided_by is not null as decided from public.rehab_patients where id = $1", [p1.id]))[0];
@@ -159,13 +161,13 @@ const bad = [
 ];
 for (const [name, pending, nprs, extra, reason] of bad) {
   const person = await pending;
-  const r = await rpc(admin, "rehab_admin_study_enrol", { p_patient_id: person.id, p_screen: SCREEN(nprs, extra), p_consent: CONSENT });
+  const r = await rpc(admin, "rehab_admin_study_enrol", { p_patient_id: person.id, p_screen: SCREEN(nprs, extra), p_consent: CONSENT, p_baseline: BASELINE });
   ok(r.enrolled === false && r.reasons.includes(reason), `${name}: screened out with the reason ${reason}`);
   eq((await sql("select status, ai_assist from public.rehab_patients where id = $1", [person.id]))[0], { status: "pending", ai_assist: "off" }, `${name}: the account stays waiting and the AI switch is untouched`);
   eq((await sql("select count(*)::int as n from public.rehab_study_allocations where patient_id = $1", [person.id]))[0].n, 0, `${name}: no allocation`);
 }
 const neck = await register("Neck Pain", "neck@example.com");
-const rn = await rpc(admin, "rehab_admin_study_enrol", { p_patient_id: neck.id, p_screen: { ...SCREEN(5), region: "neck" }, p_consent: CONSENT });
+const rn = await rpc(admin, "rehab_admin_study_enrol", { p_patient_id: neck.id, p_screen: { ...SCREEN(5), region: "neck" }, p_consent: CONSENT, p_baseline: BASELINE });
 ok(rn.reasons.includes("region_not_in_study"), "neck pain is outside this study's regions");
 eq((await rpc(admin, "rehab_admin_study_overview", {})).list, leftBefore, "screening someone out uses no row of the list");
 
@@ -238,14 +240,15 @@ for (let i = 3; i <= 8; i++) {
   eq(r.arm, LIST.filter((x) => x.stratum === "3-5")[i - 1].arm, `group 3-5, row ${i}: the arm is exactly what the list says`);
 }
 const extra = await register("One Too Many", "toomany@example.com");
-await fails(admin, "rehab_admin_study_enrol", { p_patient_id: extra.id, p_screen: SCREEN(4), p_consent: CONSENT }, /used up/, "when a group's list is used up, enrolment stops with a clear message");
+await fails(admin, "rehab_admin_study_enrol", { p_patient_id: extra.id, p_screen: SCREEN(4), p_consent: CONSENT, p_baseline: BASELINE }, /used up/, "when a group's list is used up, enrolment stops with a clear message");
 eq((await sql("select status from public.rehab_patients where id = $1", [extra.id]))[0].status, "pending", "…and the person is not approved");
 
 /* ---------- flow numbers add up ---------- */
 const ov = await rpc(admin, "rehab_admin_study_overview", {});
 const f = ov.flow;
 eq(f.screened, f.excluded + f.declined + f.allocated + 0, "assessed = excluded + declined + randomised (everyone waiting has not been screened yet)");
-eq([f.allocated, f.allocated_ai + f.allocated_no_ai, f.deviations], [10, 10, 1], "ten randomised, arms add up, one departure");
+eq([f.allocated, f.deviations], [10, 1], "ten randomised, one departure");
+eq([f.allocated_ai, f.allocated_no_ai], [null, null], "while recruiting, the running split by group is hidden from the recruiter");
 ok(ov.exclusion_reasons.some((r) => r.reason === "red_flag") && ov.exclusion_reasons.some((r) => r.reason === "age_outside_range"), "exclusion reasons are counted");
 const log = await rpc(admin, "rehab_admin_study_log", {});
 eq([log.allocations.length, log.screening.length], [10, f.screened], "the log lists everyone");
@@ -253,6 +256,8 @@ eq([log.allocations.length, log.screening.length], [10, f.screened], "the log li
 /* ---------- close ---------- */
 await fails(admin, "rehab_admin_study_set_status", { p_to: "closed", p_reason: "short" }, /reason of at least 10/, "closing needs a reason");
 await rpc(admin, "rehab_admin_study_set_status", { p_to: "closed", p_reason: "Recruitment target reached" });
+const closedFlow = (await rpc(admin, "rehab_admin_study_overview", {})).flow;
+eq(closedFlow.allocated_ai + closedFlow.allocated_no_ai, 10, "after the study closes the split by group is shown for the flow diagram");
 await fails(admin, "rehab_admin_study_enrol", { p_patient_id: extra.id, p_screen: SCREEN(4), p_consent: CONSENT }, /no study is recruiting/, "no enrolment after closing");
 await rpc(admin, "rehab_admin_decide_patient", { p_patient_id: extra.id, p_decision: "approve", p_note: null });
 eq((await sql("select status from public.rehab_patients where id = $1", [extra.id]))[0].status, "active", "after closing, ordinary approval works again");

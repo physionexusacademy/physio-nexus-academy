@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { MessageCircle, UserPlus } from "lucide-react";
 import { decideRegistrationAction } from "@/app/admin/(dashboard)/rehabverse/actions";
 import { enrolAction, screenOutAction, type EnrolResult } from "@/app/admin/(dashboard)/rehabverse/research-room/actions";
+import { instrumentFor } from "@/lib/outcomes/instruments";
 import { reasonLabel, type ConsentMethod, type QueueEntry, type StudyConfig } from "@/lib/research-room";
 
 const SITE = "https://physionexusacademy.com";
@@ -18,6 +19,9 @@ const METHODS: { id: ConsentMethod; label: string }[] = [
   { id: "remote_recorded", label: "Agreed remotely and recorded (call or message)" },
   { id: "verbal_witnessed", label: "Verbal, with a witness" },
 ];
+const RMDQ_ITEMS = (instrumentFor("rmdq24", 1)?.form as { items?: { id: string; text: { en: string; ru: string } }[] } | undefined)?.items ?? [];
+/** Wording of the expectation question is the researcher's to supply; until then it is a visible placeholder. */
+const EXPECTATION_WORDING = "[QUESTIONNAIRE WORDING: Dr. Raza to supply] (patient's expectation of benefit, 0 to 10)";
 const localNow = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
 
 function Person({ p, config, consentVersion }: { p: QueueEntry; config: StudyConfig; consentVersion: string }) {
@@ -34,13 +38,18 @@ function Person({ p, config, consentVersion }: { p: QueueEntry; config: StudyCon
   const [witness, setWitness] = useState("");
   const [consentNote, setConsentNote] = useState("");
   const [result, setResult] = useState<EnrolResult | null>(null);
+  const [rmdq, setRmdq] = useState<boolean[]>(() => Array.from({ length: 24 }, () => false));
+  const [rmdqDone, setRmdqDone] = useState(false);
+  const [expectation, setExpectation] = useState<number | null>(null);
 
-  const complete = nprs !== null && config.eligibility.every((e) => e.id in answers) && given && (method !== "verbal_witnessed" || witness.trim().length >= 2);
+  const baselineOk = rmdqDone && expectation !== null;
+  const complete = nprs !== null && baselineOk && config.eligibility.every((e) => e.id in answers) && given && (method !== "verbal_witnessed" || witness.trim().length >= 2);
   const refresh = () => router.refresh();
 
   const enrol = () => start(async () => {
     setError(null);
-    const r = await enrolAction(p.id, { region, nprs: nprs ?? 0, answers }, { given, method, version: consentVersion, obtained_at: new Date(obtainedAt).toISOString(), witness: witness.trim() || undefined, note: consentNote.trim() || undefined });
+    const r = await enrolAction(p.id, { region, nprs: nprs ?? 0, answers }, { given, method, version: consentVersion, obtained_at: new Date(obtainedAt).toISOString(), witness: witness.trim() || undefined, note: consentNote.trim() || undefined },
+      { language: p.preferred_language === "ru" ? "ru" : "en", rmdq_answers: rmdq, expectation: expectation ?? 0 });
     if (!r.ok) return setError(r.error);
     setResult(r.result);
     refresh();
@@ -86,7 +95,7 @@ function Person({ p, config, consentVersion }: { p: QueueEntry; config: StudyCon
       {open && p.screened === null && !result ? (
         <div className="mt-3 space-y-3 border-t border-slate-100 pt-3">
           <fieldset className="grid gap-3 sm:grid-cols-2">
-            <legend className="rv-label">Baseline</legend>
+            <legend className="rv-label">Screening and pain now</legend>
             <div>
               <label className="rv-label" htmlFor={`reg-${p.id}`}>Where is the main pain?</label>
               <select id={`reg-${p.id}`} className="rv-input" value={region} onChange={(e) => setRegion(e.target.value as typeof region)}>
@@ -119,6 +128,28 @@ function Person({ p, config, consentVersion }: { p: QueueEntry; config: StudyCon
             </ul>
           </fieldset>
 
+          <fieldset>
+            <legend className="rv-label">Baseline measures (saved before the allocation list is touched; scored by the server)</legend>
+            <p className="text-[12px] text-slate-500">Nobody is randomised until both are recorded. (Pain now above is only the eligibility and pain-band check.)</p>
+            <div className="mt-2">
+              <span className="rv-label">Roland-Morris (RMDQ-24): tick every sentence that describes the person TODAY</span>
+              <ul className="max-h-56 space-y-1 overflow-auto rounded-lg border border-slate-200 p-2">
+                {RMDQ_ITEMS.map((item, i) => (
+                  <li key={item.id}><label className="flex items-start gap-2 text-[13px]"><input type="checkbox" className="mt-1" checked={rmdq[i]} onChange={(e) => { setRmdq((a) => a.map((v, k) => (k === i ? e.target.checked : v))); }} /> {item.text.en}</label></li>
+                ))}
+              </ul>
+              <label className="mt-1 flex items-center gap-2 text-[13px]"><input type="checkbox" checked={rmdqDone} onChange={(e) => setRmdqDone(e.target.checked)} /> All 24 sentences were read to or by the person (unticked means &quot;does not apply&quot;).</label>
+            </div>
+            <div className="mt-3">
+              <span className="rv-label">{EXPECTATION_WORDING}</span>
+              <div className="flex flex-wrap gap-1" role="radiogroup" aria-label="Expectation 0 to 10">
+                {Array.from({ length: 11 }, (_, n) => (
+                  <button key={n} type="button" role="radio" aria-checked={expectation === n} onClick={() => setExpectation(n)} className={"rv-pill !min-w-[40px] !min-h-[40px] " + (expectation === n ? "rv-pill-on" : "")}>{n}</button>
+                ))}
+              </div>
+            </div>
+          </fieldset>
+
           <fieldset className="grid gap-3 sm:grid-cols-2">
             <legend className="rv-label">Consent (version {consentVersion})</legend>
             <label className="sm:col-span-2 flex items-start gap-2 text-[13.5px]"><input type="checkbox" className="mt-1" checked={given} onChange={(e) => setGiven(e.target.checked)} /> The person has read the information sheet, had the chance to ask questions, and agreed to take part, including being randomly assigned to a version of the platform.</label>
@@ -131,7 +162,7 @@ function Person({ p, config, consentVersion }: { p: QueueEntry; config: StudyCon
 
           {error ? <p className="rv-error" role="alert">Could not enrol ({error}).</p> : null}
           <div className="flex flex-wrap gap-2">
-            <button type="button" className="rv-btn rv-btn-primary" disabled={!complete || pending} onClick={enrol} data-testid="enrol-go">Enrol and randomise</button>
+            <button type="button" className="rv-btn rv-btn-primary" disabled={!complete || pending} onClick={enrol} data-testid="enrol-go">Save baseline and randomise</button>
             <button type="button" className="rv-btn rv-btn-ghost" disabled={pending} onClick={() => out("declined", "declined")}>They declined</button>
             <button type="button" className="rv-btn rv-btn-ghost" disabled={pending} onClick={() => out("excluded", "clinical_judgement")}>Not suitable (my judgement)</button>
           </div>

@@ -1,4 +1,5 @@
 import { isStaff } from "@/lib/rehabverse/api";
+import { gateAi } from "@/lib/rehabverse/ai-gate";
 import { callChat, modelChain } from "@/lib/rehabverse/ai/model";
 import { applyUpdates, EMPTY_DRAFT } from "@/lib/rehabverse/ai/intake-spec";
 import { guardReply } from "@/lib/rehabverse/ai/guard";
@@ -35,7 +36,7 @@ const CHECKIN_SCENARIOS = [
 ];
 
 export async function GET(request: Request) {
-  if (!(await isStaff())) return Response.json({ error: "Admin only" }, { status: 403, headers: { "Cache-Control": "no-store" } });
+  if (!(await isStaff()) || !(await gateAi("selftest", "/api/rehabverse/ai/selftest")).allowed) return Response.json({ error: "Admin only" }, { status: 403, headers: { "Cache-Control": "no-store" } });
   if (new URL(request.url).searchParams.get("kind") === "checkin") {
     const ctx = { dayNumber: 3, title: "Hip strengthening", point: "24h", pointLabel: "Next day (~24 h)", session: { painBefore: 3, painDuring: 5, painAfter: 4, difficulty: 6 } };
     const out = [];
