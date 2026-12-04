@@ -4,6 +4,7 @@ import { CONDITION_TITLES } from "../src/lib/anatomy-lens/condition-titles.ts";
 import { DESCRIPTIONS, describe } from "../src/lib/anatomy-lens/descriptions.ts";
 import { GROUP_KEYS, groupOf } from "../src/lib/anatomy-lens/groups.ts";
 import { tapsFromLandmarks } from "../src/components/anatomy-lens/pose-fit.ts";
+import { CONF_TEXT, MIN_CONF, cmPerPx, confidenceLevel, errorCm, errorStats, sortNear, triDepth, triDist, validationCsv, type ValRow } from "../src/components/anatomy-lens/clinical.ts";
 import { partsOf } from "../src/components/anatomy-lens/body-parts.ts";
 import { warpPoint, type WarpSpec } from "../src/components/anatomy-lens/limb-warp.ts";
 import { acrossDistance, allCandidates, chainWidths, forearmElbow, handCandidate, headCandidate, limbWidth, poseCandidates, tapsFromHand } from "../src/components/anatomy-lens/auto-part.ts";
@@ -243,6 +244,29 @@ ok(poseCandidates(poseArm, 800, 600).find((c) => c.regionId === "elbow")!.chain!
 const armOnly = partsOf(allCandidates(poseCandidates(poseArm, 800, 600), { ...handAlone, chain: { nodes: [{ point: "wrist", px: { x: 400, y: 390 } }, { point: "fingertip", px: { x: 400, y: 300 } }] } }));
 const armPart = armOnly.find((p) => p.key === "arm-left");
 ok(!!armPart && armPart.chain!.nodes.at(-1)!.point === "fingertip" && armPart.pairs.some((q) => q.point === "mcp2") && armPart.pairs.filter((q) => q.point === "wrist").length === 1, "an arm with a hand at the end is one part: the line of joints to the fingertip, with the hand's knuckle points, nothing twice");
+
+// for the clinician: how sure a fit is, the structures near a marked spot, the accuracy check
+ok(confidenceLevel(0.9) === "good" && confidenceLevel(0.6) === "fair" && confidenceLevel(0.4) === "low" && MIN_CONF > 0 && MIN_CONF < 0.5, "a fit is good, fair or low by how well the camera sees the points it uses");
+ok(Object.keys(CONF_TEXT).length === 3 && CONF_TEXT.low.en.includes("do not rely"), "a low-confidence fit says in words that nobody should rely on it");
+const weak = mk({ ...standing, 11: [0.6, 0.25], 12: [0.4, 0.25] }).map((p, i) => ([11, 12, 23, 24].includes(i) ? { ...p, v: 0.52 } : p));
+const weakParts = partsOf(poseCandidates(weak, 600, 1000));
+ok(weakParts.every((p) => p.conf >= MIN_CONF) && (weakParts.find((p) => p.key === "trunk")?.conf ?? 1) < 0.6, "parts carry a confidence from the visibility of their points, and a part below the minimum is not drawn");
+const T = [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 0, y: 10 }];
+ok(triDist({ x: 2, y: 2 }, T[0], T[1], T[2]) === 0 && Math.abs(triDist({ x: -3, y: 0 }, T[0], T[1], T[2]) - 3) < 1e-9 && Math.abs(triDist({ x: 8, y: 8 }, T[0], T[1], T[2]) - 6 / Math.SQRT2) < 1e-9, "a point inside a triangle is at distance 0, outside it the distance to its nearest edge");
+ok(Math.abs(triDepth({ x: 0, y: 0 }, T[0], T[1], T[2], 5, 7, 9) - 5) < 1e-9 && Math.abs(triDepth({ x: 10, y: 0 }, T[0], T[1], T[2], 5, 7, 9) - 7) < 1e-9, "the depth at a corner of a triangle is the depth of that corner");
+const sorted = sortNear([{ k: "a", l: "A", t: "bone", d: 0, z: 1 }, { k: "b", l: "B", t: "muscle", d: 0, z: 5 }, { k: "c", l: "C", t: "tendon", d: 7, z: 0 }, { k: "d", l: "D", t: "nerve", d: 3, z: 0 }, { k: "e", l: "E", t: "bone", d: 30, z: 0 }], 10);
+ok(sorted.under.map((n) => n.k).join() === "b,a" && sorted.near.map((n) => n.k).join() === "d,c", "structures under the spot come nearest the viewer first, the ones within the zone nearest first, and ones outside the zone are left out");
+ok(Math.abs(cmPerPx({ x: 0, y: 0 }, { x: 300, y: 400 }, 10) - 0.02) < 1e-12 && cmPerPx({ x: 5, y: 5 }, { x: 5, y: 5 }, 10) === 0, "the scale is the known length over the distance between the two taps");
+const vr: ValRow[] = [0, 3, 4, 6].map((e, i) => ({ participant: "P1", region: "wrist-hand", side: "left", view: "front", landmark: "wrist", predX: 100, predY: 100, trueX: 100 + e, trueY: 100, cmPerPx: 0.1 + i * 0 }));
+ok(Math.abs(errorCm(vr[3]) - 0.6) < 1e-9, "the error in cm is the distance in pixels times the scale");
+const st = errorStats(vr)!;
+ok(st.n === 4 && Math.abs(st.meanCm - 0.325) < 1e-9 && Math.abs(st.medianCm - 0.35) < 1e-9 && Math.abs(st.maxCm - 0.6) < 1e-9 && st.sdCm > 0, "the study numbers: n, mean, median, SD, maximum");
+const csv = validationCsv([{ ...vr[1], note: 'a, "quoted" note' }]);
+ok(csv.split("\n")[0] === "participant,region,side,view,landmark,pred_x_px,pred_y_px,true_x_px,true_y_px,error_px,cm_per_px,error_cm,note" && csv.includes('"a, ""quoted"" note"') && csv.split("\n")[1].startsWith("P1,wrist-hand,left,front,wrist,100.0,100.0,103.0,100.0,3.00,0.10000,0.30"), "the CSV has one line per landmark with the error in pixels and cm, and quotes are escaped");
+ok(errorStats([{ ...vr[0], cmPerPx: 0 }]) === null, "without a scale there are no cm numbers");
+const ui2 = read("src/app/anatomy-lens/AnatomyLens.tsx") + read("src/app/anatomy-lens/ClinicalPanels.tsx");
+ok(/not a finding and not a cause of the pain/.test(ui2) && /referred/.test(ui2), "the structures near a spot are shown as candidates to consider, not a cause, and the page says pain can be referred");
+ok(/Nothing leaves this phone/.test(ui2) && !/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB/.test(read("src/app/anatomy-lens/ClinicalPanels.tsx")), "the accuracy check keeps everything on the phone (a CSV the researcher downloads)");
 
 // files and wiring
 ok(fs.readdirSync("public/anatomy-lens").every((f) => f === "models"), "public/anatomy-lens holds only the model files");

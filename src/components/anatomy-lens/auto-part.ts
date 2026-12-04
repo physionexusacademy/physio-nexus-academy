@@ -17,7 +17,7 @@ export type Across = { axis: [string, string]; joints?: { a: string; b: string; 
 /** a limb as a bending line of joints (shoulder, elbow, wrist, fingertip - or hip, knee, ankle, toe): the model's own joint of that name and where it is in the picture; `widths` are the person's widths (px) at each joint, from the silhouette */
 export type ChainNode = { point: string; px: Pixel };
 export type Chain = { nodes: ChainNode[]; widths?: (number | undefined)[]; centers?: (Pixel | undefined)[]; guessed?: boolean };
-export type Cand = { regionId: string; side: Side; view: ViewName; pairs: Pair[]; taps: [Pixel, Pixel]; score: number; across?: Across; chain?: Chain; handCross?: number };
+export type Cand = { regionId: string; side: Side; view: ViewName; pairs: Pair[]; taps: [Pixel, Pixel]; score: number; across?: Across; chain?: Chain; handCross?: number; conf: number };
 type P = { x: number; y: number; v: number };
 
 const SEEN = 0.5;
@@ -79,7 +79,7 @@ export function palmToCamera(hand: { x: number; y: number }[], side: Side, W: nu
 }
 
 /** The hand model's own left/right answer is used as it is (checked on a photo of a left hand with the palm to the camera, and on its mirror image, which the model calls the other hand). */
-export function handCandidate(hand: { x: number; y: number }[] | undefined, label: string | undefined, W: number, H: number): Cand | null {
+export function handCandidate(hand: { x: number; y: number }[] | undefined, label: string | undefined, W: number, H: number, handScore = 0.85): Cand | null {
   if (!hand || hand.length < 21) return null;
   const w = hand[0], tip = hand[12];
   if (hand.some((p) => !p || p.x < -0.02 || p.x > 1.02 || p.y < -0.02 || p.y > 1.02)) return null;
@@ -91,7 +91,7 @@ export function handCandidate(hand: { x: number; y: number }[] | undefined, labe
   const P = (i: number): Pixel => ({ x: hand[i].x * W, y: hand[i].y * H });
   const across: Across = { axis: ["wrist", "mcp3"], joints: [{ a: "mcp2", b: "mcp5", img: acrossDistance(P(0), P(9), P(5), P(17)) }] };   // the width of the palm across the knuckles
   const handCross = ((hand[5].x - hand[0].x) * W) * ((hand[17].y - hand[0].y) * H) - ((hand[5].y - hand[0].y) * H) * ((hand[17].x - hand[0].x) * W);
-  return { regionId: "wrist-hand", side, view: palmToCamera(hand, side, W, H) ? "front" : "back", pairs, taps: [a, b], score: (len / Math.min(W, H)) * 1.5 + 0.1, across, handCross, chain: { nodes: [{ point: "wrist", px: a }, { point: "fingertip", px: b }] } };
+  return { regionId: "wrist-hand", side, view: palmToCamera(hand, side, W, H) ? "front" : "back", pairs, taps: [a, b], score: (len / Math.min(W, H)) * 1.5 + 0.1, across, handCross, conf: Math.max(0, Math.min(1, handScore)), chain: { nodes: [{ point: "wrist", px: a }, { point: "fingertip", px: b }] } };
 }
 
 /** the wrist, and the tip of the middle finger, of one hand (kept for the checks); null when the hand is too small or leaves the picture */
@@ -185,7 +185,7 @@ export function headCandidate(lm: P[], W: number, H: number): Cand | null {
   if (d < Math.min(W, H) * 0.03) return null;
   const ux = (m.x - e.x) / d, uy = (m.y - e.y) / d;
   const top = { x: e.x - ux * d * 1.8, y: e.y - uy * d * 1.8 }, chin = { x: e.x + ux * d * 1.8, y: e.y + uy * d * 1.8 };
-  return { regionId: "jaw-head", side: "left", view: "front", pairs: [{ point: "mid.headtop", px: top }, { point: "mid.chin", px: chin }], taps: [top, chin], score: (d * 3.6) / Math.min(W, H) * 0.9 };
+  return { regionId: "jaw-head", side: "left", view: "front", pairs: [{ point: "mid.headtop", px: top }, { point: "mid.chin", px: chin }], taps: [top, chin], score: (d * 3.6) / Math.min(W, H) * 0.9, conf: (lm[2].v + lm[5].v + lm[9].v + lm[10].v) / 4 };
 }
 
 export function poseCandidates(lm: P[] | null | undefined, W: number, H: number): Cand[] {
@@ -195,10 +195,11 @@ export function poseCandidates(lm: P[] | null | undefined, W: number, H: number)
   const swap = facing?.swap ?? false;
   const m = Math.min(W, H);
   const out: Cand[] = [];
-  const push = (regionId: string, side: Side, pairs: Pair[] | null, bonus = 1, length?: number) => {
+  const vis = (ids: number[]) => ids.reduce((a, i) => a + (lm[i]?.v ?? 0), 0) / ids.length;   // how well the pose model sees the points a part uses (0..1)
+  const push = (regionId: string, side: Side, pairs: Pair[] | null, bonus = 1, length?: number, conf = 0.8) => {
     if (!pairs || pairs.length < 2) return;
     const [a, b] = first2(pairs);
-    out.push({ regionId, side, view, pairs, taps: [a, b], score: ((length ?? dist(a, b)) / m) * bonus });
+    out.push({ regionId, side, view, pairs, taps: [a, b], score: ((length ?? dist(a, b)) / m) * bonus, conf });
   };
   // the trunk: both shoulders and both hips (a side-on trunk is the spine's own view)
   if ([11, 12, 23, 24].every((i) => inside(lm[i]))) {
@@ -207,10 +208,10 @@ export function poseCandidates(lm: P[] | null | undefined, W: number, H: number)
     if (view === "left" || view === "right") {
       // side-on the two shoulders lie almost on one another: the picture only gives the length of the trunk (the shoulder middle to the hip middle)
       const sm = { x: (pairs[0].px.x + pairs[1].px.x) / 2, y: (pairs[0].px.y + pairs[1].px.y) / 2 }, hm = { x: (pairs[2].px.x + pairs[3].px.x) / 2, y: (pairs[2].px.y + pairs[3].px.y) / 2 };
-      push("back", "left", [{ point: "mid.c7", px: sm }, { point: "mid.l5", px: hm }], 1.25);
+      push("back", "left", [{ point: "mid.c7", px: sm }, { point: "mid.l5", px: hm }], 1.25, undefined, vis([11, 12, 23, 24]));
     } else {
       const sm = { x: (pairs[0].px.x + pairs[1].px.x) / 2, y: (pairs[0].px.y + pairs[1].px.y) / 2 }, hm = { x: (pairs[2].px.x + pairs[3].px.x) / 2, y: (pairs[2].px.y + pairs[3].px.y) / 2 };
-      push(view === "back" ? "back" : "chest", "left", pairs, 1.25, dist(sm, hm));   // the trunk is as prominent as it is long
+      push(view === "back" ? "back" : "chest", "left", pairs, 1.25, dist(sm, hm), vis([11, 12, 23, 24]));   // the trunk is as prominent as it is long
       out[out.length - 1].across = { axis: ["mid.l5", "mid.c7"], joints: [{ a: "left.shoulder", b: "right.shoulder", img: acrossDistance(hm, sm, pairs[0].px, pairs[1].px) }, { a: "left.hip", b: "right.hip", img: acrossDistance(hm, sm, pairs[2].px, pairs[3].px) }] };
     }
   }
@@ -220,7 +221,7 @@ export function poseCandidates(lm: P[] | null | undefined, W: number, H: number)
       if (view === "left" && side === "right") continue;
       if (view === "right" && side === "left") continue;
       const lp = limbPairs(lm, LIMB[id], side, W, H);
-      push(id, swap ? (side === "left" ? "right" : "left") : side, lp);
+      push(id, swap ? (side === "left" ? "right" : "left") : side, lp, 1, undefined, vis(LIMB[id].filter((sp) => !sp.optional).map((sp) => sp.idx + (side === "right" ? 1 : 0))));
       if (lp && id !== "ankle-foot") out[out.length - 1].across = { axis: [lp[0].point, lp[1].point] };   // the width comes from the silhouette (the segmentation mask)
       if (lp) { const ch = chainFrom(lm, id === "shoulder" || id === "elbow" ? ARM_JOINTS : LEG_JOINTS, side, W, H); if (ch) out[out.length - 1].chain = ch; }
     }

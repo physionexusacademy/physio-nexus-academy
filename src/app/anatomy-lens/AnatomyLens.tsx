@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, ChevronRight, Crosshair, Move, Download, Image as ImageIcon, Loader2, RotateCcw, ScanSearch, Share2, SwitchCamera, Video, X } from "lucide-react";
+import { Camera, ChevronRight, Crosshair, MapPin, Move, Ruler, Download, Image as ImageIcon, Loader2, RotateCcw, ScanSearch, Share2, SwitchCamera, Video, X } from "lucide-react";
 import { Ur } from "@/components/Ur";
 import { useLang } from "@/lib/lang";
 import { LENS_BY_ID, LENS_REGIONS, VIEWS, type LensRegion } from "@/lib/anatomy-lens/lens-regions";
@@ -11,6 +11,8 @@ import { CONDITION_TITLES } from "@/lib/anatomy-lens/condition-titles";
 import type { Layer, LabelSpot, LensEngine, ModelIndex, Pixel, Side, V3 } from "@/components/anatomy-lens/engine";
 import type { Across, Cand, Chain, Pair } from "@/components/anatomy-lens/auto-part";
 import { placeOnRig } from "@/components/anatomy-lens/place-rig";
+import { cmPerPx, confidenceLevel, sortNear, validationCsv, type ConfLevel, type Near, type ValRow } from "@/components/anatomy-lens/clinical";
+import { ConfBadge, PainPanel, ValPanel, type Pain, type ValState } from "./ClinicalPanels";
 import { openCamera, closeCamera } from "@/lib/formcheck/browser/camera";
 import { reloadIfPolicyBlocksCamera } from "@/lib/formcheck/browser/policy-reload";
 import "./anatomy-lens.css";
@@ -93,6 +95,11 @@ export default function AnatomyLens() {
   const [adjust, setAdjust] = useState<Chain | null>(null);   // the joints of the limb line, as dots the person can drag onto the real joints
   const [bodyMode, setBodyMode] = useState(true);            // the live camera draws every part of the body it finds at once (head, trunk, arms, legs)
   const bodyRef = useRef<import("@/components/anatomy-lens/body-rigs").BodyRigs | null>(null);
+  const [painMode, setPainMode] = useState(false);              // tap the painful spot: the structures under it and within its zone are listed
+  const [painCm, setPainCm] = useState(3);
+  const [pain, setPain] = useState<Pain | null>(null);
+  const [fitConf, setFitConf] = useState<ConfLevel | null>(null);   // how sure the camera is of the fit
+  const [val, setVal] = useState<ValState | null>(null);          // the accuracy check for a study
   const [flip, setFlip] = useState(false);                       // the left and right of what the camera found, swapped
 
   const wrapRef = useRef<HTMLDivElement | null>(null);
@@ -265,6 +272,7 @@ export default function AnatomyLens() {
     if (!eng || !region) return;
     const [pa, pb] = [await modelPoint(region.taps[0].point), await modelPoint(region.taps[1].point)];
     eng.fitTwoPoints(pa, pb, a, b);
+    setFitConf(null); setPain(null);
     eng.renderNow();
     later();
   };
@@ -285,7 +293,7 @@ export default function AnatomyLens() {
   };
   const onPointerMove = (e: React.PointerEvent) => {
     const g = gesture.current, eng = engineRef.current;
-    if (!g || !eng || !pointers.current.has(e.pointerId) || step || live || bodyRef.current) return;
+    if (!g || !eng || !pointers.current.has(e.pointerId) || step || live || bodyRef.current || painMode || val) return;
     pointers.current.set(e.pointerId, stagePoint(e));
     const pts = [...pointers.current.values()];
     if (pts.length === 1) {
@@ -319,12 +327,71 @@ export default function AnatomyLens() {
   const onTap = (p: Pixel) => {
     if (step === 1) { setFirst(p); setStep(2); return; }
     if (step === 2 && first) { setStep(0); void applyTaps(first, p); setFirst(null); setNote(""); return; }
+    if (val) { valTap(p); return; }
+    if (painMode) { markPain(p); return; }
     const hit = (bodyRef.current ?? engineRef.current)?.pick(p);
     setInfo(hit ? { k: hit.k, l: hit.l, t: hit.t } : null);
   };
+
+  /* ---- for the clinician: the structures at a marked spot ---- */
+  const markPain = (p: Pixel) => {
+    const src = bodyRef.current ?? engineRef.current;
+    const ppm = bodyRef.current ? bodyRef.current.pixelsPerMetre : engineRef.current?.pixelsPerMetre;
+    if (!src || !ppm) return;
+    const R = Math.max(10, (painCm / 100) * ppm);            // the zone: the error of the fit, in cm, as pixels of the part's own size
+    const { under, near } = sortNear(src.structuresNear(p, R), R);
+    setPain({ x: p.x, y: p.y, R, cm: painCm, under, near });
+    setInfo(null);
+  };
+  const pickNear = (n: Near) => setInfo({ k: n.k, l: n.l, t: n.t });
+
+  /* ---- for a study: the accuracy check (where the anatomy puts a landmark against where it really is) ---- */
+  const landmarkNames = useMemo(() => {
+    const pts = points.current?.points;
+    if (!pts) return [] as string[];
+    return [...Object.keys(pts[side] ?? {}), ...Object.keys(pts.mid ?? {}).map((k) => "mid." + k)];
+  // the index is loaded once the part is ready
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, side, regionId]);
+  const predicted = (name: string): Pixel | null => {
+    const eng = engineRef.current, pts = points.current?.points;
+    if (!eng || !pts) return null;
+    const [group, key] = name.includes(".") ? name.split(".") : [side, name];
+    const v = (pts as Record<string, Record<string, V3>>)[group]?.[key];
+    return v ? eng.pointToPixel(v) : null;
+  };
+  const openVal = () => {
+    const ppm = engineRef.current?.pixelsPerMetre;
+    setVal({ participant: "", cmPerPx: ppm ? 100 / ppm : 0, scaleSource: ppm ? "model" : "", landmark: landmarkNames[0] ?? "wrist", rows: [], scaleTaps: [], waitingCm: false, scaling: false });
+    setPainMode(false); setPain(null); setInfo(null);
+  };
+  const valTap = (p: Pixel) => {
+    if (!val) return;
+    if (val.scaling) {
+      const taps = [...val.scaleTaps, p];
+      setVal({ ...val, scaleTaps: taps, scaling: taps.length < 2, waitingCm: taps.length === 2 });
+      return;
+    }
+    const pred = predicted(val.landmark);
+    if (!pred) return;
+    const row: ValRow = { participant: val.participant || "P000", region: regionId ?? "", side, view: viewId, landmark: val.landmark, predX: pred.x, predY: pred.y, trueX: p.x, trueY: p.y, cmPerPx: val.cmPerPx };
+    setVal({ ...val, rows: [...val.rows, row] });
+  };
+  const valCsv = () => {
+    if (!val) return;
+    const blob = new Blob([validationCsv(val.rows)], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = `PNA-anatomy-accuracy-${val.participant || "P000"}.csv`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  };
+  const valCm = (cm: number) => {
+    if (!val || val.scaleTaps.length < 2) return;
+    const k = cmPerPx(val.scaleTaps[0], val.scaleTaps[1], cm);
+    if (k > 0) setVal({ ...val, cmPerPx: k, scaleSource: "ruler", scaleTaps: [], waitingCm: false, scaling: false });
+  };
   const onWheel = (e: React.WheelEvent) => {
     const eng = engineRef.current;
-    if (!eng || step || live || bodyRef.current) return;
+    if (!eng || step || live || bodyRef.current || painMode || val) return;
     const p = stagePoint(e);
     const k = Math.exp(-e.deltaY * 0.0012);
     eng.setPlacement({ scale: eng.scale * k, tx: p.x - (p.x - eng.tx) * k, ty: p.y - (p.y - eng.ty) * k });
@@ -372,6 +439,7 @@ export default function AnatomyLens() {
     const best = cands[0];
     if (!best) { setNote(failed ? (ur ? "Body-finder is phone par shuru nahi ho saka. Do tap istemal karein." : "The body-finder could not start on this phone. Use the two taps instead.") : (ur ? "Is photo mein koi hissa nahi mila. Do tap istemal karein." : "No part of the body was found in this photo. Use the two taps instead.")); return; }
     chooseCand(best);
+    setFitConf(confidenceLevel(best.conf));
     setNote(ur ? `${LENS_BY_ID[best.regionId].name.ur} mila aur lag gaya. Zarurat ho to ungli se khiskayein ya do ungliyon se bara chhota karein.` : `Found: ${LENS_BY_ID[best.regionId].name.en}. Drag it, or pinch to resize, if it needs a nudge.`);
   };
 
@@ -440,6 +508,7 @@ export default function AnatomyLens() {
             setGuide(parts.map((p) => (p.chain ? p.chain.nodes.map((n) => n.px) : p.pairs.map((q) => q.px))));
             const b = bodyRef.current;
             setAvailable({ bones: true, muscles: true, ligaments: b.has("ligaments"), nerves: b.has("nerves") });
+            setFitConf(confidenceLevel(Math.min(...parts.filter((p) => drawn.includes(p.key)).map((p) => p.conf))));
           }
           const names = drawn.map((k) => PART_NAME[k][ur ? 1 : 0]).join(", ");
           setLiveMsg(bodyRef.current.loading ? (ur ? `Hisse load ho rahe hain… (${names})` : `Loading parts… (${names})`) : (ur ? `Mil gaye: ${names}` : `Found: ${names}`));
@@ -501,7 +570,7 @@ export default function AnatomyLens() {
                 } else smoothChain = undefined;
                 placePairs(L.side, smooth, smoothAcross, smoothChain);
                 setLocked(true);
-                if (now - labelAt > 350) { labelAt = now; later(); setGuide([smoothChain ? smoothChain.nodes.map((n) => n.px) : smooth.map((p) => p.px)]); }
+                if (now - labelAt > 350) { labelAt = now; later(); setFitConf(confidenceLevel(mine.conf)); setGuide([smoothChain ? smoothChain.nodes.map((n) => n.px) : smooth.map((p) => p.px)]); }
                 setLiveMsg(ur ? `${r.name.ur}${r.sided ? (L.side === "left" ? " (left)" : " (right)") : ""}: ${viewText(r.id, mine.view, true)}` : `${r.name.en}${r.sided ? (L.side === "left" ? " (left)" : " (right)") : ""}: ${viewText(r.id, mine.view, false)}`);
                 if (!lockSince) lockSince = now;
                 if (L.autoCap && !countFrom && now - lockSince > 1500) countFrom = now;
@@ -578,6 +647,11 @@ export default function AnatomyLens() {
         g.fillStyle = "rgba(8,24,48,.88)"; g.beginPath(); g.roundRect(x, y - 11 * k, w, 22 * k, 7 * k); g.fill();
         g.fillStyle = "#fff"; g.fillText(l.spot.l, x + 8 * k, y, w - 16 * k);
       }
+    }
+    if (pain) {   // the marked spot and its zone are part of the picture to keep
+      g.strokeStyle = "#dc2626"; g.lineWidth = 2.2 * k; g.setLineDash([6 * k, 4 * k]); g.beginPath(); g.arc(pain.x * k, pain.y * k, pain.R * k, 0, 7); g.stroke(); g.setLineDash([]);
+      g.fillStyle = "#dc2626"; g.beginPath(); g.arc(pain.x * k, pain.y * k, 4 * k, 0, 7); g.fill();
+      g.fillStyle = "#fff"; g.font = `700 ${Math.round(11 * k)}px system-ui, sans-serif`; g.fillText(`±${pain.cm} cm`, pain.x * k + pain.R * k + 4 * k, pain.y * k);
     }
     g.fillStyle = "#071a33"; g.fillRect(0, H, W, c.height - H);
     g.fillStyle = "#cfe6ee"; g.font = `${Math.round(10.5 * k)}px system-ui, sans-serif`; g.textBaseline = "middle";
@@ -668,17 +742,21 @@ export default function AnatomyLens() {
             {live ? <video ref={videoRef} className="al-photo-img" playsInline muted aria-label={ur ? "Camera ki live tasveer" : "Live camera picture"} /> : photo ? <img ref={imgRef} className="al-photo-img" src={photo.url} alt={ur ? "Aap ki photo" : "Your photo"} draggable={false} /> : <div className="al-empty" aria-hidden="true" />}
             <canvas ref={canvasRef} className="al-canvas" style={{ opacity: live && !locked ? 0 : opacity }} aria-hidden="true" />
             <svg className="al-labels-svg" width={box.W} height={box.H} aria-hidden="true">
-              {labelsOn && step === 0 && (!live || locked) ? labels.map((l) => (
+              {labelsOn && step === 0 && !val && !painMode && (!live || locked) ? labels.map((l) => (
                 <g key={l.spot.k} data-on={info?.k === l.spot.k}>
                   <line x1={l.spot.cx} y1={l.spot.cy} x2={l.side === "left" ? l.x + l.w : l.x} y2={l.y} />
                   <circle cx={l.spot.cx} cy={l.spot.cy} r="3.5" />
                 </g>
               )) : null}
               {live && guide.length ? <g className="al-guide">{guide.map((line, li) => <g key={li}>{line.length > 1 ? <polyline points={line.map((g) => `${g.x},${g.y}`).join(" ")} /> : null}{line.map((g, i) => <circle key={i} cx={g.x} cy={g.y} r="4" />)}</g>)}</g> : null}
+              {pain ? <g><circle cx={pain.x} cy={pain.y} r={pain.R} className="al-pain" /><circle cx={pain.x} cy={pain.y} r="4" className="al-pain-dot" /></g> : null}
+              {val && !val.scaling && !val.waitingCm && predicted(val.landmark) ? <circle cx={predicted(val.landmark)!.x} cy={predicted(val.landmark)!.y} r="6" className="al-val-pred" /> : null}
+              {val ? val.rows.map((r, i) => <g key={i}><line x1={r.predX} y1={r.predY} x2={r.trueX} y2={r.trueY} stroke="#f59e0b" strokeWidth="2" /><circle cx={r.trueX} cy={r.trueY} r="4" fill="#16a34a" /></g>) : null}
+              {val ? val.scaleTaps.map((t, i) => <circle key={"s" + i} cx={t.x} cy={t.y} r="6" className="al-mark" />) : null}
               {first ? <circle cx={first.x} cy={first.y} r="9" className="al-mark" /> : null}
             </svg>
             <div className="al-labels">
-              {labelsOn && step === 0 && (!live || locked) ? labels.map((l) => (
+              {labelsOn && step === 0 && !val && !painMode && (!live || locked) ? labels.map((l) => (
                 <button key={l.spot.k} type="button" className="al-label" data-on={info?.k === l.spot.k} style={{ left: l.x, top: l.y, width: l.w }} onClick={() => setInfo({ k: l.spot.k, l: l.spot.l, t: l.spot.t })}>{l.spot.l}</button>
               )) : null}
             </div>
@@ -693,6 +771,8 @@ export default function AnatomyLens() {
             {status === "loading" ? <div className="al-loading" role="status"><Loader2 aria-hidden="true" /> <Ur en="Loading the anatomy…" ur="Anatomy load ho rahi hai…" /></div> : null}
             {status === "error" ? <div className="al-loading" role="alert"><Ur en="The 3D anatomy could not start on this device." ur="3D anatomy is device par shuru nahi ho saki." /></div> : null}
             {prompt ? <div className="al-prompt" role="status"><b>{step}/2</b> {ur ? prompt.ur : prompt.en}</div> : null}
+            {val && (val.scaling || val.waitingCm) ? <div className="al-prompt" role="status"><b>{Math.min(2, val.scaleTaps.length + 1)}/2</b> {val.waitingCm ? (ur ? "Ab neeche lambai (cm) likhein" : "Now enter the length (cm) below") : (ur ? "Jaani hui lambai ka sira tap karein" : "Tap an end of the known length")}</div> : null}
+            {painMode && !pain && !live ? <div className="al-prompt" role="status">{ur ? "Dard wali jagah par tap karein" : "Tap the painful spot"}</div> : null}
             {live && !prompt ? <div className="al-prompt" role="status">{count > 0 ? <><b>{count}</b> {ur ? "Hilein mat…" : "Hold still…"}</> : liveMsg}</div> : null}
           </div>
         </div>
@@ -713,6 +793,9 @@ export default function AnatomyLens() {
           <button type="button" className="al-btn" disabled={status !== "ready" || busy !== ""} onClick={() => { setStep(1); setFirst(null); setNote(""); }}><Crosshair aria-hidden="true" /> <Ur en="Line it up (2 taps)" ur="Photo par lagayein (2 tap)" /></button>
           {!live ? <button type="button" className="al-btn al-ghost" disabled={status !== "ready" || !photo || busy !== ""} onClick={() => void autoFit()}>{busy === "pose" ? <Loader2 aria-hidden="true" className="al-spin" /> : <ScanSearch aria-hidden="true" />} <Ur en="Find my body for me" ur="Mera jism khud dhoondein" /></button> : null}
           {!live && lastPlaced.current?.chain ? <button type="button" className="al-btn al-ghost" aria-pressed={!!adjust} onClick={() => (adjust ? setAdjust(null) : startAdjust())}><Move aria-hidden="true" /> {adjust ? <Ur en="Done adjusting" ur="Adjust mukammal" /> : <Ur en="Adjust the joints" ur="Joints theek karein" />}</button> : null}
+          {!live && status === "ready" ? <button type="button" className="al-btn al-ghost" aria-pressed={painMode} onClick={() => { setPainMode((m) => !m); setPain(null); setVal(null); }}><MapPin aria-hidden="true" /> <Ur en="Mark the painful spot" ur="Dard wali jagah mark karein" /></button> : null}
+          {painMode && !live ? <label className="al-field"><span><Ur en="Zone (error margin)" ur="Zone (ghalti ki hadd)" /></span><select value={painCm} onChange={(e) => { setPainCm(Number(e.target.value)); setPain(null); }}>{[2, 3, 5].map((c) => <option key={c} value={c}>±{c} cm</option>)}</select></label> : null}
+          {!live && status === "ready" && !bodyRef.current ? <button type="button" className="al-btn al-ghost" aria-pressed={!!val} onClick={() => (val ? setVal(null) : openVal())}><Ruler aria-hidden="true" /> <Ur en="Accuracy check (for studies)" ur="Accuracy check (study ke liye)" /></button> : null}
           <button type="button" className="al-btn al-ghost" disabled={status !== "ready"} onClick={() => { leaveBody(); engineRef.current?.fitToView(); later(); setNote(""); }}><RotateCcw aria-hidden="true" /> <Ur en="Reset" ur="Reset" /></button>
           {step > 0 ? <button type="button" className="al-btn al-ghost" onClick={() => { setStep(0); setFirst(null); }}><X aria-hidden="true" /> <Ur en="Cancel" ur="Cancel" /></button> : null}
         </div>
@@ -730,6 +813,9 @@ export default function AnatomyLens() {
           <label className="al-check"><input type="checkbox" checked={labelsOn} onChange={(e) => setLabelsOn(e.target.checked)} /> <span><Ur en="Show names" ur="Naam dikhayein" /></span></label>
         </div>
 
+        {fitConf && (live || lastPlaced.current) ? <ConfBadge level={fitConf} ur={ur} /> : null}
+        {pain ? <PainPanel pain={pain} ur={ur} onPick={pickNear} onClose={() => setPain(null)} /> : null}
+        {val ? <ValPanel v={val} ur={ur} landmarks={landmarkNames} onChange={setVal} onClose={() => setVal(null)} onCsv={valCsv} onStartScale={() => setVal({ ...val, scaling: true, scaleTaps: [], waitingCm: false })} onCm={valCm} onUndo={() => setVal({ ...val, rows: val.rows.slice(0, -1) })} /> : null}
         {picked && info ? (
           <div className="al-info" role="status" data-pna-anatomy-info>
             <div className="al-info-head"><b>{info.l}</b><span className="al-tag">{ur ? TYPE_NAME[info.t]?.ur : TYPE_NAME[info.t]?.en}</span><button type="button" className="al-x" aria-label={ur ? "Band karein" : "Close"} onClick={() => setInfo(null)}><X aria-hidden="true" /></button></div>

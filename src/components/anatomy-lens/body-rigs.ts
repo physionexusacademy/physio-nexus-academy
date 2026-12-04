@@ -1,6 +1,7 @@
 import type { ViewName } from "./auto-part.ts";
 import { partsOf, type Part, type PartKey } from "./body-parts.ts";
 import { LensEngine, type Layer, type ModelIndex, type PartMeta, type Pixel, type Side, type StageCore } from "./engine.ts";
+import type { Near } from "./clinical.ts";
 import { placeOnRig } from "./place-rig.ts";
 import { schematicFor } from "./schematic.ts";
 
@@ -105,6 +106,19 @@ export class BodyRigs {
     for (const r of this.rigs.values()) if (r.status === "ready" && r.shown) all.push(...r.eng.labelSpots(layer, max));
     return all.sort((a, b) => b.area - a.area).slice(0, max);
   }
+
+  /** the structures near a spot, over every part that is drawn (the same structure on two parts: the nearer one) */
+  structuresNear(px: Pixel, radius: number): Near[] {
+    const all = new Map<string, Near>();
+    for (const r of this.rigs.values()) {
+      if (r.status !== "ready" || !r.shown) continue;
+      for (const it of r.eng.structuresNear(px, radius)) { const c = all.get(it.k); if (!c || it.d < c.d || (it.d === 0 && c.d === 0 && it.z > c.z)) all.set(it.k, it); }
+    }
+    return [...all.values()];
+  }
+
+  /** the pixels in one metre of the standard model on the part that is drawn first (for sizing a zone in cm); null when nothing is drawn */
+  get pixelsPerMetre(): number | null { for (const r of this.rigs.values()) if (r.status === "ready" && r.shown) return r.eng.pixelsPerMetre; return null; }
 
   /** how many parts are loading (for a message) */
   get loading(): number { let n = 0; for (const r of this.rigs.values()) if (r.status === "loading") n++; return n; }

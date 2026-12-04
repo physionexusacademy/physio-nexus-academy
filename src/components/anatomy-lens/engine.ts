@@ -11,6 +11,7 @@ import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { SchematicPath } from "./schematic";
 import { groupOf } from "@/lib/anatomy-lens/groups";
+import { triDepth, triDist, type Near } from "./clinical.ts";
 import { WARP_GLSL_BODY, WARP_GLSL_DECL, WARP_MAX_NODES, warpPoint, type V2, type WarpSpec } from "./limb-warp.ts";
 
 export type V3 = [number, number, number];
@@ -557,6 +558,68 @@ export class LensEngine {
 
   get limbWarp(): boolean { return !!this.warp; }
 
+  /** a point of the standard model's flat frame, where the warp or the stretch across a part puts it (still in the flat frame) */
+  private deformLocal(x: number, y: number): V2 {
+    if (this.warp) return warpPoint([x, y], this.warp);
+    if (this.across.k !== 1) {
+      const ca = Math.cos(this.across.phi), sa = Math.sin(this.across.phi);
+      const ax = x * ca + y * sa, ay = (-x * sa + y * ca) * this.across.k;
+      return [ax * ca - ay * sa, ax * sa + ay * ca];
+    }
+    return [x, y];
+  }
+
+  /** where a point of the standard model (one of its named points) is drawn in the picture now: with the bend and width of the limb, unlike `modelToPixel` */
+  pointToPixel(p: V3): Pixel {
+    const [x, y] = this.proj(p);
+    const q = this.deformLocal(x, y);
+    return this.localToPixel(q[0], q[1]);
+  }
+
+  /**
+   * The structures near a spot of the picture, as drawn now: for each named structure whether its drawing covers the spot (distance 0, with its depth so the one nearest the viewer
+   * comes first) or how far its nearest edge is from it, up to `radius` px. Every triangle of every structure is tested, so a big muscle is found wherever it lies under the spot.
+   */
+  structuresNear(px: Pixel, radius: number): Near[] {
+    const best = new Map<string, Near>();
+    this.pivot.updateMatrix(); this.model.updateMatrix();
+    const base = new THREE.Matrix4().multiplyMatrices(this.pivot.matrix, this.model.matrix);
+    const m = new THREE.Matrix4(), v = new THREE.Vector3();
+    for (const e of this.entries) {
+      if (!e.mesh.visible) continue;
+      e.mesh.updateMatrix(); m.multiplyMatrices(base, e.mesh.matrix);
+      const pos = e.mesh.geometry.attributes.position, index = e.mesh.geometry.index;
+      const n = pos.count, xs = new Float32Array(n), ys = new Float32Array(n), zs = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(m);
+        const q = this.deformLocal(v.x, v.y), p = this.localToPixel(q[0], q[1]);
+        xs[i] = p.x; ys[i] = p.y; zs[i] = v.z;
+      }
+      const tris = index ? index.count / 3 : Math.floor(n / 3);
+      let d = Infinity, z = -Infinity;
+      for (let t = 0; t < tris; t++) {
+        const ia = index ? index.getX(t * 3) : t * 3, ib = index ? index.getX(t * 3 + 1) : t * 3 + 1, ic = index ? index.getX(t * 3 + 2) : t * 3 + 2;
+        const minx = Math.min(xs[ia], xs[ib], xs[ic]), maxx = Math.max(xs[ia], xs[ib], xs[ic]);
+        if (px.x < minx - radius || px.x > maxx + radius) continue;
+        const miny = Math.min(ys[ia], ys[ib], ys[ic]), maxy = Math.max(ys[ia], ys[ib], ys[ic]);
+        if (px.y < miny - radius || px.y > maxy + radius) continue;
+        const A = { x: xs[ia], y: ys[ia] }, B = { x: xs[ib], y: ys[ib] }, C = { x: xs[ic], y: ys[ic] };
+        const dist = triDist(px, A, B, C);
+        if (dist > radius) continue;
+        if (dist < d) d = dist;
+        if (dist === 0) z = Math.max(z, triDepth(px, A, B, C, zs[ia], zs[ib], zs[ic]));
+      }
+      if (d === Infinity) continue;
+      const cur = best.get(e.gk);
+      const item: Near = { k: e.gk, l: e.gl, t: e.meta.t, d, z };
+      if (!cur || d < cur.d || (d === 0 && cur.d === 0 && z > cur.z)) best.set(e.gk, item);
+    }
+    return [...best.values()];
+  }
+
+  /** the picture's pixels in one metre of the standard model (the placement's scale): the size a length in cm has on the picture */
+  get pixelsPerMetre(): number { return this.scale; }
+
   /** a few vertices of each structure, as they are drawn now: pixel x, y (down) and the depth (larger is nearer the viewer) */
   private posed(e: Entry): { x: number; y: number; z: number }[] {
     const pos = e.mesh.geometry.attributes.position;
@@ -566,7 +629,7 @@ export class LensEngine {
     const v = new THREE.Vector3(), out: { x: number; y: number; z: number }[] = [];
     for (let i = 0; i < pos.count; i += step) {
       v.fromBufferAttribute(pos, i).applyMatrix4(m);
-      const q: V2 = this.warp ? warpPoint([v.x, v.y], this.warp) : [v.x, v.y];
+      const q = this.deformLocal(v.x, v.y);
       const p = this.localToPixel(q[0], q[1]);
       out.push({ x: p.x, y: p.y, z: v.z });
     }
