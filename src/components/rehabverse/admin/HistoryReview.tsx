@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { CheckCircle2, Timer } from "lucide-react";
+import { useReviewClock } from "./useReviewClock";
 import { historyReviewsAction, saveHistoryReviewAction, type HistoryReviewRow } from "@/app/admin/(dashboard)/rehabverse/actions";
 
 /**
@@ -10,7 +11,7 @@ import { historyReviewsAction, saveHistoryReviewAction, type HistoryReviewRow } 
  * invented; the database decides which case applies and refuses the counts otherwise.
  */
 export function HistoryReview({ patientId, assessmentId, aiOrganised }: { patientId: string; assessmentId: string; aiOrganised: boolean }) {
-  const opened = useRef(performance.now());
+  const opened = useRef(performance.now()); // used only when no server clock runs
   const [existing, setExisting] = useState<HistoryReviewRow | null | undefined>(undefined);
   const [counts, setCounts] = useState({ omissions: 0, errors: 0, invented: 0 });
   const [note, setNote] = useState("");
@@ -19,6 +20,8 @@ export function HistoryReview({ patientId, assessmentId, aiOrganised }: { patien
   useEffect(() => {
     historyReviewsAction(patientId).then((r) => setExisting(r.ok ? r.reviews.find((x) => x.assessment_id === assessmentId) ?? null : undefined));
   }, [patientId, assessmentId]);
+
+  const clock = useReviewClock("history_review", assessmentId, existing === null);
 
   if (existing === undefined) return null; // not loaded, or the research tables are not set up yet
   if (existing) {
@@ -33,7 +36,7 @@ export function HistoryReview({ patientId, assessmentId, aiOrganised }: { patien
     setError(null);
     const seconds = (performance.now() - opened.current) / 1000;
     start(async () => {
-      const r = await saveHistoryReviewAction(assessmentId, aiOrganised ? { seconds, ...counts, note } : { seconds, note });
+      const r = await saveHistoryReviewAction(assessmentId, aiOrganised ? { seconds, clockId: clock.current, ...counts, note } : { seconds, clockId: clock.current, note });
       if (!r.ok) return setError(r.error);
       const again = await historyReviewsAction(patientId);
       setExisting(again.ok ? again.reviews.find((x) => x.assessment_id === assessmentId) ?? null : null);

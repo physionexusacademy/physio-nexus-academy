@@ -3,7 +3,8 @@
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CheckCircle2, ChevronDown, Info, ShieldAlert, Unlock } from "lucide-react";
-import { overrideUnlockAction, reviewSessionAction } from "@/app/admin/(dashboard)/rehabverse/actions";
+import { useReviewClock } from "./useReviewClock";
+import { closeClockAction, overrideUnlockAction, reviewSessionAction } from "@/app/admin/(dashboard)/rehabverse/actions";
 import type { AdminAiConversation, AdminSessionBundle, ProgrammeStatus, ReviewDecision } from "@/lib/rehabverse/api-types";
 import { chatVersusForm, readCheckinDraft } from "@/lib/rehabverse/ai/checkin-shared";
 import { flagLabel, TIMEPOINT_LABEL } from "@/lib/rehabverse/intake";
@@ -35,6 +36,7 @@ export function SessionReview({ bundle, previous, programmeStatus, patientId, ch
   const dayChats = chats.filter((c) => c.kind === "feedback" && c.draft.session_id === bundle.session.id);
   const reviewable = session.status === "awaiting_review";
   const [open, setOpen] = useState(reviewable);
+  const clock = useReviewClock("daily_review", session.id, reviewable && open); // the server's clock runs while a day waiting for review is open on screen
   const [decision, setDecision] = useState<Exclude<ReviewDecision, "auto_continue">>(support.decision as Exclude<ReviewDecision, "auto_continue">);
   const [notes, setNotes] = useState("");
   const [message, setMessage] = useState("");
@@ -49,6 +51,7 @@ export function SessionReview({ bundle, previous, programmeStatus, patientId, ch
     start(async () => {
       const r = await reviewSessionAction(patientId, session.id, decision, notes, message, REPEATING.includes(decision) && repeat, { suggestion: support.suggestion, fired: support.rules.filter((x) => x.fired).map((x) => x.id), provisional: support.provisional.length > 0 });
       if (!r.ok) return setResult({ kind: "error", text: r.error === "programme_not_active_resume_first" ? "Resume the programme before continuing." : `Could not save (${r.error}).` });
+      if (clock.current) { await closeClockAction(clock.current, "save"); clock.current = null; }
       setResult({ kind: "ok", text: "Decision saved." });
       router.refresh();
     });

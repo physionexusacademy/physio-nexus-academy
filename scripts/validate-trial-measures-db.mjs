@@ -106,7 +106,7 @@ for (const [name, p, a] of [["A", A, asA], ["B", B, asB]]) {
 }
 const timeSignature = (await sql("select proname, pg_get_function_arguments(oid) as args, prosrc from pg_proc where proname in ('rehab_admin_time_open', 'rehab_admin_time_ping', 'rehab_admin_time_close', 'rehab_staff_time__tick')"));
 ok(timeSignature.every((f) => !/timestamp|seconds|minutes|elapsed|duration/i.test(f.args)), "no time function accepts a time or a duration from the browser");
-ok(timeSignature.every((f) => !/rehab_study_allocations|\barm\b|ai_assist/.test(f.prosrc.replace(/rehab_study_allocations where patient_id = pid\) or not/, ""))), "the time code never reads the group or the AI switch (the open function only checks that the person is in the study)");
+ok(timeSignature.every((f) => !/rehab_study_allocations|\barm\b|ai_assist/.test(f.prosrc)), "the time code never reads the allocation, the group or the AI switch");
 // pings
 let t = times.A;
 await db.query("update public.rehab_staff_time set last_seen_at = now() - interval '30 seconds' where id = $1", [t]);
@@ -143,7 +143,7 @@ eq(Object.keys(dr).sort(), Object.keys(opened0).sort(), "the answer is the same 
 await rpc(admin, "rehab_admin_time_close", { p_id: dr.id, p_how: "save" });
 await fails(admin, "rehab_admin_time_open", { p_kind: "daily_review", p_ref_id: asA.id }, /nothing to review/, "a clock needs a real day");
 await fails(admin, "rehab_admin_time_open", { p_kind: "coffee", p_ref_id: day }, /unknown kind/, "and a known kind");
-eq((await rpc(admin, "rehab_admin_time_open", { p_kind: "history_review", p_ref_id: (await sub(oldPatient, "44444444-4444-4444-4444-444444444444")).id })).tracked, false, "someone outside the study is not timed");
+eq((await rpc(admin, "rehab_admin_time_open", { p_kind: "history_review", p_ref_id: (await sub(oldPatient, "44444444-4444-4444-4444-444444444444")).id })).tracked, true, "everyone is timed the same way, so the screen does not show who is in the study (only participants reach the export)");
 const cDay = await (async () => { const pr = (await sql("insert into public.rehab_programmes (patient_id, title, status) values ($1, 'Synthetic', 'active') returning id", [C.id]))[0].id; return (await sql("insert into public.rehab_sessions (programme_id, day_number, title, status) values ($1, 1, 'D', 'unlocked') returning id", [pr]))[0].id; })();
 eq((await rpc(admin, "rehab_admin_time_open", { p_kind: "daily_review", p_ref_id: cDay })).tracked, false, "a participant who left the study is not timed");
 
@@ -227,7 +227,7 @@ for (const [who, name] of [[admin, "a clinic admin"], [A.claims, "a patient"], [
 }
 // test-only: the allocations were moved back in time, so the time records are moved to day 10 of each participant (the guard is lifted for this one statement)
 await db.exec("alter table public.rehab_staff_time disable trigger rehab_staff_time_guard");
-await db.exec("update public.rehab_staff_time t set opened_at = (select a.allocated_at + interval '10 days' from public.rehab_study_allocations a where a.patient_id = t.patient_id)");
+await db.exec("update public.rehab_staff_time t set opened_at = (select a.allocated_at + interval '10 days' from public.rehab_study_allocations a where a.patient_id = t.patient_id) where exists (select 1 from public.rehab_study_allocations a where a.patient_id = t.patient_id)");
 await db.exec("alter table public.rehab_staff_time enable trigger rehab_staff_time_guard");
 const ex = await rpc(keyholder, "rehab_keyholder_export", { p_swap: false });
 const rows = ex.rows;
@@ -260,6 +260,13 @@ eq((await sql("select count(*)::int n from public.rehab_audit_log where action =
 ok(!JSON.stringify((await sql("select details from public.rehab_audit_log where action = 'study.export'"))).includes("swap"), "the audit log does not record the swap");
 const notReached = rows.find((r) => r.participant === D.code && r.timepoint === "w12");
 eq([notReached.rmdq24, notReached.min_total], [null, null], "a time point that has not been reached is empty");
+
+/* ---------- the older research export no longer shows a trial participant's group ---------- */
+await rpc(admin, "rehab_admin_set_research_consent", { p_patient_id: A.id, p_consent: true, p_note: "consented in person (synthetic)" });
+await rpc(admin, "rehab_admin_set_research_consent", { p_patient_id: B.id, p_consent: true, p_note: "consented in person (synthetic)" });
+const oldExport = (await rpc(admin, "rehab_admin_research_export", { p_table: "participants" })).rows;
+eq(oldExport.length, 2, "the older export lists the two consenting participants");
+ok(oldExport.every((r) => r.ai_assist === null), "...but its AI-switch column is empty for trial participants (it would reveal the group next to outcomes)");
 
 console.log(`Trial measures (steps 4 to 6): ${checks} checks passed (withdrawal, server-measured therapist time, SUS, outside-AI question, one adherence function, coded export).`);
 await db.close();

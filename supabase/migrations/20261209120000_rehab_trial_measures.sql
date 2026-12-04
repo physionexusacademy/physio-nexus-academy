@@ -144,7 +144,8 @@ drop trigger if exists rehab_staff_time_guard on public.rehab_staff_time;
 create trigger rehab_staff_time_guard before update or delete on public.rehab_staff_time for each row execute function public.rehab_staff_time_guard();
 
 -- Opens the clock. Only the server's clock is used; the browser sends nothing about time. The same function for both groups, and it does not read the group.
--- Only study participants who have not withdrawn are timed (for everyone else the answer is tracked=false).
+-- Every patient is timed the same way (so the clinic cannot tell from the screen who is in the study); a participant who has withdrawn from the study is not timed.
+-- Only study participants appear in the export.
 create or replace function public.rehab_admin_time_open(p_kind text, p_ref_id uuid)
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
 declare uid uuid := public.rehab__require_admin(); pid uuid; new_id uuid;
@@ -157,7 +158,7 @@ begin
     raise exception 'rehab: unknown kind of review' using errcode = '22023';
   end if;
   if pid is null then raise exception 'rehab: nothing to review here' using errcode = 'P0002'; end if;
-  if not exists (select 1 from public.rehab_study_allocations where patient_id = pid) or not public.rehab_study__collecting(pid) then
+  if not public.rehab_study__collecting(pid) then
     return jsonb_build_object('tracked', false);
   end if;
   -- an earlier clock of this person on the same item that was never closed is closed first (it keeps what it measured)
@@ -193,6 +194,7 @@ begin return public.rehab_staff_time__tick(p_id, null); end $$;
 create or replace function public.rehab_admin_time_close(p_id uuid, p_how text default 'close') returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
+  perform public.rehab__require_admin();
   if p_how not in ('save', 'close') then raise exception 'rehab: unknown way of closing' using errcode = '22023'; end if;
   return public.rehab_staff_time__tick(p_id, p_how);
 end $$;
@@ -502,9 +504,61 @@ begin
                             'key', jsonb_build_object('X', case when swap then 'no_ai' else 'ai' end, 'Y', case when swap then 'ai' else 'no_ai' end));
 end $$;
 
--- ───────────────────────── the old de-identified table export no longer carries the group ─────────────────────────
--- (it listed ai_assist next to outcomes; the group now reaches an analyst only through the key holder's coded export)
--- Implemented in the application layer (the export screen drops the column) and tested; the function below keeps its signature.
+-- ───────────────────────── the older research export no longer carries the group of trial participants ─────────────────────────
+-- It listed the AI switch (and the checker's arm) next to outcomes. For anyone enrolled in the trial those two columns are now empty: the group reaches an analyst
+-- only through the key holder's coded export. (People from the earlier pilot, outside the trial, are unchanged.)
+create or replace function public.rehab_admin_research_export(p_table text)
+returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare out jsonb;
+begin
+  perform public.rehab__require_admin();
+  if p_table = 'participants' then
+    select coalesce(jsonb_agg(jsonb_build_object(
+        'study_id', p.reference_code, 'age_band', public.rehab__age_band(p.age_years), 'sex', p.sex, 'enrolled_month', to_char(p.created_at, 'YYYY-MM'),
+        'areas', (select array_to_string(a.regions, '|') from public.rehab_assessments a where a.patient_id = p.id order by a.submitted_at desc limit 1),
+        'red_flag_level', (select a.red_flag_level from public.rehab_assessments a where a.patient_id = p.id order by a.submitted_at desc limit 1),
+        'baseline_pain_now', (select a.pain_now from public.rehab_assessments a where a.patient_id = p.id order by a.submitted_at desc limit 1),
+        'duration_band', (select a.duration from public.rehab_assessments a where a.patient_id = p.id order by a.submitted_at desc limit 1),
+        'programme_status', (select pr.status from public.rehab_programmes pr where pr.patient_id = p.id and pr.status <> 'draft' order by pr.created_at desc limit 1),
+        'days_planned', (select count(*)::int from public.rehab_sessions s join public.rehab_programmes pr on pr.id = s.programme_id where pr.patient_id = p.id and s.status <> 'cancelled'),
+        'days_done', (select count(*)::int from public.rehab_feedback f where f.patient_id = p.id and f.completion <> 'none'),
+        'ai_assist', case when exists (select 1 from public.rehab_study_allocations sa where sa.patient_id = p.id) then null else p.ai_assist end) order by p.reference_code), '[]'::jsonb)
+      into out from public.rehab_patients p where p.status = 'active' and p.research_consent;
+  elsif p_table = 'screening' then
+    select coalesce(jsonb_agg(jsonb_build_object(
+        'study_id', p.reference_code, 'engine_version', k.engine_version, 'source', k.source, 'region', k.region, 'language', k.language,
+        'answers', (select string_agg(x, '|' order by x) from jsonb_array_elements_text(k.answers) x),
+        'pattern_1', k.top_patterns -> 0 ->> 'id', 'pattern_1_score', (k.top_patterns -> 0 ->> 'score')::int,
+        'pattern_2', k.top_patterns -> 1 ->> 'id', 'pattern_2_score', (k.top_patterns -> 1 ->> 'score')::int,
+        'pattern_3', k.top_patterns -> 2 ->> 'id', 'pattern_3_score', (k.top_patterns -> 2 ->> 'score')::int,
+        'priority', k.priority, 'fracture_screen', k.fracture_screen, 'study_arm', case when exists (select 1 from public.rehab_study_allocations sa where sa.patient_id = p.id) then null else k.arm end, 'shown_to_patient', k.shown_to_patient_at is not null,
+        'shown_month', to_char(k.shown_to_patient_at, 'YYYY-MM')) order by p.reference_code, k.created_at), '[]'::jsonb)
+      into out from public.rehab_checker_snapshots k join public.rehab_patients p on p.id = k.patient_id where p.research_consent and p.status = 'active';
+  elsif p_table = 'outcomes' then
+    select coalesce(jsonb_agg(jsonb_build_object(
+        'study_id', p.reference_code, 'instrument', r.instrument, 'instrument_version', r.instrument_version, 'timepoint', r.timepoint,
+        'score_primary', r.score -> 'primary', 'score_parts', r.score -> 'parts', 'band', r.score ->> 'band', 'language_shown', r.language, 'collected_by', r.collected_by,
+        'days_from_plan_start', greatest(0, floor(extract(epoch from (r.taken_at - (select op.anchor_at from public.rehab_outcome_plans op where op.id = r.plan_id))) / 86400))::int)
+        order by p.reference_code, r.taken_at), '[]'::jsonb)
+      into out from public.rehab_outcome_responses r join public.rehab_patients p on p.id = r.patient_id where p.research_consent and p.status = 'active';
+  elsif p_table = 'daily_feedback' then
+    select coalesce(jsonb_agg(jsonb_build_object(
+        'study_id', p.reference_code, 'day_number', s.day_number, 'completion', f.completion, 'pain_before', f.pain_before, 'pain_during', f.pain_during,
+        'pain_after', f.pain_after, 'difficulty', f.difficulty, 'unusual_symptoms', f.unusual_symptoms, 'safety_flags', cardinality(f.safety_flag_ids))
+        order by p.reference_code, s.day_number), '[]'::jsonb)
+      into out from public.rehab_feedback f join public.rehab_sessions s on s.id = f.session_id join public.rehab_patients p on p.id = f.patient_id
+     where p.research_consent and p.status = 'active';
+  elsif p_table = 'adverse_events' then
+    select coalesce(jsonb_agg(jsonb_build_object(
+        'study_id', p.reference_code, 'severity', e.severity, 'source', e.source, 'status', e.status, 'flag_count', cardinality(e.flag_ids), 'month', to_char(e.created_at, 'YYYY-MM'))
+        order by p.reference_code, e.created_at), '[]'::jsonb)
+      into out from public.rehab_adverse_events e join public.rehab_patients p on p.id = e.patient_id where p.research_consent and p.status = 'active';
+  else
+    raise exception 'rehab: unknown export table' using errcode = '22023';
+  end if;
+  perform public.rehab__audit('research.export', 'research_export', null, null, jsonb_build_object('table', p_table, 'rows', jsonb_array_length(out)));
+  return jsonb_build_object('table', p_table, 'rows', out);
+end $$;
 
 -- ───────────────────────── who may call what ─────────────────────────
 do $$

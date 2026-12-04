@@ -263,11 +263,28 @@ export async function historyReviewsAction(patientId: string): Promise<Result<{ 
   try { return { ok: true, reviews: await rpc<HistoryReviewRow[]>("rehab_admin_history_reviews", { p_patient_id: patientId }) }; } catch (e) { return fail(e); }
 }
 
-export async function saveHistoryReviewAction(assessmentId: string, input: { seconds: number; omissions?: number | null; errors?: number | null; invented?: number | null; note?: string }): Promise<Result<{ ai_organised: boolean }>> {
+/** The review clock. The server's own clock measures; the browser only says "still here". The same calls for every patient. */
+export async function openClockAction(kind: "history_review" | "daily_review", refId: string): Promise<{ id: string | null }> {
+  try { const r = await rpc<{ tracked: boolean; id?: string }>("rehab_admin_time_open", { p_kind: kind, p_ref_id: refId }); return { id: r.tracked && r.id ? r.id : null }; } catch { return { id: null }; }
+}
+export async function pingClockAction(id: string): Promise<void> {
+  try { await rpc("rehab_admin_time_ping", { p_id: id }); } catch { /* a missed ping is only lost time, never a failure for the clinician */ }
+}
+export async function closeClockAction(id: string, how: "save" | "close"): Promise<void> {
+  try { await rpc("rehab_admin_time_close", { p_id: id, p_how: how }); } catch { /* the record stays open and is closed at the next open */ }
+}
+
+/** `clockId` is the server clock opened with the page. When it exists, the minutes saved come from it, not from the browser; `seconds` is used only when no clock runs (a withdrawn participant, or an older page). */
+export async function saveHistoryReviewAction(assessmentId: string, input: { seconds: number; clockId?: string | null; omissions?: number | null; errors?: number | null; invented?: number | null; note?: string }): Promise<Result<{ ai_organised: boolean }>> {
   try {
     const count = (n: number | null | undefined) => (typeof n === "number" && Number.isFinite(n) ? Math.max(0, Math.min(50, Math.round(n))) : null);
+    let seconds = input.seconds;
+    if (input.clockId) {
+      const closed = await rpc<{ active_seconds: number }>("rehab_admin_time_close", { p_id: input.clockId, p_how: "save" }).catch(() => null);
+      if (closed && typeof closed.active_seconds === "number") seconds = closed.active_seconds;
+    }
     const r = await rpc<{ ai_organised: boolean }>("rehab_admin_history_review", {
-      p_assessment_id: assessmentId, p_seconds: Math.max(1, Math.min(7200, Math.round(input.seconds))),
+      p_assessment_id: assessmentId, p_seconds: Math.max(1, Math.min(7200, Math.round(seconds))),
       p_omissions: count(input.omissions), p_errors: count(input.errors), p_invented: count(input.invented), p_note: String(input.note ?? "").slice(0, 1000) || null,
     });
     return { ok: true, ai_organised: r.ai_organised };

@@ -11,6 +11,13 @@
  */
 export const MODEL_ID_PLACEHOLDER = "[MODEL ID: Dr. Raza to supply]";
 
+/** The provider's name as a participant reads it. The consent and chat notices take it from the frozen configuration, so they can never name a provider the trial does not use. */
+export const PROVIDER_LABEL: Record<"anthropic" | "groq" | "workers-ai", { en: string; ru: string }> = {
+  anthropic: { en: "Claude by Anthropic", ru: "Anthropic ka Claude" },
+  groq: { en: "Groq", ru: "Groq" },
+  "workers-ai": { en: "Cloudflare AI", ru: "Cloudflare AI" },
+};
+
 export type AiPurpose = "intake" | "coach" | "checkin";
 export type AiProvider = "anthropic" | "groq" | "workers-ai";
 export type PurposeSettings = { maxTokens: number; temperature: number | null; effort: "low" | "medium" | "high" | null; timeoutMs: number };
@@ -41,7 +48,7 @@ export const TRIAL_AI_CONFIG: TrialAiConfig = {
     { file: "src/lib/rehabverse/ai/coach-prompts.ts", sha256: "252c776256159dbb609fe4f7bed8c6a82987994ccd62f008683a5ef307d453c0" },
     { file: "src/lib/rehabverse/ai/checkin-prompts.ts", sha256: "c8dee816361fb875082ac88ea7c7624eecff554f31df0c1bc08656535d272e83" },
     { file: "src/lib/rehabverse/ai/questions.ts", sha256: "6d7be20c88e5515d44a74169f2956aed93cb6fece06205d0947e57e9e7d7fa21" },
-    { file: "src/lib/rehabverse/ai/notices.ts", sha256: "31fcd9a4487a4aaba4b36b4911ad77e8012e91e357cb4dbd749ee8c3a8717a4e" },
+    { file: "src/lib/rehabverse/ai/notices.ts", sha256: "5bd9273368184ed301442eac2ae910e322020620dcfb035a563a57eba0adbee4" },
   ],
   guards: [
     { file: "src/lib/rehabverse/ai/guard.ts", sha256: "bdf8483092dcad2f5798a47e70aa7211e60902dc5533ca4d883a2d13ad5f3e62" },
