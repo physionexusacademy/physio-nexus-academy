@@ -7,6 +7,9 @@ The platform is built so that the AI can be changed later (for example add Claud
 * The model id routes the call: `claude-…` to Anthropic, `groq:…` to Groq, `@cf/…` to Cloudflare. Nothing else in the app needs to change.
 * Protected: the code's configuration must equal the version registered in the database (provider, model id, settings, hash of every prompt and guard file). If not, the gate refuses every study AI call and logs it. Every AI turn stores the version and hash it ran on, so each conversation can be traced to the exact AI.
 
+## Decided plan (owner, 2026-12-04)
+The site's AI stays on Groq now (the study is not running). Before recruiting starts the study AI moves to **Claude Haiku** and stays there for the whole study. The "after recruiting has started" section below is the emergency route only (for example if the provider retires the model), not the plan.
+
 ## Before recruiting starts (free to change)
 1. Change `ACTIVE_AI_PROFILE` (and, for Claude, put the exact dated id into `AI_PROFILES.claude.modelId`).
 2. `npm run validate:ai-config` (must pass; it fails on a placeholder, an alias such as "latest", or an id of the wrong provider).
