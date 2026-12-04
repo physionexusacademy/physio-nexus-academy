@@ -17,3 +17,13 @@ Project: `pna-staging` (Supabase, free plan, region ap-southeast-1), created 202
 * The rollback data guard (a table with rows refusing the rollback) was proved on the local database only, not on the real project.
 * The app (Next.js) was not run against staging: the sandbox network blocks the staging Supabase host and the owner has not allowed it.
 * Production backup (PRODUCTION_STEPS step 0): not done.
+
+## Added: browser test of the real app on the LOCAL backend (not the real staging project)
+Because the sandbox cannot reach the staging host, the same app was run in a browser against the local test backend (real SQL on PGlite), with four synthetic participants (`scripts/rehabverse-local/e2e-trial-compare.cjs`, 15 checks, all passed):
+* Participants registered through the real screen and were enrolled (screening, consent, baseline) with the group taken from the hidden list; the AI switch follows the group.
+* Participant home page: the only difference between Group A and Group B is one card, "Your AI assistant" (Group A). The study page is identical. Neither page names the group. Screenshots: A and B, home, study, clinician record.
+* AI gate as the signed-in participant: Group B is refused and the refusal logged; Group A passes the database gate (the app layer additionally fails closed on a placeholder or mismatching model id: `npm run validate:ai-config`).
+* Roles: a participant cannot open the clinician area and gets 403 on the key-holder export and study overview; not signed in gets 401.
+* Therapist timer: opening a review writes a row with server-set time; closing it stores the end and the seconds.
+
+What this does NOT show: a real browser against real Supabase, the daily programme day/feedback screens (no programme was built), the 30-second heartbeat and idle rules in a live browser (only open/close were exercised), the public assistant route for an anonymous visitor (it returned 400 for an empty test message, so it was not refused by the study gate, but a real question was not sent), and every endpoint with real tokens. These stay on STAGING_CHECKLIST.md.
