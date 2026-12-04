@@ -33,7 +33,7 @@ export const TRIAL_AI_CONFIG: TrialAiConfig = {
   // temperature is null for Anthropic: the provider rejects it, so it is not sent (see src/lib/rehabverse/ai/claude.ts)
   settings: {
     intake: { maxTokens: 380, temperature: null, effort: "medium", timeoutMs: 16000 },
-    coach: { maxTokens: 420, temperature: null, effort: "medium", timeoutMs: 16000 },
+    coach: { maxTokens: 420, temperature: null, effort: "low", timeoutMs: 16000 },
     checkin: { maxTokens: 200, temperature: null, effort: "low", timeoutMs: 12000 },
   },
   prompts: [

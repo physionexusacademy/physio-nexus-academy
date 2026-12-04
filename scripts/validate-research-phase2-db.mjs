@@ -9,7 +9,7 @@
  */
 import assert from "node:assert/strict";
 import { createDb, callRpc, withRole } from "./rehabverse-local/db.mjs";
-import { TEST_AI_CONFIG } from "./rehabverse-local/study-fixtures.mjs";
+import { TEST_AI_CONFIG, BASELINE } from "./rehabverse-local/study-fixtures.mjs";
 
 const db = await createDb();
 let checks = 0;
@@ -59,7 +59,7 @@ await rpc(admin, "rehab_admin_study_load_sequence", { p_rows: LIST, p_source: "i
 await rpc(admin, "rehab_admin_ai_config_register", TEST_AI_CONFIG);   // a study cannot start recruiting without a registered frozen AI configuration
 await rpc(admin, "rehab_admin_study_set_status", { p_to: "recruiting" });
 const CONSENT = { given: true, method: "in_person_written", version: "C1", obtained_at: new Date(Date.now() - 3600_000).toISOString() };
-const enrol = (p, nprs) => rpc(admin, "rehab_admin_study_enrol", { p_patient_id: p.id, p_screen: { region: "low_back", nprs, answers: { lbp_4_weeks: true, red_flag: false } }, p_consent: CONSENT });
+const enrol = (p, nprs) => rpc(admin, "rehab_admin_study_enrol", { p_patient_id: p.id, p_screen: { region: "low_back", nprs, answers: { lbp_4_weeks: true, red_flag: false } }, p_consent: CONSENT, p_baseline: BASELINE });
 const pa = await register("Participant A", "pa@example.com");
 const pb = await register("Participant B", "pb@example.com");
 eq((await enrol(pa, 4)).arm, "ai", "participant A is in the AI arm");

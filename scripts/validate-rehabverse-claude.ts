@@ -123,7 +123,8 @@ const read = (path: string) => readFileSync(new URL("../" + path, import.meta.ur
   ok(!/callClaude\([^)]*temperature/.test(model), "temperature is not passed to Claude");
 
   const actions = read("src/app/rehabverse/ai-actions.ts");
-  ok(/callChat\(messages, \{ effort: "medium" \}\)/.test(actions), "the intake (free-form clinical story) runs at medium effort; the coach and check-in at low");
+  const frozen = read("src/lib/rehabverse/ai/trial-config.ts");
+  ok(/intake: \{[^}]*effort: "medium"/.test(frozen) && /coach: \{[^}]*effort: "low"/.test(frozen) && /checkin: \{[^}]*effort: "low"/.test(frozen) && /frozenCall\("intake"\)/.test(actions), "the intake (free-form clinical story) runs at medium effort; the coach and check-in at low (now set in the frozen configuration)");
 
   const notices = read("src/lib/rehabverse/ai/notices.ts");
   ok((notices.match(/uses an AI service from a technology provider/g) ?? []).length === 3, "all three patient notices say an AI service (Claude or Cloudflare AI) writes the replies and what is sent");

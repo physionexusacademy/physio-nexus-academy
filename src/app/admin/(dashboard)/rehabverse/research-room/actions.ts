@@ -71,10 +71,18 @@ export async function closeStudyAction(reason: string): Promise<Result> {
 
 export type EnrolResult = { enrolled: true; arm: "ai" | "no_ai"; stratum: string; full_name: string; phone: string | null; preferred_language: "en" | "ru" } | { enrolled: false; reasons: string[] };
 
+export type BaselineInput = { language: "en" | "ru"; rmdq_answers: boolean[]; nprs: number; psfs_items: { label: string; score: number }[]; expectation: number };
+
 export async function enrolAction(patientId: string, screen: { region: string; nprs: number; answers: Record<string, boolean> },
-  consent: { given: boolean; method: ConsentMethod; version: string; obtained_at: string; witness?: string; note?: string }): Promise<Result<{ result: EnrolResult }>> {
+  consent: { given: boolean; method: ConsentMethod; version: string; obtained_at: string; witness?: string; note?: string },
+  baseline: BaselineInput): Promise<Result<{ result: EnrolResult }>> {
   try {
-    const result = await rpc<EnrolResult>("rehab_admin_study_enrol", { p_patient_id: patientId, p_screen: screen, p_consent: consent });
+    // only the raw answers go to the database: it scores the questionnaires itself, and the arm is never an argument
+    const clean: BaselineInput = {
+      language: baseline.language === "ru" ? "ru" : "en", rmdq_answers: (baseline.rmdq_answers ?? []).map((v) => v === true), nprs: baseline.nprs,
+      psfs_items: (baseline.psfs_items ?? []).map((a) => ({ label: String(a.label ?? ""), score: a.score })), expectation: baseline.expectation,
+    };
+    const result = await rpc<EnrolResult>("rehab_admin_study_enrol", { p_patient_id: patientId, p_screen: screen, p_consent: consent, p_baseline: clean });
     return { ok: true, result };
   } catch (e) { return fail(e); }
 }

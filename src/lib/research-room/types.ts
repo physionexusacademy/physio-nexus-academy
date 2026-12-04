@@ -56,7 +56,7 @@ export type StudyRecord = {
 export type StudyOverview = {
   study: StudyRecord | null;
   list?: { stratum: string; total: number; left: number }[];
-  flow?: { screened: number; excluded: number; declined: number; allocated: number; allocated_ai: number; allocated_no_ai: number; deviations: number };
+  flow?: { screened: number; excluded: number; declined: number; allocated: number; allocated_ai: number | null; allocated_no_ai: number | null; deviations: number };
   exclusion_reasons?: { reason: string; n: number }[];
 };
 

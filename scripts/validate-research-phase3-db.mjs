@@ -8,7 +8,7 @@
  */
 import assert from "node:assert/strict";
 import { createDb, callRpc, withRole } from "./rehabverse-local/db.mjs";
-import { TEST_AI_CONFIG } from "./rehabverse-local/study-fixtures.mjs";
+import { TEST_AI_CONFIG, BASELINE } from "./rehabverse-local/study-fixtures.mjs";
 
 const db = await createDb();
 let checks = 0;
@@ -56,7 +56,7 @@ await rpc(admin, "rehab_admin_study_load_sequence", { p_rows: LIST, p_source: "i
 await rpc(admin, "rehab_admin_ai_config_register", TEST_AI_CONFIG);   // a study cannot start recruiting without a registered frozen AI configuration
 await rpc(admin, "rehab_admin_study_set_status", { p_to: "recruiting" });
 const CONSENT = { given: true, method: "in_person_written", version: "C1", obtained_at: new Date(Date.now() - 3600_000).toISOString() };
-const enrol = (p, nprs) => rpc(admin, "rehab_admin_study_enrol", { p_patient_id: p.id, p_screen: { region: "low_back", nprs, answers: { lbp_4_weeks: true } }, p_consent: CONSENT });
+const enrol = (p, nprs) => rpc(admin, "rehab_admin_study_enrol", { p_patient_id: p.id, p_screen: { region: "low_back", nprs, answers: { lbp_4_weeks: true } }, p_consent: CONSENT, p_baseline: BASELINE });
 const p1 = await register("One", "m1@example.com", "female"), p2 = await register("Two", "m2@example.com", "male");
 const p3 = await register("Three", "m3@example.com", "female"), p4 = await register("Four", "m4@example.com", "male");
 const arms = [(await enrol(p1, 4)).arm, (await enrol(p2, 4)).arm, (await enrol(p3, 7)).arm, (await enrol(p4, 7)).arm];

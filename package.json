@@ -93,7 +93,8 @@
     "validate:ai-gate": "node --experimental-strip-types scripts/validate-ai-gate.ts",
     "validate:ai-gate-db": "node scripts/validate-ai-gate-db.mjs",
     "validate:ai-config": "node --experimental-strip-types scripts/validate-ai-config.ts",
-    "validate:ai-config-db": "node scripts/validate-ai-config-db.mjs"
+    "validate:ai-config-db": "node scripts/validate-ai-config-db.mjs",
+    "validate:baseline-db": "node scripts/validate-baseline-db.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
