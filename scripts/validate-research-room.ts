@@ -111,7 +111,7 @@ eq([stratumFor(DEFAULT_CONFIG, 11), stratumFor(DEFAULT_CONFIG, -1), stratumFor(D
   eq(DEFAULT_CONFIG.regions, ["low_back"], "the RMDQ is a back questionnaire, so the default population is low back pain only");
   for (const item of DEFAULT_CONFIG.eligibility) ok(item.en.length > 5 && item.ru.length > 5, `eligibility "${item.id}" has English and Roman Urdu wording`);
   ok(DEFAULT_CONFIG.eligibility.some((e) => e.kind === "exclude" && /red flag/i.test(e.en)), "red flags exclude");
-  ok(DEFAULT_CONFIG.outcome_plan.length >= 2 && DEFAULT_CONFIG.outcome_plan.some((o) => o.instrument === "nprs"), "NPRS is followed too");
+  eq(DEFAULT_CONFIG.outcome_plan.map((o) => o.instrument), ["rmdq24"], "the study flow asks the RMDQ-24 only (no other questionnaire is added unless the researcher asks)");
 }
 
 /* ---------- reasons and flow numbers ---------- */

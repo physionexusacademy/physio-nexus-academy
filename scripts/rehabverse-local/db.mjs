@@ -66,6 +66,8 @@ export async function createDb({ dataDir } = {}) {
   if (!hasAiConfig) await db.exec(fs.readFileSync(path.join(root, "supabase/migrations/20261208130000_rehab_ai_config.sql"), "utf8"));
   const hasBaseline = await db.query("select to_regclass('public.rehab_study_baseline') as t").then((r) => r.rows[0].t);
   if (!hasBaseline) await db.exec(fs.readFileSync(path.join(root, "supabase/migrations/20261208140000_rehab_study_baseline.sql"), "utf8"));
+  const hasMeasures = await db.query("select to_regclass('public.rehab_staff_time') as t").then((r) => r.rows[0].t);
+  if (!hasMeasures) await db.exec(fs.readFileSync(path.join(root, "supabase/migrations/20261209120000_rehab_trial_measures.sql"), "utf8"));
   return db;
 }
 

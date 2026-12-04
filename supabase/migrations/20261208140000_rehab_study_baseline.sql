@@ -160,6 +160,14 @@ begin
   insert into public.rehab_outcome_plans (patient_id, items, note, created_by)
   values (pat.id, items, 'Study plan, the same for every participant (' || st.code || ')', uid) returning id into plan_id;
 
+  -- the baseline RMDQ-24 is also the 'baseline' answer of the outcome plan, so the participant is never asked it twice (same shape the questionnaire screen saves)
+  if exists (select 1 from jsonb_array_elements(items) x where x ->> 'instrument' = 'rmdq24') then
+    insert into public.rehab_outcome_responses (patient_id, plan_id, instrument, instrument_version, timepoint, answers, score, language, collected_by)
+    values (pat.id, plan_id, 'rmdq24', 1, 'baseline',
+      jsonb_build_object('ticked', coalesce((select jsonb_agg('q' || (k + 1)::text order by k) from generate_series(0, 23) k where (base.rmdq_answers -> k) = 'true'::jsonb), '[]'::jsonb)),
+      jsonb_build_object('primary', base.rmdq_score, 'parts', '{}'::jsonb, 'band', null), base.language, 'therapist');
+  end if;
+
   perform public.rehab__audit('study.enrolled', 'rehab_study_allocations', alloc_id, pat.id,
     jsonb_build_object('study', st.code, 'stratum', grp, 'arm', seq.arm, 'sequence_position', seq.position, 'consent_method', method));
   note_text := coalesce(nullif(cfg -> 'notify' ->> (case pat.preferred_language when 'en' then 'en' else 'ru' end), ''),

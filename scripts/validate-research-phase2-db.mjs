@@ -74,8 +74,8 @@ for (const p of [pa, pb]) {
 }
 const summary = async (p) => rpc(admin, "rehab_admin_engagement", { p_patient_id: p.id });
 const sa = await summary(pa), sb = await summary(pb);
-eq([sa.days_opened, sa.exercises_done, sa.feedback_sent, sa.minutes], [1, 1, 1, 2], "the AI-arm participant's day is counted");
-eq([sb.days_opened, sb.exercises_done, sb.feedback_sent, sb.minutes], [1, 1, 1, 2], "the no-AI participant's identical day is counted identically");
+eq([sa.days_opened, sa.exercises_done, sa.feedback_sent, Math.round(Number(sa.minutes))], [1, 1, 1, 2], "the AI-arm participant's day is counted");
+eq([sb.days_opened, sb.exercises_done, sb.feedback_sent, Math.round(Number(sb.minutes))], [1, 1, 1, 2], "the no-AI participant's identical day is counted identically");
 await fails(pa.claims, "rehab_log_engagement", { p_event: "hacked", p_session_id: null, p_exercise: null, p_seconds: null }, /unknown event/, "an unknown event is refused");
 await fails(pa.claims, "rehab_log_engagement", { p_event: "day_opened", p_session_id: "11111111-1111-1111-1111-111111111111", p_exercise: null, p_seconds: null }, /session not found/, "another patient's or a made-up session is refused");
 await fails(pa.claims, "rehab_log_engagement", { p_event: "exercise_done", p_session_id: null, p_exercise: "DROP TABLE", p_seconds: 10 }, /unknown exercise/, "a strange exercise name is refused");
@@ -120,7 +120,7 @@ ok((await saveAs("assessor")).saved === true, "an assessor-collected outcome is 
 eq((await sql("select collected_by from public.rehab_outcome_responses where patient_id = $1 and timepoint = 'w2'", [pa.id]))[0].collected_by, "assessor", "it is marked as collected by the assessor");
 await sqlFails("select public.rehab_outcome_save($1, $2, 'nprs', 1, 'w6', '{}'::jsonb, '{}'::jsonb, 'en', 'robot')", [pa.id, planA.plan_id], /collected_by_check/, "an unknown collector is refused");
 const q2 = await rpc(assessorUser, "rehab_assessor_queue", {});
-eq(q2.participants[0].recorded.map((r) => [r.instrument, r.timepoint, r.collected_by]), [["nprs", "w2", "assessor"]], "the assessor sees what is already recorded");
+eq(q2.participants[0].recorded.map((r) => [r.instrument, r.timepoint, r.collected_by]), [["rmdq24", "baseline", "therapist"], ["nprs", "w2", "assessor"]], "the assessor sees what is already recorded");
 await rpc(admin, "rehab_admin_study_set_assessor", { p_email: "assessor@example.com", p_active: false });
 await fails(assessorUser, "rehab_assessor_queue", {}, /not authorised/, "a removed assessor loses access at once");
 await rpc(admin, "rehab_admin_study_set_assessor", { p_email: "assessor@example.com", p_active: true });

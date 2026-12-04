@@ -15,10 +15,8 @@ export const DEFAULT_ELIGIBILITY: EligibilityItem[] = [
 ];
 
 export const DEFAULT_OUTCOME_PLAN: OutcomePlanItem[] = [
+  // the trial's patient-reported outcome is the RMDQ-24 only (start, 2, 6 and 12 weeks); other instruments stay in the library but are not part of the study flow
   { instrument: "rmdq24", version: 1, schedule: "standard" },
-  { instrument: "nprs", version: 1, schedule: "standard" },
-  { instrument: "psfs", version: 1, schedule: "standard" },
-  { instrument: "groc", version: 1, schedule: "standard" },
 ];
 
 export const DEFAULT_CONFIG: StudyConfig = {

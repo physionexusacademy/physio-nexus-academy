@@ -63,6 +63,9 @@ const cols = (await sql("select column_name from information_schema.columns wher
 ok(!cols.some((c) => /nprs|psfs/.test(c)), "no pain-score or PSFS column was added: only RMDQ-24 and the expectation question are the baseline");
 ok(!JSON.stringify(Object.keys(row)).includes("arm"), "the baseline row holds no group");
 
+const base0 = (await sql("select instrument, timepoint, score, answers, collected_by from public.rehab_outcome_responses where patient_id = $1", [p.id]));
+eq([base0.length, base0[0].instrument, base0[0].timepoint, base0[0].score.primary, base0[0].answers.ticked.length], [1, "rmdq24", "baseline", 9, 9], "the baseline RMDQ-24 is also saved as the plan's baseline answer, so it is never asked twice");
+
 /* ---------- the group is not visible before allocation ---------- */
 const q = await register();
 const queue = await rpc(admin, "rehab_admin_study_queue", {});
