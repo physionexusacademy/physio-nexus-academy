@@ -7,7 +7,7 @@ import { allCandidates, chainProfile, forearmElbow, handCandidate, limbWidth, po
 const BASE = "/formcheck";
 type Pt = { x: number; y: number; z?: number; visibility?: number };
 
-type HandResult = { landmarks: Pt[][]; handedness?: { categoryName: string }[][] };
+type HandResult = { landmarks: Pt[][]; handedness?: { categoryName: string; score?: number }[][] };
 type HandL2 = { detectForVideo: (v: HTMLVideoElement | HTMLCanvasElement, t: number) => HandResult; close: () => void };
 type Mask = { width: number; height: number; getAsFloat32Array: () => Float32Array; close: () => void };
 type PoseL2 = { detectForVideo: (v: HTMLVideoElement | HTMLCanvasElement, t: number) => { landmarks: Pt[][] }; close: () => void };
@@ -83,7 +83,7 @@ export class LiveDetector {
     }
     if (both || turn % 2 === 1) {
       const r = this.hand.detectForVideo(source, this.stamp());
-      this.handCand = handCandidate(r.landmarks[0], r.handedness?.[0]?.[0]?.categoryName, W, H);
+      this.handCand = handCandidate(r.landmarks[0], r.handedness?.[0]?.[0]?.categoryName, W, H, (r.handedness?.[0]?.[0] as { score?: number } | undefined)?.score);
       this.handAt = now;
     }
     if (both || this.maskRuns++ % 6 === 0) this.readMask(source);
