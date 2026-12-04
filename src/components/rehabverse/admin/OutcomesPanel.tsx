@@ -114,7 +114,7 @@ export function OutcomesPanel({ patientId, outcomes, regions, preferredLanguage 
   const polish = () => {
     setFbNote(null);
     start(async () => {
-      const r = await polishOutcomeFeedbackAction(fbText, fbLang);
+      const r = await polishOutcomeFeedbackAction(patientId, fbText, fbLang);
       if (!r.ok) return setFbNote(r.error);
       setFbText(r.text);
       setFbSource("ai");

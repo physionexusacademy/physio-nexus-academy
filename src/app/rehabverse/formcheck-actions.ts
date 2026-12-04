@@ -1,6 +1,6 @@
 "use server";
 
-import { aiAssistAllowed } from "@/lib/rehabverse/ai-access";
+import { gateAi } from "@/lib/rehabverse/ai-gate";
 import { getOverview } from "@/lib/rehabverse/api";
 import { specFor } from "@/lib/formcheck";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -38,7 +38,7 @@ const text = (value: unknown, max: number) => (typeof value === "string" ? value
 
 export async function saveFormCheckSetAction(input: SaveFormCheckInput): Promise<SaveFormCheckResult> {
   try {
-    if (!(await aiAssistAllowed())) return { ok: false, error: "ai_off" };
+    if (!(await gateAi("camera", "rehabverse/formcheck-actions#saveFormCheckSet")).allowed) return { ok: false, error: "ai_off" };
     if (!(await liveStudyRules()).camera) return { ok: false, error: "ai_off" }; // a recruiting study that leaves the camera out
     if (!input || !specFor(input.specId) || (input.pass !== 1 && input.pass !== 2) || (input.side !== null && input.side !== "left" && input.side !== "right") || !input.summary) return { ok: false, error: "bad_request" };
     const overview = await getOverview();

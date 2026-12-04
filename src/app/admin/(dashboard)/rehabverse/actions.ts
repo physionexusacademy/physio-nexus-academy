@@ -8,6 +8,7 @@ import { scoreResponse } from "@/lib/outcomes/scoring";
 import type { TimepointKey } from "@/lib/outcomes/types";
 import { checkPolished } from "@/lib/outcomes/feedback";
 import { callChat } from "@/lib/rehabverse/ai/model";
+import { gateAi } from "@/lib/rehabverse/ai-gate";
 import type { AiAssist, AiSignoffDecision, PlanPayload, ReviewDecision } from "@/lib/rehabverse/api-types";
 import { buildReviewPack } from "@/lib/rehabverse/ai/review-pack";
 import { emailPatient, type PatientEmailKind } from "@/lib/rehabverse/notify";
@@ -225,9 +226,11 @@ export async function sendOutcomeFeedbackAction(patientId: string, input: { mess
  * numbers and may add no diagnosis, treatment, medicine, promise or link (checkPolished); anything else is refused and the draft stays as it is. The physiotherapist
  * still reads and sends the message.
  */
-export async function polishOutcomeFeedbackAction(draft: string, language: "en" | "ru"): Promise<Result<{ text: string; model: string }>> {
+export async function polishOutcomeFeedbackAction(patientId: string, draft: string, language: "en" | "ru"): Promise<Result<{ text: string; model: string }>> {
   try {
     if (!(await isStaff())) return { ok: false, error: "not authorised" };
+    // the clinician's AI button is part of the AI layer: it is refused for a participant of Group B (and logged), and for anyone while the frozen AI configuration is not valid
+    if (!/^[0-9a-f-]{36}$/i.test(patientId ?? "") || !(await gateAi("staff_polish", "admin/rehabverse/actions#polishOutcomeFeedback", { patientId })).allowed) return { ok: false, error: "The AI is not available for this patient. Write the message yourself." };
     const text = String(draft ?? "").slice(0, 1500);
     if (text.length < 20) return { ok: false, error: "Write or draft the message first." };
     const style = language === "ru"

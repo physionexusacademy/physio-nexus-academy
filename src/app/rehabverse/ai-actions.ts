@@ -1,6 +1,6 @@
 "use server";
 
-import { aiAssistAllowed } from "@/lib/rehabverse/ai-access";
+import { gateAi, type AiFeature } from "@/lib/rehabverse/ai-gate";
 import { getOverview, getSession } from "@/lib/rehabverse/api";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { callChat } from "@/lib/rehabverse/ai/model";
@@ -38,8 +38,9 @@ const limited = (patientId: string) => {
   return current.count > 14;
 };
 
-async function patientContext(): Promise<{ patientId: string; preferred: Lang } | null> {
-  if (!(await aiAssistAllowed())) return null;
+/** The one check at the top of every AI action: the central gate (locked group, kill switch, frozen configuration), which logs every refusal. Nothing below it runs when it says no. */
+async function patientContext(feature: AiFeature, endpoint: string): Promise<{ patientId: string; preferred: Lang } | null> {
+  if (!(await gateAi(feature, `rehabverse/ai-actions#${endpoint}`)).allowed) return null;
   const overview = await getOverview();
   const patient = overview.patient;
   return patient ? { patientId: patient.id, preferred: patient.preferred_language === "en" ? "en" : "ru" } : null;
@@ -57,7 +58,7 @@ type OpenedConversation = { id: string; status: string; language: Lang; messages
 export async function startIntakeChatAction(input: { lang: Lang; accepted: boolean }): Promise<ChatResult<{ conversationId: string; messages: ChatMessageOut[]; draft: IntakeDraft; progress: { done: number; total: number }; language: Lang }>> {
   try {
     if (!input.accepted) return { ok: false, error: "bad_request" };
-    const context = await patientContext();
+    const context = await patientContext("intake", "startIntake");
     if (!context) return { ok: false, error: "ai_off" };
     const lang: Lang = input.lang === "en" ? "en" : "ru";
     const { data, error } = await createAdminClient().rpc("rehab_ai_open_conversation", {
@@ -80,7 +81,7 @@ export async function intakeChatTurnAction(input: { conversationId: string; text
   try {
     const text = typeof input.text === "string" ? input.text.trim() : "";
     if (!UUID.test(input.conversationId) || text.length < 1 || text.length > MAX_PATIENT_MESSAGE) return { ok: false, error: "bad_request" };
-    const context = await patientContext();
+    const context = await patientContext("intake", "intakeTurn");
     if (!context) return { ok: false, error: "ai_off" };
     if (limited(context.patientId)) return { ok: false, error: "rate_limited" };
 
@@ -111,15 +112,18 @@ export async function intakeChatTurnAction(input: { conversationId: string; text
 }
 
 /** The patient moved on to the form (or finished reviewing): close the conversation record. */
-export async function closeIntakeChatAction(conversationId: string, status: "completed" | "abandoned"): Promise<void> {
+async function closeChat(conversationId: string, status: "completed" | "abandoned", feature: AiFeature): Promise<void> {
   try {
     if (!UUID.test(conversationId)) return;
-    const context = await patientContext();
+    const context = await patientContext(feature, `close_${feature}`);
     if (!context) return;
     await createAdminClient().rpc("rehab_ai_close_conversation", { p_patient_id: context.patientId, p_conversation_id: conversationId, p_status: status });
   } catch {
     /* closing is best effort: the record itself is already saved turn by turn */
   }
+}
+export async function closeIntakeChatAction(conversationId: string, status: "completed" | "abandoned"): Promise<void> {
+  await closeChat(conversationId, status, "intake");
 }
 
 
@@ -155,7 +159,7 @@ type CoachDraft = { session_id?: string; day_number?: number } & Record<string, 
 export async function startCoachChatAction(input: { sessionId: string; lang: Lang; accepted: boolean }): Promise<ChatResult<{ conversationId: string; messages: ChatMessageOut[]; language: Lang; status: string }>> {
   try {
     if (!input.accepted) return { ok: false, error: "bad_request" };
-    const context = await patientContext();
+    const context = await patientContext("coach", "startCoach");
     if (!context) return { ok: false, error: "ai_off" };
     const day = await openDay(input.sessionId);
     if (!day) return { ok: false, error: "bad_request" };
@@ -187,7 +191,7 @@ export async function coachChatTurnAction(input: { conversationId: string; sessi
   try {
     const text = typeof input.text === "string" ? input.text.trim() : "";
     if (!UUID.test(input.conversationId) || !UUID.test(input.sessionId) || text.length < 1 || text.length > MAX_COACH_MESSAGE) return { ok: false, error: "bad_request" };
-    const context = await patientContext();
+    const context = await patientContext("coach", "coachTurn");
     if (!context) return { ok: false, error: "ai_off" };
     if (limited(context.patientId)) return { ok: false, error: "rate_limited" };
 
@@ -225,7 +229,7 @@ export async function coachChatTurnAction(input: { conversationId: string; sessi
 }
 
 export async function closeCoachChatAction(conversationId: string): Promise<void> {
-  await closeIntakeChatAction(conversationId, "completed");
+  await closeChat(conversationId, "completed", "coach");
 }
 
 
@@ -257,7 +261,7 @@ export type CheckinState = { conversationId: string; messages: ChatMessageOut[];
 export async function startCheckinChatAction(input: { sessionId: string; timepoint: string; lang: Lang; accepted: boolean }): Promise<ChatResult<CheckinState>> {
   try {
     if (!input.accepted) return { ok: false, error: "bad_request" };
-    const context = await patientContext();
+    const context = await patientContext("checkin", "startCheckin");
     if (!context) return { ok: false, error: "ai_off" };
     if (!(await pendingCheckin(input.sessionId, input.timepoint))) return { ok: false, error: "bad_request" };
     const db = createAdminClient();
@@ -289,7 +293,7 @@ export async function checkinChatTurnAction(input: { conversationId: string; ses
   try {
     const text = typeof input.text === "string" ? input.text.trim() : "";
     if (!UUID.test(input.conversationId) || !UUID.test(input.sessionId) || text.length < 1 || text.length > MAX_CHECKIN_MESSAGE) return { ok: false, error: "bad_request" };
-    const context = await patientContext();
+    const context = await patientContext("checkin", "checkinTurn");
     if (!context) return { ok: false, error: "ai_off" };
     if (limited(context.patientId)) return { ok: false, error: "rate_limited" };
 
@@ -329,5 +333,5 @@ export async function checkinChatTurnAction(input: { conversationId: string; ses
 
 /** The patient saved their check-in ("completed") or chose to answer again ("abandoned"): close the conversation record. */
 export async function closeCheckinChatAction(conversationId: string, status: "completed" | "abandoned"): Promise<void> {
-  await closeIntakeChatAction(conversationId, status);
+  await closeChat(conversationId, status, "checkin");
 }
