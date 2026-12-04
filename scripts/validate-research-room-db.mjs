@@ -60,7 +60,7 @@ const CONFIG = {
     { id: "pregnant", kind: "exclude", en: "Pregnant", ru: "x" },
   ],
   outcome_plan: [{ instrument: "rmdq24", version: 1, schedule: "standard" }, { instrument: "nprs", version: 1, schedule: "standard" }],
-  primary: { instrument: "rmdq24", timepoint: "w12" }, target_per_arm: 0, notify: { en: "", ru: "" },
+  stop_rules: [{ id: "serious_related_ae", text: "Synthetic stop rule for tests", threshold: 1 }], primary: { instrument: "rmdq24", timepoint: "w12" }, target_per_arm: 0, notify: { en: "", ru: "" },
 };
 const STUDY = (over = {}) => ({ code: "RV-AI-01", title: "AI-assisted versus standard telerehabilitation", version: "1.0", config: CONFIG, ethics_ref: "ERC/2026/17", ethics_date: "2026-11-01", registry_id: null, consent_version: "C1", ...over });
 // A fixed list: group 3-5 goes ai, no_ai, no_ai, ai, ...; group 6-10 goes no_ai, ai, ai, no_ai, ...
@@ -92,7 +92,7 @@ eq(await rpc(admin, "rehab_admin_study_overview", {}), { study: null }, "no stud
 /* ---------- set-up rules ---------- */
 await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ config: { ...CONFIG, strata_cuts: [3] } }) }, /cut points must rise/, "a cut point at or below the lowest score is refused");
 await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ config: { ...CONFIG, age_min: 15 } }) }, /age range/, "under-18 is refused");
-await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ config: { ...CONFIG, primary: { instrument: "ndi", timepoint: "w12" } } }) }, /primary outcome must be one of/, "the primary outcome must be in the plan");
+await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ config: { ...CONFIG, primary: { instrument: "ndi", timepoint: "w12" } } }) }, /primary outcome must be/, "the primary outcome must be in the plan");
 await fails(admin, "rehab_admin_study_save", { p_payload: STUDY({ config: { ...CONFIG, eligibility: [{ id: "BAD", kind: "include", en: "Some text here", ru: "" }] } }) }, /eligibility question is not valid/, "an invalid question id is refused");
 const saved = await rpc(admin, "rehab_admin_study_save", { p_payload: STUDY({ ethics_ref: null, ethics_date: null }) });
 ok(saved.created === true, "the draft is created");

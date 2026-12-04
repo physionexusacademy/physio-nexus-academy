@@ -69,8 +69,11 @@ ok(!("reason" in seenByClient) || seenByClient.reason === undefined, "the answer
 
 /* ---------- Group A: allowed, no refusal ---------- */
 const before = (await logRows()).length;
-for (const f of FEATURES) eq((await rpc(a.claims, "rehab_ai_gate", { p_feature: f, p_endpoint: `/test/${f}` })).allowed, true, `Group A passes ${f}`);
+for (const f of FEATURES.filter((x) => x !== "camera")) eq((await rpc(a.claims, "rehab_ai_gate", { p_feature: f, p_endpoint: `/test/${f}` })).allowed, true, `Group A passes ${f}`);
 eq((await logRows()).length, before, "Group A leaves no refusal");
+// the camera stays off for participants until a validation record exists (tested in validate-trial-safety-db.mjs)
+eq((await rpc(a.claims, "rehab_ai_gate", { p_feature: "camera", p_endpoint: "/test/camera" })).allowed, false, "Group A is refused the camera until it is validated");
+eq((await logRows()).at(-1).reason, "camera_not_validated", "and the reason is logged");
 
 /* ---------- a client cannot change its group, or pose as another participant ---------- */
 await apiFails(b.claims, `update public.rehab_patients set ai_assist = 'on' where id = '${b.id}'`, "a participant cannot update their own AI switch through the API");

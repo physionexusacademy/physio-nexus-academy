@@ -50,7 +50,7 @@ const CONFIG = {
   regions: ["low_back"], age_min: 18, age_max: 65, min_nprs: 3, strata_cuts: [6],
   eligibility: [{ id: "lbp_4_weeks", kind: "include", en: "Low back pain 4 weeks or more", ru: "x" }, { id: "red_flag", kind: "exclude", en: "Any red flag", ru: "x" }],
   outcome_plan: [{ instrument: "rmdq24", version: 1, schedule: "standard" }, { instrument: "nprs", version: 1, schedule: "standard" }],
-  primary: { instrument: "rmdq24", timepoint: "w12" }, target_per_arm: 0, notify: { en: "", ru: "" },
+  stop_rules: [{ id: "serious_related_ae", text: "Synthetic stop rule for tests", threshold: 1 }], primary: { instrument: "rmdq24", timepoint: "w12" }, target_per_arm: 0, notify: { en: "", ru: "" },
 };
 const LIST = [];
 for (const [s, pattern] of [["3-5", ["ai", "no_ai", "no_ai", "ai"]], ["6-10", ["no_ai", "ai", "ai", "no_ai"]]]) for (let i = 1; i <= 4; i++) LIST.push({ stratum: s, position: i, arm: pattern[i - 1] });

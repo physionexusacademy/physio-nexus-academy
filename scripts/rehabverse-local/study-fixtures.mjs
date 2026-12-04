@@ -13,7 +13,9 @@ export const CONFIG = {
     { id: "pregnant", kind: "exclude", en: "Pregnant", ru: "x" },
   ],
   outcome_plan: [{ instrument: "rmdq24", version: 1, schedule: "standard" }, { instrument: "nprs", version: 1, schedule: "standard" }],
-  primary: { instrument: "rmdq24", timepoint: "w12" }, target_per_arm: 0, notify: { en: "", ru: "" },
+  primary: { instrument: "therapist_minutes_per_week", timepoint: "w12" }, target_per_arm: 0,
+  // synthetic stop rules (the real wording and thresholds are the researcher's: see OPEN_ITEMS.md)
+  stop_rules: [{ id: "serious_related_ae", text: "Synthetic stop rule for tests", threshold: 1 }], notify: { en: "", ru: "" },
 };
 export const SCREEN = (nprs, extra = {}) => ({ region: "low_back", nprs, answers: { lbp_4_weeks: true, smartphone: true, reads_language: true, red_flag: false, recent_surgery: false, pregnant: false, ...extra } });
 export const CONSENT = { given: true, method: "in_person_written", version: "C1", obtained_at: new Date(Date.now() - 3600_000).toISOString() };
