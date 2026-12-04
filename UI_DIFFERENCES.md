@@ -28,3 +28,7 @@ Not yet compared by screenshot: do this once during the dry run (open the same p
 
 * Programme builder: for a study participant the "Auto-release after safe feedback" choice is disabled. Same in both groups.
 * Session review: study participants get a required "I read the pain scores, symptom note and safety flags" tick before a continue decision. Same in both groups.
+
+## Checked in the local browser test (scripts/rehabverse-local/e2e-trial-compare.cjs)
+* Participant home: Group A sees one extra card, "Your AI assistant" (the AI offering itself). Nothing else differs on the home page. The study page is identical in text. Neither names the group.
+* Clinician record: identical text for both groups; no "Polish with AI" button and no AI counts for Group B.

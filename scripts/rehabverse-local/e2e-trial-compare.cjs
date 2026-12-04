@@ -72,7 +72,7 @@ async function register(page, who, phone) {
   const middle = (x, y) => { const xs = x.split(" "), ys = y.split(" "); let i = 0; while (i < xs.length && i < ys.length && xs[i] === ys[i]) i++; let j = 0; while (j < xs.length - i && j < ys.length - i && xs[xs.length - 1 - j] === ys[ys.length - 1 - j]) j++; return [xs.slice(i, xs.length - j).join(" "), ys.slice(i, ys.length - j).join(" ")]; };
   for (const name of ["home", "study"]) {
     const [ma, mb] = middle(norm(shots.A[name]), norm(shots.B[name]));
-    const same = ma === "" && mb === "", aiCardOnly = mb === "" && /^AI assistant/.test(ma);
+    const same = ma === "" && mb === "", aiCardOnly = mb === "" && /^Your AI assistant/.test(ma);
     check(`E3 Participant ${name} page: Group A and Group B show the same text${same ? "" : " (apart from the AI assistant card)"}`, same || aiCardOnly, same ? "" : "A-only block: " + ma.slice(0, 200) + " | B-only block: " + mb.slice(0, 200));
   }
   check("E4 Neither participant page says which group the person is in", !/\bgroup [ab]\b|\bno_ai\b|ai-assisted arm|standard arm/i.test(shots.A.home + shots.A.study + shots.B.home + shots.B.study));
@@ -114,7 +114,7 @@ async function register(page, who, phone) {
   const sub = await rpc(tA, "rehab_submit_assessment", { p_payload: { client_token: crypto.randomUUID(), regions: ["lumbar"], symptoms: ["pain"], pain_now: 4, red_flags: [] } });
   const asmId = (await devSql("select a.id from public.rehab_assessments a join public.rehab_patients p on p.id = a.patient_id where p.full_name = $1 limit 1", [A.name]))[0]?.id;
   check("E12a A synthetic assessment exists for the timer test", !!asmId, JSON.stringify(sub.body).slice(0, 120));
-  const t = (await devSql(asAdmin(`perform set_config('rehab.t', (public.rehab_admin_time_open('history_review', '${asmId}'::uuid))::text, false);`).replace("perform set_config('rehab.t'", "perform set_config('rehab.t'"))).catch((e) => ({ err: String(e) }));
+  await devSql(asAdmin(`perform public.rehab_admin_time_open('history_review', '${asmId}'::uuid);`));
   const row = (await devSql("select kind, staff_id is not null as staff, opened_at is not null as opened, closed_at from public.rehab_staff_time order by opened_at desc limit 1"))[0];
   check("E12 Opening a review stores a timer row on the server (kind, staff, opened_at set by the server)", !!row && row.kind === "history_review" && row.staff && row.opened && row.closed_at === null, JSON.stringify(row));
   await devSql(asAdmin(`perform public.rehab_admin_time_close((select id from public.rehab_staff_time order by opened_at desc limit 1), 'close');`));
