@@ -5,6 +5,7 @@
  */
 const { chromium } = require("playwright");
 const fs = require("fs");
+const crypto = require("crypto");
 const path = require("path");
 const BASE = process.env.E2E_BASE ?? "http://127.0.0.1:3100";
 const API = process.env.E2E_API ?? "http://127.0.0.1:54321";
@@ -67,11 +68,12 @@ async function register(page, who, phone) {
     }
   }
   const norm = (t) => t.replace(/Synthetic \w+ \w+/g, "NAME").replace(/\d{4}-\d{2}-\d{2}/g, "DATE").replace(/RV-[A-Z0-9-]+/g, "CODE").replace(/\b\d{1,2}:\d{2}\b/g, "TIME");
-  const withoutAiCard = (t) => t.replace(/AI assistant[^.]*?available[^.]*\.?\s*(It|The)[^.]*?(diagnose|diagnosis)[^.]*\.?/gi, "");
+  // the only allowed difference is one block on the home page (the AI assistant card): strip the common start and end, what is left of A must be that card and B must have nothing left
+  const middle = (x, y) => { const xs = x.split(" "), ys = y.split(" "); let i = 0; while (i < xs.length && i < ys.length && xs[i] === ys[i]) i++; let j = 0; while (j < xs.length - i && j < ys.length - i && xs[xs.length - 1 - j] === ys[ys.length - 1 - j]) j++; return [xs.slice(i, xs.length - j).join(" "), ys.slice(i, ys.length - j).join(" ")]; };
   for (const name of ["home", "study"]) {
-    const a = norm(shots.A[name]), b = norm(shots.B[name]);
-    const same = a === b, sameButAiCard = withoutAiCard(a).replace(/\s+/g, " ").trim() === withoutAiCard(b).replace(/\s+/g, " ").trim();
-    check(`E3 Participant ${name} page: Group A and Group B show the same text${same ? "" : " (apart from the AI assistant card, which is the one allowed difference)"}`, same || sameButAiCard, same || sameButAiCard ? "" : "A-only: " + a.split(" ").filter((w) => !b.includes(w)).slice(0, 14).join(" ") + " | B-only: " + b.split(" ").filter((w) => !a.includes(w)).slice(0, 14).join(" "));
+    const [ma, mb] = middle(norm(shots.A[name]), norm(shots.B[name]));
+    const same = ma === "" && mb === "", aiCardOnly = mb === "" && /^AI assistant/.test(ma);
+    check(`E3 Participant ${name} page: Group A and Group B show the same text${same ? "" : " (apart from the AI assistant card)"}`, same || aiCardOnly, same ? "" : "A-only block: " + ma.slice(0, 200) + " | B-only block: " + mb.slice(0, 200));
   }
   check("E4 Neither participant page says which group the person is in", !/\bgroup [ab]\b|\bno_ai\b|ai-assisted arm|standard arm/i.test(shots.A.home + shots.A.study + shots.B.home + shots.B.study));
   /* ---- the AI gate, called as the signed-in participant (real token, real RLS) ---- */
@@ -109,7 +111,7 @@ async function register(page, who, phone) {
   console.log("INFO  clinician record words only in A:", onlyA.slice(0, 25).join(" "), "| only in B:", onlyB.slice(0, 25).join(" "));
   check("E11 The clinician record shows the group to staff, and no AI usage counts or AI buttons for Group B", !/Polish with AI/i.test(clin.B) && !/AI conversations \(\d/i.test(clin.B));
   /* ---- the server clock: the timer keeps its own time ---- */
-  const sub = await rpc(tA, "rehab_submit_assessment", { p_payload: { client_token: "e2e-" + stamp, regions: ["lumbar"], symptoms: ["pain"], pain_now: 4, red_flags: [] } });
+  const sub = await rpc(tA, "rehab_submit_assessment", { p_payload: { client_token: crypto.randomUUID(), regions: ["lumbar"], symptoms: ["pain"], pain_now: 4, red_flags: [] } });
   const asmId = (await devSql("select a.id from public.rehab_assessments a join public.rehab_patients p on p.id = a.patient_id where p.full_name = $1 limit 1", [A.name]))[0]?.id;
   check("E12a A synthetic assessment exists for the timer test", !!asmId, JSON.stringify(sub.body).slice(0, 120));
   const t = (await devSql(asAdmin(`perform set_config('rehab.t', (public.rehab_admin_time_open('history_review', '${asmId}'::uuid))::text, false);`).replace("perform set_config('rehab.t'", "perform set_config('rehab.t'"))).catch((e) => ({ err: String(e) }));
