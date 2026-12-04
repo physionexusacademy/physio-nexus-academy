@@ -52,4 +52,4 @@ Create 3 synthetic participants per arm (use the allocation list so both arms oc
 - [ ] RMDQ-24 baseline/2/6/12 weeks scored by the server and cannot be edited; SUS once; outside-AI question at 2/6/12.
 
 ## H. Rollback rehearsal
-- [ ] On staging, run the five down scripts newest first (ROLLBACK_STEPS.md), confirm the old site works, then apply the migrations again.
+- [x] On staging, run the five down scripts newest first (ROLLBACK_STEPS.md), then apply the migrations again. PASS 2026-12-04, database level only (schema identical both ways). Still to do: open the old app against the rolled-back database.
