@@ -1,6 +1,6 @@
 # What to verify on staging (synthetic participants only, never real patients)
 
-Mark each line PASS / FAIL / CANNOT TELL with date and who checked. Nothing here has been run on a real Supabase staging project yet: all automated tests so far ran on a local Postgres 17 copy (PGlite), which is similar to, but not the same as, Supabase.
+Mark each line PASS / FAIL / CANNOT TELL with date and who checked. Status as of 2026-12-04: the DATABASE side has been run on the real Supabase staging project `pna-staging` (migrations, schema parity, role smoke test, rollback rehearsal: see STAGING_RESULTS.md). The APP side (sections B, C, D, F, G below) has not been run against staging yet. The automated test suites themselves run on a local Postgres 17 copy (PGlite), which is similar to, but not the same as, Supabase.
 
 ## A. Setup
 - [ ] Staging project and staging Worker exist, keys are not the production keys (PRODUCTION_STEPS.md steps 1–2).

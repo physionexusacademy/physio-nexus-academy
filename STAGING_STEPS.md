@@ -31,7 +31,8 @@ Staging = a practice copy of the system with fake people. Nothing here touches t
 ## D. Staging Worker (Cloudflare)
 1. New Worker `pna-staging` built from the branch `trial/rehabverse-integrity`, build `npx opennextjs-cloudflare build`.
 2. Variables: `NEXT_PUBLIC_SUPABASE_URL` = `https://krcvlrqhhlqscnicaewb.supabase.co`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` = `sb_publishable_FnlJ-fekAaCLFOTGsAgcLQ_9WZ85HSC`, and as a **Secret** `SUPABASE_SERVICE_ROLE_KEY` = the pna-staging service key (Supabase pna-staging > Project Settings > API). Never the production keys.
-3. Open the Worker URL. The home page should load.
+3. Do NOT set `ANTHROPIC_API_KEY` or `GROQ_API_KEY` on the staging Worker (no real AI call may leave staging). If the Worker config has the Workers AI binding, remove it for staging or protect the staging URL with Cloudflare Access (Zero Trust > Access > Applications, allow only your email), because the public site assistant is not part of the study gate for anonymous visitors.
+4. Open the Worker URL. The home page should load.
 *Why:* so that the real screens run against the practice database.
 
 ## E. Two fake participants (10 minutes)
