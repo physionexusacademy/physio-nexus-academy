@@ -1,6 +1,6 @@
 -- RehabVerse trial integrity, step 3: baseline measures are saved BEFORE allocation, and the running split by group is hidden while recruiting.
 --
--- Order for every participant: eligibility -> consent -> baseline (RMDQ-24, pain score, PSFS, expectation 0-10) -> allocation. The server scores the questionnaires;
+-- Order for every participant: eligibility -> consent -> baseline (RMDQ-24 and the 0-10 expectation question) -> allocation. The server scores the questionnaires;
 -- nothing the browser sends as a score is used. A baseline row cannot be changed or removed. A trigger refuses any allocation made without eligibility, consent and baseline,
 -- so no other code path can skip them. Not applied to production by this file being in the repository (see OPEN_ITEMS.md).
 
@@ -11,9 +11,6 @@ create table if not exists public.rehab_study_baseline (
   language text not null check (language in ('en', 'ru')),
   rmdq_answers jsonb not null check (jsonb_typeof(rmdq_answers) = 'array' and jsonb_array_length(rmdq_answers) = 24),
   rmdq_score integer not null check (rmdq_score between 0 and 24),
-  nprs integer not null check (nprs between 0 and 10),
-  psfs_items jsonb not null check (jsonb_typeof(psfs_items) = 'array' and jsonb_array_length(psfs_items) between 1 and 5),
-  psfs_mean numeric(4, 2) not null check (psfs_mean between 0 and 10),
   expectation integer not null check (expectation between 0 and 10),
   recorded_by uuid not null references auth.users (id) on delete restrict,
   recorded_at timestamptz not null default now(),
@@ -29,8 +26,8 @@ create trigger rehab_study_baseline_append_only before update or delete on publi
 create or replace function public.rehab_study__save_baseline(p_study uuid, p_patient uuid, p_in jsonb, p_by uuid)
 returns public.rehab_study_baseline language plpgsql security definer set search_path = public, pg_temp as $$
 declare
-  ans jsonb := p_in -> 'rmdq_answers'; items jsonb := p_in -> 'psfs_items'; it jsonb; score int := 0; k int; psfs_total numeric := 0; lang text := coalesce(p_in ->> 'language', 'en');
-  nprs_v int; exp_v int; row_ public.rehab_study_baseline%rowtype;
+  ans jsonb := p_in -> 'rmdq_answers'; score int := 0; k int; lang text := coalesce(p_in ->> 'language', 'en');
+  exp_v int; row_ public.rehab_study_baseline%rowtype;
 begin
   if lang not in ('en', 'ru') then raise exception 'rehab: baseline language must be en or ru' using errcode = '22023'; end if;
   if jsonb_typeof(ans) is distinct from 'array' or jsonb_array_length(ans) <> 24 then raise exception 'rehab: answer all 24 RMDQ statements' using errcode = '22023'; end if;
@@ -38,22 +35,10 @@ begin
     if jsonb_typeof(ans -> k) is distinct from 'boolean' then raise exception 'rehab: answer all 24 RMDQ statements (yes or no)' using errcode = '22023'; end if;
     if (ans -> k) = 'true'::jsonb then score := score + 1; end if;
   end loop;
-  if coalesce(p_in ->> 'nprs', '') !~ '^[0-9]{1,2}$' or (p_in ->> 'nprs')::int > 10 then raise exception 'rehab: the baseline pain score must be 0 to 10' using errcode = '22023'; end if;
-  nprs_v := (p_in ->> 'nprs')::int;
   if coalesce(p_in ->> 'expectation', '') !~ '^[0-9]{1,2}$' or (p_in ->> 'expectation')::int > 10 then raise exception 'rehab: the expectation score must be 0 to 10' using errcode = '22023'; end if;
   exp_v := (p_in ->> 'expectation')::int;
-  if jsonb_typeof(items) is distinct from 'array' or jsonb_array_length(items) not between 1 and 5 then raise exception 'rehab: give 1 to 5 PSFS activities' using errcode = '22023'; end if;
-  for it in select * from jsonb_array_elements(items) loop
-    if jsonb_typeof(it) <> 'object' or char_length(btrim(coalesce(it ->> 'label', ''))) not between 2 and 80
-       or coalesce(it ->> 'score', '') !~ '^[0-9]{1,2}$' or (it ->> 'score')::int > 10 then
-      raise exception 'rehab: each PSFS activity needs a name and a score from 0 to 10' using errcode = '22023';
-    end if;
-    psfs_total := psfs_total + (it ->> 'score')::int;
-  end loop;
-  insert into public.rehab_study_baseline (study_id, patient_id, language, rmdq_answers, rmdq_score, nprs, psfs_items, psfs_mean, expectation, recorded_by)
-  values (p_study, p_patient, lang, ans, score, nprs_v,
-          (select jsonb_agg(jsonb_build_object('label', btrim(x ->> 'label'), 'score', (x ->> 'score')::int)) from jsonb_array_elements(items) x),
-          round(psfs_total / jsonb_array_length(items), 2), exp_v, p_by)
+  insert into public.rehab_study_baseline (study_id, patient_id, language, rmdq_answers, rmdq_score, expectation, recorded_by)
+  values (p_study, p_patient, lang, ans, score, exp_v, p_by)
   returning * into row_;
   perform public.rehab__audit('study.baseline_saved', 'rehab_study_baseline', row_.id, p_patient, jsonb_build_object('study_id', p_study));
   return row_;
@@ -182,7 +167,7 @@ begin
   perform public.rehab__notify_patient(pat.id, 'study_enrolled', 'info', 'Your account is approved', note_text, '{}'::jsonb, '/rehabverse/me');
   return jsonb_build_object('enrolled', true, 'arm', seq.arm, 'stratum', grp, 'full_name', pat.full_name, 'phone', pat.phone,
     'preferred_language', pat.preferred_language, 'plan_id', plan_id,
-    'baseline', jsonb_build_object('rmdq_score', base.rmdq_score, 'nprs', base.nprs, 'psfs_mean', base.psfs_mean, 'expectation', base.expectation));
+    'baseline', jsonb_build_object('rmdq_score', base.rmdq_score, 'expectation', base.expectation));
 end $$;
 
 revoke all on function public.rehab_admin_study_enrol(uuid, jsonb, jsonb, jsonb) from public, anon;

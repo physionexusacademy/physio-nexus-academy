@@ -40,18 +40,16 @@ function Person({ p, config, consentVersion }: { p: QueueEntry; config: StudyCon
   const [result, setResult] = useState<EnrolResult | null>(null);
   const [rmdq, setRmdq] = useState<boolean[]>(() => Array.from({ length: 24 }, () => false));
   const [rmdqDone, setRmdqDone] = useState(false);
-  const [psfs, setPsfs] = useState<{ label: string; score: number | null }[]>([{ label: "", score: null }]);
   const [expectation, setExpectation] = useState<number | null>(null);
 
-  const psfsOk = psfs.length >= 1 && psfs.every((a) => a.label.trim().length >= 2 && a.score !== null);
-  const baselineOk = rmdqDone && psfsOk && expectation !== null;
+  const baselineOk = rmdqDone && expectation !== null;
   const complete = nprs !== null && baselineOk && config.eligibility.every((e) => e.id in answers) && given && (method !== "verbal_witnessed" || witness.trim().length >= 2);
   const refresh = () => router.refresh();
 
   const enrol = () => start(async () => {
     setError(null);
     const r = await enrolAction(p.id, { region, nprs: nprs ?? 0, answers }, { given, method, version: consentVersion, obtained_at: new Date(obtainedAt).toISOString(), witness: witness.trim() || undefined, note: consentNote.trim() || undefined },
-      { language: p.preferred_language === "ru" ? "ru" : "en", rmdq_answers: rmdq, nprs: nprs ?? 0, psfs_items: psfs.map((a) => ({ label: a.label.trim(), score: a.score ?? 0 })), expectation: expectation ?? 0 });
+      { language: p.preferred_language === "ru" ? "ru" : "en", rmdq_answers: rmdq, expectation: expectation ?? 0 });
     if (!r.ok) return setError(r.error);
     setResult(r.result);
     refresh();
@@ -132,7 +130,7 @@ function Person({ p, config, consentVersion }: { p: QueueEntry; config: StudyCon
 
           <fieldset>
             <legend className="rv-label">Baseline measures (saved before the allocation list is touched; scored by the server)</legend>
-            <p className="text-[12px] text-slate-500">Pain now (above) is also the baseline pain score. Nobody is randomised until all of these are recorded.</p>
+            <p className="text-[12px] text-slate-500">Nobody is randomised until both are recorded. (Pain now above is only the eligibility and pain-band check.)</p>
             <div className="mt-2">
               <span className="rv-label">Roland-Morris (RMDQ-24): tick every sentence that describes the person TODAY</span>
               <ul className="max-h-56 space-y-1 overflow-auto rounded-lg border border-slate-200 p-2">
@@ -141,18 +139,6 @@ function Person({ p, config, consentVersion }: { p: QueueEntry; config: StudyCon
                 ))}
               </ul>
               <label className="mt-1 flex items-center gap-2 text-[13px]"><input type="checkbox" checked={rmdqDone} onChange={(e) => setRmdqDone(e.target.checked)} /> All 24 sentences were read to or by the person (unticked means &quot;does not apply&quot;).</label>
-            </div>
-            <div className="mt-3">
-              <span className="rv-label">Patient-Specific Functional Scale: 1 to 5 activities, each scored 0 (unable) to 10 (able as before)</span>
-              {psfs.map((a, i) => (
-                <div key={i} className="mt-1 flex flex-wrap items-center gap-2">
-                  <input className="rv-input min-w-0 flex-1" placeholder="Activity" aria-label={`PSFS activity ${i + 1}`} value={a.label} maxLength={80} onChange={(e) => setPsfs((l) => l.map((x, k) => (k === i ? { ...x, label: e.target.value } : x)))} />
-                  <select className="rv-input !w-24" aria-label={`PSFS score ${i + 1}`} value={a.score ?? ""} onChange={(e) => setPsfs((l) => l.map((x, k) => (k === i ? { ...x, score: e.target.value === "" ? null : Number(e.target.value) } : x)))}>
-                    <option value="">0-10</option>{Array.from({ length: 11 }, (_, n) => <option key={n} value={n}>{n}</option>)}
-                  </select>
-                </div>
-              ))}
-              {psfs.length < 5 ? <button type="button" className="rv-btn rv-btn-ghost mt-1 !min-h-[34px]" onClick={() => setPsfs((l) => [...l, { label: "", score: null }])}>Add an activity</button> : null}
             </div>
             <div className="mt-3">
               <span className="rv-label">{EXPECTATION_WORDING}</span>

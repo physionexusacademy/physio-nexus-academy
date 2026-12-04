@@ -17,8 +17,8 @@ export const CONFIG = {
 };
 export const SCREEN = (nprs, extra = {}) => ({ region: "low_back", nprs, answers: { lbp_4_weeks: true, smartphone: true, reads_language: true, red_flag: false, recent_surgery: false, pregnant: false, ...extra } });
 export const CONSENT = { given: true, method: "in_person_written", version: "C1", obtained_at: new Date(Date.now() - 3600_000).toISOString() };
-/** A synthetic baseline (RMDQ-24 answers, pain score, PSFS items, expectation): the enrolment function refuses to allocate without one. */
-export const BASELINE = { language: "en", rmdq_answers: Array.from({ length: 24 }, (_, i) => i < 9), nprs: 6, psfs_items: [{ label: "Sitting at a desk", score: 3 }, { label: "Walking 1 km", score: 4 }], expectation: 7 };
+/** A synthetic baseline (RMDQ-24 answers and the 0-10 expectation question): the enrolment function refuses to allocate without one. */
+export const BASELINE = { language: "en", rmdq_answers: Array.from({ length: 24 }, (_, i) => i < 9), expectation: 7 };
 export const STUDY = (over = {}) => ({ code: "RV-FIX-01", title: "Synthetic fixture study", version: "1.0", config: CONFIG, ethics_ref: "ERC/TEST/1", ethics_date: "2026-11-01", registry_id: null, consent_version: "C1", ...over });
 // group 3-5 goes ai, no_ai, no_ai, ai, ... ; group 6-10 goes no_ai, ai, ai, no_ai, ...
 export const LIST = [];

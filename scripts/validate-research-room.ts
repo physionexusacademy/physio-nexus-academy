@@ -141,9 +141,9 @@ eq(reasonLabel("pain_below_minimum"), "Baseline pain below the minimum", "fixed 
   const enrol = actions.slice(actions.indexOf("export async function enrolAction"), actions.indexOf("export async function screenOutAction"));
   ok(!/arm\s*[:=]\s*"/.test(enrol.replace(/arm: "ai" \| "no_ai"/g, "")), "actions: enrolment takes no arm argument");
 
-  ok(/p_baseline: clean/.test(enrol) && !/rmdq_score|psfs_mean/.test(enrol), "actions: enrolment sends the raw baseline answers only; scores are made by the database");
+  ok(/p_baseline: clean/.test(enrol) && !/rmdq_score/.test(enrol), "actions: enrolment sends the raw baseline answers only; scores are made by the database");
   const panel = read("src/components/rehabverse/research-room/EnrolPanel.tsx");
-  ok(/rmdqDone && psfsOk && expectation !== null/.test(panel) && /\[QUESTIONNAIRE WORDING: Dr\. Raza to supply\]/.test(panel), "screen: the enrol button needs RMDQ, pain, PSFS and the expectation question, whose wording is still a placeholder");
+  ok(/rmdqDone && expectation !== null/.test(panel) && /\[QUESTIONNAIRE WORDING: Dr\. Raza to supply\]/.test(panel), "screen: the enrol button needs RMDQ-24 and the expectation question, whose wording is still a placeholder");
   ok(!/allocated_ai|allocated_no_ai|\.arm\b/.test(panel.replace(/result\.arm/g, "")), "screen: the enrolment form shows no running split by group");
   const seq = read("src/components/rehabverse/research-room/SequencePanel.tsx");
   ok(!/\.arm\b/.test(seq) && !/no_ai/.test(seq.replace(/<code>ai<\/code> and <code>no_ai<\/code>/g, "")), "screen: the allocation list panel never shows an arm");

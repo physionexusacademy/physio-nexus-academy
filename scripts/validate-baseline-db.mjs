@@ -42,10 +42,7 @@ const bad = {
   "RMDQ with 23 answers": { ...BASELINE, rmdq_answers: BASELINE.rmdq_answers.slice(0, 23) },
   "RMDQ answer that is not yes or no": { ...BASELINE, rmdq_answers: [...BASELINE.rmdq_answers.slice(0, 23), "yes"] },
   "no RMDQ": { ...BASELINE, rmdq_answers: undefined },
-  "pain score 11": { ...BASELINE, nprs: 11 }, "pain score missing": { ...BASELINE, nprs: undefined }, "pain score negative": { ...BASELINE, nprs: -1 },
-  "expectation 11": { ...BASELINE, expectation: 11 }, "expectation missing": { ...BASELINE, expectation: undefined },
-  "no PSFS items": { ...BASELINE, psfs_items: [] }, "six PSFS items": { ...BASELINE, psfs_items: Array.from({ length: 6 }, () => ({ label: "Walking", score: 3 })) },
-  "PSFS score 11": { ...BASELINE, psfs_items: [{ label: "Walking", score: 11 }] }, "PSFS without a name": { ...BASELINE, psfs_items: [{ label: "", score: 3 }] },
+  "expectation 11": { ...BASELINE, expectation: 11 }, "expectation missing": { ...BASELINE, expectation: undefined }, "expectation negative": { ...BASELINE, expectation: -1 },
   "unknown language": { ...BASELINE, language: "fr" },
 };
 for (const [name, baseline] of Object.entries(bad)) {
@@ -55,13 +52,15 @@ eq([await allocs(), await consumed(), (await sql("select count(*)::int n from pu
 eq((await sql("select status from public.rehab_patients where id = $1", [p.id]))[0].status, "pending", "the account is still waiting");
 
 /* ---------- a complete baseline: saved, scored by the server, then allocated ---------- */
-const forged = { ...BASELINE, rmdq_score: 0, psfs_mean: 10, arm: "ai", allocation: "ai" };
+const forged = { ...BASELINE, rmdq_score: 0, arm: "ai", allocation: "ai" };
 const r = await rpc(admin, "rehab_admin_study_enrol", { p_patient_id: p.id, p_screen: SCREEN(5), p_consent: CONSENT, p_baseline: forged });
 eq(r.enrolled, true, "a complete baseline allows allocation");
 const row = (await sql("select * from public.rehab_study_baseline where patient_id = $1", [p.id]))[0];
-eq([row.rmdq_score, Number(row.psfs_mean), row.nprs, row.expectation], [9, 3.5, 6, 7], "the server scored the questionnaires; a score sent by the browser is ignored");
+eq([row.rmdq_score, row.expectation], [9, 7], "the server scored the questionnaire; a score sent by the browser is ignored");
 ok(row.recorded_at <= (await sql("select allocated_at from public.rehab_study_allocations where patient_id = $1", [p.id]))[0].allocated_at, "the baseline was recorded no later than the allocation");
-eq(r.baseline, { rmdq_score: 9, nprs: 6, psfs_mean: 3.5, expectation: 7 }, "the enrolment answer shows only the scores");
+eq(r.baseline, { rmdq_score: 9, expectation: 7 }, "the enrolment answer shows only the scores");
+const cols = (await sql("select column_name from information_schema.columns where table_name = 'rehab_study_baseline'")).map((c) => c.column_name);
+ok(!cols.some((c) => /nprs|psfs/.test(c)), "no pain-score or PSFS column was added: only RMDQ-24 and the expectation question are the baseline");
 ok(!JSON.stringify(Object.keys(row)).includes("arm"), "the baseline row holds no group");
 
 /* ---------- the group is not visible before allocation ---------- */
