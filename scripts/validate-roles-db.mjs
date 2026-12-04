@@ -31,7 +31,7 @@ await rpc(admin, "rehab_admin_study_set_keyholder", { p_email: "independent@exam
 const ROLES = { anonymous: null, developer, participant: pUser, assessor, keyholder, admin };
 
 // who owns each endpoint
-const ANY_SIGNED_IN = ["rehab_register_patient", "rehab_ai_enabled", "rehab_ai_config_current", "rehab_ai_gate", "rehab_ai_log_event", "rehab_my_patient_id", "rehab_my_overview"];   // the last two answer with the caller's own (empty) record
+const ANY_SIGNED_IN = ["rehab_register_patient", "rehab_ai_enabled", "rehab_ai_config_current", "rehab_ai_gate", "rehab_ai_log_event", "rehab_my_patient_id", "rehab_my_overview", "rehab_my_features"];   // the last two answer with the caller's own (empty) record
 const PUBLIC = ["is_admin"];
 function owner(name) {
   if (PUBLIC.includes(name)) return "public";

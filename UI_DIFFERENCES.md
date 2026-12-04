@@ -1,6 +1,6 @@
 # Every screen difference between Group A (AI on) and Group B (AI off)
 
-Status after Steps 1 to 6. Each line is intended unless marked "to review".
+Status after Steps 1 to 9. Each line is intended unless marked "to review".
 
 | Where | Group A | Group B | Intended? |
 |---|---|---|---|
@@ -10,11 +10,16 @@ Status after Steps 1 to 6. Each line is intended unless marked "to review".
 | Exercise day screen: AI coach chat | Offered | Not offered | Yes: the intervention |
 | Daily check-in chat | AI chat (with the scripted safety questions) | The plain check-in form | Yes: the intervention |
 | Camera form check: AI feedback text | On (if the camera flag is on) | Off | Yes: the intervention |
-| Therapist: "Polish with AI" on an outcome message | Available | Refused with a message (and logged) | Yes: the clinician AI tool is part of the AI layer; to review whether it should be hidden for Group B instead of refused |
+| Therapist: "Smooth the wording with AI" on an outcome message | Button shown | Button **hidden** (and still refused and logged by the server) | Yes: decided by Dr. Raza |
 | Therapist: AI conversation review panel | Shows the AI conversation | Empty / not applicable | Yes |
 | Admin Research Room: per-group counts while recruiting | Hidden for everyone | Hidden for everyone | Yes (new in Step 3) |
 | Participant study screen (`/rehabverse/me/study`): consent text, provider sentence, withdrawal, SUS and outside-AI questions | Same | Same | Yes: identical for both groups; the group is never shown |
 | Therapist review clocks (history review, daily review) | Run | Run identically | Yes: server-measured, every patient timed the same way |
+| Therapist: history review screen | Same | Same | Yes: the AI accuracy counts were removed from this timed screen so it is identical |
+| Therapist: AI accuracy audit panel (patient's words beside the AI summary; left out, wrong, made up) | Shown under AI conversations | Not shown (no AI history to audit) | Yes: only exists where an AI organised the history; untimed |
+| Therapist: programme builder | Starter programmes hidden for any study participant; the same note | Same | Yes |
+| Therapist: participant withdrawal buttons | Same | Same | Yes |
+| Camera form check | Offered only if the study allows it AND a validation record exists | Never | Yes: intervention, off until validated |
 | Everything else (therapists, programme, 3D demos, red-flag rules, questionnaires, notifications, enrolment) | Same | Same | Yes |
 
-Still to review: the polish button for Group B (refuse or hide), the AI accuracy audit screen (Step 7, Group A only).
+Not yet compared by screenshot: do this once during the dry run (open the same pages as a Group A and a Group B synthetic participant and compare).

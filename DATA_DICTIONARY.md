@@ -34,3 +34,6 @@ Nothing here is a name, phone number, e-mail, free text from the participant, AI
 Not collected, on purpose: NPRS, PSFS, GROC, NASA-TLX, CSQ-8, ease ratings, alliance, quality of life, self-efficacy.
 
 The summary file gives, per group and time point: n, RMDQ-24 mean and SD, minutes-per-week mean and SD. The therapist SUS file lists `T1…Tn` with a score each (one per therapist).
+
+Not in the coded export, on purpose: the AI accuracy audit (left out, wrong, made up). It is read by staff in the participant's record and in the Research Room checklist, for the AI group only, and is reported separately.
+Stop rules and the retention period are part of the frozen study rules, not of the data rows.

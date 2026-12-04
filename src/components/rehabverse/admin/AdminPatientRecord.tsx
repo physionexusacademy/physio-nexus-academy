@@ -20,6 +20,7 @@ import { HistoryReview } from "./HistoryReview";
 import { EngagementPanel } from "./EngagementPanel";
 import { ProgrammeBuilder } from "./ProgrammeBuilder";
 import { OutcomesPanel } from "./OutcomesPanel";
+import { AiAccuracyAudit } from "./AiAccuracyAudit";
 import { ResearchConsent } from "./ResearchConsent";
 import { ScreeningSnapshot } from "./ScreeningSnapshot";
 import { SessionReview } from "./SessionReview";
@@ -190,7 +191,7 @@ export function AdminPatientRecord({ data, outcomes = null, formcheck = null, st
       {latest ? (
         <Section id="brief" title="History brief" aside={<span className="rv-chip rv-chip-navy">for the first visit</span>}>
           <HistoryBrief patient={patient} assessment={latest} conversation={intakeChat} />
-          <HistoryReview patientId={patient.id} assessmentId={latest.id} aiOrganised={!!intakeChat} />
+          <HistoryReview patientId={patient.id} assessmentId={latest.id} />
         </Section>
       ) : null}
 
@@ -205,7 +206,7 @@ export function AdminPatientRecord({ data, outcomes = null, formcheck = null, st
 
       {outcomes && ["cleared_for_programme", "programme_created", "in_review", "submitted"].includes(latest?.status ?? "") ? (
         <Section id="outcomes" title="Outcome measures" aside={outcomes.plan ? <span className="rv-chip rv-chip-navy">{outcomes.plan.items.length} followed</span> : <span className="rv-chip">not set</span>}>
-          <OutcomesPanel patientId={patient.id} outcomes={outcomes} regions={latest?.regions ?? []} preferredLanguage={patient.preferred_language} />
+          <OutcomesPanel patientId={patient.id} outcomes={outcomes} regions={latest?.regions ?? []} preferredLanguage={patient.preferred_language} aiPolishAvailable={!study?.enrolled || (study.arm === "ai" && patient.ai_assist === "on")} />
         </Section>
       ) : null}
 
@@ -225,6 +226,7 @@ export function AdminPatientRecord({ data, outcomes = null, formcheck = null, st
         <Section id="ai" title="AI conversations" aside={<span className="rv-chip rv-chip-navy">{aiConversations.length}</span>}>
           <p className="mb-3 text-[13px] leading-5 text-slate-600">What the patient told the AI assistant, exactly as written, and how the assistant answered. The assessment above was checked and submitted by the patient.</p>
           <AiConversations conversations={aiConversations} />
+          {latest && intakeChat ? <AiAccuracyAudit assessment={latest} conversation={intakeChat} /> : null}
         </Section>
       ) : null}
 
@@ -239,6 +241,7 @@ export function AdminPatientRecord({ data, outcomes = null, formcheck = null, st
           patientId={patient.id}
           patientPhone={patient.phone ?? null}
           patientLanguage={patient.preferred_language === "en" ? "en" : "ru"}
+          inStudy={!!study?.enrolled}
         />
       </Section>
 

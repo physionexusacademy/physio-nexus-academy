@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { FlaskConical } from "lucide-react";
-import { overrideAiAction } from "@/app/admin/(dashboard)/rehabverse/research-room/actions";
+import { overrideAiAction, withdrawParticipantAction } from "@/app/admin/(dashboard)/rehabverse/research-room/actions";
 import type { StudyPatient } from "@/lib/research-room";
 
 /**
@@ -16,6 +16,14 @@ export function StudyArmCard({ patientId, study, aiNow }: { patientId: string; s
   const [reason, setReason] = useState("");
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [wd, setWd] = useState<"ai_only" | "study" | null>(null);
+  const [wdReason, setWdReason] = useState("");
+  const withdraw = () => start(async () => {
+    if (!wd) return;
+    setError(null);
+    const r = await withdrawParticipantAction(patientId, wd, wdReason);
+    if (r.ok) { setWd(null); setWdReason(""); router.refresh(); } else setError(r.error);
+  });
   const go = () => start(async () => {
     setError(null);
     const r = await overrideAiAction(patientId, aiNow === "off", reason);
@@ -39,7 +47,24 @@ export function StudyArmCard({ patientId, study, aiNow }: { patientId: string; s
           {error ? <p className="rv-error" role="alert">Could not save ({error}).</p> : null}
           <div className="flex gap-2"><button type="button" className="rv-btn rv-btn-danger" disabled={pending || reason.trim().length < 10} onClick={go}>Record the departure and turn AI {aiNow === "on" ? "off" : "on"}</button><button type="button" className="rv-btn rv-btn-ghost" onClick={() => setOpen(false)}>Cancel</button></div>
         </div>
-      ) : <button type="button" className="rv-btn rv-btn-ghost mt-2 !min-h-[34px]" onClick={() => setOpen(true)}>Override the AI setting (logged)</button>}
+      ) : <button type="button" className="rv-btn rv-btn-ghost mt-2 !min-h-[34px]" onClick={() => setOpen(true)} disabled={study.withdrawn_study === true || study.withdrawn_ai === true}>Override the AI setting (logged)</button>}
+      {study.withdrawn_study ? <p className="mt-2 text-[12.5px] font-bold text-amber-900" role="status" data-testid="withdrawn-note">This participant has left the study. Nothing more is collected.</p>
+        : study.withdrawn_ai ? <p className="mt-2 text-[12.5px] font-bold text-amber-900" role="status" data-testid="withdrawn-note">This participant stopped using the AI and stays in the study.</p> : null}
+      {!study.withdrawn_study ? (
+        wd ? (
+          <div className="mt-2 space-y-2" data-testid="withdraw-form">
+            <label className="rv-label" htmlFor="wd-staff-reason">{wd === "study" ? "Why is this participant leaving the study?" : "Why is this participant stopping the AI?"} (required; the participant is told nothing automatically)</label>
+            <input id="wd-staff-reason" className="rv-input" value={wdReason} maxLength={500} onChange={(e) => setWdReason(e.target.value)} />
+            {error ? <p className="rv-error" role="alert">Could not save ({error}).</p> : null}
+            <div className="flex gap-2"><button type="button" className="rv-btn rv-btn-danger" disabled={pending || wdReason.trim().length < 5} onClick={withdraw}>Record the withdrawal</button><button type="button" className="rv-btn rv-btn-ghost" onClick={() => setWd(null)}>Cancel</button></div>
+          </div>
+        ) : (
+          <div className="mt-2 flex flex-wrap gap-2">
+            {!study.withdrawn_ai ? <button type="button" className="rv-btn rv-btn-ghost !min-h-[34px]" onClick={() => setWd("ai_only")}>Participant stops the AI only</button> : null}
+            <button type="button" className="rv-btn rv-btn-ghost !min-h-[34px]" onClick={() => setWd("study")} data-testid="withdraw-study">Participant leaves the study</button>
+          </div>
+        )
+      ) : null}
     </section>
   );
 }

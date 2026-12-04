@@ -107,7 +107,10 @@ eq([stratumFor(DEFAULT_CONFIG, 11), stratumFor(DEFAULT_CONFIG, -1), stratumFor(D
   // the default plan only names instruments that exist at that version, and the primary one is the RMDQ-24
   for (const item of DEFAULT_CONFIG.outcome_plan) ok(instrumentFor(item.instrument, item.version) !== null, `${item.instrument} exists at version ${item.version}`);
   for (const item of DEFAULT_CONFIG.outcome_plan) ok(instrumentFor(item.instrument, item.version)?.status === "ready", `${item.instrument} is cleared for patients, so the default study can start`);
-  eq(DEFAULT_CONFIG.primary, { instrument: "rmdq24", timepoint: "w12" }, "the RMDQ-24 at 12 weeks is the primary outcome");
+  eq(DEFAULT_CONFIG.primary, { instrument: "therapist_minutes_per_week", timepoint: "w12" }, "the therapist's time per patient per week is the primary outcome; the RMDQ-24 is secondary");
+  ok(checkStudyConfig(DEFAULT_CONFIG).length === 0, "the default configuration is valid");
+  ok((DEFAULT_CONFIG.stop_rules ?? []).length >= 3 && (DEFAULT_CONFIG.stop_rules ?? []).every((r) => r.threshold === null && /CLINICAL CONTENT/.test(r.text)), "stop rules ship as visible placeholders with no threshold (recruiting is refused until the researcher fills them)");
+  ok(DEFAULT_CONFIG.retention?.years === null, "the retention period is not decided in code");
   eq(DEFAULT_CONFIG.regions, ["low_back"], "the RMDQ is a back questionnaire, so the default population is low back pain only");
   for (const item of DEFAULT_CONFIG.eligibility) ok(item.en.length > 5 && item.ru.length > 5, `eligibility "${item.id}" has English and Roman Urdu wording`);
   ok(DEFAULT_CONFIG.eligibility.some((e) => e.kind === "exclude" && /red flag/i.test(e.en)), "red flags exclude");
@@ -190,7 +193,7 @@ eq(reasonLabel("pain_below_minimum"), "Baseline pain below the minimum", "fixed 
   const requireAssessor = mig2.slice(mig2.indexOf("function public.rehab__require_assessor"), mig2.indexOf("function public.rehab_assessor_queue"));
   ok(/admin cannot be the blinded assessor/.test(mig2) && /role in \('owner', 'admin'\)/.test(requireAssessor) && /raise exception 'rehab: not authorised'/.test(requireAssessor), "database: an admin can never act as the assessor");
   const review = read("src/components/rehabverse/admin/HistoryReview.tsx");
-  ok(/performance\.now\(\) - opened\.current/.test(review) && /aiOrganised \? \{ seconds, clockId: clock\.current, \.\.\.counts, note \} : \{ seconds, clockId: clock\.current, note \}/.test(review), "history review: the time is recorded for every patient, the AI counts only for an AI history");
+  ok(/performance\.now\(\) - opened\.current/.test(review) && /\{ seconds, clockId: clock\.current, note \}/.test(review) && !/aiOrganised|omissions/.test(review), "history review: the time is recorded for every patient, the same screen for both groups (no AI counts here)");
   ok(/via_ai := exists \(select 1 from public\.rehab_ai_conversations/.test(mig2), "database: whether a history was organised by the AI is decided by the database");
   const record = read("src/components/rehabverse/admin/AdminPatientRecord.tsx");
   ok(/<HistoryReview patientId=\{patient\.id\}/.test(record) && /<EngagementPanel patientId=\{patient\.id\} \/>/.test(record), "patient record: shows the review form and the activity record");
@@ -222,7 +225,7 @@ eq(reasonLabel("pain_below_minimum"), "Baseline pain below the minimum", "fixed 
   const model = read("src/lib/rehabverse/ai/model.ts");
   ok(/liveStudyRules\(\)\)\.aiModel/.test(model) && /lock \? \[lock\] : modelChain\(\)/.test(model), "model lock: a recruiting study's model is the only one the chats use (no fallback to another service)");
   const day = read("src/app/rehabverse/me/day/[id]/page.tsx");
-  ok(/camera=\{ai && rules\.camera\}/.test(day) && /\{camera && access === "open"/.test(read("src/components/rehabverse/DaySession.tsx")), "camera: shown only with AI on and when the recruiting study includes it");
+  ok(/camera=\{ai && rules\.camera && validated\}/.test(day) && /\{camera && access === "open"/.test(read("src/components/rehabverse/DaySession.tsx")), "camera: shown only with AI on, when the recruiting study includes it and a validation record exists");
   ok(/liveStudyRules\(\)\)\.camera/.test(read("src/app/rehabverse/formcheck-actions.ts")), "camera: the server refuses camera records when the study leaves the camera out");
   const live = read("src/lib/research-room/live.ts");
   ok(/eq\("status", "recruiting"\)/.test(live) && /camera: true \}/.test(live), "live rules: only a recruiting study changes anything; without one the camera stays as before");

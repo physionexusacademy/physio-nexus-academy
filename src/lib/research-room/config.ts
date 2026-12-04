@@ -1,8 +1,8 @@
-import type { EligibilityItem, OutcomePlanItem, Progression, StudyConfig } from "./types.ts";
+import { THERAPIST_PRIMARY, type EligibilityItem, type OutcomePlanItem, type Progression, type StopRule, type StudyConfig } from "./types.ts";
 
 /**
- * Defaults for a study of adults with non-specific low back pain. The primary outcome is the RMDQ-24 at 12 weeks because that is the back-specific disability
- * measure; the RMDQ is not valid for neck pain (its neck counterpart, the NDI, needs the author's permission), so neck pain is off by default.
+ * Defaults for a study of adults with non-specific low back pain. The primary outcome is the therapist's time per patient per week (measured by the server); the
+ * RMDQ-24 is a secondary outcome. The RMDQ is not valid for neck pain (its neck counterpart, the NDI, needs the author's permission), so neck pain is off by default.
  * Every value is a starting point for the ethics application, not a clinical decision.
  */
 export const DEFAULT_ELIGIBILITY: EligibilityItem[] = [
@@ -19,6 +19,14 @@ export const DEFAULT_OUTCOME_PLAN: OutcomePlanItem[] = [
   { instrument: "rmdq24", version: 1, schedule: "standard" },
 ];
 
+/** Stop rules: the researcher supplies the wording and the threshold of each. Until then each is a visible placeholder and recruiting cannot start (the database refuses). */
+export const DEFAULT_STOP_RULES: StopRule[] = [
+  { id: "pain_rise", text: "[CLINICAL CONTENT: Dr. Raza to supply] (pain increase)", threshold: null },
+  { id: "new_neuro_sign", text: "[CLINICAL CONTENT: Dr. Raza to supply] (new neurological sign)", threshold: null },
+  { id: "red_flag", text: "[CLINICAL CONTENT: Dr. Raza to supply] (red flag)", threshold: null },
+  { id: "serious_related_ae", text: "[CLINICAL CONTENT: Dr. Raza to supply] (serious related adverse events)", threshold: null },
+];
+
 export const DEFAULT_CONFIG: StudyConfig = {
   regions: ["low_back"],
   age_min: 18,
@@ -27,7 +35,9 @@ export const DEFAULT_CONFIG: StudyConfig = {
   strata_cuts: [6],
   eligibility: DEFAULT_ELIGIBILITY,
   outcome_plan: DEFAULT_OUTCOME_PLAN,
-  primary: { instrument: "rmdq24", timepoint: "w12" },
+  primary: { instrument: THERAPIST_PRIMARY, timepoint: "w12" },
+  stop_rules: DEFAULT_STOP_RULES,
+  retention: { years: null, rule: "[CLINICAL CONTENT: Dr. Raza to supply]" },
   target_per_arm: 0,
   notify: { en: "", ru: "" },
   ai_model: "",
@@ -76,7 +86,11 @@ export function checkStudyConfig(c: StudyConfig): string[] {
     if (inst.has(o.instrument)) out.push(`${o.instrument} is chosen twice.`);
     inst.add(o.instrument);
   }
-  if (!inst.has(c.primary.instrument)) out.push("The primary outcome must be one of the chosen outcome measures.");
+  if (c.primary.instrument !== THERAPIST_PRIMARY && !inst.has(c.primary.instrument)) out.push("The primary outcome must be the therapist time or one of the chosen outcome measures.");
+  for (const r of c.stop_rules ?? []) {
+    if (!/^[a-z][a-z0-9_]{1,30}$/.test(r.id) || r.text.trim().length < 5 || (r.threshold !== null && !(INT(r.threshold) && r.threshold >= 0 && r.threshold <= 999))) { out.push(`Stop rule "${r.id}" is not valid.`); break; }
+  }
+  if (c.retention && c.retention.years !== null && !(INT(c.retention.years) && c.retention.years >= 0 && c.retention.years <= 99)) out.push("The retention period must be a whole number of years.");
   if (!INT(c.target_per_arm) || c.target_per_arm < 0 || c.target_per_arm > 5000) out.push("The target per arm must be 0 to 5000 (0 until the sample size is calculated).");
   if (c.ai_model !== undefined && c.ai_model !== "" && !/^(claude-[a-z0-9.-]{3,60}|groq:[\w./-]{3,80}|@cf\/[\w./-]{3,80})$/.test(c.ai_model)) out.push("The locked AI model must be a model id (claude-…, groq:… or @cf/…), or empty for no lock.");
   if (c.progression) {

@@ -223,6 +223,14 @@ revoke all on function public.rehab_study_allocation_language() from public, ano
 drop trigger if exists rehab_study_allocation_language on public.rehab_study_allocations;
 create trigger rehab_study_allocation_language before insert on public.rehab_study_allocations for each row execute function public.rehab_study_allocation_language();
 
+-- What the screens may offer: the same two booleans for everyone (no group, no patient data). The camera button is drawn only when the database would accept the camera record.
+create or replace function public.rehab_my_features() returns jsonb
+language sql stable security definer set search_path = public, pg_temp as $$
+  select jsonb_build_object('camera', public.rehab__feature_on('camera'), 'roman_urdu_ai', public.rehab__feature_on('roman_urdu_ai'))
+$$;
+revoke all on function public.rehab_my_features() from public, anon;
+grant execute on function public.rehab_my_features() to authenticated, service_role;
+
 -- ───────────────── the AI accuracy audit ─────────────────
 -- A second look at an AI-organised history: the patient's own words beside the AI's summary, and three counts. It is NOT part of the timed review (so it does not add to the
 -- therapist's minutes in one group only), and it exists only for histories an AI organised, which only Group A can have. Appended once per history; never edited.

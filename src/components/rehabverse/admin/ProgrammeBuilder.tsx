@@ -8,6 +8,7 @@ import type { AdminProgramme, FollowupPoint, PlanExercise, PlanPayload, UnlockMo
 import type { ExerciseDef, Region } from "@/lib/rehabverse/types";
 import { loadAllExercises } from "@/lib/rehabverse/library";
 import { TEMPLATES } from "@/lib/rehabverse/templates";
+import { STUDY_PROGRAMME, studyProgrammeProblems } from "@/lib/rehabverse/study-programme";
 import { ExercisePicker } from "./ExercisePicker";
 
 type Line = PlanExercise & { key: string };
@@ -50,7 +51,7 @@ const planReadyMessage = (name: string, lang: "en" | "ru") =>
     ? `Assalam-o-alaikum ${name}, aap ka RehabVerse exercise plan tayyar hai. Din 1 khul gaya hai. Is link se sign in karke aaj ki exercises dekhein: https://physionexusacademy.com/rehabverse/me`
     : `Hello ${name}, your RehabVerse exercise plan is ready and Day 1 is open. Sign in here to see today's exercises: https://physionexusacademy.com/rehabverse/me`;
 
-export function ProgrammeBuilder({ assessmentId, programme, assessmentRegions, canCreate, patientName, patientId, patientPhone = null, patientLanguage = "ru" }: { assessmentId: string | null; programme?: AdminProgramme; assessmentRegions: string[]; canCreate: boolean; patientName: string; patientId: string; patientPhone?: string | null; patientLanguage?: "en" | "ru" }) {
+export function ProgrammeBuilder({ assessmentId, programme, assessmentRegions, canCreate, patientName, patientId, patientPhone = null, patientLanguage = "ru", inStudy = false }: { assessmentId: string | null; programme?: AdminProgramme; assessmentRegions: string[]; canCreate: boolean; patientName: string; patientId: string; patientPhone?: string | null; patientLanguage?: "en" | "ru"; inStudy?: boolean }) {
   const [justApproved, setJustApproved] = useState(false);
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -155,7 +156,13 @@ export function ProgrammeBuilder({ assessmentId, programme, assessmentRegions, c
 
   return (
     <div className="space-y-5">
-      {canUseTemplate ? (
+      {inStudy && canUseTemplate ? (
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-3.5" data-testid="study-programme-note">
+          <p className="text-[13px] font-extrabold text-navy-800">Study participant: the generic starter programmes are not offered</p>
+          <p className="mt-0.5 text-[12.5px] leading-5 text-slate-700">The study programme (McKenzie-based) is {studyProgrammeProblems(STUDY_PROGRAMME).length ? "not complete yet: " + studyProgrammeProblems(STUDY_PROGRAMME).length + " items still need Dr. Raza's content (see OPEN_ITEMS.md)." : "complete."} Build this participant&apos;s programme by hand from the library, the same way for both groups.</p>
+        </div>
+      ) : null}
+      {canUseTemplate && !inStudy ? (
         <div className="rounded-2xl border border-teal-200 bg-teal-50/50 p-3.5">
           <p className="text-[13px] font-extrabold text-navy-800">Start from a starter programme <span className="ml-1 rv-chip rv-chip-amber">draft for your review</span></p>
           <p className="mt-0.5 text-[12.5px] leading-5 text-slate-600">Saves typing: pick one, then change anything. These are suggestions assembled from the 3D library — not a prescription.</p>

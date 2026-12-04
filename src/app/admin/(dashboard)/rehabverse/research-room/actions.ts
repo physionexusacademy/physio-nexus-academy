@@ -219,3 +219,44 @@ export async function setKeyholderAction(email: string, active: boolean): Promis
 export async function therapistSusAction(answers: number[], language: "en" | "ru"): Promise<{ ok: true; saved: boolean } | { ok: false; error: string }> {
   try { const r = await rpc<{ saved: boolean }>("rehab_admin_sus_submit", { p_answers: answers, p_language: language === "ru" ? "ru" : "en" }); return { ok: true, saved: r.saved }; } catch (e) { return fail(e); }
 }
+
+/* ───────────── steps 7 to 9: withdrawal by staff, AI accuracy audit, go-live facts, features kept off until validated ───────────── */
+const say = (e: unknown): { ok: false; error: string } => ({ ok: false, error: e instanceof RehabError ? e.message.replace(/^rehab:\s*/, "") : "failed" });
+
+/** Staff record that a participant has withdrawn (a reason is required). The database stops collecting from that moment. */
+export async function withdrawParticipantAction(patientId: string, scope: "ai_only" | "study", reason: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    if (!/^[0-9a-f-]{36}$/i.test(patientId ?? "") || (scope !== "ai_only" && scope !== "study")) return { ok: false, error: "invalid request" };
+    await rpc("rehab_admin_study_withdraw", { p_patient_id: patientId, p_scope: scope, p_reason: String(reason ?? "").trim().slice(0, 500) });
+    return { ok: true };
+  } catch (e) { return say(e); }
+}
+
+export type AiAudit = { omissions: number; errors: number; fabrications: number; note: string | null; created_at: string } | null;
+export async function aiAuditForAction(assessmentId: string): Promise<{ ok: true; audit: AiAudit } | { ok: false; error: string }> {
+  try { return { ok: true, audit: await rpc<AiAudit>("rehab_admin_ai_audit_for", { p_assessment_id: assessmentId }) }; } catch (e) { return say(e); }
+}
+export async function aiAuditSaveAction(assessmentId: string, counts: { omissions: number; errors: number; fabrications: number }, note: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    const n = (v: number) => Math.max(0, Math.min(50, Math.round(Number(v) || 0)));
+    await rpc("rehab_admin_ai_audit_save", { p_assessment_id: assessmentId, p_omissions: n(counts.omissions), p_errors: n(counts.errors), p_fabrications: n(counts.fabrications), p_note: String(note ?? "").slice(0, 500) || null });
+    return { ok: true };
+  } catch (e) { return say(e); }
+}
+export type AiAuditSummary = { audited: number; waiting: number; omissions: number; errors: number; fabrications: number };
+export type Readiness = { study: string | null; status: string | null; primary: string | null; stop_rules_total: number; stop_rules_set: number; retention_years: number | null; consent_version: string | null; ethics_ref: string | null;
+  ai_config_registered: boolean; assessor_named: boolean; keyholder_named: boolean; camera_on: boolean; roman_urdu_ai_on: boolean };
+export type FeatureValidations = { records: { feature: string; record: string; created_at: string }[]; on: { camera: boolean; roman_urdu_ai: boolean } };
+export async function readinessAction(): Promise<{ ok: true; readiness: Readiness; features: FeatureValidations; audit: AiAuditSummary } | { ok: false; error: string }> {
+  try {
+    const [readiness, features, audit] = await Promise.all([rpc<Readiness>("rehab_admin_study_readiness"), rpc<FeatureValidations>("rehab_admin_feature_validations"), rpc<AiAuditSummary>("rehab_admin_ai_audit_summary")]);
+    return { ok: true, readiness, features, audit };
+  } catch (e) { return say(e); }
+}
+export async function addValidationAction(feature: "camera" | "roman_urdu_ai", record: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    if (feature !== "camera" && feature !== "roman_urdu_ai") return { ok: false, error: "invalid request" };
+    await rpc("rehab_admin_feature_validation_add", { p_feature: feature, p_record: String(record ?? "").trim().slice(0, 500) });
+    return { ok: true };
+  } catch (e) { return say(e); }
+}

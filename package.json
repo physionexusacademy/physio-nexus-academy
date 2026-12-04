@@ -97,7 +97,9 @@
     "validate:baseline-db": "node scripts/validate-baseline-db.mjs",
     "validate:trial-measures-db": "node scripts/validate-trial-measures-db.mjs",
     "validate:roles-db": "node scripts/validate-roles-db.mjs",
-    "validate:trial-app": "node --experimental-strip-types scripts/validate-trial-app.ts"
+    "validate:trial-app": "node --experimental-strip-types scripts/validate-trial-app.ts",
+    "validate:trial-safety-db": "node scripts/validate-trial-safety-db.mjs",
+    "validate:trial-steps789": "node --experimental-strip-types scripts/validate-trial-steps789.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
