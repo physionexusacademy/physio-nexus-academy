@@ -742,7 +742,7 @@ export default function AnatomyLens() {
             {live ? <video ref={videoRef} className="al-photo-img" playsInline muted aria-label={ur ? "Camera ki live tasveer" : "Live camera picture"} /> : photo ? <img ref={imgRef} className="al-photo-img" src={photo.url} alt={ur ? "Aap ki photo" : "Your photo"} draggable={false} /> : <div className="al-empty" aria-hidden="true" />}
             <canvas ref={canvasRef} className="al-canvas" style={{ opacity: live && !locked ? 0 : opacity }} aria-hidden="true" />
             <svg className="al-labels-svg" width={box.W} height={box.H} aria-hidden="true">
-              {labelsOn && step === 0 && (!live || locked) ? labels.map((l) => (
+              {labelsOn && step === 0 && !val && !painMode && (!live || locked) ? labels.map((l) => (
                 <g key={l.spot.k} data-on={info?.k === l.spot.k}>
                   <line x1={l.spot.cx} y1={l.spot.cy} x2={l.side === "left" ? l.x + l.w : l.x} y2={l.y} />
                   <circle cx={l.spot.cx} cy={l.spot.cy} r="3.5" />
@@ -756,7 +756,7 @@ export default function AnatomyLens() {
               {first ? <circle cx={first.x} cy={first.y} r="9" className="al-mark" /> : null}
             </svg>
             <div className="al-labels">
-              {labelsOn && step === 0 && (!live || locked) ? labels.map((l) => (
+              {labelsOn && step === 0 && !val && !painMode && (!live || locked) ? labels.map((l) => (
                 <button key={l.spot.k} type="button" className="al-label" data-on={info?.k === l.spot.k} style={{ left: l.x, top: l.y, width: l.w }} onClick={() => setInfo({ k: l.spot.k, l: l.spot.l, t: l.spot.t })}>{l.spot.l}</button>
               )) : null}
             </div>
