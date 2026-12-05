@@ -50,6 +50,18 @@ export const RU_FLAGS: Record<string, { label: string; advice: string }> = {
     label: "Ek taraf ki pindli mein nayi sujan, surkhi ya garmi, khaas kar saans phoolne ya seene ke dard ke saath",
     advice: "Khoon ka thakka (blood clot) rule out karne ke liye foran ya emergency medical assessment karwayein.",
   },
+  rf_cad_neck: {
+    label: "Gardan ka dard ya sir dard jo achanak shadeed ya ajeeb tarah shuru ho, saath chakkar, dohra nazar aana, bolne ya nigalne mein mushkil, chehre ka sunn hona, ya tawazun ka bigarna",
+    advice: "Foran emergency medical assessment karwayein. Yeh alamat dimagh ko khoon ki supply ke masle ki ho sakti hain, isay aam gardan ka khichao na samjhein.",
+  },
+  rf_spinal_infection: {
+    label: "Kamar ya gardan ka dard jis ke saath bukhar, kapkapi ya tabiyat bohat kharab ho, ya reerh ke qareeb haal hi mein infection, injection ya operation hua ho, ya qoot-e-mudafiat kamzor ho",
+    advice: "Reerh ke infection ya kisi aur seriously masle ko rule out karne ke liye jaldi medical assessment ki sifarish ki jati hai.",
+  },
+  rf_fracture_risk: {
+    label: "Halki girawat ya wazan uthane ke baad haddi mein achanak dard, jab ke lambay arse se steroid goliyan li hon, osteoporosis (kamzor haddiyan) ho, ya pehle halki chot se fracture ho chuka ho",
+    advice: "Jaldi medical assessment aur imaging ki sifarish ki jati hai, kyunke halki chot ke baad bhi haddi toot sakti hai.",
+  },
 };
 
 export const RU_REGIONS: Record<string, { label: string; hint: string }> = {
@@ -128,6 +140,7 @@ export const RU_OPTIONS_A: Record<string, string> = {
   clue_triggering: "Ungli modte ya seedhi karte waqt phans jati hai ya click karti hai",
   clue_wrist_twist: "Kalai ghumane ya kursi se dhakel kar uthne par dard",
   clue_wrist_trauma: "Haath ya kalai par girne ya kalai mudne ke baad shuru hua",
+  clue_hand_ulnar_numb: "Anguthi ke saath wali aur chhoti ungli mein sunn-pan ya jhunjhuni",
   clue_hand_weakness: "Grip kamzor lagti hai ya cheezein haath se gir jati hain",
   clue_snuffbox_tender: "Girne ke baad, kalai ki angootha wali side ka chhota sa gaddha dabane par bohat dukhta hai",
   clue_thumb_forced_out: "Angootha haath se zabardasti door khainchne ke baad dard ya larkharahat shuru hui",
