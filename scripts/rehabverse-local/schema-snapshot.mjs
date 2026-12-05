@@ -19,7 +19,7 @@ export function migrationOrder() {
 }
 export const TRIAL_MIGRATIONS = [
   "20261208120000_rehab_ai_gate.sql", "20261208130000_rehab_ai_config.sql", "20261208140000_rehab_study_baseline.sql",
-  "20261209120000_rehab_trial_measures.sql", "20261210120000_rehab_trial_safety_flags.sql",
+  "20261209120000_rehab_trial_measures.sql", "20261210120000_rehab_trial_safety_flags.sql", "20261211120000_rehab_dp_assessment.sql",
 ];
 
 /** A fresh database with the stub roles and every migration up to and including `last` (null = all). */

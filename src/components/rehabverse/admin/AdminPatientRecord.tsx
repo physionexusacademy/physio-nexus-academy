@@ -8,6 +8,7 @@ import type { AdminAssessment, AdminOutcomes, AdminPatient, StoredSnapshot } fro
 import { INTAKE_DURATION, INTAKE_REGIONS, INTAKE_SYMPTOMS, flagLabel } from "@/lib/rehabverse/intake";
 import { AiAssistSwitch } from "./AiAssistSwitch";
 import { StudyArmCard } from "@/components/rehabverse/research-room/StudyArmCard";
+import { DpAssessmentForm } from "@/components/rehabverse/research-room/DpAssessmentForm";
 import { SafetyReportForm } from "@/components/rehabverse/research-room/SafetyReportForm";
 import { DeviationForm } from "@/components/rehabverse/research-room/DeviationForm";
 import { safetyReportsAction, type SafetyReport } from "@/app/admin/(dashboard)/rehabverse/research-room/actions";
@@ -178,6 +179,7 @@ export function AdminPatientRecord({ data, outcomes = null, formcheck = null, st
         </div>
         {study?.enrolled ? <StudyArmCard patientId={patient.id} study={study} aiNow={patient.ai_assist === "on" ? "on" : "off"} /> : <AiAssistSwitch patientId={patient.id} value={patient.ai_assist ?? "off"} />}
         {study?.enrolled ? <DeviationForm patientId={patient.id} /> : null}
+        {study?.enrolled ? <DpAssessmentForm patientId={patient.id} /> : null}
         {patient.research_consent === undefined ? null : ( // the column exists only once the board/research migration is applied
           <div className="mt-3 border-t border-slate-100 pt-3">
             <ResearchConsent key={String(patient.research_consent)} patientId={patient.id} consent={patient.research_consent} at={patient.research_consent_at ?? null} note={patient.research_consent_note ?? null} />

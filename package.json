@@ -100,7 +100,8 @@
     "validate:trial-app": "node --experimental-strip-types scripts/validate-trial-app.ts",
     "validate:trial-safety-db": "node scripts/validate-trial-safety-db.mjs",
     "validate:rollbacks-db": "node scripts/validate-rollbacks-db.mjs",
-    "validate:trial-steps789": "node --experimental-strip-types scripts/validate-trial-steps789.ts"
+    "validate:trial-steps789": "node --experimental-strip-types scripts/validate-trial-steps789.ts",
+    "validate:dp-assessment-db": "node scripts/validate-dp-assessment-db.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
