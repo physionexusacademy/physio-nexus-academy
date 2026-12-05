@@ -1,0 +1,243 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronRight, Eye, EyeOff, Layers, Loader2, RotateCcw, Search, Target, X } from "lucide-react";
+import { Ur } from "@/components/Ur";
+import { useLang } from "@/lib/lang";
+import { LENS_REGIONS } from "@/lib/anatomy-lens/lens-regions";
+import { describe } from "@/lib/anatomy-lens/descriptions";
+import { CONDITION_TITLES } from "@/lib/anatomy-lens/condition-titles";
+import type { ModelIndex } from "@/components/anatomy-lens/engine";
+import { ExplorerEngine, LAYERS, type FocusMode, type Item, type Layer } from "@/components/anatomy-explorer/explorer-engine";
+import { AREA_IDS, type AreaId } from "@/lib/anatomy-explorer/areas";
+import { loadCard, type TreatmentCard } from "@/lib/anatomy-explorer/treatment";
+import "./explorer.css";
+
+const MODELS = "/anatomy-lens/models/";
+const CREDIT = "Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0), adapted by Physio Nexus Academy.";
+const LAYER_NAME: Record<Layer, { en: string; ur: string; dot: string }> = {
+  bone: { en: "Bones", ur: "Haddiyan", dot: "#e8dcc2" },
+  muscle: { en: "Muscles", ur: "Muscles", dot: "#b23f3a" },
+  tendon: { en: "Tendons", ur: "Tendons", dot: "#f1e6b8" },
+  ligament: { en: "Ligaments", ur: "Ligaments", dot: "#efe3b0" },
+  disc: { en: "Discs & cartilage", ur: "Disc aur cartilage", dot: "#7fc4d8" },
+  nerve: { en: "Nerves", ur: "Nerves", dot: "#f2d33c" },
+  vessel: { en: "Arteries", ur: "Nasen (arteries)", dot: "#d8342c" },
+};
+const TYPE_NAME: Record<string, { en: string; ur: string }> = {
+  bone: { en: "Bone", ur: "Haddi" }, muscle: { en: "Muscle", ur: "Muscle" }, ligament: { en: "Ligament", ur: "Ligament" }, tendon: { en: "Tendon", ur: "Tendon" },
+  joint: { en: "Disc or cartilage", ur: "Disc ya cartilage" }, nerve: { en: "Nerve", ur: "Nerve" }, vessel: { en: "Artery", ur: "Nas (artery)" },
+};
+const AREA_BY_ID = new Map(LENS_REGIONS.map((r) => [r.id, r]));
+const areaName = (a: AreaId, ur: boolean) => { const r = AREA_BY_ID.get(a)!; return ur ? r.name.ur : r.name.en; };
+const sideName = (s: Item["side"], ur: boolean) => (s === "left" ? (ur ? "Left " : "Left ") : s === "right" ? (ur ? "Right " : "Right ") : "");
+
+export default function Explorer() {
+  const [lang] = useLang();
+  const ur = lang === "ur";
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const engine = useRef<ExplorerEngine | null>(null);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>({ done: 0, total: 1 });
+  const [error, setError] = useState(false);
+  const [count, setCount] = useState(0);
+  const [layers, setLayers] = useState<Set<Layer>>(new Set(LAYERS));
+  const [mode, setMode] = useState<FocusMode>("isolate");
+  const [selected, setSelected] = useState<Item | null>(null);
+  const [area, setArea] = useState<AreaId | null>(null);
+  const [hidden, setHidden] = useState(0);
+  const [query, setQuery] = useState("");
+  const [cond, setCond] = useState<string | null>(null);
+  const [card, setCard] = useState<TreatmentCard | null | "loading">(null);
+  const [saveData, setSaveData] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    const el = canvas.current;
+    if (!el) return;
+    const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
+    const lite = !!conn?.saveData;
+    setSaveData(lite);
+    (async () => {
+      try {
+        const index = (await (await fetch(MODELS + "regions.json")).json()) as ModelIndex;
+        if (!alive) return;
+        const eng = new ExplorerEngine(el, index);
+        engine.current = eng;
+        if (process.env.NODE_ENV !== "production") (window as unknown as Record<string, unknown>).__ax = eng;
+        eng.addSchematic().then(() => alive && setCount(eng.items.length));
+        await eng.load(MODELS, {
+          skipSupplements: lite,
+          onProgress: (done, total) => alive && setProgress({ done, total }),
+          onAdded: () => alive && setCount(eng.items.length),
+        });
+        if (alive) { setProgress(null); setCount(eng.items.length); }
+      } catch { if (alive) { setError(true); setProgress(null); } }
+    })();
+    return () => { alive = false; engine.current?.dispose(); engine.current = null; };
+  }, []);
+
+  const choose = useCallback((item: Item | null, focus = false) => {
+    const eng = engine.current; if (!eng) return;
+    setSelected(item); setCond(null); setCard(null);
+    if (item) { const group = eng.groupOf(item); eng.select(group); setArea(item.area); if (focus) eng.focusItems(group); }
+    else eng.select([]);
+  }, []);
+
+  // tap / click on the model: a press that did not move is a pick, one that moved is a turn
+  useEffect(() => {
+    const el = canvas.current; if (!el) return;
+    let down: { x: number; y: number; t: number } | null = null;
+    const onDown = (e: PointerEvent) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; };
+    const onUp = (e: PointerEvent) => {
+      const d = down; down = null;
+      if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 600) return;
+      choose(engine.current?.pick(e.clientX, e.clientY) ?? null);
+    };
+    let last = 0;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.buttons) return;
+      const now = performance.now(); if (now - last < 60) return; last = now;
+      engine.current?.setHover(engine.current.pick(e.clientX, e.clientY));
+    };
+    const onLeave = () => engine.current?.setHover(null);
+    el.addEventListener("pointerdown", onDown); el.addEventListener("pointerup", onUp); el.addEventListener("pointermove", onMove); el.addEventListener("pointerleave", onLeave);
+    return () => { el.removeEventListener("pointerdown", onDown); el.removeEventListener("pointerup", onUp); el.removeEventListener("pointermove", onMove); el.removeEventListener("pointerleave", onLeave); };
+  }, [choose]);
+
+  const toggleLayer = (l: Layer) => {
+    const next = new Set(layers); if (next.has(l)) next.delete(l); else next.add(l);
+    setLayers(next); engine.current?.setLayer(l, next.has(l));
+  };
+  const onlyLayer = (l: Layer) => { const next = new Set<Layer>([l]); setLayers(next); for (const x of LAYERS) engine.current?.setLayer(x, next.has(x)); };
+  const allLayers = () => { setLayers(new Set(LAYERS)); for (const x of LAYERS) engine.current?.setLayer(x, true); };
+  const changeMode = (m: FocusMode) => { setMode(m); engine.current?.setMode(m); };
+  const peel = () => { const eng = engine.current; if (!eng || !selected) return; eng.hide(eng.groupOf(selected)); setHidden(eng.hiddenCount()); setSelected(null); eng.select([]); };
+  const restore = () => { engine.current?.restoreHidden(); setHidden(0); };
+  const goArea = (a: AreaId) => { setArea(a); setSelected(null); setCond(null); setCard(null); engine.current?.select([]); engine.current?.focusArea(a); };
+  const clearAll = () => { choose(null); setArea(null); engine.current?.resetView(); };
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const eng = engine.current;
+    if (q.length < 2 || !eng) return [];
+    const seen = new Set<string>();
+    return eng.items.filter((i) => { const k = i.gk + i.side; if (seen.has(k) || !i.label.toLowerCase().includes(q)) return false; seen.add(k); return true; }).slice(0, 8);
+  // count makes the list refresh while the model is still arriving
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, count]);
+
+  const problems = area ? AREA_BY_ID.get(area)?.problems ?? [] : [];
+  useEffect(() => {
+    if (!cond) return;
+    let alive = true; setCard("loading");
+    loadCard(cond).then((c) => alive && setCard(c));
+    return () => { alive = false; };
+  }, [cond]);
+
+  const text = selected ? describe(selected.slug, selected.type) : null;
+  const t = (en: string, u: string) => (ur ? u : en);
+
+  return (
+    <section className="ax-shell" aria-label={t("3D Body Explorer", "3D Body Explorer")}>
+      <div className="ax-bar" role="toolbar" aria-label={t("Turn the body", "Jism ko ghumayein")}>
+        {(["front", "back", "left", "right"] as const).map((v) => (
+          <button key={v} type="button" onClick={() => engine.current?.setView(v)}>{{ front: t("Front", "Saamne"), back: t("Back", "Peeche"), left: t("Left", "Left"), right: t("Right", "Right") }[v]}</button>
+        ))}
+        <button type="button" onClick={clearAll}><RotateCcw aria-hidden="true" /> {t("Reset", "Reset")}</button>
+        <div className="ax-mode" role="group" aria-label={t("When a part is chosen", "Jab koi hissa chuna jaye")}>
+          <button type="button" aria-pressed={mode === "isolate"} onClick={() => changeMode("isolate")}>{t("Show only it", "Sirf ye dikhayein")}</button>
+          <button type="button" aria-pressed={mode === "highlight"} onClick={() => changeMode("highlight")}>{t("Highlight it", "Isay highlight karein")}</button>
+        </div>
+      </div>
+
+      <div className="ax-chips" role="group" aria-label={t("Layers", "Layers")}>
+        {LAYERS.map((l) => (
+          <span key={l} className="ax-chipwrap">
+            <button type="button" className="ax-chip" aria-pressed={layers.has(l)} onClick={() => toggleLayer(l)} onDoubleClick={() => onlyLayer(l)} title={t("Click to show or hide. Double-click to show only this layer.", "Dikhane ya chhupane ke liye click. Sirf ye layer dekhne ke liye double-click.")}>
+              <i style={{ background: LAYER_NAME[l].dot }} aria-hidden="true" />{ur ? LAYER_NAME[l].ur : LAYER_NAME[l].en}
+            </button>
+          </span>
+        ))}
+        <button type="button" className="ax-link" onClick={allLayers}><Layers aria-hidden="true" /> {t("All layers", "Saari layers")}</button>
+      </div>
+
+      <div className="ax-grid">
+        <div className="ax-stage">
+          <canvas ref={canvas} role="img" aria-label={t("3D model of the whole body. Drag to turn it, pinch or scroll to zoom, tap a structure to choose it.", "Poore jism ka 3D model. Ghumane ke liye drag, zoom ke liye pinch ya scroll, kisi hisse ko chunne ke liye tap.")} />
+          {progress && (
+            <div className="ax-loading" role="status">
+              <Loader2 className="ax-spin" aria-hidden="true" />
+              <span>{t("Loading the body", "Jism load ho raha hai")} {progress.total > 1 ? `${Math.round((progress.done / progress.total) * 100)}%` : ""}</span>
+            </div>
+          )}
+          {error && <div className="ax-loading" role="alert">{t("The 3D model could not load. Check your connection and reload.", "3D model load nahi ho saka. Connection check karke dobara load karein.")}</div>}
+          {!progress && !selected && !error && <p className="ax-hint">{t("Drag to turn · scroll or pinch to zoom · tap any part", "Ghumane ke liye drag · zoom ke liye scroll ya pinch · kisi bhi hisse par tap")}</p>}
+          {saveData && <p className="ax-hint">{t("Data saver is on: muscles and ligaments were not loaded.", "Data saver on hai: muscles aur ligaments load nahi hue.")}</p>}
+          {hidden > 0 && <button type="button" className="ax-restore" onClick={restore}><Eye aria-hidden="true" /> {t(`Show ${hidden} hidden`, `${hidden} chhupe hue dikhayein`)}</button>}
+        </div>
+
+        <aside className="ax-panel" aria-live="polite">
+          <div className="ax-search">
+            <Search aria-hidden="true" />
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("Find a muscle, bone, nerve…", "Muscle, haddi, nerve dhoondein…")} aria-label={t("Find a structure", "Hissa dhoondein")} />
+            {results.length > 0 && (
+              <ul className="ax-results">{results.map((r) => <li key={r.id}><button type="button" onClick={() => { choose(r, true); setQuery(""); }}>{sideName(r.side, ur)}{r.gl} <small>{ur ? TYPE_NAME[r.type]?.ur : TYPE_NAME[r.type]?.en}</small></button></li>)}</ul>
+            )}
+          </div>
+
+          <div className="ax-areas" role="group" aria-label={t("Go to an area", "Kisi hisse par jayein")}>
+            {AREA_IDS.map((a) => <button key={a} type="button" aria-pressed={area === a && !selected} onClick={() => goArea(a)}>{areaName(a, ur)}</button>)}
+          </div>
+
+          {selected && text ? (
+            <div className="ax-card">
+              <div className="ax-card-head">
+                <div>
+                  <span className="ax-kind"><i style={{ background: LAYER_NAME[selected.layer].dot }} aria-hidden="true" />{ur ? TYPE_NAME[selected.type]?.ur : TYPE_NAME[selected.type]?.en}</span>
+                  <h2>{sideName(selected.side, ur)}{selected.gl}</h2>
+                </div>
+                <button type="button" className="ax-x" onClick={() => choose(null)} aria-label={t("Clear", "Hatayein")}><X aria-hidden="true" /></button>
+              </div>
+              <p>{ur ? text.ur : text.en}</p>
+              <div className="ax-row">
+                <button type="button" onClick={() => engine.current?.focusItems(engine.current.groupOf(selected))}><Target aria-hidden="true" /> {t("Zoom to it", "Isay zoom karein")}</button>
+                <button type="button" onClick={peel}><EyeOff aria-hidden="true" /> {t("Hide it to look beneath", "Neeche dekhne ke liye chhupayein")}</button>
+              </div>
+            </div>
+          ) : null}
+
+          {area && (
+            <div className="ax-conds">
+              <h3>{selected ? t("Problems that happen here", "Yahan hone wale masail") : `${areaName(area, ur)}: ${t("common problems", "aam masail")}`}</h3>
+              <ul>
+                {problems.map((slug) => (
+                  <li key={slug}><button type="button" aria-expanded={cond === slug} onClick={() => setCond(cond === slug ? null : slug)}>{CONDITION_TITLES[slug] ?? slug}<ChevronRight aria-hidden="true" /></button></li>
+                ))}
+              </ul>
+              {cond && (
+                <div className="ax-treat">
+                  {card === "loading" && <p className="ax-note"><Loader2 className="ax-spin" aria-hidden="true" /> {t("Loading…", "Load ho raha hai…")}</p>}
+                  {card === null && <p className="ax-note">{t("This guide could not be loaded.", "Ye guide load nahi ho saki.")}</p>}
+                  {card && card !== "loading" && (
+                    <>
+                      <h4>{card.name}</h4>
+                      {card.summary && <p>{card.summary}</p>}
+                      {card.looksLike.length > 0 && <><h5>{t("What it can feel like", "Ye kaisa mehsoos hota hai")}</h5><ul>{card.looksLike.map((x) => <li key={x}>{x}</li>)}</ul></>}
+                      {card.firstSteps.length > 0 && <><h5>{t("Usual treatment approach", "Aam ilaj ka tareeqa")}</h5><ul>{card.firstSteps.map((x) => <li key={x}>{x}</li>)}</ul></>}
+                      {card.selfCare.length > 0 && <><h5>{t("Self-care", "Khud ki dekh-bhal")}</h5><ul>{card.selfCare.map((x) => <li key={x}>{x}</li>)}</ul></>}
+                      {card.redFlags.length > 0 && <div className="ax-flags"><h5>{t("See a doctor urgently if", "Foran doctor ko dikhayein agar")}</h5><ul>{card.redFlags.map((x) => <li key={x}>{x}</li>)}</ul></div>}
+                      <Link className="ax-full" href={card.href}>{t("Read the full guide", "Poori guide parhein")} <ChevronRight aria-hidden="true" /></Link>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+          {!area && !selected && <p className="ax-note">{t("Tap any part of the body, or pick an area above, to see what it does and which problems happen there.", "Jism ke kisi bhi hisse par tap karein, ya oopar se area chunein, taake pata chale ye kya karta hai aur yahan kon se masail hote hain.")}</p>}
+        </aside>
+      </div>
+      <p className="ax-credit">{CREDIT} <Ur en="Educational use only: not a diagnosis. Nerves and arteries are drawn along their usual course (approximate)." ur="Sirf taleem ke liye: tashkhees nahi. Nerves aur arteries unke aam raaste par (andazan) bani hain." /></p>
+    </section>
+  );
+}

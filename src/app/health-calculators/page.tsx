@@ -31,6 +31,14 @@ const tools = [
     tag: "Draws on your photo",
   },
   {
+    href: "/anatomy-explorer",
+    icon: Layers,
+    title: "3D Body Explorer",
+    text: "Turn a whole 3D body, show or hide bones, muscles, tendons, ligaments, nerves and arteries, isolate any structure, and tap a part to see its common problems and treatment approach.",
+    tag: "Whole body in 3D",
+    fullLoad: true,
+  },
+  {
     href: "/health-calculators/clinical",
     icon: HeartPulse,
     title: "Clinical calculators",
