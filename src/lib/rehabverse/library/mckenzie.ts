@@ -47,9 +47,9 @@ export const mckenzieExercises: ExerciseDef[] = [
       // the hip paired (hip = 7 - pelvis) so thighs and feet stay on the mat; trunk extension -50 and straight arms (shoulder 28) put the hands back on the mat under the shoulders.
       start: { pelvis: { flex: 10 }, shoulder: { flex: 0, abd: 85, rot: 80 }, "shoulder:o": { flex: 0, abd: 85, rot: 80 }, elbow: { flex: 90 }, "elbow:o": { flex: 90 }, hip: { flex: -3 }, "hip:o": { flex: -3 }, knee: { flex: 0 }, "knee:o": { flex: 0 }, ankle: { flex: -75 }, "ankle:o": { flex: -75 } },
       moves: [
-        { to: { pelvis: { flex: 28 }, trunk: { flex: -30 }, shoulder: { flex: 5, abd: 70, rot: 60 }, "shoulder:o": { flex: 5, abd: 70, rot: 60 }, elbow: { flex: 60 }, "elbow:o": { flex: 60 }, hip: { flex: -21 }, "hip:o": { flex: -21 }, neck: { flex: -6 } }, ms: 1500, breath: "out", say: { en: "Press down through your hands and start to lift your chest.", ru: "Hathon se neeche dabayein aur seena uthana shuru karein." } },
-        { to: { pelvis: { flex: 45 }, trunk: { flex: -50 }, shoulder: { flex: 28, abd: 15, rot: 0 }, "shoulder:o": { flex: 28, abd: 15, rot: 0 }, elbow: { flex: 0 }, "elbow:o": { flex: 0 }, hip: { flex: -38 }, "hip:o": { flex: -38 }, neck: { flex: -10 } }, ms: 1500, hold: 1500, breath: "out", say: { en: "Straighten your arms and let your back sag; keep your hips on the floor.", ru: "Bazu seedhe karein aur kamar ko dhalne dein; kulhe floor par rakhein." } },
-        { to: { pelvis: { flex: 28 }, trunk: { flex: -30 }, shoulder: { flex: 5, abd: 70, rot: 60 }, "shoulder:o": { flex: 5, abd: 70, rot: 60 }, elbow: { flex: 60 }, "elbow:o": { flex: 60 }, hip: { flex: -21 }, "hip:o": { flex: -21 }, neck: { flex: -6 } }, ms: 1500, breath: "in", say: { en: "Lower yourself back down slowly, with control.", ru: "Aahista control ke saath wapis neeche aayein." } },
+        { to: { pelvis: { flex: 28 }, trunk: { flex: -30 }, shoulder: { flex: 5, abd: 70, rot: 60 }, "shoulder:o": { flex: 5, abd: 70, rot: 60 }, elbow: { flex: 60 }, "elbow:o": { flex: 60 }, hip: { flex: -21 }, "hip:o": { flex: -21 }, neck: { flex: -6 } }, ms: 1500, breath: "out" },
+        { to: { pelvis: { flex: 45 }, trunk: { flex: -50 }, shoulder: { flex: 28, abd: 15, rot: 0 }, "shoulder:o": { flex: 28, abd: 15, rot: 0 }, elbow: { flex: 0 }, "elbow:o": { flex: 0 }, hip: { flex: -38 }, "hip:o": { flex: -38 }, neck: { flex: -10 } }, ms: 1500, hold: 1500, breath: "out" },
+        { to: { pelvis: { flex: 28 }, trunk: { flex: -30 }, shoulder: { flex: 5, abd: 70, rot: 60 }, "shoulder:o": { flex: 5, abd: 70, rot: 60 }, elbow: { flex: 60 }, "elbow:o": { flex: 60 }, hip: { flex: -21 }, "hip:o": { flex: -21 }, neck: { flex: -6 } }, ms: 1500, breath: "in" },
       ],
       returnMs: 1500, view: "side", zoom: 0.8,
       glow: { bones: ["spine01", "spine02"], sides: "both" },
@@ -78,7 +78,7 @@ export const mckenzieExercises: ExerciseDef[] = [
     motion: {
       position: "supine", surface: "plinth", sided: false,
       start: { ...HOOK },
-      moves: [{ to: { hip: { flex: 122 }, knee: { flex: 130 }, "hip:o": { flex: 122 }, "knee:o": { flex: 130 }, shoulder: { flex: 30 }, "shoulder:o": { flex: 30 }, elbow: { flex: 60 }, "elbow:o": { flex: 60 } }, ms: 2600, hold: 1800, breath: "out", say: { en: "Bring both knees up and gently hug them in, only to a comfortable stretch.", ru: "Dono ghutne uper layein aur aahista andar kheinchein, sirf aaram dah stretch tak." } }],
+      moves: [{ to: { hip: { flex: 122 }, knee: { flex: 130 }, "hip:o": { flex: 122 }, "knee:o": { flex: 130 }, shoulder: { flex: 30 }, "shoulder:o": { flex: 30 }, elbow: { flex: 60 }, "elbow:o": { flex: 60 } }, ms: 2600, hold: 1800, breath: "out" }],
       returnMs: 2400, view: "side", zoom: 0.85,
       touch: [{ a: ["wrist", "tested"], b: ["lowerleg01", "tested"], within: 0.06 }, { a: ["wrist", "other"], b: ["lowerleg01", "other"], within: 0.06 }],
       glow: { bones: ["spine01", "spine02"], sides: "both" },
@@ -107,7 +107,7 @@ export const mckenzieExercises: ExerciseDef[] = [
     motion: {
       position: "standing", sided: false, anchor: { stance: "both" },
       start: { shoulder: { flex: -25, abd: 30, rot: 80 }, "shoulder:o": { flex: -25, abd: 30, rot: 80 }, elbow: { flex: 100 }, "elbow:o": { flex: 100 } }, // hands on the back of the pelvis (shoulder rotated 80°, solved on the model)
-      moves: [{ to: { trunk: { flex: -25 }, neck: { flex: -8 }, hip: { flex: -8 }, "hip:o": { flex: -8 } }, ms: 2400, hold: 1500, breath: "out", say: { en: "Lean back gently, supporting your lower back with your hands.", ru: "Aahista peeche jhukayein, hathon se kamar ko sahara dein." } }],
+      moves: [{ to: { trunk: { flex: -25 }, neck: { flex: -8 }, hip: { flex: -8 }, "hip:o": { flex: -8 } }, ms: 2400, hold: 1500, breath: "out" }],
       returnMs: 2200, view: "side", zoom: 0.8,
       glow: { bones: ["spine01", "spine02"], sides: "both" },
     },
@@ -135,7 +135,7 @@ export const mckenzieExercises: ExerciseDef[] = [
     motion: {
       position: "standing", sided: false, anchor: { stance: "both" },
       start: { knee: { flex: 6 }, "knee:o": { flex: 6 } },
-      moves: [{ to: { trunk: { flex: 62 }, neck: { flex: 15 }, shoulder: { flex: 35 }, "shoulder:o": { flex: 35 }, elbow: { flex: 6 }, "elbow:o": { flex: 6 }, knee: { flex: 12 }, "knee:o": { flex: 12 } }, ms: 2600, hold: 1500, breath: "out", say: { en: "Slide your hands down your thighs and bend forwards gently.", ru: "Hath thighs par neeche sarkayein aur aahista aage jhukein." } }],
+      moves: [{ to: { trunk: { flex: 62 }, neck: { flex: 15 }, shoulder: { flex: 35 }, "shoulder:o": { flex: 35 }, elbow: { flex: 6 }, "elbow:o": { flex: 6 }, knee: { flex: 12 }, "knee:o": { flex: 12 } }, ms: 2600, hold: 1500, breath: "out" }],
       returnMs: 2400, view: "side", zoom: 0.8,
       touch: [{ a: ["wrist", "tested"], b: ["upperleg01", "tested"], within: 0.06 }, { a: ["wrist", "other"], b: ["upperleg01", "other"], within: 0.06 }],
       glow: { bones: ["spine01", "spine02"], sides: "both" },
