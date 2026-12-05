@@ -325,7 +325,7 @@ async function chat(lines: string[], lang: Lang = "en", model: () => { calls: nu
   ok(actions.includes("checkinPending(") && actions.includes("getSession(sessionId)"), "the server checks the check-in is open before a chat starts or continues");
   ok(actions.includes("startCheckinChatAction") && actions.includes("checkinChatTurnAction") && actions.includes("closeCheckinChatAction"), "the three check-in actions exist");
   const checkinPart = actions.slice(actions.indexOf("startCheckinChatAction"));
-  ok(checkinPart.includes("await patientContext()") && checkinPart.includes("rehab_ai_coach_notify") && checkinPart.includes("rehab_ai_checkin_held") && checkinPart.includes('p_kind: "feedback"'), "every check-in call checks the switch on the server; routing and holds go through the database functions");
+  ok(checkinPart.includes('await patientContext("checkin"') && checkinPart.includes("rehab_ai_coach_notify") && checkinPart.includes("rehab_ai_checkin_held") && checkinPart.includes('p_kind: "feedback"'), "every check-in call checks the switch on the server; routing and holds go through the database functions");
   ok(/stored\.session_id !== input\.sessionId/.test(checkinPart) && /stored\.timepoint !== input\.timepoint/.test(checkinPart) && /answers\.done/.test(checkinPart), "a conversation belongs to one day and one check-in, and a finished chat takes no more messages");
   ok(!/submitFollowupAction|rehab_submit_followup/.test(actions), "the chat can never save the check-in itself: only the patient's own form does");
   const page = src("src/app/rehabverse/me/day/[id]/page.tsx");

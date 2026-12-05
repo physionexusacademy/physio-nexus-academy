@@ -37,7 +37,7 @@ ok(!/https?:\/\//.test(runtime.replace(/\/\*[\s\S]*?\*\//g, "")), "the runtime m
 
 // 3. the server action
 const action = read("src/app/rehabverse/formcheck-actions.ts");
-ok(/aiAssistAllowed\(\)/.test(action), "the save action must check the AI switch on the server");
+ok(/gateAi\("camera"/.test(action), "the save action must pass the central AI gate on the server");
 ok(/getOverview\(\)/.test(action) && !/patientId|patient_id:\s*input/.test(action), "the patient must come from the signed-in session, never from the request");
 ok(/specFor\(input\.specId\)/.test(action), "the save action must check the exercise has a spec");
 ok(!/landmark|video|image|blob|base64/i.test(action.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "").replace(/No video[^\n]*/g, "")), "the save action must not handle pictures, video or landmarks");

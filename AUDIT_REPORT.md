@@ -180,3 +180,50 @@ Status: **MET**, **PARTLY MET**, **NOT MET**, **CANNOT TELL**. Effort: S small, 
 9. Wording for the **SUS and "ease" questions** and the **outside-AI question**.
 10. Should **auto-release of days** be switched off for the trial?
 11. Should baseline RMDQ-24 and PSFS be collected **before** allocation (this changes the enrolment flow)?
+
+---
+
+## 9. Status after the trial-integrity work (steps 1 to 9, branch `trial/rehabverse-integrity`)
+
+Nothing here is applied to production. Status is judged on the code and on the tests that now run against the real migrations in a throw-away Postgres 17 with synthetic data only. "Open" items need a decision or a document from Dr. Raza (see `OPEN_ITEMS.md`).
+
+| # | Was | Now | What changed, or what is still open |
+|---|---|---|---|
+| 1 | PARTLY MET | **PARTLY MET** | Still: whoever loads the allocation list sees it in the browser; the statistician's identity is open (OPEN_ITEMS 2). |
+| 2 | PARTLY MET | **MET** for the running counts: the overview hides the split while recruiting (step 3). The list-uploader point stays under item 1. |
+| 3 | PARTLY MET | **MET** | The RMDQ-24 and the 0 to 10 expectation question are saved on the server before allocation; allocation is refused without eligibility, consent and baseline. NPRS and PSFS are no longer in the study flow (version 2 plan). |
+| 4 | MET | **MET** | Unchanged. A participant who has withdrawn from the AI cannot be switched back on. |
+| 5 | PARTLY MET | **MET** | One gate for every AI entry point, tested on the source (`validate-ai-gate.ts`) and in the database (`validate-ai-gate-db.mjs`). |
+| 6 | NOT MET | **MET** | The public assistant's button is not drawn on any RehabVerse page and the public API refuses any enrolled account (both groups). |
+| 7 | NOT MET | **MET** | Every refusal is logged (participant code, endpoint, time, reason, no message text), append-only, readable by staff. |
+| 8 | MET | **MET** | Unchanged and tested again. |
+| 9 | CANNOT TELL | **MET** | Every screen difference is listed in `UI_DIFFERENCES.md`. Only reading and tests: a screenshot comparison during the dry run is still advised. |
+| 10 | PARTLY MET | **MET** | `AI_BOUNDARY.md` shows the code path; the database test proves no AI function writes a prescription table or opens a day, and only three clinician or rule functions can. The "smooth the wording" button is hidden for Group B and still refused and logged on the server. Open: whether auto-release stays on (OPEN_ITEMS 6). |
+| 11 | MET | **MET** | Unchanged. |
+| 12 | MET | **MET** | Unchanged. |
+| 13 | PARTLY MET | **PARTLY MET** | Prompt files and their hashes are frozen and recorded, but the safety wording and the stop rules are the researcher's to review. |
+| 14 | PARTLY MET | **MET** | One adherence function, used by the monitor and the export; it never reads group, AI or camera data. |
+| 15 | PARTLY MET | **MET** | RMDQ-24 (2, 6, 12 weeks), SUS (patient week 12, therapist once), the outside-AI question and adherence are measured the same way in both groups, scored on the server, never through the AI chat. Open: the wording of the SUS statements, the expectation question and the Roman Urdu outside-AI question (OPEN_ITEMS 8). |
+| 16 | PARTLY MET | **MET** | The therapist's time is measured by the server clock (30 s heartbeat, a gap over 90 s is not counted, 60 minutes at most per item) for history review and for daily review, for every patient alike. The rules go into the protocol and the statistical analysis plan (OPEN_ITEMS 10). |
+| 17 | MET | **MET** | Unchanged. |
+| 18 | MET | **MET** | Now part of the role-by-endpoint test. |
+| 19 | NOT MET | **PARTLY MET** | A key holder downloads coded rows (group X or Y), a summary and the therapist SUS; the key is a separate file. **Blocked until a key holder is named** (OPEN_ITEMS 14). |
+| 20 | NOT MET | **PARTLY MET** | Inside the app the developer role and the blinded roles cannot see outcomes by group. Anyone with database or service keys can; that is outside what code can fix, and who holds them is written down for the conflict-of-interest statement (OPEN_ITEMS 13). |
+| 21 | PARTLY MET | **MET** for the database (97 endpoints x 6 roles: each endpoint has one owner role). Server actions of the new trial screens are checked on the source; the older admin actions rely on the database checks tested above. |
+| 22 | PARTLY MET | **MET** | One versioned, required configuration; a placeholder or alias model id fails closed; the hash of the prompts is pinned; recruiting needs a registered configuration. The exact model id is still to be supplied (OPEN_ITEMS 1), so every study AI feature is OFF until then. |
+| 23 | PARTLY MET | **MET** | Each turn stores configuration version and hash, model, time and participant code. |
+| 24 | PARTLY MET | **PARTLY MET** | A separate accuracy audit (patient's words beside the AI summary; left out, wrong, made up) for AI histories, untimed, Group A only. Not built for coach or check-in output. |
+| 25 | PARTLY MET | **PARTLY MET** | If the provider fails the scripted fallback answers and the failure is logged (no message text). A silent change of the provider's model behind the same id cannot be detected from here (CANNOT TELL): use the dated model id. |
+| 26 | PARTLY MET | **PARTLY MET** | The participant sees a sentence naming the frozen provider and saying text is sent outside. The consent text itself is a placeholder (OPEN_ITEMS 7). |
+| 27 | PARTLY MET | **MET** | The camera and the Roman Urdu AI are OFF for participants until a validation record is written; the database enforces it. Roman Urdu readers cannot be enrolled meanwhile, so both groups are treated alike (decision to confirm). |
+| 28 | MET | **MET** | Unchanged. |
+| 29 | PARTLY MET | **PARTLY MET** | Stop rules now exist as frozen study rules with thresholds that must be supplied before recruiting. Only "serious related adverse events" is evaluated by the system; pain and neurological rules are not, because no thresholds were supplied. |
+| 30 | PARTLY MET | **PARTLY MET** | A retention period is part of the frozen rules (the researcher decides; nothing is deleted automatically). Encryption at rest and in transit: **CANNOT TELL** from the code; to be confirmed on the staging project (PRODUCTION_STEPS.md). Reads are still not logged, except the key holder's export. |
+| 31 | NOT MET | **MET** | A participant can stop the AI only, or leave the study, from the study page; staff can record it too, with a reason. Collection stops at that moment. |
+| 32 | NOT MET | **PARTLY MET** | The structure (families, progressions, dose, precautions, stop rules) exists as placeholders. The generic "Low back, gentle start" is marked not for the study and not offered to participants. The clinical content is Dr. Raza's to supply (OPEN_ITEMS 9). |
+| 33 | MET | **MET** | Unchanged. |
+| 34 | NOT MET | **MET** | "Have you used any other AI tool (for example, a general chatbot) for your back pain?" at weeks 2, 6 and 12, in both groups, outside the AI chat. Roman Urdu wording still to be supplied. |
+| 35 | NOT MET | **PARTLY MET** | Export and `DATA_DICTIONARY.md` built; blocked until a key holder is named. |
+| 36 | PARTLY MET | **MET** | Time on task is measured by the server. |
+
+Counts after the work: MET 25, PARTLY MET 11, NOT MET 0, CANNOT TELL 0 for the 36 requirements (two parts remain "CANNOT TELL" inside items 25 and 30, as written above).

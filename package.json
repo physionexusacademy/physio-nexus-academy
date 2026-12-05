@@ -89,7 +89,18 @@
     "rehabverse:backend": "REHAB_DEV_SQL=1 node scripts/rehabverse-local/server.mjs",
     "validate:speech": "node scripts/validate-speech.mjs",
     "validate:worker-stubs": "node scripts/validate-worker-stubs.mjs",
-    "build:ur-lexicon": "node scripts/build-ur-lexicon.mjs"
+    "build:ur-lexicon": "node scripts/build-ur-lexicon.mjs",
+    "validate:ai-gate": "node --experimental-strip-types scripts/validate-ai-gate.ts",
+    "validate:ai-gate-db": "node scripts/validate-ai-gate-db.mjs",
+    "validate:ai-config": "node --experimental-strip-types scripts/validate-ai-config.ts",
+    "validate:ai-config-db": "node scripts/validate-ai-config-db.mjs",
+    "validate:baseline-db": "node scripts/validate-baseline-db.mjs",
+    "validate:trial-measures-db": "node scripts/validate-trial-measures-db.mjs",
+    "validate:roles-db": "node scripts/validate-roles-db.mjs",
+    "validate:trial-app": "node --experimental-strip-types scripts/validate-trial-app.ts",
+    "validate:trial-safety-db": "node scripts/validate-trial-safety-db.mjs",
+    "validate:rollbacks-db": "node scripts/validate-rollbacks-db.mjs",
+    "validate:trial-steps789": "node --experimental-strip-types scripts/validate-trial-steps789.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

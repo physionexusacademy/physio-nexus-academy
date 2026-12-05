@@ -15,6 +15,8 @@ export type ProgrammeTemplate = {
   summary: string;
   frequency: string;
   days: TemplateDay[];
+  /** Generic starter programmes are NOT part of the study: a study participant's programme follows the study programme (study-programme.ts). */
+  nonStudy: true;
 };
 
 const MOVE_NOTE = "Move slowly and breathe. A mild ache (up to about 3–4 out of 10) can be normal, but stop if the pain is sharp, spreading or worse the next day, and tell us in your feedback.";
@@ -25,6 +27,7 @@ export const TEMPLATES: ProgrammeTemplate[] = [
     id: "low-back-gentle", title: "Low back — gentle start", regions: ["lumbar", "hip"], frequency: "Once a day",
     goal: "Calm the back, regain easy movement and build basic trunk and hip control.",
     summary: "5 days: gentle mobility, then core control and hip strength.",
+    nonStudy: true,
     days: [
       { title: "Settle and move", note: MOVE_NOTE, exercises: [{ id: "knee-to-chest", sets: 2, reps: 8 }, { id: "knee-rock", sets: 2, reps: 10 }, { id: "glute-bridge", sets: 2, reps: 8, hold: 3 }] },
       { title: "Mobility and first core work", note: MOVE_NOTE, exercises: [{ id: "knee-to-chest", sets: 2, reps: 8 }, { id: "cat-camel", sets: 2, reps: 8 }, { id: "glute-bridge", sets: 2, reps: 10, hold: 3 }, { id: "dead-bug", sets: 2, reps: 6 }] },
@@ -37,6 +40,7 @@ export const TEMPLATES: ProgrammeTemplate[] = [
     id: "neck-posture", title: "Neck stiffness and posture", regions: ["cervical", "thoracic"], frequency: "Once or twice a day",
     goal: "Ease neck stiffness and improve upper-back and shoulder-blade control.",
     summary: "4 days: neck mobility, then posture and mid-back work.",
+    nonStudy: true,
     days: [
       { title: "Gentle neck movement", note: MOVE_NOTE, exercises: [{ id: "chin-tuck", sets: 2, reps: 8, hold: 3 }, { id: "neck-rotation", sets: 2, reps: 8 }, { id: "neck-side-bend", sets: 2, reps: 8 }] },
       { title: "Stretch and settle", note: MOVE_NOTE, exercises: [{ id: "chin-tuck", sets: 2, reps: 10, hold: 3 }, { id: "upper-trapezius-stretch", sets: 2, hold: 20 }, { id: "neck-rotation", sets: 2, reps: 10 }] },
@@ -48,6 +52,7 @@ export const TEMPLATES: ProgrammeTemplate[] = [
     id: "shoulder-early", title: "Shoulder — early mobility to strength", regions: ["shoulder"], frequency: "Once a day",
     goal: "Restore comfortable shoulder movement, then build rotator cuff and shoulder-blade strength.",
     summary: "5 days: pendulum and assisted movement, then band strengthening.",
+    nonStudy: true,
     days: [
       { title: "Relax and swing", note: MOVE_NOTE, exercises: [{ id: "codman-pendulum", sets: 2, reps: 10 }, { id: "wand-flexion", sets: 2, reps: 8 }] },
       { title: "Assisted movement and stretch", note: MOVE_NOTE, exercises: [{ id: "codman-pendulum", sets: 2, reps: 10 }, { id: "wand-flexion", sets: 2, reps: 10 }, { id: "cross-body-shoulder-stretch", sets: 2, hold: 20 }] },
@@ -60,6 +65,7 @@ export const TEMPLATES: ProgrammeTemplate[] = [
     id: "knee-strength", title: "Knee — gentle strengthening", regions: ["knee", "hip"], frequency: "Once a day",
     goal: "Regain knee movement and thigh strength, and return to stairs and standing from a chair.",
     summary: "5 days: quadriceps activation and range, then functional strengthening.",
+    nonStudy: true,
     days: [
       { title: "Wake up the thigh", note: MOVE_NOTE, exercises: [{ id: "quad-set", sets: 2, reps: 10, hold: 5 }, { id: "heel-slide", sets: 2, reps: 10 }, { id: "straight-leg-raise", sets: 2, reps: 8 }] },
       { title: "Range and strength", note: MOVE_NOTE, exercises: [{ id: "quad-set", sets: 2, reps: 10, hold: 5 }, { id: "short-arc-quad", sets: 2, reps: 10, hold: 3 }, { id: "heel-slide", sets: 2, reps: 12 }, { id: "seated-knee-extension", sets: 2, reps: 10, hold: 3 }] },
@@ -72,6 +78,7 @@ export const TEMPLATES: ProgrammeTemplate[] = [
     id: "hip-control", title: "Hip — strength and mobility", regions: ["hip", "lumbar"], frequency: "Once a day",
     goal: "Improve hip strength and control, and ease hip and buttock tightness.",
     summary: "4 days: side-lying strength, bridging, then standing control.",
+    nonStudy: true,
     days: [
       { title: "Wake up the hip", note: MOVE_NOTE, exercises: [{ id: "clamshell", sets: 2, reps: 10 }, { id: "glute-bridge", sets: 2, reps: 8, hold: 3 }, { id: "figure-4-stretch", sets: 2, hold: 20 }] },
       { title: "Side-lying strength", note: MOVE_NOTE, exercises: [{ id: "clamshell", sets: 3, reps: 12 }, { id: "sidelying-hip-abduction", sets: 2, reps: 10 }, { id: "glute-bridge", sets: 3, reps: 10, hold: 3 }] },
@@ -83,6 +90,7 @@ export const TEMPLATES: ProgrammeTemplate[] = [
     id: "ankle-return", title: "Ankle — return to walking and balance", regions: ["ankle_foot"], frequency: "Once a day",
     goal: "Restore ankle movement, calf and foot strength, and balance after a sprain (once cleared to load).",
     summary: "5 days: movement and stretch, strengthening, then balance.",
+    nonStudy: true,
     days: [
       { title: "Move the ankle", note: MOVE_NOTE, exercises: [{ id: "ankle-pumps", sets: 3, reps: 15 }, { id: "ankle-circles", sets: 2, reps: 10 }, { id: "supine-calf-stretch", sets: 2, hold: 20 }] },
       { title: "Foot and calf", note: MOVE_NOTE, exercises: [{ id: "ankle-circles", sets: 2, reps: 10 }, { id: "towel-scrunch", sets: 2, reps: 12 }, { id: "supine-calf-stretch", sets: 2, hold: 30 }, { id: "double-heel-raise", sets: 2, reps: 10 }] },
@@ -95,6 +103,7 @@ export const TEMPLATES: ProgrammeTemplate[] = [
     id: "wrist-elbow", title: "Wrist and elbow — load and movement", regions: ["elbow_hand"], frequency: "Once or twice a day",
     goal: "Ease wrist and forearm tightness and build gradual tolerance to load.",
     summary: "4 days: movement and stretch, then eccentric and grip strengthening.",
+    nonStudy: true,
     days: [
       { title: "Move and stretch", note: MOVE_NOTE, exercises: [{ id: "wrist-flexion-extension", sets: 2, reps: 10 }, { id: "forearm-rotation", sets: 2, reps: 10 }, { id: "wrist-flexor-stretch", sets: 2, hold: 20 }, { id: "wrist-extensor-stretch", sets: 2, hold: 20 }] },
       { title: "Glide and grip", note: MOVE_NOTE, exercises: [{ id: "tendon-glides", sets: 2, reps: 8 }, { id: "grip-squeeze", sets: 2, reps: 10, hold: 3 }, { id: "wrist-flexor-stretch", sets: 2, hold: 20 }] },
@@ -106,6 +115,7 @@ export const TEMPLATES: ProgrammeTemplate[] = [
     id: "balance-falls", title: "Balance and falls prevention", regions: ["knee", "ankle_foot", "hip"], frequency: "Once a day",
     goal: "Improve leg strength and balance for safer walking and standing up.",
     summary: "4 days: chair strength, heel and toe work, then single-leg balance.",
+    nonStudy: true,
     days: [
       { title: "Chair strength", note: BALANCE_NOTE, exercises: [{ id: "sit-to-stand", sets: 2, reps: 8 }, { id: "double-heel-raise", sets: 2, reps: 10 }] },
       { title: "Heels and toes", note: BALANCE_NOTE, exercises: [{ id: "sit-to-stand", sets: 2, reps: 10 }, { id: "double-heel-raise", sets: 2, reps: 12 }, { id: "toe-raise", sets: 2, reps: 12 }] },

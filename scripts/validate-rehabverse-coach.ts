@@ -227,7 +227,7 @@ const turn = (text: string, over: Partial<Parameters<typeof runCoachTurn>[0]> = 
   const src = (path: string) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
   const actions = src("src/app/rehabverse/ai-actions.ts");
   ok(/data\.access !== "open"/.test(actions) && actions.includes("getSession(sessionId)"), "the coach works only on a day that is open to the signed-in patient");
-  ok(actions.includes("await patientContext()") && actions.includes("rehab_ai_coach_notify") && actions.includes("rehab_ai_coach_hold"), "every coach call checks the switch on the server, and routing and holds go through the database functions");
+  ok(actions.includes('await patientContext("coach"') && actions.includes("rehab_ai_coach_notify") && actions.includes("rehab_ai_coach_hold"), "every coach call checks the switch on the server, and routing and holds go through the database functions");
   ok(/session_id/.test(actions) && /owner && owner !== input\.sessionId/.test(actions), "a conversation belongs to one day");
   ok(/\[ai, rules\] = await Promise\.all\(\[aiAssistAllowed\(\)/.test(src("src/app/rehabverse/me/day/[id]/page.tsx")) && src("src/app/rehabverse/me/day/[id]/page.tsx").includes("ai={ai}"), "the day page offers the coach only when the admin switched AI on");
   const session = src("src/components/rehabverse/DaySession.tsx");

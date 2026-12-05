@@ -64,7 +64,7 @@ function MeasureEntry({ instrument, onSave, pending, error }: { instrument: Inst
  * Outcome measures for one patient: choose what to follow and how often, see every answer with its change from the start and the threshold it is read against,
  * and record the measurements taken in clinic. Records are never edited; a wrong entry is explained in the clinical notes, not rewritten.
  */
-export function OutcomesPanel({ patientId, outcomes, regions, preferredLanguage = "en" }: { patientId: string; outcomes: AdminOutcomes; regions: string[]; preferredLanguage?: "en" | "ru" }) {
+export function OutcomesPanel({ patientId, outcomes, regions, preferredLanguage = "en", aiPolishAvailable = true }: { patientId: string; outcomes: AdminOutcomes; regions: string[]; preferredLanguage?: "en" | "ru"; aiPolishAvailable?: boolean }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [editing, setEditing] = useState(!outcomes.plan);
@@ -114,7 +114,7 @@ export function OutcomesPanel({ patientId, outcomes, regions, preferredLanguage 
   const polish = () => {
     setFbNote(null);
     start(async () => {
-      const r = await polishOutcomeFeedbackAction(fbText, fbLang);
+      const r = await polishOutcomeFeedbackAction(patientId, fbText, fbLang);
       if (!r.ok) return setFbNote(r.error);
       setFbText(r.text);
       setFbSource("ai");
@@ -248,7 +248,9 @@ export function OutcomesPanel({ patientId, outcomes, regions, preferredLanguage 
           <p className="text-[12.5px] leading-5 text-slate-600">Draft a message from the results, change it as you like and send it. Nothing reaches the patient unless you send it.</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" className="rv-btn rv-btn-ghost !min-h-[36px] !text-[13px]" onClick={makeDraft} disabled={!facts}>Draft from the results</button>
-            <button type="button" className="rv-btn rv-btn-ghost !min-h-[36px] !text-[13px]" onClick={polish} disabled={pending || fbText.trim().length < 20}><Sparkles className="h-4 w-4" aria-hidden="true" /> Smooth the wording with AI</button>
+            {aiPolishAvailable ? (
+              <button type="button" className="rv-btn rv-btn-ghost !min-h-[36px] !text-[13px]" onClick={polish} disabled={pending || fbText.trim().length < 20}><Sparkles className="h-4 w-4" aria-hidden="true" /> Smooth the wording with AI</button>
+            ) : null}
           </div>
           <textarea className="rv-input" rows={7} maxLength={1500} value={fbText} onChange={(e) => setFbText(e.target.value)} aria-label="Message to the patient" placeholder="Write a message, or draft one from the results." />
           {fbNote ? <p className="text-[12.5px] font-semibold text-slate-700" role="status">{fbNote}</p> : null}

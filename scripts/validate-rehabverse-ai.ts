@@ -152,10 +152,10 @@ for (const file of ["intake-spec", "safety", "guard", "prompts", "questions", "i
 
 /* 7. The server and screens around the assistant. */
 const actions = src("src/app/rehabverse/ai-actions.ts");
-ok(actions.includes("aiAssistAllowed") && actions.includes("getOverview") && actions.includes("rehab_ai_get_conversation") && actions.includes("p_patient_id: context.patientId"), "every AI action checks the switch on the server, takes the patient from the session and loads the conversation only for that patient");
+ok(actions.includes("gateAi(feature,") && actions.includes("getOverview") && actions.includes("rehab_ai_get_conversation") && actions.includes("p_patient_id: context.patientId"), "every AI action checks the switch on the server, takes the patient from the session and loads the conversation only for that patient");
 ok(!/patientId\??:\s*string/.test(actions.slice(actions.indexOf("export async function startIntakeChatAction"))), "no AI action accepts a patient id from the browser");
 ok(actions.includes("rehab_ai_open_conversation") && actions.includes("rehab_ai_append_turn") && actions.includes("createAdminClient"), "conversations are written by the server through the database functions");
-ok(actions.indexOf("runIntakeTurn") > actions.indexOf("aiAssistAllowed"), "the model is only reached after the switch check");
+ok(actions.indexOf("await runIntakeTurn(") > actions.indexOf("await gateAi("), "the model is only reached after the central AI gate");
 const chat = src("src/components/rehabverse/IntakeChat.tsx");
 ok(chat.includes("Use the normal form") && chat.includes("closeIntakeChatAction") && chat.includes("IntakeWizard"), "the chat can always be left for the normal form, and ends in the normal questionnaire");
 const notices = src("src/lib/rehabverse/ai/notices.ts");

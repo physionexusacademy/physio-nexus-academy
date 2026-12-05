@@ -60,6 +60,16 @@ export async function createDb({ dataDir } = {}) {
   if (!hasPhase3) await db.exec(fs.readFileSync(path.join(root, "supabase/migrations/20261205120000_rehab_research_phase3.sql"), "utf8"));
   const hasGuardian = await db.query("select 1 from information_schema.columns where table_schema = 'public' and table_name = 'rehab_patients' and column_name = 'guardian_name'").then((r) => r.rows.length > 0);
   if (!hasGuardian) await db.exec(fs.readFileSync(path.join(root, "supabase/migrations/20261206120000_rehab_phone_and_guardian.sql"), "utf8"));
+  const hasAiGate = await db.query("select to_regclass('public.rehab_ai_gate_log') as t").then((r) => r.rows[0].t);
+  if (!hasAiGate) await db.exec(fs.readFileSync(path.join(root, "supabase/migrations/20261208120000_rehab_ai_gate.sql"), "utf8"));
+  const hasAiConfig = await db.query("select to_regclass('public.rehab_ai_config_log') as t").then((r) => r.rows[0].t);
+  if (!hasAiConfig) await db.exec(fs.readFileSync(path.join(root, "supabase/migrations/20261208130000_rehab_ai_config.sql"), "utf8"));
+  const hasBaseline = await db.query("select to_regclass('public.rehab_study_baseline') as t").then((r) => r.rows[0].t);
+  if (!hasBaseline) await db.exec(fs.readFileSync(path.join(root, "supabase/migrations/20261208140000_rehab_study_baseline.sql"), "utf8"));
+  const hasMeasures = await db.query("select to_regclass('public.rehab_staff_time') as t").then((r) => r.rows[0].t);
+  if (!hasMeasures) await db.exec(fs.readFileSync(path.join(root, "supabase/migrations/20261209120000_rehab_trial_measures.sql"), "utf8"));
+  const hasSafety = await db.query("select to_regclass('public.rehab_ai_accuracy_audits') as t").then((r) => r.rows[0].t);
+  if (!hasSafety) await db.exec(fs.readFileSync(path.join(root, "supabase/migrations/20261210120000_rehab_trial_safety_flags.sql"), "utf8"));
   return db;
 }
 
