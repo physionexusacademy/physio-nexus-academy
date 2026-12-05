@@ -136,7 +136,8 @@ for (const c of conditions) {
   if (!area) errors.push(`${c.slug}: no AREA entry for "${c.area}"`);
   if (!p) errors.push(`${c.slug}: no PICK entry`);
   if (!area || !p) continue;
-  const atlasOwn = clinicalVisualAtlas.filter((a) => a.conditionSlugs?.includes(c.slug));
+  // only entries whose page exists: /clinical-visual-atlas/[slug] answers 404 until the picture is ready (assetReady)
+  const atlasOwn = clinicalVisualAtlas.filter((a) => a.assetReady && a.conditionSlugs?.includes(c.slug));
   const refSlug = p.atlasRef ?? area.atlasRef;
   const atlasList = atlasOwn.length >= 2 || !refSlug ? atlasOwn : [...atlasOwn, ...(atlasOwn.some((a) => a.slug === refSlug) ? [] : [need(atlasBy, refSlug, "atlas", c.slug)!].filter(Boolean))];
   const regions = uniq([...(p.r ?? []), ...(p.x ? [] : area.mt)]);
