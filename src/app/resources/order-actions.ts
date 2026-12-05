@@ -1,21 +1,22 @@
 "use server";
 
-import { z } from "zod";
+import * as z from "zod/mini";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { DEFAULT_BOOK_ID, getBook } from "@/lib/books";
 
 const ADMIN_EMAIL = "physionexusacademypk@gmail.com";
 const FROM_EMAIL = "Physio Nexus Academy <notifications@physionexusacademy.com>";
 
+const text = (min: number, max: number) => z.string().check(z.trim(), z.minLength(min), z.maxLength(max));
 const schema = z.object({
-  bookId: z.string().trim().max(80).optional(),
-  fullName: z.string().trim().min(2).max(100),
-  phone: z.string().trim().min(7).max(30),
-  email: z.string().trim().email().optional().or(z.literal("")),
-  city: z.string().trim().min(2).max(100),
-  deliveryAddress: z.string().trim().min(10).max(500),
-  quantity: z.number().int().min(1).max(5),
-  customerNotes: z.string().trim().max(500).optional().or(z.literal("")),
+  bookId: z.optional(z.string().check(z.trim(), z.maxLength(80))),
+  fullName: text(2, 100),
+  phone: text(7, 30),
+  email: z.optional(z.union([z.string().check(z.trim(), z.regex(z.regexes.email)), z.literal("")])),
+  city: text(2, 100),
+  deliveryAddress: text(10, 500),
+  quantity: z.int().check(z.gte(1), z.lte(5)),
+  customerNotes: z.optional(z.union([z.string().check(z.trim(), z.maxLength(500)), z.literal("")])),
 });
 
 async function sendEmail({ to, subject, text, replyTo }: {
