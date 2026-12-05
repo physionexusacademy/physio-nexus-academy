@@ -20,6 +20,7 @@
     "validate:avatar": "node scripts/validate-avatar.mjs",
     "build:manual-therapy-data": "node scripts/build-manual-therapy-data.mjs",
     "validate:anatomy-lens": "node --experimental-strip-types scripts/validate-anatomy-lens.ts",
+    "validate:anatomy-explorer": "node --experimental-strip-types scripts/validate-anatomy-explorer.ts",
     "validate:whatsapp": "node --experimental-strip-types scripts/validate-whatsapp.ts",
     "validate:live-mirror": "node --experimental-strip-types scripts/validate-live-mirror.ts",
     "validate:formcheck": "node --experimental-strip-types scripts/validate-formcheck.ts && node --experimental-strip-types scripts/validate-formcheck-specs.ts && node --experimental-strip-types scripts/validate-formcheck-sessions.ts && node --experimental-strip-types scripts/validate-formcheck-robust.ts && node --experimental-strip-types scripts/validate-formcheck-reps.ts && node --experimental-strip-types scripts/validate-formcheck-ghost.ts && node --experimental-strip-types scripts/validate-formcheck-wiring.ts && node --experimental-strip-types scripts/validate-live-mirror.ts",

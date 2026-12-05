@@ -43,6 +43,7 @@ const routes = [
   "/health-calculators/clinical",
   "/health-calculators/posture/scan",
   "/anatomy-lens",
+  "/anatomy-explorer",
   "/handouts",
   "/appointment",
   "/home-visit",
