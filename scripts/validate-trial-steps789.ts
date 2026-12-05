@@ -64,6 +64,12 @@ filled.daysPerWeek = 5; filled.precautions = ["precaution"]; filled.stopRules = 
 for (const f of filled.families) { f.name = "Family"; f.precautions = ["be careful"]; f.stopRules = ["stop now"]; f.progressions.forEach((p, i) => { p.label = "Level label"; p.advanceWhen = "when ready"; p.exercises = [{ exerciseId: "bridge", dose: { sets: 2, reps: 10, holdSeconds: 0, timesPerDay: 1 } }]; p.level = i + 1; }); }
 ok(studyProgrammeProblems(filled, () => true).length === 0, "a complete programme passes");
 ok(studyProgrammeProblems(filled, () => false).some((x) => /not in the library/.test(x)), "an exercise that is not in the library is refused");
+// McKenzie pathways: DP-positive families plus exactly one standardized no-DP family (not forced into extension or flexion)
+ok(STUDY_PROGRAMME.families.some((f) => f.pathway === "dp_positive") && STUDY_PROGRAMME.families.filter((f) => f.pathway === "no_dp").length === 1, "the structure has DP-positive families and exactly one no-DP pathway");
+const noDp = structuredClone(filled); noDp.families.forEach((f) => { if (f.pathway === "no_dp") f.pathway = "dp_positive"; });
+ok(studyProgrammeProblems(noDp, () => true).some((x) => /no-DP pathway/.test(x)), "a programme without a no-DP pathway is refused");
+const noDpPos = structuredClone(filled); noDpPos.families.forEach((f) => { f.pathway = "no_dp"; });
+ok(studyProgrammeProblems(noDpPos, () => true).some((x) => /DP-positive/.test(x)), "a programme without a DP-positive pathway is refused");
 ok(TEMPLATES.every((t) => t.nonStudy === true), "every generic starter programme is marked not for the study");
 ok(TEMPLATES.find((t) => t.id === "low-back-gentle")?.nonStudy === true, "\"Low back, gentle start\" is marked not for the study");
 const builder = read("src/components/rehabverse/admin/ProgrammeBuilder.tsx");

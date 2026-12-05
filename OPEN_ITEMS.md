@@ -1,4 +1,6 @@
 # Open items (things only the owner / Dr. Raza / the statistician can supply)
+
+> **Update 2026-12-05:** see `TRIAL_DECISIONS.md`. Named: allocation key holder Dr. Hafiz Wajahat PT, statistician Dr. Saleem Zafar PT (rows 2 and 14: names recorded; the key-holder role is assigned in Research Room only when recruiting is approved). Primary outcome unchanged (therapist minutes per patient per week); RMDQ versus ODI stays open until supervisor approval (row 10). Stop-rule thresholds are PROPOSED for supervisor review, not entered (row 4); retention of 5 years is PROPOSED, subject to Ziauddin ERC (row 3). Consent, SUS and expectation wording: bilingual, ERC approval first (rows 7 and 8). McKenzie: DP-positive and no-DP pathways added to the programme structure; the DP baseline fields are a gap (needs a migration). Recruitment stays off.
 Nothing below is guessed in the code. Each one is a visible placeholder or a switch that fails closed.
 | # | Item | Why it is needed | Where it goes | Until supplied |
 |---|---|---|---|---|

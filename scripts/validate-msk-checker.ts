@@ -53,6 +53,7 @@ const canonicalCases: CanonicalCase[] = [
   { id: "wrist-dequervain", region: "wrist-hand", expected: "de-quervain", selected: [...base("age_40_59","onset_gradual","duration_subacute"),"loc_wrist_thumbside","clue_thumb_motion"] },
   { id: "wrist-trigger-finger", region: "wrist-hand", expected: "trigger-finger", selected: [...base("age_40_59","onset_gradual","duration_chronic"),"loc_finger","clue_triggering"] },
   { id: "wrist-tfcc", region: "wrist-hand", expected: "tfcc-injury", selected: [...base("age_18_39","onset_trauma","duration_subacute"),"loc_wrist_ulnar","clue_wrist_twist"] },
+  { id: "wrist-ulnar-nerve", region: "wrist-hand", expected: "ulnar-nerve-wrist", selected: [...base("age_40_59","onset_gradual","duration_chronic"),"loc_wrist_ulnar","clue_hand_ulnar_numb","clue_hand_weakness"] },
   { id: "wrist-scaphoid", region: "wrist-hand", expected: "scaphoid-injury", selected: [...base("age_18_39","onset_trauma","duration_acute","impact_high"),"loc_wrist_thumbside","clue_wrist_trauma","clue_snuffbox_tender"] },
   { id: "wrist-thumb-ucl", region: "wrist-hand", expected: "thumb-mcp-ucl", selected: [...base("age_18_39","onset_trauma","duration_acute"),"loc_thumb_base","clue_thumb_forced_out"] },
 

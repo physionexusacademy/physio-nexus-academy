@@ -128,6 +128,28 @@ export const redFlags: RedFlag[] = [
     level: "emergency",
     advice: "Seek urgent/emergency medical assessment to exclude a blood clot.",
   },
+  {
+    id: "rf_cad_neck",
+    label:
+      "Neck pain or headache with sudden severe or unusual onset, together with dizziness, double vision, trouble speaking or swallowing, facial numbness, or loss of balance",
+    level: "emergency",
+    advice:
+      "Seek emergency medical assessment now. These symptoms can point to a problem with blood flow to the brain and should not be treated as a routine neck strain.",
+  },
+  {
+    id: "rf_spinal_infection",
+    label:
+      "Back or neck pain together with fever, chills or feeling very unwell, or a recent infection, injection or surgery near the spine, or a weakened immune system",
+    level: "urgent",
+    advice: "Urgent medical assessment is recommended to exclude a spinal infection or another serious cause.",
+  },
+  {
+    id: "rf_fracture_risk",
+    label:
+      "Sudden bone pain after a minor fall or lifting, with long-term steroid tablets, known osteoporosis or thin bones, or a previous fragility fracture",
+    level: "urgent",
+    advice: "Prompt medical assessment with imaging is recommended, because a bone may have fractured even after a minor injury.",
+  },
 ];
 
 export const regions: RegionConfig[] = [
@@ -222,6 +244,7 @@ export const regions: RegionConfig[] = [
     ],
     clues: [
       { id: "clue_night_tingling", label: "Night-time numbness/tingling wakes me up" },
+      { id: "clue_hand_ulnar_numb", label: "Numbness/tingling in the ring and little fingers" },
       { id: "clue_shake_hand", label: "Shaking the hand temporarily relieves tingling" },
       { id: "clue_thumb_motion", label: "Thumb movement/gripping jars or lifting a child is painful" },
       { id: "clue_triggering", label: "Finger catches/locks or clicks when bending/straightening" },
@@ -450,7 +473,7 @@ export const conditionRules: ConditionRule[] = [
   C("trigger-finger","wrist-hand","Trigger Finger","Finger locking/catching","A finger catches, clicks or locks during flexion/extension.",{loc_finger:3,clue_triggering:6}),
   C("tfcc-injury","wrist-hand","TFCC Injury Pattern","Little-finger-side wrist cartilage/ligament injury","Ulnar-sided wrist pain with twisting, loading through the hand or trauma.",{loc_wrist_ulnar:5,clue_wrist_twist:4,onset_trauma:2}),
   C("wrist-sprain","wrist-hand","Wrist Sprain","Wrist ligament injury","Wrist pain after a fall/twist without a clear fracture pattern.",{clue_wrist_trauma:5,onset_trauma:3}),
-  C("ulnar-nerve-wrist","wrist-hand","Ulnar Nerve Compression at Wrist Pattern","Little-finger-side nerve symptoms","Tingling/weakness affecting the little-finger side of the hand.",{loc_wrist_ulnar:3,clue_hand_weakness:2}),
+  C("ulnar-nerve-wrist","wrist-hand","Ulnar Nerve Compression at Wrist Pattern","Little-finger-side nerve symptoms","Tingling/weakness affecting the little-finger side of the hand.",{loc_wrist_ulnar:3,clue_hand_ulnar_numb:5,clue_hand_weakness:2}),
 
   C("thoracic-mechanical","upper-back-ribs","Mechanical Thoracic Pain","Common upper/mid-back mechanical pain","Thoracic pain linked to posture and movement.",{loc_thoracic_midline:2,loc_between_blades:2,clue_posture:4,clue_rotation:3}),
   C("costovertebral-pain","upper-back-ribs","Costovertebral / Rib Joint Pain","Rib-joint mechanical pain","Localized rib/thoracic pain aggravated by trunk movement or deep breathing.",{loc_rib_side:3,clue_rotation:3,clue_deep_breath:3,clue_rib_tender:2}),
