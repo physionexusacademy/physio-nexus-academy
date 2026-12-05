@@ -94,3 +94,11 @@ Total since the 3,004.3 KiB measured on the deployed build: **2,835.6 KiB (-168.
   this took the worker from 2,931.1 KiB to the size in the PR that made the change.
 - The "Related" links are a static file as well: `public/related-data/related.json` (written by `npm run build:related-data`), read by the async
   `relatedForCondition()` / `conditionsLinkingTo()` in `src/lib/related/index.ts`.
+
+## The public forms use `zod/mini` (Dec 2026)
+The seven form schemas (contact, book order, appointment, home visit, workshop registration, the server-side appointment / home-visit schemas, and the book-order action) use
+`zod/mini` instead of full `zod`. Same rules, same messages; full zod was ~57 KiB gzip of the worker (it was bundled for every server layer). Worker: 2,995.96 -> 2,938.95 KiB
+(local `opennextjs-cloudflare build` + `wrangler deploy --dry-run`; CI reports about 17 KiB more than a local build). `npm run validate:form-schemas` checks them. Use `zod/mini`
+for any new schema (checks go in `.check(...)`, e.g. `z.string().check(z.minLength(2, "msg"))`); do not import full `zod` again.
+- Things that did NOT help (measured): making the browser Supabase client client-only on the server (no change, 2,996.6 KiB). The three Supabase auth copies sit in the
+  server-component layer, the route/action layer and the middleware.

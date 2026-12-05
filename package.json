@@ -89,6 +89,7 @@
     "rehabverse:backend": "REHAB_DEV_SQL=1 node scripts/rehabverse-local/server.mjs",
     "validate:speech": "node scripts/validate-speech.mjs",
     "validate:worker-stubs": "node scripts/validate-worker-stubs.mjs",
+    "validate:form-schemas": "node --experimental-strip-types scripts/validate-form-schemas.ts",
     "build:ur-lexicon": "node scripts/build-ur-lexicon.mjs",
     "validate:ai-gate": "node --experimental-strip-types scripts/validate-ai-gate.ts",
     "validate:ai-gate-db": "node scripts/validate-ai-gate-db.mjs",
