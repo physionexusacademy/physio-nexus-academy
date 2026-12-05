@@ -1,38 +1,36 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
-const optionalEmail = z
-  .string()
-  .trim()
-  .max(254)
-  .email("Invalid email")
-  .optional()
-  .or(z.literal(""));
+const optionalText = (max: number) =>
+  z.optional(z.union([z.string().check(z.trim(), z.maxLength(max)), z.literal("")]));
 
-const phone = z
-  .string()
-  .trim()
-  .min(7)
-  .max(30)
-  .regex(/^[+()\d\s.-]+$/, "Invalid phone number");
+const optionalEmail = z.optional(
+  z.union([
+    z.string().check(z.trim(), z.maxLength(254), z.regex(z.regexes.email, "Invalid email")),
+    z.literal(""),
+  ]),
+);
 
-const date = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date")
-  .refine((value) => {
+const phone = z.string().check(z.trim(), z.minLength(7), z.maxLength(30), z.regex(/^[+()\d\s.-]+$/, "Invalid phone number"));
+
+const date = z.string().check(
+  z.regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date"),
+  z.refine((value) => {
     const parsed = new Date(`${value}T00:00:00.000Z`);
     return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
-  }, "Invalid date");
+  }, "Invalid date"),
+);
 
 const consent = z.literal(true);
+const text = (min: number, max: number) => z.string().check(z.trim(), z.minLength(min), z.maxLength(max));
 
 export const appointmentSubmissionSchema = z.object({
-  fullName: z.string().trim().min(2).max(100),
-  age: z.string().trim().max(3).optional().or(z.literal("")),
-  gender: z.string().trim().max(40).optional().or(z.literal("")),
+  fullName: text(2, 100),
+  age: z.optional(z.union([z.string().check(z.trim(), z.maxLength(3)), z.literal("")])),
+  gender: optionalText(40),
   phone,
   email: optionalEmail,
-  city: z.string().trim().min(2).max(120),
-  reason: z.string().trim().min(5).max(2_000),
+  city: text(2, 120),
+  reason: text(5, 2_000),
   preferredDate: date,
   preferredTime: z.enum(["morning", "afternoon", "evening"]),
   appointmentType: z.enum(["in-person", "online"]),
@@ -40,16 +38,16 @@ export const appointmentSubmissionSchema = z.object({
 });
 
 export const homeVisitSubmissionSchema = z.object({
-  fullName: z.string().trim().min(2).max(100),
+  fullName: text(2, 100),
   phone,
   email: optionalEmail,
-  city: z.string().trim().min(2).max(120),
-  area: z.string().trim().min(2).max(160),
-  address: z.string().trim().min(5).max(500),
+  city: text(2, 120),
+  area: text(2, 160),
+  address: text(5, 500),
   preferredDate: date,
   preferredTime: z.enum(["morning", "afternoon", "evening"]),
-  mobilitySummary: z.string().trim().min(3).max(2_000),
-  accessibilityNotes: z.string().trim().max(1_500).optional().or(z.literal("")),
-  specialInstructions: z.string().trim().max(1_500).optional().or(z.literal("")),
+  mobilitySummary: text(3, 2_000),
+  accessibilityNotes: optionalText(1_500),
+  specialInstructions: optionalText(1_500),
   consent,
 });
