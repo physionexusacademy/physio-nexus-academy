@@ -9,7 +9,7 @@ import { renderDecisions } from "./formcheck-decisions.ts";
 import { loadLibrary } from "./formcheck-library.ts";
 
 /**
- * The 27 camera specifications against the exercise library. Every exercise has exactly one spec; every joint that moves in its own 3D demonstration is covered
+ * The 31 camera specifications against the exercise library. Every exercise has exactly one spec; every joint that moves in its own 3D demonstration is covered
  * (measured, tracked, or said to be not measurable); every metric, need and cue is consistent; every cue obeys the wording rules; the decisions document is current;
  * and no movement type is treated as validated before the study says so.
  */
@@ -19,9 +19,9 @@ const ok = (condition: unknown, message: string) => { checks++; if (!condition) 
 const library = loadLibrary();
 
 /* 1. one spec per exercise, in the library's own set and order */
-ok(library.length === 27, `the library has ${library.length} neck and back exercises, expected 27`);
-ok(CAMERA_SPECS.length === 27, `there are ${CAMERA_SPECS.length} specs, expected 27`);
-ok(new Set(CAMERA_SPECS.map((s) => s.id)).size === 27, "spec ids must be unique");
+ok(library.length === 31, `the library has ${library.length} neck and back exercises, expected 31`);
+ok(CAMERA_SPECS.length === 31, `there are ${CAMERA_SPECS.length} specs, expected 31`);
+ok(new Set(CAMERA_SPECS.map((s) => s.id)).size === 31, "spec ids must be unique");
 for (const lib of library) {
   const spec = specFor(lib.id);
   ok(spec, `${lib.id}: no camera spec`);
@@ -140,4 +140,4 @@ if (failures.length) {
   process.exit(1);
 }
 const joints = CAMERA_SPECS.flatMap((s) => s.joints);
-console.log(`Form Check specs: ${checks} checks passed (27 exercises, ${joints.length} joint decisions: ${joints.filter((j) => j.coverage === "measured").length} measured, ${joints.filter((j) => j.coverage === "tracked").length} tracked, ${joints.filter((j) => j.coverage === "not_measurable").length} not measurable).`);
+console.log(`Form Check specs: ${checks} checks passed (31 exercises, ${joints.length} joint decisions: ${joints.filter((j) => j.coverage === "measured").length} measured, ${joints.filter((j) => j.coverage === "tracked").length} tracked, ${joints.filter((j) => j.coverage === "not_measurable").length} not measurable).`);

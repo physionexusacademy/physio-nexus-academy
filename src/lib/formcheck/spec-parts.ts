@@ -11,6 +11,10 @@ const place = (view: Placement["view"], orientation: Placement["orientation"], d
 export const SIDE_UPRIGHT = place("side", "portrait", [1.0, 1.6], [90, 120], "head-to-hips",
   "Stand the phone upright on a shelf or stand about 1.5 metres away, at chest height. Sit with your side to the phone so your head, shoulders and hips are all in view.",
   "Phone ko seedha shelf ya stand par taqreeban 1.5 meter door, seene ki unchai par rakhein. Phone ki taraf apna side karke baithein, sar, kandhe aur kulhe sab nazar aayein.");
+/** Standing, side to the phone, whole body in view: forward and backward bends (the knees and feet are watched too). */
+export const SIDE_STANDING = place("side", "portrait", [2.0, 3.0], [90, 110], "full-body",
+  "Stand the phone upright on a shelf or stand about 2.5 metres away, at hip height. Stand with your side to the phone so your whole body is in view.",
+  "Phone ko seedha shelf ya stand par taqreeban 2.5 meter door, kulhon ki unchai par rakhein. Phone ki taraf apna side karke khare hon, poora jism nazar aaye.");
 /** Facing the phone: the plane of side bends and turns. */
 export const FRONT_UPRIGHT = place("front", "portrait", [1.0, 1.6], [90, 120], "head-to-hips",
   "Stand the phone upright on a shelf or stand about 1.5 metres away, at chest height. Sit facing the phone so your head, shoulders and hips are all in view.",
@@ -76,5 +80,7 @@ export const CUE = {
   headInLine: { en: "Keep your head in line with your chest.", ru: "Sar ko seene ki seedh mein rakhein." },
   backLevel: { en: "Keep your back level.", ru: "Peeth ko barabar rakhein." },
   ballBetweenKnees: { en: "Keep the ball between your knees.", ru: "Ball ko ghutnon ke darmiyan rakhein." },
+  hipsDown: { en: "Keep your hips and legs resting on the floor.", ru: "Kulhe aur taangein floor par dheeli rakhein." },
+  kneesStraight: { en: "Keep your knees straight.", ru: "Ghutne seedhe rakhein." },
   chestFacing: { en: "Keep your chest facing the phone.", ru: "Seena phone ki taraf rakhein." },
 } satisfies Record<string, Bi>;

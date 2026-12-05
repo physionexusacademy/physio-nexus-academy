@@ -6,5 +6,6 @@ export const FORMCHECK_EXERCISE_IDS: readonly string[] = [
   "chin-tuck", "neck-rotation", "neck-side-bend", "upper-trapezius-stretch", "supine-nod", "chin-tuck-head-lift", "shoulder-blade-squeeze", "levator-scapulae-stretch", "scalene-stretch",
   "knee-to-chest", "knee-rock", "glute-bridge", "single-leg-bridge", "dead-bug", "bird-dog", "front-plank", "supine-marching", "mcgill-curl-up", "bridge-with-ball",
   "standing-side-bend", "prone-on-elbows", "open-book", "seated-thoracic-rotation", "thoracic-extension-chair", "cat-camel", "quadruped-thoracic-rotation", "prone-thoracic-extension",
+  "prone-press-up", "double-knees-to-chest", "standing-extension", "standing-flexion",
 ];
 export const hasFormCheck = (exerciseId: string) => FORMCHECK_EXERCISE_IDS.includes(exerciseId);

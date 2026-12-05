@@ -90,6 +90,22 @@ export const REFERENCES: Record<string, Reference> = {
     key: "mcgill2001",
     text: "McGill SM. Low back stability: from formal description to issues for performance and rehabilitation. Exerc Sport Sci Rev. 2001;29(1):26–31.",
   },
+  mckenzie2003: {
+    key: "mckenzie2003",
+    text: "McKenzie R, May S. The Lumbar Spine: Mechanical Diagnosis and Therapy. 2nd ed. Waikanae, New Zealand: Spinal Publications; 2003.",
+  },
+  long2004: {
+    key: "long2004",
+    text: "Long A, Donelson R, Fung T. Does it matter which exercise? A randomized control trial of exercise for low back pain. Spine. 2004;29(23):2593–2602.",
+  },
+  garcia2013: {
+    key: "garcia2013",
+    text: "Garcia AN, et al. Effectiveness of back school versus McKenzie exercises in patients with chronic nonspecific low back pain: a randomized controlled trial. Phys Ther. 2013;93(6):729–747.",
+  },
+  lam2018: {
+    key: "lam2018",
+    text: "Lam OT, et al. Effectiveness of the McKenzie Method of Mechanical Diagnosis and Therapy for Treating Low Back Pain: Literature Review With Meta-analysis. J Orthop Sports Phys Ther. 2018;48(6):476–490.",
+  },
   acsm2009: {
     key: "acsm2009",
     text: "American College of Sports Medicine. Position stand: Progression models in resistance training for healthy adults. Med Sci Sports Exerc. 2009;41(3):687–708.",

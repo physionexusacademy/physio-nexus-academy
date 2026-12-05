@@ -63,7 +63,7 @@ const MOVES: Record<string, { set: LandmarkName[]; marker: LandmarkName[]; min: 
   "shoulder-blade-squeeze": { set: ARMS, marker: ["leftShoulder", "leftElbow", "leftWrist", "rightShoulder", "rightElbow", "rightWrist"], min: 6 },
   "open-book": { set: UPPER, marker: ARMS, min: 20 }, "quadruped-thoracic-rotation": { set: UPPER, marker: ARMS, min: 20 }, "seated-thoracic-rotation": { set: SHOULDERS_ARMS, marker: ARMS, min: 12 },
   "thoracic-extension-chair": { set: UPPER, marker: UPPER, min: 20 }, "cat-camel": { set: HEAD, marker: HEAD, min: 9 }, "prone-thoracic-extension": { set: UPPER, marker: UPPER, min: 20 },
-  "mcgill-curl-up": { set: UPPER, marker: UPPER, min: 20 }, "prone-on-elbows": { set: UPPER, marker: UPPER, min: 20 }, "standing-side-bend": { set: UPPER, marker: UPPER, min: 20 },
+  "mcgill-curl-up": { set: UPPER, marker: UPPER, min: 20 }, "prone-on-elbows": { set: UPPER, marker: UPPER, min: 20 }, "prone-press-up": { set: UPPER, marker: UPPER, min: 20 }, "standing-extension": { set: UPPER, marker: UPPER, min: 20 }, "standing-flexion": { set: UPPER, marker: UPPER, min: 20 }, "double-knees-to-chest": { set: LEG("left"), marker: LEG("left"), min: 4 }, "standing-side-bend": { set: UPPER, marker: UPPER, min: 20 },
   "knee-to-chest": { set: LEG("left"), marker: LEG("left"), min: 4 }, "glute-bridge": { set: LEG("left"), marker: LEG("left"), min: 4 }, "bridge-with-ball": { set: LEG("left"), marker: LEG("left"), min: 4 },
   "single-leg-bridge": { set: LEG("left"), marker: LEG("left"), min: 4 }, "supine-marching": { set: LEG("left"), marker: LEG("left"), min: 4 },
   "dead-bug": { set: LEG("right"), marker: LEG("right"), min: 4 }, "bird-dog": { set: LEG("right"), marker: LEG("right"), min: 4 }, "knee-rock": { set: LEGS, marker: LEGS, min: 8 },
