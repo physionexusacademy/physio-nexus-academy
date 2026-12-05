@@ -50,7 +50,7 @@ for (const region of regions) {
   good(words.hint, `region ${region.id} hint`);
   ok(RU_REGIONS[region.id] !== undefined, `region ${region.id} has Roman Urdu`);
 }
-ok(redFlags.length >= 8, "the safety check has its warnings");
+ok(redFlags.length >= 11, "the safety check has its warnings");
 for (const flag of redFlags) {
   const words = flagText("ru", flag);
   good(words.label, `warning ${flag.id} label`, flag.label);
