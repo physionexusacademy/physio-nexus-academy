@@ -138,6 +138,22 @@ export async function logDeviationAction(patientId: string, kind: string, descri
   } catch (e) { return { ok: false, error: message(e) }; }
 }
 
+/* ---------- DRAFT: baseline McKenzie-based assessment (see supabase/migrations/20261211120000_rehab_dp_assessment.sql) ---------- */
+export type DpMovement = { movement: string; pain_before: number; pain_after: number; effect: string };
+export type DpInput = { movements: DpMovement[]; directional_preference: string; centralization: string; peripheralization: string; most_distal_before: string; most_distal_after: string; assessor_credential: string; assessor_note: string };
+export type DpRecord = { recorded: false } | ({ recorded: true; revision: number; revisions: number; pathway: "dp_positive" | "no_dp"; recorded_at: string } & Omit<DpInput, "assessor_note"> & { assessor_note: string | null });
+
+/** Null when the database part is not live yet (the form then stays hidden). */
+export async function getDpAssessmentAction(patientId: string): Promise<DpRecord | null> {
+  try { return await rpc<DpRecord>("rehab_admin_dp_get", { p_patient_id: patientId }); } catch { return null; }
+}
+export async function saveDpAssessmentAction(patientId: string, input: DpInput): Promise<Result<{ revision: number; pathway: string }>> {
+  try {
+    const r = await rpc<{ revision: number; pathway: string }>("rehab_admin_dp_save", { p_patient_id: patientId, p_in: input });
+    return { ok: true, revision: r.revision, pathway: r.pathway };
+  } catch (e) { return { ok: false, error: message(e) }; }
+}
+
 export type StudyMonitor = {
   study: null | { code: string; status: string; primary: string; primary_timepoint: string; target_per_arm: number };
   recruitment?: { allocated: number; by_arm: { ai: number; no_ai: number }; first_at: string | null; last_at: string | null; by_month: { month: string; n: number }[] };
