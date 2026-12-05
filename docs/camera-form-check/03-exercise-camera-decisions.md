@@ -42,11 +42,15 @@
 | 20 | Dead bug (`dead-bug`) | lumbar, B | Lying on the back, one side at a time | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: leg_hip | 3 / 0 / 0 | side |
 | 21 | Bird-dog (`bird-dog`) | lumbar, B | On hands and knees, one side at a time | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: leg_hip | 4 / 0 / 2 | feet end |
 | 22 | Forearm plank (`front-plank`) | lumbar, B | Lying face down or in a plank | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | timer (steady): hip_line | 3 / 1 / 5 |  |
-| 23 | Supine marching (core control) (`supine-marching`) | lumbar, B | Lying on the back, one side at a time | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: hip_angle | 2 / 0 / 0 | feet end |
-| 24 | Curl-up (abdominal control) (`mcgill-curl-up`) | lumbar, B | Lying on the back, one side at a time | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: trunk_incline | 2 / 0 / 0 |  |
-| 25 | Glute bridge with ball squeeze (`bridge-with-ball`) | lumbar, B | Lying on the back | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: hip_angle | 3 / 3 / 2 | feet end |
-| 26 | Standing side bend (`standing-side-bend`) | lumbar, A | Standing, one side at a time | front, portrait, 2 to 3 m, 90 to 110 cm | no | reps: trunk_tilt | 3 / 0 / 0 |  |
-| 27 | Lying on elbows (gentle back extension) (`prone-on-elbows`) | lumbar, B | Lying face down or in a plank | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | timer (reach): trunk_lift | 0 / 0 / 0 |  |
+| 23 | Prone press-up (repeated extension in lying) (`prone-press-up`) | lumbar, B | Lying face down or in a plank | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: trunk_lift | 2 / 2 / 5 |  |
+| 24 | Double knees to chest (repeated flexion in lying) (`double-knees-to-chest`) | lumbar, B | Lying on the back | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: hip_angle | 4 / 0 / 4 |  |
+| 25 | Standing back extension (`standing-extension`) | lumbar, A | Standing | side, portrait, 2 to 3 m, 90 to 110 cm | no | reps: trunk_lean | 1 / 1 / 2 |  |
+| 26 | Standing forward bend (repeated flexion in standing) (`standing-flexion`) | lumbar, A | Standing | side, portrait, 2 to 3 m, 90 to 110 cm | no | reps: trunk_lean | 2 / 1 / 5 |  |
+| 27 | Supine marching (core control) (`supine-marching`) | lumbar, B | Lying on the back, one side at a time | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: hip_angle | 2 / 0 / 0 | feet end |
+| 28 | Curl-up (abdominal control) (`mcgill-curl-up`) | lumbar, B | Lying on the back, one side at a time | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: trunk_incline | 2 / 0 / 0 |  |
+| 29 | Glute bridge with ball squeeze (`bridge-with-ball`) | lumbar, B | Lying on the back | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: hip_angle | 3 / 3 / 2 | feet end |
+| 30 | Standing side bend (`standing-side-bend`) | lumbar, A | Standing, one side at a time | front, portrait, 2 to 3 m, 90 to 110 cm | no | reps: trunk_tilt | 3 / 0 / 0 |  |
+| 31 | Lying on elbows (gentle back extension) (`prone-on-elbows`) | lumbar, B | Lying face down or in a plank | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | timer (reach): trunk_lift | 0 / 0 / 0 |  |
 
 ## Movement types and the validation battery
 
@@ -71,11 +75,11 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 | Gap between the knees against hip width, from the feet end (`knee-gap-end-on`) | not in the battery | Ruler | (only watched or tracked) |
 | Arm angle against the horizontal, from the head end (`arm-open-end-on`) | not in the battery | Goniometer | open-book |
 | Trunk side bend, front view of a standing person (`trunk-side-bend-front`) | 4 | Digital inclinometer | standing-side-bend |
-| Trunk inclination, side view of a seated or standing person (`trunk-incline-side-upright`) | 5 | Digital inclinometer | chin-tuck, shoulder-blade-squeeze, thoracic-extension-chair |
-| Trunk inclination while lying, prone or on all fours, side view from a low phone (`trunk-incline-low-side`) | not in the battery | Digital inclinometer on the sternum | cat-camel, prone-thoracic-extension, bird-dog, mcgill-curl-up, prone-on-elbows |
+| Trunk inclination, side view of a seated or standing person (`trunk-incline-side-upright`) | 5 | Digital inclinometer | chin-tuck, shoulder-blade-squeeze, thoracic-extension-chair, standing-extension, standing-flexion |
+| Trunk inclination while lying, prone or on all fours, side view from a low phone (`trunk-incline-low-side`) | not in the battery | Digital inclinometer on the sternum | cat-camel, prone-thoracic-extension, bird-dog, prone-press-up, mcgill-curl-up, prone-on-elbows |
 | Limb joint angle, front view of a standing person (`limb-joint-front-upright`) | not in the battery | Goniometer | standing-side-bend |
-| Limb joint angle, side view of a seated person (`limb-joint-upright-side`) | not in the battery | Goniometer | shoulder-blade-squeeze |
-| Limb joint angle while lying, side view from a low phone (`limb-joint-lying-side`) | 7 | Goniometer | prone-thoracic-extension, knee-to-chest, glute-bridge, single-leg-bridge, dead-bug, supine-marching, bridge-with-ball, prone-on-elbows |
+| Limb joint angle, side view of a seated person (`limb-joint-upright-side`) | not in the battery | Goniometer | shoulder-blade-squeeze, standing-extension, standing-flexion |
+| Limb joint angle while lying, side view from a low phone (`limb-joint-lying-side`) | 7 | Goniometer | prone-thoracic-extension, knee-to-chest, glute-bridge, single-leg-bridge, dead-bug, prone-press-up, double-knees-to-chest, supine-marching, bridge-with-ball, prone-on-elbows |
 | Limb joint angle on all fours or in a plank, side view from a low phone (`limb-joint-quadruped-side`) | 8 | Goniometer and a level | cat-camel, bird-dog, front-plank |
 | Limb joint angle on all fours, front view from a low phone (`limb-joint-quadruped-front`) | not in the battery | Goniometer | quadruped-thoracic-rotation |
 | Elbow height above the shoulder on all fours, front view (`elbow-height-quadruped-front`) | not in the battery | Ruler | (only watched or tracked) |
@@ -84,18 +88,22 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 
 ## What one camera cannot see, across all 27
 
+- The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm. — 6 cases: prone-thoracic-extension (shoulder:o flex); prone-press-up (shoulder:o flex/abd/rot); prone-press-up (elbow:o flex); double-knees-to-chest (shoulder:o flex); double-knees-to-chest (elbow:o flex); standing-flexion (shoulder:o flex)
+- The far leg is hidden behind the near one in a side view; it is assumed to move like the near leg. — 4 cases: double-knees-to-chest (hip:o flex); double-knees-to-chest (knee:o flex); standing-extension (hip:o flex); standing-flexion (knee:o flex)
 - Pelvic tilt about the horizontal axis cannot be seen in a picture; the hip angle includes it, it is not separated. — 3 cases: glute-bridge (pelvis flex); single-leg-bridge (pelvis flex); bridge-with-ball (pelvis flex)
 - The far arm is hidden behind the near one; it rests on the mat and is assumed to match. — 3 cases: glute-bridge (shoulder:o flex); single-leg-bridge (shoulder:o flex); bridge-with-ball (shoulder:o flex)
+- The head follows the trunk; the neck's own angle is not read here. — 3 cases: prone-press-up (neck flex); standing-extension (neck flex); standing-flexion (neck flex)
+- The far arm is hidden behind the near one in a side view. — 3 cases: standing-extension (shoulder:o flex/abd/rot); standing-extension (elbow:o flex); standing-flexion (elbow:o flex)
 - The elbow bends in the direction pointing away from a front camera. — 2 cases: levator-scapulae-stretch (elbow flex); scalene-stretch (elbow flex)
 - About 10 degrees of rotation of the thigh; it is below what a picture of the knees shows. — 2 cases: knee-rock (hip rot); knee-rock (hip:o rot)
 - The toes are too small to read; only the foot index point exists. — 2 cases: front-plank (toe flex); front-plank (toe:o flex)
+- The hands rest on the back of the pelvis; the arm position is not scored. — 2 cases: standing-extension (shoulder flex/abd/rot); standing-extension (elbow flex)
 - The elbow bends in the direction pointing away from a front camera; it cannot be read from the front. — 1 case: upper-trapezius-stretch (elbow flex)
 - The point of the exercise, the deep neck flexor muscles working, is not visible in a picture, and the head must not lift (that is the next exercise). — 1 case: supine-nod (neck flex)
 - The head turns to follow the hand, seen from above and behind; the face model cannot read it. The count follows the shoulder line. — 1 case: open-book (neck:t rot)
 - The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm and is never measured. — 1 case: cat-camel (shoulder:o flex)
 - The far leg is hidden behind the near one in a side view; it is assumed to move like the near leg and is never measured. — 1 case: cat-camel (hip:o flex)
 - The wrist with the hand behind the head is too small and turned away to read. — 1 case: quadruped-thoracic-rotation (wrist:o flex)
-- The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm. — 1 case: prone-thoracic-extension (shoulder:o flex)
 - Whether the low back stays resting on the mat is not visible in a picture. — 1 case: knee-to-chest (trunk flex)
 - Whether the low back stays flat is the point of the exercise and is not visible in a picture. — 1 case: dead-bug (trunk flex)
 - Rotation of the forearm about its own axis is not visible. — 1 case: bird-dog (elbow rot)
@@ -103,6 +111,10 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 - The far arm is hidden behind the near one; it is assumed to match. — 1 case: front-plank (shoulder:o flex)
 - The far leg is hidden behind the near one; it is assumed to match. — 1 case: front-plank (knee:o flex)
 - The far foot is hidden behind the near one. — 1 case: front-plank (ankle:o flex)
+- Pelvic tilt about the horizontal axis cannot be seen in a picture; the trunk lift includes it, it is not separated. — 1 case: prone-press-up (pelvis flex)
+- The far leg is hidden behind the near one in a side view; it is assumed to rest like the near leg. — 1 case: prone-press-up (hip:o flex)
+- Whether the low back rounds off the mat is not visible in a picture. — 1 case: double-knees-to-chest (trunk flex)
+- The arm hangs; its own angle is not scored. — 1 case: standing-flexion (elbow flex)
 - Whether the low back stays still is the point of the exercise and is not visible in a picture. — 1 case: supine-marching (trunk flex)
 
 ## Per exercise
@@ -982,7 +994,178 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 
 *Yeh naapta hai ke jism kitni der apni shuru ki line mein raha; yeh nahi dekh sakta ke gehre pait ke muscles kaam kar rahe hain ya nahi.*
 
-### 23. Supine marching (core control) — `supine-marching`
+### 23. Prone press-up (repeated extension in lying) — `prone-press-up`
+
+*lumbar, tier B, lying face down or in a plank, feasibility: to-confirm. The library's own demonstration is shown from the side (quadruped).*
+
+**Phone.** side view, landscape, 1.8 to 2.8 m away, lens 30 to 60 cm above the floor, framing: full body lying.
+
+> Lay the phone on its long side on a low stand or the floor, about 2 metres from the mat and level with your hips, on the side you are exercising. Your whole body should be in view.
+> *Phone ko lete hue side par, taqreeban 2 meter door, mat se kulhon ki unchai par, jis taraf exercise kar rahe hon us taraf rakhein. Poora jism nazar aaye.*
+
+**Must be visible:** near-side ear, near-side shoulder, near-side elbow, near-side wrist, near-side hip.
+
+**Counts or times:** repetitions of `trunk_lift` = line from the near-side hip to the near-side shoulder against the horizontal, positive towards the way the person faces. Zero is the person's own neutral position; the target is the change from it: 0 to 30 (degrees), hold 2 s. Library dosage: 1 sets, 10 reps, 2 s hold.
+
+**Metrics**
+
+- `trunk_lift`: line from the near-side hip to the near-side shoulder against the horizontal, positive towards the way the person faces
+- `elbow_angle`: angle at the near-side elbow between the near-side shoulder and the near-side wrist
+
+**Joints.** Every joint that moves in the demonstration (marked ●) and the joints watched for a compensation (○).
+
+| | Joint | Axes | Coverage | Metric (movement type) | How / why |
+|---|---|---|---|---|---|
+| ● | trunk | flex | measured | `trunk_lift` (`trunk-incline-low-side`) | The hip-to-shoulder line rising against the horizontal; it includes the low back's share, its own extension is not visible to one camera. |
+| ● | elbow | flex | measured | `elbow_angle` (`limb-joint-lying-side`) | Shoulder-elbow-wrist angle of the near arm: the elbows straighten as the body presses up. |
+| ● | hip | flex | tracked | `trunk_lift` (`trunk-incline-low-side`) | The hips and legs should stay resting on the mat; the tilt of the hip-to-shoulder line follows the body, the thigh itself is not scored. |
+| ● | shoulder | flex, abd, rot | tracked | `trunk_lift` (`trunk-incline-low-side`) | The arm moves from beside the chest to straight under the shoulder; its own angles are not read, the trunk lift and the elbow angle are. |
+| ● | pelvis | flex | not measurable |  | Pelvic tilt about the horizontal axis cannot be seen in a picture; the trunk lift includes it, it is not separated. |
+| ● | shoulder:o | flex, abd, rot | not measurable |  | The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm. |
+| ● | elbow:o | flex | not measurable |  | The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm. |
+| ● | hip:o | flex | not measurable |  | The far leg is hidden behind the near one in a side view; it is assumed to rest like the near leg. |
+| ● | neck | flex | not measurable |  | The head follows the trunk; the neck's own angle is not read here. |
+
+**Cues** (each is checked by the wording rules: never more range or effort, never over pain, no medical judgement)
+
+| Id | When | English | Roman Urdu |
+|---|---|---|---|
+| `press-up-enough` | `trunk_lift` changes by more than 55 for 300 ms | That is enough. Come back slowly. | Itna kaafi hai. Aahista wapas aayein. |
+
+**Limits.** Counts the repetitions and times the hold at the top; an angle only if validated. It cannot see the low back's own curve or whether the hips lift, and a pain that spreads down the leg is for the person to report. If the model cannot find a person lying face down from the side the tool offers no count for this exercise.
+
+*Repetitions ki ginti aur upar ka hold naapta hai; angle tab jab validate ho. Kamar ka apna curve aur kulhon ka uthna nahi dekh sakta, aur taang mein phailta dard khud batana hota hai. Agar model pait ke bal lete insaan ko side se na dhoondh sake to ginti nahi di jaegi.*
+
+### 24. Double knees to chest (repeated flexion in lying) — `double-knees-to-chest`
+
+*lumbar, tier B, lying on the back, feasibility: to-confirm. The library's own demonstration is shown from the side (supine).*
+
+**Phone.** side view, landscape, 1.8 to 2.8 m away, lens 30 to 60 cm above the floor, framing: full body lying.
+
+> Lay the phone on its long side on a low stand or the floor, about 2 metres from the mat and level with your hips, on the side you are exercising. Your whole body should be in view.
+> *Phone ko lete hue side par, taqreeban 2 meter door, mat se kulhon ki unchai par, jis taraf exercise kar rahe hon us taraf rakhein. Poora jism nazar aaye.*
+
+**Must be visible:** near-side shoulder, near-side hip, near-side knee, near-side ankle, near-side elbow, near-side wrist.
+
+**Counts or times:** repetitions of `hip_angle` = angle at the near-side hip between the near-side shoulder and the near-side knee. Zero is the person's own neutral position; the target is the change from it: 0 to -45 (degrees), hold 2 s. Library dosage: 1 sets, 10 reps, 2 s hold.
+
+**Metrics**
+
+- `hip_angle`: angle at the near-side hip between the near-side shoulder and the near-side knee
+- `knee_angle`: angle at the near-side knee between the near-side hip and the near-side ankle
+- `shoulder_angle`: angle at the near-side shoulder between the near-side hip and the near-side elbow
+- `elbow_angle`: angle at the near-side elbow between the near-side shoulder and the near-side wrist
+
+**Joints.** Every joint that moves in the demonstration (marked ●) and the joints watched for a compensation (○).
+
+| | Joint | Axes | Coverage | Metric (movement type) | How / why |
+|---|---|---|---|---|---|
+| ● | hip | flex | measured | `hip_angle` (`limb-joint-lying-side`) | The angle between the trunk and the thigh on the working side (the phone is on that side). |
+| ● | knee | flex | measured | `knee_angle` (`limb-joint-lying-side`) | Hip-knee-ankle angle of the near leg. |
+| ● | shoulder | flex | measured | `shoulder_angle` (`limb-joint-lying-side`) | The angle between the trunk and the upper arm that holds the shin. |
+| ● | elbow | flex | measured | `elbow_angle` (`limb-joint-lying-side`) | Shoulder-elbow-wrist angle of the near arm. |
+| ● | hip:o | flex | not measurable |  | The far leg is hidden behind the near one in a side view; it is assumed to move like the near leg. |
+| ● | knee:o | flex | not measurable |  | The far leg is hidden behind the near one in a side view; it is assumed to move like the near leg. |
+| ● | shoulder:o | flex | not measurable |  | The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm. |
+| ● | elbow:o | flex | not measurable |  | The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm. |
+| ○ | trunk | flex | not measurable |  | Whether the low back rounds off the mat is not visible in a picture. |
+
+**Cues** (each is checked by the wording rules: never more range or effort, never over pain, no medical judgement)
+
+| Id | When | English | Roman Urdu |
+|---|---|---|---|
+| `double-knees-enough` | `hip_angle` changes by more than 90 for 300 ms | That is enough. Come back slowly. | Itna kaafi hai. Aahista wapas aayein. |
+
+**Limits.** Measures the limb angles of the near side and times the hold. It cannot see the low back round or the pelvis tilt.
+
+*Qareeb wali taraf ke haath-pair ke angle naapta aur hold ka waqt deta hai. Kamar ka gol hona ya pelvis ka tilt nahi dekh sakta.*
+
+### 25. Standing back extension — `standing-extension`
+
+*lumbar, tier A, standing, feasibility: standard. The library's own demonstration is shown from the side (standing).*
+
+**Phone.** side view, portrait, 2 to 3 m away, lens 90 to 110 cm above the floor, framing: full body.
+
+> Stand the phone upright on a shelf or stand about 2.5 metres away, at hip height. Stand with your side to the phone so your whole body is in view.
+> *Phone ko seedha shelf ya stand par taqreeban 2.5 meter door, kulhon ki unchai par rakhein. Phone ki taraf apna side karke khare hon, poora jism nazar aaye.*
+
+**Must be visible:** near-side ear, near-side shoulder, near-side hip, near-side knee, near-side ankle.
+
+**Counts or times:** repetitions of `trunk_lean` = line from the near-side hip to the near-side shoulder against the vertical, positive towards the way the person faces. Zero is the person's own neutral position; the target is the change from it: 0 to -12 (degrees), hold 2 s. Library dosage: 1 sets, 10 reps, 2 s hold.
+
+**Metrics**
+
+- `trunk_lean`: line from the near-side hip to the near-side shoulder against the vertical, positive towards the way the person faces
+- `knee_angle`: angle at the near-side knee between the near-side hip and the near-side ankle
+
+**Joints.** Every joint that moves in the demonstration (marked ●) and the joints watched for a compensation (○).
+
+| | Joint | Axes | Coverage | Metric (movement type) | How / why |
+|---|---|---|---|---|---|
+| ● | trunk | flex | measured | `trunk_lean` (`trunk-incline-side-upright`) | The hip-to-shoulder line against the vertical: leaning back is a negative change. It includes the whole trunk; the low back's own extension is not visible to one camera. |
+| ○ | knee | flex | measured | `knee_angle` (`limb-joint-upright-side`) | The knees stay straight; bending them would hide a smaller back movement. |
+| ● | hip | flex | tracked | `trunk_lean` (`trunk-incline-side-upright`) | The hips move slightly forward as the trunk leans back; the trunk lean covers it. |
+| ● | neck | flex | not measurable |  | The head follows the trunk; the neck's own angle is not read here. |
+| ○ | shoulder | flex, abd, rot | not measurable |  | The hands rest on the back of the pelvis; the arm position is not scored. |
+| ○ | elbow | flex | not measurable |  | The hands rest on the back of the pelvis; the arm position is not scored. |
+| ● | hip:o | flex | not measurable |  | The far leg is hidden behind the near one in a side view; it is assumed to move like the near leg. |
+| ○ | shoulder:o | flex, abd, rot | not measurable |  | The far arm is hidden behind the near one in a side view. |
+| ○ | elbow:o | flex | not measurable |  | The far arm is hidden behind the near one in a side view. |
+
+**Cues** (each is checked by the wording rules: never more range or effort, never over pain, no medical judgement)
+
+| Id | When | English | Roman Urdu |
+|---|---|---|---|
+| `standing-extension-knees` | `knee_angle` changes by more than 12 for 600 ms | Keep your knees straight. | Ghutne seedhe rakhein. |
+| `standing-extension-enough` | `trunk_lean` changes by more than 25 for 300 ms | That is enough. Come back slowly. | Itna kaafi hai. Aahista wapas aayein. |
+
+**Limits.** Measures how far the whole trunk leans back and times the hold; the low back's own extension cannot be separated from the chest's. Pain or symptoms that spread down the leg are for the person to report.
+
+*Poora dhad kitna peeche jhuka yeh naapta aur hold ka waqt deta hai; kamar ka apna extension seene ke hisse se alag nahi hota. Taang mein phailta dard ya alamat khud batani hoti hai.*
+
+### 26. Standing forward bend (repeated flexion in standing) — `standing-flexion`
+
+*lumbar, tier A, standing, feasibility: standard. The library's own demonstration is shown from the side (standing).*
+
+**Phone.** side view, portrait, 2 to 3 m away, lens 90 to 110 cm above the floor, framing: full body.
+
+> Stand the phone upright on a shelf or stand about 2.5 metres away, at hip height. Stand with your side to the phone so your whole body is in view.
+> *Phone ko seedha shelf ya stand par taqreeban 2.5 meter door, kulhon ki unchai par rakhein. Phone ki taraf apna side karke khare hon, poora jism nazar aaye.*
+
+**Must be visible:** near-side ear, near-side shoulder, near-side hip, near-side knee, near-side ankle, near-side wrist.
+
+**Counts or times:** repetitions of `trunk_lean` = line from the near-side hip to the near-side shoulder against the vertical, positive towards the way the person faces. Zero is the person's own neutral position; the target is the change from it: 0 to 35 (degrees), hold 2 s. Library dosage: 1 sets, 10 reps, 2 s hold.
+
+**Metrics**
+
+- `trunk_lean`: line from the near-side hip to the near-side shoulder against the vertical, positive towards the way the person faces
+- `knee_angle`: angle at the near-side knee between the near-side hip and the near-side ankle
+
+**Joints.** Every joint that moves in the demonstration (marked ●) and the joints watched for a compensation (○).
+
+| | Joint | Axes | Coverage | Metric (movement type) | How / why |
+|---|---|---|---|---|---|
+| ● | trunk | flex | measured | `trunk_lean` (`trunk-incline-side-upright`) | The hip-to-shoulder line against the vertical: bending forward is a positive change. It includes the hip hinge; the low back's own flexion is not visible to one camera. |
+| ● | knee | flex | measured | `knee_angle` (`limb-joint-upright-side`) | The knees stay almost straight; deep knee bending would replace the back movement. |
+| ● | neck | flex | not measurable |  | The head follows the trunk; the neck's own angle is not read here. |
+| ● | shoulder | flex | tracked | `trunk_lean` (`trunk-incline-side-upright`) | The arm slides down the thigh as the trunk bends; the trunk lean covers it. |
+| ● | elbow | flex | not measurable |  | The arm hangs; its own angle is not scored. |
+| ● | shoulder:o | flex | not measurable |  | The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm. |
+| ● | elbow:o | flex | not measurable |  | The far arm is hidden behind the near one in a side view. |
+| ● | knee:o | flex | not measurable |  | The far leg is hidden behind the near one in a side view; it is assumed to move like the near leg. |
+
+**Cues** (each is checked by the wording rules: never more range or effort, never over pain, no medical judgement)
+
+| Id | When | English | Roman Urdu |
+|---|---|---|---|
+| `standing-flexion-knees` | `knee_angle` changes by more than 25 for 600 ms | Keep your knees straight. | Ghutne seedhe rakhein. |
+| `standing-flexion-enough` | `trunk_lean` changes by more than 60 for 300 ms | That is enough. Come back slowly. | Itna kaafi hai. Aahista wapas aayein. |
+
+**Limits.** Measures how far the whole trunk bends forward and times the hold; the low back's own flexion cannot be separated from the hip hinge. Pain or symptoms that spread down the leg are for the person to report.
+
+*Poora dhad kitna aage jhuka yeh naapta aur hold ka waqt deta hai; kamar ka apna flexion hip ke jhukao se alag nahi hota. Taang mein phailta dard ya alamat khud batani hoti hai.*
+
+### 27. Supine marching (core control) — `supine-marching`
 
 *lumbar, tier B, lying on the back, one side at a time, feasibility: to-confirm. The library's own demonstration is shown from the side (supine).*
 
@@ -1022,7 +1205,7 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 
 *Marching ki ginti aur pelvis ki nigrani; yeh nahi dekh sakta ke kamar ya gehre pait ke muscles use control kar rahe hain ya nahi.*
 
-### 24. Curl-up (abdominal control) — `mcgill-curl-up`
+### 28. Curl-up (abdominal control) — `mcgill-curl-up`
 
 *lumbar, tier B, lying on the back, one side at a time, feasibility: to-confirm. The library's own demonstration is shown from the side (supine).*
 
@@ -1058,7 +1241,7 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 
 *Uthne ka waqt naapta aur dekhta hai ke sar seene ki seedh mein raha; yeh pait ke muscles ya kamar ki position nahi dekh sakta.*
 
-### 25. Glute bridge with ball squeeze — `bridge-with-ball`
+### 29. Glute bridge with ball squeeze — `bridge-with-ball`
 
 *lumbar, tier B, lying on the back, feasibility: to-confirm. The library's own demonstration is shown from the side (supine).*
 
@@ -1106,7 +1289,7 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 
 *Bridge ki ginti, hold ka waqt aur kulhon-ghutno ki nigrani; yeh nahi dekh sakta ke ball kitni dabayi gayi.*
 
-### 26. Standing side bend — `standing-side-bend`
+### 30. Standing side bend — `standing-side-bend`
 
 *lumbar, tier A, standing, one side at a time, feasibility: standard. The library's own demonstration is shown from the front (standing).*
 
@@ -1146,7 +1329,7 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 
 *Poore dhad ka jhukao naapa jata hai; kamar ka apna hissa seene ke hisse se alag nahi kiya ja sakta.*
 
-### 27. Lying on elbows (gentle back extension) — `prone-on-elbows`
+### 31. Lying on elbows (gentle back extension) — `prone-on-elbows`
 
 *lumbar, tier B, lying face down or in a plank, feasibility: to-confirm. The library's own demonstration is shown from the side (quadruped).*
 
@@ -1190,7 +1373,7 @@ Every cue sentence, once each, for the English and Roman Urdu recordings (the sa
 | Keep your eyes level. | Nazar barabar rakhein. | chin-tuck-eyes |
 | Sit tall and keep your body still. | Seedhe baithein aur jism ko saakin rakhein. | chin-tuck-tall, blade-squeeze-tall |
 | Turn only your head; keep your shoulders still. | Sirf sar ghumayein; kandhe wahin rakhein. | neck-rotation-head-only |
-| That is enough. Come back slowly. | Itna kaafi hai. Aahista wapas aayein. | neck-rotation-enough, neck-side-bend-enough, upper-trapezius-enough, head-lift-enough, levator-enough, scalene-enough, open-book-enough, seated-rotation-enough, thoracic-extension-enough, cat-camel-enough, quad-rotation-enough, prone-extension-enough, knee-to-chest-enough, knee-rock-enough, dead-bug-enough, curl-up-enough, side-bend-enough, prone-elbows-enough |
+| That is enough. Come back slowly. | Itna kaafi hai. Aahista wapas aayein. | neck-rotation-enough, neck-side-bend-enough, upper-trapezius-enough, head-lift-enough, levator-enough, scalene-enough, open-book-enough, seated-rotation-enough, thoracic-extension-enough, cat-camel-enough, quad-rotation-enough, prone-extension-enough, knee-to-chest-enough, knee-rock-enough, dead-bug-enough, press-up-enough, double-knees-enough, standing-extension-enough, standing-flexion-enough, curl-up-enough, side-bend-enough, prone-elbows-enough |
 | Keep your shoulders level and relaxed. | Kandhe barabar aur dheele rakhein. | neck-side-bend-level, upper-trapezius-level, blade-squeeze-level, levator-level, scalene-level |
 | Keep your hips facing the phone. | Kulhe phone ki taraf seedhe rakhein. | seated-rotation-hips |
 | Keep both shoulders resting on the mat. | Dono kandhe mat par tikay rakhein. | knee-rock-shoulders |
@@ -1198,8 +1381,9 @@ Every cue sentence, once each, for the English and Roman Urdu recordings (the sa
 | Keep your knees hip-width apart. | Ghutne kulhon ki chaurai jitne door rakhein. | bridge-knees-apart |
 | Keep your back level. | Peeth ko barabar rakhein. | bird-dog-back |
 | Keep your body in one line. | Jism ek seedhi line mein rakhein. | plank-line |
+| Keep your knees straight. | Ghutne seedhe rakhein. | standing-extension-knees, standing-flexion-knees |
 | Keep your head in line with your chest. | Sar ko seene ki seedh mein rakhein. | curl-up-head |
 | Keep the ball between your knees. | Ball ko ghutnon ke darmiyan rakhein. | ball-bridge-ball |
 | Keep your chest facing the phone. | Seena phone ki taraf rakhein. | side-bend-chest |
 
-14 distinct sentences.
+15 distinct sentences.

@@ -1,5 +1,5 @@
 import type { CameraSpec, SecondPass } from "./spec-types.ts";
-import { BEHIND, CUE, FEET_END, FRONT_STANDING, LYING_SIDE, MID_HIPS, MID_SHOULDERS, QUADRUPED_SIDE, incline, joint, pelvisLevel, shoulderLevel, tilt } from "./spec-parts.ts";
+import { BEHIND, CUE, FEET_END, FRONT_STANDING, LYING_SIDE, MID_HIPS, MID_SHOULDERS, QUADRUPED_SIDE, SIDE_STANDING, incline, joint, pelvisLevel, shoulderLevel, tilt, trunkLean } from "./spec-parts.ts";
 import type { Bi } from "./types.ts";
 
 /**
@@ -232,6 +232,125 @@ export const LUMBAR_SPECS: CameraSpec[] = [
     limits: {
       en: "Times how long the body stays in its starting line; it cannot see whether the deep abdominal muscles are working.",
       ru: "Yeh naapta hai ke jism kitni der apni shuru ki line mein raha; yeh nahi dekh sakta ke gehre pait ke muscles kaam kar rahe hain ya nahi.",
+    },
+  },
+  {
+    id: "prone-press-up", region: "lumbar", tier: "B", posture: "prone", feasibility: "to-confirm", sided: false,
+    placement: LYING_SIDE,
+    need: ["near:ear", "near:shoulder", "near:elbow", "near:wrist", "near:hip"],
+    metrics: [
+      incline("trunk_lift", "near:hip", "near:shoulder", "horizontal", { byFacing: true }),
+      joint("elbow_angle", "near:shoulder", "near:elbow", "near:wrist"),
+    ],
+    primary: { metric: "trunk_lift", mode: "reps", reference: "baseline", rest: 0, target: 30, holdMs: 2000 },
+    joints: [
+      { joint: "trunk", axes: ["flex"], role: "mover", coverage: "measured", metric: "trunk_lift", why: "The hip-to-shoulder line rising against the horizontal; it includes the low back's share, its own extension is not visible to one camera." },
+      { joint: "elbow", axes: ["flex"], role: "mover", coverage: "measured", metric: "elbow_angle", why: "Shoulder-elbow-wrist angle of the near arm: the elbows straighten as the body presses up." },
+      { joint: "hip", axes: ["flex"], role: "mover", coverage: "tracked", metric: "trunk_lift", why: "The hips and legs should stay resting on the mat; the tilt of the hip-to-shoulder line follows the body, the thigh itself is not scored." },
+      { joint: "shoulder", axes: ["flex", "abd", "rot"], role: "mover", coverage: "tracked", metric: "trunk_lift", why: "The arm moves from beside the chest to straight under the shoulder; its own angles are not read, the trunk lift and the elbow angle are." },
+      { joint: "pelvis", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "Pelvic tilt about the horizontal axis cannot be seen in a picture; the trunk lift includes it, it is not separated." },
+      { joint: "shoulder:o", axes: ["flex", "abd", "rot"], role: "mover", coverage: "not_measurable", why: "The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm." },
+      { joint: "elbow:o", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm." },
+      { joint: "hip:o", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The far leg is hidden behind the near one in a side view; it is assumed to rest like the near leg." },
+      { joint: "neck", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The head follows the trunk; the neck's own angle is not read here." },
+    ],
+    cues: [
+      { id: "press-up-enough", metric: "trunk_lift", when: "change_over", value: 55, forMs: 300, text: CUE.enoughRange },
+    ],
+    provisional: true,
+    limits: {
+      en: "Counts the repetitions and times the hold at the top; an angle only if validated. It cannot see the low back's own curve or whether the hips lift, and a pain that spreads down the leg is for the person to report. If the model cannot find a person lying face down from the side the tool offers no count for this exercise.",
+      ru: "Repetitions ki ginti aur upar ka hold naapta hai; angle tab jab validate ho. Kamar ka apna curve aur kulhon ka uthna nahi dekh sakta, aur taang mein phailta dard khud batana hota hai. Agar model pait ke bal lete insaan ko side se na dhoondh sake to ginti nahi di jaegi.",
+    },
+  },
+  {
+    id: "double-knees-to-chest", region: "lumbar", tier: "B", posture: "supine", feasibility: "to-confirm", sided: false,
+    placement: LYING_SIDE,
+    need: ["near:shoulder", "near:hip", "near:knee", "near:ankle", "near:elbow", "near:wrist"],
+    metrics: [
+      joint("hip_angle", "near:shoulder", "near:hip", "near:knee"),
+      joint("knee_angle", "near:hip", "near:knee", "near:ankle"),
+      joint("shoulder_angle", "near:hip", "near:shoulder", "near:elbow"),
+      joint("elbow_angle", "near:shoulder", "near:elbow", "near:wrist"),
+    ],
+    primary: { metric: "hip_angle", mode: "reps", reference: "baseline", rest: 0, target: -45, holdMs: 2000 },
+    joints: [
+      { joint: "hip", axes: ["flex"], role: "mover", coverage: "measured", metric: "hip_angle", why: "The angle between the trunk and the thigh on the working side (the phone is on that side)." },
+      { joint: "knee", axes: ["flex"], role: "mover", coverage: "measured", metric: "knee_angle", why: "Hip-knee-ankle angle of the near leg." },
+      { joint: "shoulder", axes: ["flex"], role: "mover", coverage: "measured", metric: "shoulder_angle", why: "The angle between the trunk and the upper arm that holds the shin." },
+      { joint: "elbow", axes: ["flex"], role: "mover", coverage: "measured", metric: "elbow_angle", why: "Shoulder-elbow-wrist angle of the near arm." },
+      { joint: "hip:o", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The far leg is hidden behind the near one in a side view; it is assumed to move like the near leg." },
+      { joint: "knee:o", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The far leg is hidden behind the near one in a side view; it is assumed to move like the near leg." },
+      { joint: "shoulder:o", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm." },
+      { joint: "elbow:o", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm." },
+      { joint: "trunk", axes: ["flex"], role: "watch", coverage: "not_measurable", why: "Whether the low back rounds off the mat is not visible in a picture." },
+    ],
+    cues: [
+      { id: "double-knees-enough", metric: "hip_angle", when: "change_over", value: 90, forMs: 300, text: CUE.enoughRange },
+    ],
+    provisional: true,
+    limits: {
+      en: "Measures the limb angles of the near side and times the hold. It cannot see the low back round or the pelvis tilt.",
+      ru: "Qareeb wali taraf ke haath-pair ke angle naapta aur hold ka waqt deta hai. Kamar ka gol hona ya pelvis ka tilt nahi dekh sakta.",
+    },
+  },
+  {
+    id: "standing-extension", region: "lumbar", tier: "A", posture: "standing", feasibility: "standard", sided: false,
+    placement: SIDE_STANDING,
+    need: ["near:ear", "near:shoulder", "near:hip", "near:knee", "near:ankle"],
+    metrics: [
+      trunkLean(),
+      joint("knee_angle", "near:hip", "near:knee", "near:ankle"),
+    ],
+    primary: { metric: "trunk_lean", mode: "reps", reference: "baseline", rest: 0, target: -12, holdMs: 2000 },
+    joints: [
+      { joint: "trunk", axes: ["flex"], role: "mover", coverage: "measured", metric: "trunk_lean", why: "The hip-to-shoulder line against the vertical: leaning back is a negative change. It includes the whole trunk; the low back's own extension is not visible to one camera." },
+      { joint: "knee", axes: ["flex"], role: "watch", coverage: "measured", metric: "knee_angle", why: "The knees stay straight; bending them would hide a smaller back movement." },
+      { joint: "hip", axes: ["flex"], role: "mover", coverage: "tracked", metric: "trunk_lean", why: "The hips move slightly forward as the trunk leans back; the trunk lean covers it." },
+      { joint: "neck", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The head follows the trunk; the neck's own angle is not read here." },
+      { joint: "shoulder", axes: ["flex", "abd", "rot"], role: "watch", coverage: "not_measurable", why: "The hands rest on the back of the pelvis; the arm position is not scored." },
+      { joint: "elbow", axes: ["flex"], role: "watch", coverage: "not_measurable", why: "The hands rest on the back of the pelvis; the arm position is not scored." },
+      { joint: "hip:o", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The far leg is hidden behind the near one in a side view; it is assumed to move like the near leg." },
+      { joint: "shoulder:o", axes: ["flex", "abd", "rot"], role: "watch", coverage: "not_measurable", why: "The far arm is hidden behind the near one in a side view." },
+      { joint: "elbow:o", axes: ["flex"], role: "watch", coverage: "not_measurable", why: "The far arm is hidden behind the near one in a side view." },
+    ],
+    cues: [
+      { id: "standing-extension-knees", metric: "knee_angle", when: "change_over", value: 12, forMs: 600, text: CUE.kneesStraight },
+      { id: "standing-extension-enough", metric: "trunk_lean", when: "change_over", value: 25, forMs: 300, text: CUE.enoughRange },
+    ],
+    provisional: true,
+    limits: {
+      en: "Measures how far the whole trunk leans back and times the hold; the low back's own extension cannot be separated from the chest's. Pain or symptoms that spread down the leg are for the person to report.",
+      ru: "Poora dhad kitna peeche jhuka yeh naapta aur hold ka waqt deta hai; kamar ka apna extension seene ke hisse se alag nahi hota. Taang mein phailta dard ya alamat khud batani hoti hai.",
+    },
+  },
+  {
+    id: "standing-flexion", region: "lumbar", tier: "A", posture: "standing", feasibility: "standard", sided: false,
+    placement: SIDE_STANDING,
+    need: ["near:ear", "near:shoulder", "near:hip", "near:knee", "near:ankle", "near:wrist"],
+    metrics: [
+      trunkLean(),
+      joint("knee_angle", "near:hip", "near:knee", "near:ankle"),
+    ],
+    primary: { metric: "trunk_lean", mode: "reps", reference: "baseline", rest: 0, target: 35, holdMs: 2000 },
+    joints: [
+      { joint: "trunk", axes: ["flex"], role: "mover", coverage: "measured", metric: "trunk_lean", why: "The hip-to-shoulder line against the vertical: bending forward is a positive change. It includes the hip hinge; the low back's own flexion is not visible to one camera." },
+      { joint: "knee", axes: ["flex"], role: "mover", coverage: "measured", metric: "knee_angle", why: "The knees stay almost straight; deep knee bending would replace the back movement." },
+      { joint: "neck", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The head follows the trunk; the neck's own angle is not read here." },
+      { joint: "shoulder", axes: ["flex"], role: "mover", coverage: "tracked", metric: "trunk_lean", why: "The arm slides down the thigh as the trunk bends; the trunk lean covers it." },
+      { joint: "elbow", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The arm hangs; its own angle is not scored." },
+      { joint: "shoulder:o", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm." },
+      { joint: "elbow:o", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The far arm is hidden behind the near one in a side view." },
+      { joint: "knee:o", axes: ["flex"], role: "mover", coverage: "not_measurable", why: "The far leg is hidden behind the near one in a side view; it is assumed to move like the near leg." },
+    ],
+    cues: [
+      { id: "standing-flexion-knees", metric: "knee_angle", when: "change_over", value: 25, forMs: 600, text: CUE.kneesStraight },
+      { id: "standing-flexion-enough", metric: "trunk_lean", when: "change_over", value: 60, forMs: 300, text: CUE.enoughRange },
+    ],
+    provisional: true,
+    limits: {
+      en: "Measures how far the whole trunk bends forward and times the hold; the low back's own flexion cannot be separated from the hip hinge. Pain or symptoms that spread down the leg are for the person to report.",
+      ru: "Poora dhad kitna aage jhuka yeh naapta aur hold ka waqt deta hai; kamar ka apna flexion hip ke jhukao se alag nahi hota. Taang mein phailta dard ya alamat khud batani hoti hai.",
     },
   },
   {
