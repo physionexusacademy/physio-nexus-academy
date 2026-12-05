@@ -135,8 +135,9 @@ export const mckenzieExercises: ExerciseDef[] = [
     motion: {
       position: "standing", sided: false, anchor: { stance: "both" },
       start: { knee: { flex: 6 }, "knee:o": { flex: 6 } },
-      moves: [{ to: { trunk: { flex: 62 }, neck: { flex: 15 }, shoulder: { flex: 62 }, "shoulder:o": { flex: 62 }, elbow: { flex: 6 }, "elbow:o": { flex: 6 }, knee: { flex: 12 }, "knee:o": { flex: 12 } }, ms: 2600, hold: 1500, breath: "out", say: { en: "Slide your hands down your thighs and bend forwards gently.", ru: "Hath thighs par neeche sarkayein aur aahista aage jhukein." } }],
+      moves: [{ to: { trunk: { flex: 62 }, neck: { flex: 15 }, shoulder: { flex: 35 }, "shoulder:o": { flex: 35 }, elbow: { flex: 6 }, "elbow:o": { flex: 6 }, knee: { flex: 12 }, "knee:o": { flex: 12 } }, ms: 2600, hold: 1500, breath: "out", say: { en: "Slide your hands down your thighs and bend forwards gently.", ru: "Hath thighs par neeche sarkayein aur aahista aage jhukein." } }],
       returnMs: 2400, view: "side", zoom: 0.8,
+      touch: [{ a: ["wrist", "tested"], b: ["upperleg01", "tested"], within: 0.06 }, { a: ["wrist", "other"], b: ["upperleg01", "other"], within: 0.06 }],
       glow: { bones: ["spine01", "spine02"], sides: "both" },
     },
   },
