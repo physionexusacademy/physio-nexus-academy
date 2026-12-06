@@ -331,3 +331,26 @@
 .rv-root .sc-embedded .sc-btn-ghost { color: #0a1f3d; background: #fff; border-color: rgba(10, 31, 61, 0.18); }
 .rv-root .sc-embedded .sc-btn-ghost:hover { background: #f2f7fb; }
 .rv-root .sc-embedded .sc-btn { min-height: 50px; font-size: 0.95rem; }
+
+/* ───────────── Nexus skin: raised 3D buttons and lit cards (the page stays light and easy to read for patients) ───────────── */
+.rv-root .rv-btn { border-radius: 16px; transition: transform .12s cubic-bezier(.2,.8,.2,1), box-shadow .12s, filter .2s; }
+.rv-root .rv-btn-primary {
+  background: linear-gradient(110deg, #0db3aa 0%, #1a9ee6 62%, #6f6cff 125%); color: #fff; border: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -3px 0 rgba(0,0,0,.18), 0 5px 0 #0a5f8f, 0 16px 26px -12px rgba(26,158,230,.75);
+}
+.rv-root .rv-btn-primary:hover { filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 -3px 0 rgba(0,0,0,.18), 0 5px 0 #0a5f8f, 0 18px 30px -12px rgba(46,230,214,.8); }
+.rv-root .rv-btn-primary:active { transform: translateY(4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1px 0 #0a5f8f, 0 6px 12px -8px rgba(26,158,230,.8); }
+.rv-root .rv-btn-ghost {
+  background: linear-gradient(180deg, #ffffff, #eef5fa); border: 1px solid #c3d4e3; color: #0a1f3d;
+  box-shadow: inset 0 1px 0 #fff, 0 4px 0 #b9c8db, 0 14px 22px -14px rgba(10,40,70,.45);
+}
+.rv-root .rv-btn-ghost:hover { border-color: #0db3aa; background: linear-gradient(180deg, #ffffff, #e6f8f6); }
+.rv-root .rv-btn-ghost:active { transform: translateY(3px); box-shadow: inset 0 1px 0 #fff, 0 1px 0 #b9c8db; }
+.rv-root .rv-btn-danger { box-shadow: inset 0 1px 0 #fff, 0 4px 0 #f5b5bd; }
+.rv-root .rv-btn[disabled] { box-shadow: none; transform: none; }
+.rv-root .rv-card { background: linear-gradient(180deg, #ffffff, #f4f9fc); box-shadow: inset 0 1px 0 #fff, 0 4px 0 rgba(10,31,61,.08), 0 18px 30px -22px rgba(10,60,90,.5); }
+.rv-root .rv-card:hover { transform: translateY(-2px); }
+.rv-root .rv-card-on { background: linear-gradient(180deg, #f0fcfb, #dff6f3); box-shadow: 0 0 0 2px rgba(13,179,170,.35), 0 0 24px -6px rgba(46,230,214,.6), 0 4px 0 rgba(13,179,170,.35); }
+.rv-root .rv-pill { box-shadow: 0 3px 0 rgba(10,31,61,.1); }
+.rv-root .rv-pill-on { background: linear-gradient(110deg, #0a1f3d, #0f6a83); box-shadow: 0 0 18px -4px rgba(46,230,214,.7), 0 3px 0 #04121f; }
+@media (prefers-reduced-motion: reduce) { .rv-root .rv-btn, .rv-root .rv-card { transition: none; } }
