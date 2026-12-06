@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { lessonCounts } from "@/lib/teacher/counts";
 import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import { VP_TOTAL_PATIENTS as VP_CASE_COUNT } from "@/lib/virtual-patient/links";
+import { Ur } from "@/components/Ur";
 import { LobbySearch } from "./LobbySearch";
 import { HeroSlideshow, type HeroSlide } from "./HeroSlideshow";
 import { sceneAcademia, sceneConditions, sceneDaily, sceneLeagues, sceneManual, sceneRehab, sceneSkills, sceneSymptom, sceneTeacher, sceneVirtual } from "./hero-scenes";
@@ -215,8 +216,10 @@ export async function LobbyHero({ atlasPublished }: { atlasPublished: boolean })
             Clinical confidence <span className="nx-gradient-text">starts here.</span>
           </p>
           <p className="nx-lead lobby-lead">
-            Free lessons, 3D practice patients, manual therapy, guided home rehab and books — everything a physiotherapy student,
-            clinician or patient needs, in English and Roman Urdu.
+            <Ur
+              en="Free lessons, 3D practice patients, manual therapy, guided home rehab and books — everything a physiotherapy student, clinician or patient needs, in English and Roman Urdu."
+              ur="Muft lessons, 3D practice patients, manual therapy, guided home rehab aur books — physiotherapy student, clinician ya patient ko jo kuch chahiye, English aur Roman Urdu dono mein."
+            />
           </p>
         </div>
 
@@ -227,13 +230,13 @@ export async function LobbyHero({ atlasPublished }: { atlasPublished: boolean })
 
           <div className="lobby-actions">
             <a href="/learn" className="nx-btn nx-btn-primary">
-              Start learning free <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Ur en="Start learning free" ur="Muft seekhna shuru karein" /> <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a href="#features" className="nx-btn nx-btn-ghost">
-              See what you can do here
+              <Ur en="See what you can do here" ur="Dekhein yahan kya kuch hai" />
             </a>
             <a href="/patient-services" className="lobby-patient-link">
-              I need physiotherapy <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <Ur en="I need physiotherapy" ur="Mujhe physiotherapy chahiye" /> <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
 

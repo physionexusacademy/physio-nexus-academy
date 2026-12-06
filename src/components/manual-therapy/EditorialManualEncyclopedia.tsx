@@ -1,5 +1,6 @@
 "use client";
 
+import { ReviewedBy } from "@/components/ReviewedBy";
 import { useMemo, useState } from "react";
 import {
   ArrowRight, BookOpenCheck, BookOpenText, CheckCircle2,
@@ -139,6 +140,7 @@ export function EditorialManualEncyclopedia({
           <h1 id="pna-editorial-heading" className="pna-editorial-title">
             World Manual Therapy Encyclopedia
           </h1>
+          <div className="mt-3"><ReviewedBy tone="dark" /></div>
           <p className="pna-editorial-lead">
             Every technique explained with the reasoning of an expert: a 2D demonstration of what the hands and the tissue do, when to choose it, the dose, how to check it worked and when to stop.
           </p>

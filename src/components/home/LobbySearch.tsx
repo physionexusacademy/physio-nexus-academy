@@ -4,12 +4,14 @@ import { useId, useMemo, useState, type FormEvent } from "react";
 import { ArrowRight, Bot, Search } from "lucide-react";
 import { searchAcademy } from "@/lib/academy-map";
 import { AcademyIcon } from "@/components/nexus/AcademyIcon";
+import { useLang } from "@/lib/lang";
 import { askPhysioNexusAI } from "@/components/nexus/CommandPalette";
 
 const suggestions = ["Convex–concave rule", "Frozen shoulder", "Maitland grades", "Back pain", "Viva preparation"];
 
 /** The lobby's "ask the academy" bar: jumps to a place, or hands the question to Physio Nexus AI. */
 export function LobbySearch({ atlasPublished }: { atlasPublished: boolean }) {
+  const [lang] = useLang();
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
   const listId = useId();
@@ -38,7 +40,7 @@ export function LobbySearch({ atlasPublished }: { atlasPublished: boolean }) {
           onChange={(event) => setQuery(event.target.value)}
           onFocus={() => setFocused(true)}
           onBlur={() => window.setTimeout(() => setFocused(false), 150)}
-          placeholder="Ask anything — a topic, a technique, or your symptoms…"
+          placeholder={lang === "ur" ? "Kuch bhi poochein — topic, technique ya apni alamaat…" : "Ask anything — a topic, a technique, or your symptoms…"}
           aria-label="Search lessons, cases and services, or ask a question"
           aria-controls={showResults ? listId : undefined}
           autoComplete="off"

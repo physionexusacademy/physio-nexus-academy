@@ -45,6 +45,7 @@ export default async function ConditionsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <NexusHero
+      reviewed
         kicker="Learn wing · Conditions & Treatment Guide"
         title={<>From the story <span className="nx-gradient-text">to the treatment.</span></>}
         lead={`Every guide is a chapter of ${BOOK.title} by ${BOOK.author}, in the same order each time: understand it, recognise it, ask, examine, test, rule out, act on red flags, decide, treat, reassess and practise on a case.`}

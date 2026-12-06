@@ -107,6 +107,7 @@ export default function SkillsHubPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
       <NexusHero
+      reviewed
         kicker="Practise wing · Clinical Skills Lab"
         title={<>Clinical skills, <span className="nx-gradient-text">at expert depth.</span></>}
         lead="The hands-on skills every DPT student must master — taught step by step with demonstrations, simulators, flashcards, skill tests and OSCE stations. Your progress is saved privately on this device."

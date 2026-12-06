@@ -6,6 +6,7 @@ import ExplorerLoader from "./ExplorerLoader";
 import "./explorer.css";
 import "../tool-skin.css";
 
+import { ReviewedBy } from "@/components/ReviewedBy";
 const url = "https://physionexusacademy.com/anatomy-explorer";
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function Page() {
       <header className="ax-hero">
         <p className="ax-eyebrow"><Box aria-hidden="true" /> <Ur en="3D Body Explorer" ur="3D Body Explorer" /></p>
         <h1><Ur en="Turn the whole body. Peel it layer by layer." ur="Poora jism ghumayein. Layer by layer kholein." /></h1>
+<div className="mt-3 "><ReviewedBy tone="dark" /></div>
         <p><Ur en="Drag to turn a full 3D body, zoom in on any joint, and show or hide bones, muscles, tendons, ligaments, nerves and arteries. Tap any structure to see it alone and read what it does, then see the common problems of that area and the usual treatment approach." ur="Poora 3D jism drag karke ghumayein, kisi bhi joint par zoom karein, aur haddiyan, muscles, tendons, ligaments, nerves aur arteries dikhayein ya chhupayein. Kisi bhi hisse par tap karke usay akela dekhein, ye parhein ke ye kya karta hai, phir us area ke aam masail aur ilaj ka aam tareeqa dekhein." /></p>
       </header>
       <ExplorerLoader />

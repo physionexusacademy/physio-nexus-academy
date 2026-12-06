@@ -223,7 +223,7 @@ export function HomeFeaturesMore() {
           <ul className="hf-tools-keys">
             <li><a href="/health-calculators/bmi"><Ruler className="h-4 w-4" aria-hidden="true" /> BMI</a></li>
             <li><a href="/health-calculators/clinical"><Activity className="h-4 w-4" aria-hidden="true" /> <Ur en="Clinical scores" ur="Clinical scores" /></a></li>
-            <li><a href="/health-calculators/posture/scan"><ScanLine className="h-4 w-4" aria-hidden="true" /> <Ur en="3D posture scan" ur="3D posture scan" /></a></li>
+            <li><a href="/health-calculators/posture/scan"><ScanLine className="h-4 w-4" aria-hidden="true" /> <Ur en="Full Posture Scan (3D)" ur="Full Posture Scan (3D)" /></a></li>
             <li><a href="/health-calculators"><HeartPulse className="h-4 w-4" aria-hidden="true" /> <Ur en="Heart rate zones" ur="Heart rate zones" /></a></li>
           </ul>
         </div>

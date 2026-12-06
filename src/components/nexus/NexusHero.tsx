@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
+import { ReviewedBy } from "@/components/ReviewedBy";
 
 type Crumb = { label: string; href?: string };
 
@@ -17,6 +18,7 @@ export function NexusHero({
   stats,
   aside,
   id = "page-title",
+  reviewed = false,
 }: {
   kicker: string;
   title: ReactNode;
@@ -26,6 +28,8 @@ export function NexusHero({
   stats?: { value: ReactNode; label: string }[];
   aside?: ReactNode;
   id?: string;
+  /** Show the clinical sign-off (teaching and patient content). */
+  reviewed?: boolean;
 }) {
   return (
     <section className="nx-sky nx-grid nx-stars nx-hero" aria-labelledby={id}>
@@ -49,6 +53,7 @@ export function NexusHero({
             <h1 id={id} className="nx-title mt-4 max-w-4xl text-[2.15rem] text-white sm:text-5xl lg:text-[3.4rem]">
               {title}
             </h1>
+            {reviewed ? <div className="mt-3"><ReviewedBy tone="dark" /></div> : null}
             {lead ? <div className="nx-lead mt-4 max-w-3xl text-base sm:text-lg">{lead}</div> : null}
             {actions ? <div className="mt-6 flex flex-wrap items-center gap-3">{actions}</div> : null}
             {stats?.length ? (
