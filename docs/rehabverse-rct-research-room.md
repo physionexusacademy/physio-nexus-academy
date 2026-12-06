@@ -203,3 +203,17 @@ These settings answer three weaknesses an external review of the design raised. 
   The trial monitor shows each as a traffic light: green means go, amber means go with changes, red means stop and rethink. All four are totals across both arms: they measure feasibility, never effect. The default starting values are 8 a month, 70%, 60% and 80%. Write the team's own numbers in the protocol.
 
 Tests: `validate:research-room` (now 130 checks).
+
+## Research mode switch (pause / resume)
+
+Admin panel → RehabVerse inbox → **Research mode** card. Admin only (assessors cannot change it; the database refuses).
+
+- **ON** (default): exactly as before.
+- **OFF (paused)**: no one can be enrolled or randomised (a database trigger on the allocation list refuses it); waiting accounts are approved as ordinary patients
+  with the normal Approve button; the camera and AI follow the normal rules for anyone **not enrolled**. Use it for everyday use and demos to supervisors.
+- **Enrolled participants always keep the study rules**, whatever the switch says: Group B never reaches an AI (database gate), the camera/Roman Urdu validation
+  checks stay, and the pinned AI model is unchanged.
+- Every change needs a reason (5-300 characters) and is written to the append-only `rehab_research_mode_log` and the audit log (who, when, why).
+- If the switch cannot be read (migration not applied), research mode counts as ON.
+- Migration: `supabase/migrations/20261212120000_rehab_research_mode.sql`. Apply to production only with the owner's approval.
+- Report the pauses in the paper (dates and reasons are in the log).

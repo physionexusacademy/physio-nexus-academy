@@ -60,6 +60,8 @@ export const getPatients = () => rpc<AdminPatientRow[]>("rehab_admin_patients");
 export const getPatient = (id: string) => rpc<AdminPatient>("rehab_admin_patient", { p_patient_id: id });
 export const getAiPilot = () => rpc<AiPilot>("rehab_admin_ai_pilot");
 export const getRegistrations = () => rpc<Registrations>("rehab_admin_registrations");
+export type ResearchMode = { on: boolean; recruiting: boolean; enrolled: number; changed_at: string | null; log: { on: boolean; reason: string; at: string }[] };
+export const getResearchMode = () => rpc<ResearchMode>("rehab_admin_research_mode");
 export const getStudySettings = () => rpc<StudySettings>("rehab_admin_study_settings");
 
 export const getMyOutcomes = () => rpc<MyOutcomes>("rehab_my_outcomes");
