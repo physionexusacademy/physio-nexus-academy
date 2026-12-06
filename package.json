@@ -19,7 +19,6 @@
     "build:avatar-data": "node scripts/build-avatar-data.mjs",
     "validate:avatar": "node scripts/validate-avatar.mjs",
     "build:manual-therapy-data": "node scripts/build-manual-therapy-data.mjs",
-    "validate:anatomy-lens": "node --experimental-strip-types scripts/validate-anatomy-lens.ts",
     "validate:anatomy-explorer": "node --experimental-strip-types scripts/validate-anatomy-explorer.ts",
     "validate:whatsapp": "node --experimental-strip-types scripts/validate-whatsapp.ts",
     "validate:live-mirror": "node --experimental-strip-types scripts/validate-live-mirror.ts",
