@@ -26,3 +26,6 @@ Plain links (nothing of the 3D code or models loads on those pages); helper: `sr
 - Lectures (`/learn/<slug>`): anatomy lessons and kinesiology lessons whose title names exactly one body area; none for several areas, the pelvic floor, diaphragm, nerve-injury and skills lessons.
 - RehabVerse exercises (clinical details): "See these muscles in the 3D body" (`?focus=slug,slug`) when the "targets" line names muscles the model has.
 - The explorer reads `?area=` and `?focus=` once the model has loaded.
+
+## Quiz ("Quiz me")
+Tap the structure that is asked for ("Tap the left biceps brachii"): 10 questions per round, muscles / bones / both, "common" (about 40 structures every first-year student should know) or "all". Only the layer asked about is shown; a wrong answer shows the right structure and the tapped one; nothing is sent or stored. Logic: `src/lib/anatomy-explorer/quiz.ts` (tested in the validator). Deep structures (e.g. subscapularis, psoas) are left out of "common" because they cannot be seen from the front.

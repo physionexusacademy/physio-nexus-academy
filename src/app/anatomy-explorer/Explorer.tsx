@@ -11,6 +11,7 @@ import { CONDITION_TITLES } from "@/lib/anatomy-lens/condition-titles";
 import type { ModelIndex } from "@/components/anatomy-lens/engine";
 import { ExplorerEngine, LAYERS, type FocusMode, type Item, type Layer } from "@/components/anatomy-explorer/explorer-engine";
 import { AREA_IDS, type AreaId } from "@/lib/anatomy-explorer/areas";
+import { buildPool, isCorrect, makeRound, promptFor, type Question, type QuizKind, type QuizLevel } from "@/lib/anatomy-explorer/quiz";
 import { loadCard, type TreatmentCard } from "@/lib/anatomy-explorer/treatment";
 import "./explorer.css";
 
@@ -38,6 +39,10 @@ export default function Explorer() {
   const ur = lang === "ur";
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<ExplorerEngine | null>(null);
+  const [quiz, setQuiz] = useState<{ round: Question[]; at: number; score: number; streak: number; best: number; state: "ask" | "right" | "wrong" | "done"; tapped?: string } | null>(null);
+  const [qKind, setQKind] = useState<QuizKind>("muscle");
+  const [qLevel, setQLevel] = useState<QuizLevel>("common");
+  const quizRef = useRef(quiz); quizRef.current = quiz;
   const [missing, setMissing] = useState(0);
   const retryMissing = useCallback(async () => {
     const eng = engine.current; if (!eng) return;
@@ -97,6 +102,7 @@ export default function Explorer() {
     return () => { alive = false; engine.current?.dispose(); engine.current = null; };
   }, []);
 
+  const answerRef = useRef<(i: Item | null) => void>(() => {});
   const choose = useCallback((item: Item | null, focus = false) => {
     const eng = engine.current; if (!eng) return;
     setSelected(item); setCond(null); setCard(null);
@@ -112,12 +118,14 @@ export default function Explorer() {
     const onUp = (e: PointerEvent) => {
       const d = down; down = null;
       if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 600) return;
-      choose(engine.current?.pick(e.clientX, e.clientY) ?? null);
+      const hit = engine.current?.pick(e.clientX, e.clientY) ?? null;
+      if (quizRef.current) answerRef.current(hit); else choose(hit);
     };
     let last = 0;
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || e.buttons) return;
       const now = performance.now(); if (now - last < 60) return; last = now;
+      if (quizRef.current) return;
       engine.current?.setHover(engine.current.pick(e.clientX, e.clientY));
     };
     const onLeave = () => engine.current?.setHover(null);
@@ -136,6 +144,31 @@ export default function Explorer() {
   const restore = () => { engine.current?.restoreHidden(); setHidden(0); };
   const goArea = (a: AreaId) => { setArea(a); setSelected(null); setCond(null); setCard(null); engine.current?.select([]); engine.current?.focusArea(a); };
   const clearAll = () => { choose(null); setArea(null); engine.current?.resetView(); };
+
+  const startQuiz = () => {
+    const eng = engine.current; if (!eng) return;
+    const pool = buildPool(eng.items, qKind, qLevel);
+    const round = makeRound(pool, 10);
+    if (!round.length) return;
+    choose(null); setArea(null); eng.setMode("highlight"); eng.setHover(null); eng.resetView();
+    // only the layer being asked about is shown, so a bone is not hidden under the muscles and a muscle is not lost among nerves
+    const want = new Set<Layer>(qKind === "bone" ? ["bone"] : qKind === "muscle" ? ["muscle", "tendon"] : ["bone", "muscle", "tendon"]);
+    setLayers(want); for (const x of LAYERS) eng.setLayer(x, want.has(x));
+    setQuiz({ round, at: 0, score: 0, streak: 0, best: 0, state: "ask" });
+  };
+  const stopQuiz = () => { setQuiz(null); setLayers(new Set(LAYERS)); for (const x of LAYERS) engine.current?.setLayer(x, true); engine.current?.select([]); engine.current?.setMode(mode); engine.current?.resetView(); };
+  const nextQ = () => setQuiz((q) => { if (!q) return q; const at = q.at + 1; engine.current?.select([]); return at >= q.round.length ? { ...q, at, state: "done" } : { ...q, at, state: "ask", tapped: undefined }; });
+  answerRef.current = (hit) => {
+    const q = quizRef.current; const eng = engine.current; if (!q || !eng || q.state !== "ask") return;
+    if (!hit) return; // a tap on empty space is not an answer
+    const target = q.round[q.at];
+    const ok = isCorrect(target, hit);
+    const all = eng.items.filter((i) => i.slug === target.slug && i.side === target.side && !i.approx);
+    eng.select(all);
+    if (!ok) eng.focusItems(all);
+    setQuiz({ ...q, state: ok ? "right" : "wrong", score: q.score + (ok ? 1 : 0), streak: ok ? q.streak + 1 : 0, best: ok ? Math.max(q.best, q.streak + 1) : q.best, tapped: ok ? undefined : `${sideName(hit.side, ur)}${hit.label}` });
+    if (ok) window.setTimeout(() => { if (quizRef.current?.state === "right") nextQ(); }, 1100);
+  };
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -165,6 +198,17 @@ export default function Explorer() {
           <button key={v} type="button" onClick={() => engine.current?.setView(v)}>{{ front: t("Front", "Saamne"), back: t("Back", "Peeche"), left: t("Left", "Left"), right: t("Right", "Right") }[v]}</button>
         ))}
         <button type="button" onClick={clearAll}><RotateCcw aria-hidden="true" /> {t("Reset", "Reset")}</button>
+        {!quiz && (
+          <span className="ax-qopts">
+            <select aria-label={t("Quiz questions about", "Quiz kis ke baare mein")} value={qKind} onChange={(e) => setQKind(e.target.value as QuizKind)}>
+              <option value="muscle">{t("Muscles", "Muscles")}</option><option value="bone">{t("Bones", "Haddiyan")}</option><option value="both">{t("Both", "Dono")}</option>
+            </select>
+            <select aria-label={t("Quiz level", "Quiz ka level")} value={qLevel} onChange={(e) => setQLevel(e.target.value as QuizLevel)}>
+              <option value="common">{t("Common", "Aam")}</option><option value="all">{t("All", "Sab")}</option>
+            </select>
+          </span>
+        )}
+        <button type="button" aria-pressed={!!quiz} onClick={() => (quiz ? stopQuiz() : startQuiz())}>{quiz ? t("Stop quiz", "Quiz band karein") : t("Quiz me", "Quiz karein")}</button>
         <div className="ax-mode" role="group" aria-label={t("When a part is chosen", "Jab koi hissa chuna jaye")}>
           <button type="button" aria-pressed={mode === "isolate"} onClick={() => changeMode("isolate")}>{t("Show only it", "Sirf ye dikhayein")}</button>
           <button type="button" aria-pressed={mode === "highlight"} onClick={() => changeMode("highlight")}>{t("Highlight it", "Isay highlight karein")}</button>
@@ -185,6 +229,29 @@ export default function Explorer() {
       <div className="ax-grid">
         <div className="ax-stage">
           <canvas ref={canvas} role="img" aria-label={t("3D model of the whole body. Drag to turn it, pinch or scroll to zoom, tap a structure to choose it.", "Poore jism ka 3D model. Ghumane ke liye drag, zoom ke liye pinch ya scroll, kisi hisse ko chunne ke liye tap.")} />
+          {quiz && (
+            <div className="ax-quizbar" role="status" aria-live="polite">
+              {quiz.state === "done" ? (
+                <>
+                  <strong>{t(`Round done: ${quiz.score} of ${quiz.round.length} correct`, `Round khatam: ${quiz.round.length} mein se ${quiz.score} sahi`)}{quiz.best > 1 ? t(` · best streak ${quiz.best}`, ` · sab se lambi streak ${quiz.best}`) : ""}</strong>
+                  <span><button type="button" onClick={startQuiz}>{t("Play again", "Dobara khelein")}</button><button type="button" onClick={stopQuiz}>{t("Back to exploring", "Explorer par wapas")}</button></span>
+                </>
+              ) : (
+                <>
+                  <small>{t(`Question ${quiz.at + 1} of ${quiz.round.length} · score ${quiz.score}`, `Sawal ${quiz.at + 1} / ${quiz.round.length} · score ${quiz.score}`)}{quiz.streak > 1 ? ` · 🔥${quiz.streak}` : ""}</small>
+                  <strong>{ur ? `Tap karein: ${promptFor(quiz.round[quiz.at]).replace("Tap the ", "")}` : promptFor(quiz.round[quiz.at])}</strong>
+                  {quiz.state === "right" && <span className="ax-qok">{t("Correct!", "Bilkul sahi!")}</span>}
+                  {quiz.state === "wrong" && (
+                    <span className="ax-qno">
+                      {t(`Not quite${quiz.tapped ? `: you tapped the ${quiz.tapped.toLowerCase()}` : ""}. The right one is highlighted.`, `Sahi nahi${quiz.tapped ? `: aap ne ${quiz.tapped} par tap kiya` : ""}. Sahi hissa highlight hai.`)}
+                      <button type="button" onClick={nextQ}>{quiz.at + 1 >= quiz.round.length ? t("See result", "Result dekhein") : t("Next", "Agla")}</button>
+                    </span>
+                  )}
+                  {quiz.state === "ask" && <span className="ax-qhint">{t("Rotate and zoom to find it. Deep ones are hard to see from the front: try the back or side.", "Dhoondne ke liye ghumayein aur zoom karein. Gehre hisse saamne se mushkil dikhte hain: peeche ya side se dekhein.")}</span>}
+                </>
+              )}
+            </div>
+          )}
           {progress && (
             <div className="ax-loading" role="status">
               <Loader2 className="ax-spin" aria-hidden="true" />
