@@ -285,5 +285,22 @@ ok(/dynamic\(\(\) => import\("\.\/AnatomyLens"\), \{\s*ssr: false/.test(read("sr
 ok(!/"use client"/.test(page) && /export const metadata/.test(page), "the page is a server page with metadata");
 ok(read("src/app/sitemap.ts").includes('"/anatomy-lens"'), "the page is in the sitemap");
 
+// a pose "person" drawn on a close-up hand (a head and a trunk on the palm) is dropped; a real person next to a hand is kept
+{
+  const ghostLm = mk({ 11: [0.58, 0.40], 12: [0.50, 0.40], 23: [0.57, 0.50], 24: [0.50, 0.50], 0: [0.53, 0.30], 2: [0.52, 0.29], 5: [0.55, 0.29], 9: [0.53, 0.32], 10: [0.55, 0.32] });
+  const hand = handCandidate(handLm(true).map((p) => ({ x: 0.45 + p.x * 0.2, y: 0.25 + p.y * 0.3 })), "Right", 800, 1000);
+  ok(!!hand, "fixture: a hand is seen");
+  const ghosts = poseCandidates(ghostLm, 800, 1000);
+  ok(ghosts.length > 0, "fixture: the pose model finds a ghost person");
+  const merged = allCandidates(ghosts, hand);
+  ok(!merged.some((c) => c.regionId === "chest" || c.regionId === "jaw-head"), "a head and a trunk sitting on the hand are dropped");
+  const real = allCandidates(poseCandidates(facing, 600, 1000), handCandidate(handLm(true).map((p) => ({ x: 0.85 + p.x * 0.1, y: 0.62 + p.y * 0.1 })), "Right", 600, 1000));
+  ok(real.some((c) => c.regionId === "chest"), "a real person with a hand far from their trunk keeps the trunk");
+  const wide = mk({ 11: [0.2, 0.4], 12: [0.8, 0.4], 23: [0.3, 0.45], 24: [0.7, 0.45] });
+  ok(!poseCandidates(wide, 800, 1000).some((c) => c.regionId === "chest"), "a very wide and short 'trunk' is not a trunk");
+  const lone = partsOf(poseCandidates(mk({ 0: [0.5, 0.3], 2: [0.49, 0.29], 5: [0.51, 0.29], 9: [0.5, 0.32], 10: [0.51, 0.32] }).map((p) => ({ ...p, v: p.v ? 0.5 : 0 })), 800, 1000));
+  ok(lone.length === 0, "one weakly read head alone is not drawn");
+}
+
 if (failures.length) { console.error(failures.join("\n")); process.exit(1); }
 console.log(`Anatomy Lens: ${checks} checks passed (real 3D anatomy with credit, every part in its file, points, explanations, body-finder mapping, photo stays on the phone).`);

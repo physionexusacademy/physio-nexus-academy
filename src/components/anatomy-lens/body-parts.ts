@@ -43,6 +43,9 @@ export function partsOf(cands: Cand[]): Part[] {
       });
     }
   }
-  return out.filter((p) => p.conf >= MIN_CONF);   // a part the camera is hardly sure of is not drawn
+  const sure = out.filter((p) => p.conf >= MIN_CONF);   // a part the camera is hardly sure of is not drawn
+  // one head or one trunk alone with middling confidence is how a pose model "finds" a person in a close-up of a hand or a wall: it needs company or a clear reading
+  const alone = sure.length === 1 && (sure[0].key === "head" || sure[0].key === "trunk");
+  return alone && sure[0].conf < 0.75 ? [] : sure;
 }
 

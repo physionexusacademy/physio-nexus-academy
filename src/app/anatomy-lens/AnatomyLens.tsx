@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { explorerHref } from "@/lib/anatomy-explorer/links";
+import type { AreaId } from "@/lib/anatomy-explorer/areas";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, ChevronRight, Crosshair, MapPin, Move, Ruler, Download, Image as ImageIcon, Loader2, RotateCcw, ScanSearch, Share2, SwitchCamera, Video, X } from "lucide-react";
+import { Box, Camera, ChevronLeft, ChevronRight, Crosshair, MapPin, Move, Ruler, Download, Image as ImageIcon, Loader2, RotateCcw, ScanSearch, Share2, SwitchCamera, Video, X } from "lucide-react";
 import { Ur } from "@/components/Ur";
 import { useLang } from "@/lib/lang";
 import { LENS_BY_ID, LENS_REGIONS, VIEWS, type LensRegion } from "@/lib/anatomy-lens/lens-regions";
@@ -45,6 +47,7 @@ const loadIndex = () => (indexPromise ??= fetch(MODELS + "regions.json").then((r
 /** Spreads the labels down the left and right edges, nearest edge first, so none sits on another. */
 function placeLabels(spots: LabelSpot[], W: number, H: number, measure: (t: string) => number): PlacedLabel[] {
   const out: PlacedLabel[] = [];
+  spots = spots.filter((s) => s.cx >= 0 && s.cx <= W && s.cy >= 0 && s.cy <= H);   // a structure that lies outside the picture (the shoulder muscles of a hand-only photo) gets no label
   const gap = 25, top = 14, bottom = H - 14;
   const room = Math.max(1, Math.floor((bottom - top) / gap) + 1);
   for (const side of ["left", "right"] as const) {
@@ -191,7 +194,7 @@ export default function AnatomyLens() {
     if (!region) return;
     let cancelled = false;
     (async () => {
-      setStatus("loading"); setInfo(null); setStep(0); setFirst(null);
+      setStatus("loading"); setInfo(null); setLabels([]); setStep(0); setFirst(null);
       try {
         const [eng, index] = await Promise.all([ensureEngine(), loadIndex()]);
         if (cancelled) return;
@@ -672,6 +675,14 @@ export default function AnatomyLens() {
   };
 
   const toggleLayer = (l: Layer) => setLayers((old) => { const n = new Set(old); if (n.has(l)) n.delete(l); else n.add(l); return n.size ? n : old; });
+  const tourAt = info ? labels.findIndex((l) => l.spot.k === info.k) : -1;
+  /** walks through the named structures of the part, one at a time, with what each one is */
+  const tourStep = (d: 1 | -1) => {
+    if (!labels.length) return;
+    const i = tourAt < 0 ? (d === 1 ? 0 : labels.length - 1) : (tourAt + d + labels.length) % labels.length;
+    const sp = labels[i].spot;
+    setInfo({ k: sp.k, l: sp.l, t: sp.t });
+  };
   const picked = useMemo(() => (info ? describe(info.k, info.t) : null), [info]);
   const prompt = region ? (step === 1 ? region.taps[0].say : step === 2 ? region.taps[1].say : null) : null;
 
@@ -820,8 +831,19 @@ export default function AnatomyLens() {
           <div className="al-info" role="status" data-pna-anatomy-info>
             <div className="al-info-head"><b>{info.l}</b><span className="al-tag">{ur ? TYPE_NAME[info.t]?.ur : TYPE_NAME[info.t]?.en}</span><button type="button" className="al-x" aria-label={ur ? "Band karein" : "Close"} onClick={() => setInfo(null)}><X aria-hidden="true" /></button></div>
             <p>{ur ? picked.ur : picked.en}</p>
+            <div className="al-info-links">
+              <Link href={explorerHref({ area: region.id as AreaId, focus: [info.k] })} className="al-chip-link"><Box aria-hidden="true" /> <Ur en="See it in the 3D Body Explorer" ur="3D Body Explorer mein dekhein" /></Link>
+              {region.problems.slice(0, 2).map((slug) => <Link key={slug} href={`/conditions/${slug}`} className="al-chip-link"><ChevronRight aria-hidden="true" /> {CONDITION_TITLES[slug] ?? slug}</Link>)}
+            </div>
           </div>
         ) : <p className="al-note"><Ur en="Tap a name, or tap the anatomy itself, to see what it is." ur="Kisi naam par ya seedha anatomy par tap karein, pata chalega ye kya hai." /></p>}
+        {labels.length > 1 && !live ? (
+          <div className="al-tour" role="group" aria-label={ur ? "Structures ka daura" : "Tour of the structures"}>
+            <button type="button" className="al-btn al-ghost" onClick={() => tourStep(-1)}><ChevronLeft aria-hidden="true" /> <Ur en="Previous" ur="Pichla" /></button>
+            <span>{tourAt >= 0 ? `${tourAt + 1} / ${labels.length}` : <Ur en={`Tour: ${labels.length} structures`} ur={`Daura: ${labels.length} structures`} />}</span>
+            <button type="button" className="al-btn" onClick={() => tourStep(1)}><Ur en={tourAt >= 0 ? "Next" : "Start the tour"} ur={tourAt >= 0 ? "Agla" : "Daura shuru karein"} /> <ChevronRight aria-hidden="true" /></button>
+          </div>
+        ) : null}
 
         <div className="al-row">
           <button type="button" className="al-btn" disabled={status !== "ready" || busy !== ""} onClick={() => void save(false)}>{busy === "save" ? <Loader2 aria-hidden="true" className="al-spin" /> : <Download aria-hidden="true" />} <Ur en="Save the picture" ur="Picture save karein" /></button>

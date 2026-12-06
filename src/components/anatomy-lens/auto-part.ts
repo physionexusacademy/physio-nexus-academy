@@ -188,6 +188,15 @@ export function headCandidate(lm: P[], W: number, H: number): Cand | null {
   return { regionId: "jaw-head", side: "left", view: "front", pairs: [{ point: "mid.headtop", px: top }, { point: "mid.chin", px: chin }], taps: [top, chin], score: (d * 3.6) / Math.min(W, H) * 0.9, conf: (lm[2].v + lm[5].v + lm[9].v + lm[10].v) / 4 };
 }
 
+/** a real trunk is neither a sliver nor a square: the width of the shoulders (and hips) against the length from shoulders to hips; side-on the shoulders lie close together, so only the length is judged */
+function trunkIsHuman(lm: P[], W: number, H: number): boolean {
+  const sm = { x: (lm[11].x + lm[12].x) / 2 * W, y: (lm[11].y + lm[12].y) / 2 * H }, hm = { x: (lm[23].x + lm[24].x) / 2 * W, y: (lm[23].y + lm[24].y) / 2 * H };
+  const len = dist(sm, hm);
+  if (len < Math.min(W, H) * 0.06) return false;
+  const sw = dist(px(lm[11], W, H), px(lm[12], W, H)), hw = dist(px(lm[23], W, H), px(lm[24], W, H));
+  return sw / len <= 1.6 && hw / len <= 1.6;   // a very wide and short "trunk" is something else (a hand, a pillow, a bag)
+}
+
 export function poseCandidates(lm: P[] | null | undefined, W: number, H: number): Cand[] {
   if (!lm || lm.length < 29) return [];
   const facing = bodyView(lm, W, H);
@@ -202,7 +211,7 @@ export function poseCandidates(lm: P[] | null | undefined, W: number, H: number)
     out.push({ regionId, side, view, pairs, taps: [a, b], score: ((length ?? dist(a, b)) / m) * bonus, conf });
   };
   // the trunk: both shoulders and both hips (a side-on trunk is the spine's own view)
-  if ([11, 12, 23, 24].every((i) => inside(lm[i]))) {
+  if ([11, 12, 23, 24].every((i) => inside(lm[i])) && trunkIsHuman(lm, W, H)) {
     const [iL, iR, hL, hR] = swap ? [12, 11, 24, 23] : [11, 12, 23, 24];   // a model that has the two sides swapped: its "left" is the person's right
     const pairs: Pair[] = [{ point: "left.shoulder", px: px(lm[iL], W, H) }, { point: "right.shoulder", px: px(lm[iR], W, H) }, { point: "left.hip", px: px(lm[hL], W, H) }, { point: "right.hip", px: px(lm[hR], W, H) }];
     if (view === "left" || view === "right") {
@@ -236,8 +245,38 @@ export function poseCandidates(lm: P[] | null | undefined, W: number, H: number)
  * sees, the two are one limb: the hand's wrist and fingertip finish the arm's line (shoulder - elbow - wrist - fingertip), and the pose model's anatomical left/right decides
  * which hand it is (the hand model's own answer can be wrong), with the palm or back worked out again for that side.
  */
-export function allCandidates(pose: Cand[], hand: Cand | null): Cand[] {
-  if (!hand) return [...pose].sort((a, b) => b.score - a.score);
+/**
+ * A pose model that is shown a close-up of an arm or a hand sometimes "finds" a whole person in it (a head and a trunk drawn on the palm). A part is dropped when the hand model
+ * sees a hand and the part sits on that hand: at least half of its points are inside the hand's box, or its anchor is within a hand's length of the wrist and it is smaller than
+ * the hand itself. The arm that the hand belongs to (its last joint is at the wrist) is kept.
+ */
+export function withoutHandGhosts(pose: Cand[], hand: Cand): Cand[] {
+  const pts = hand.pairs.map((q) => q.px);
+  if (pts.length < 5) return pose;
+  const hw = hand.chain!.nodes[0].px, tip = hand.chain!.nodes[1].px;
+  const hl = Math.max(dist(hw, tip), 1);
+  const xs = pts.map((q) => q.x), ys = pts.map((q) => q.y);
+  const padX = (Math.max(...xs) - Math.min(...xs)) * 0.15 + 8, padY = (Math.max(...ys) - Math.min(...ys)) * 0.15 + 8;
+  const box = { x0: Math.min(...xs) - padX, x1: Math.max(...xs) + padX, y0: Math.min(...ys) - padY, y1: Math.max(...ys) + padY };
+  const inBox = (q: Pixel) => q.x >= box.x0 && q.x <= box.x1 && q.y >= box.y0 && q.y <= box.y1;
+  return pose.filter((c) => {
+    const nodes = c.chain?.nodes.map((n) => n.px) ?? [];
+    const last = nodes[nodes.length - 1];
+    if (c.chain && c.chain.nodes[c.chain.nodes.length - 1].point === "wrist" && last && dist(last, hw) <= Math.max(hl * 0.9, 24)) return true;   // the arm that ends in this hand
+    const ps = c.pairs.map((q) => q.px);
+    if (!ps.length) return true;
+    const inside = ps.filter(inBox).length;
+    if (inside >= Math.ceil(ps.length / 2)) return false;
+    const [a, b] = c.taps;
+    const span = dist(a, b);
+    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    return !(dist(mid, hw) < hl * 1.2 && span < hl * 0.8);
+  });
+}
+
+export function allCandidates(pose0: Cand[], hand: Cand | null): Cand[] {
+  if (!hand) return [...pose0].sort((a, b) => b.score - a.score);
+  const pose = withoutHandGhosts(pose0, hand);
   const hw = hand.chain!.nodes[0].px, tip = hand.chain!.nodes[1].px;
   const reach = Math.max(dist(hw, tip) * 0.9, 24);
   let owner: Side | null = null;
