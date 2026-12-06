@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Clock, Package, Search, X } from "lucide-react";
 import { loadAllExercises } from "@/lib/rehabverse/library";
 import { CATEGORY_LABEL, LEVELS, REGIONS, REGION_LABEL, type ExerciseDef, type Region } from "@/lib/rehabverse/types";
-import { GOALS, POSITION_LABEL, goalsOf, minutesOf, needsKit, positionOf, type Position } from "@/lib/rehabverse/library-meta";
+import { GOALS, POSITION_LABEL, goalsOf, minutesOf, needsKit, positionOf, isMckenzie, MCKENZIE_IDS, type Position } from "@/lib/rehabverse/library-meta";
 import { ExerciseDetails } from "./ExerciseDetails";
 import { useRvLang } from "./useLang";
 
@@ -23,6 +23,7 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
   const [goal, setGoal] = useState<string | null>(null);
   const [position, setPosition] = useState<Position | null>(null);
   const [homeOnly, setHomeOnly] = useState(false);
+  const [mck, setMck] = useState(false);
   const [selected, setSelected] = useState<string | null>(initialId ?? null);
   const [webgl, setWebgl] = useState(true);
 
@@ -38,8 +39,9 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
       .filter((e) => !goal || goalsOf(e).includes(goal))
       .filter((e) => !position || positionOf(e) === position)
       .filter((e) => !homeOnly || !needsKit(e))
+      .filter((e) => !mck || isMckenzie(e))
       .sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || a.name.en.localeCompare(b.name.en));
-  }, [all, region, query, goal, position, homeOnly]);
+  }, [all, region, query, goal, position, homeOnly, mck]);
 
   const current = all?.find((e) => e.id === selected) ?? null;
   const t = (v: { en: string; ru: string }) => (lang === "ru" ? v.ru : v.en);
@@ -70,8 +72,9 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
             <button key={p} type="button" onClick={() => setPosition(position === p ? null : p)} aria-pressed={position === p} className={"rv-pill " + (position === p ? "rv-pill-on" : "")}>{t(POSITION_LABEL[p])}</button>
           ))}
           <button type="button" onClick={() => setHomeOnly(!homeOnly)} aria-pressed={homeOnly} className={"rv-pill " + (homeOnly ? "rv-pill-on" : "")}>{lang === "ru" ? "Ghar ki cheezon se (koi khaas saman nahi)" : "No special equipment"}</button>
-          {goal || position || homeOnly || region !== "all" || query ? (
-            <button type="button" onClick={() => { setGoal(null); setPosition(null); setHomeOnly(false); setRegion("all"); setQuery(""); }} className="ml-1 text-xs font-bold text-teal-700 underline">{lang === "ru" ? "Sab filters hatayein" : "Clear all"}</button>
+          <button type="button" onClick={() => setMck(!mck)} aria-pressed={mck} className={"rv-pill " + (mck ? "rv-pill-on" : "")}>McKenzie ({MCKENZIE_IDS.length})</button>
+          {goal || position || homeOnly || mck || region !== "all" || query ? (
+            <button type="button" onClick={() => { setGoal(null); setPosition(null); setHomeOnly(false); setMck(false); setRegion("all"); setQuery(""); }} className="ml-1 text-xs font-bold text-teal-700 underline">{lang === "ru" ? "Sab filters hatayein" : "Clear all"}</button>
           ) : null}
         </div>
       </div>
@@ -92,6 +95,7 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
                 <button type="button" onClick={() => { setSelected(e.id); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-current={selected === e.id} className={"rv-card w-full text-left " + (selected === e.id ? "rv-card-on" : "")}>
                   <span className="flex flex-wrap items-center gap-1.5">
                     <span className="rv-chip rv-chip-teal">{t(REGION_LABEL[e.regions[0]]).replace(/ \(.*\)/, "")}</span>
+                    {isMckenzie(e) ? <span className="rv-chip">McKenzie</span> : null}
                   </span>
                   <strong className="mt-1.5 block text-[15px] leading-5 text-navy-800">{t(e.name)}</strong>
                   <span className="mt-0.5 block text-[13px] leading-5 text-slate-500">{t(CATEGORY_LABEL[e.category])}</span>

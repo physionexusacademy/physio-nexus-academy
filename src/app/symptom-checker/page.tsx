@@ -11,6 +11,7 @@ import {
 import { SymptomCheckerClient } from "./SymptomCheckerLoader";
 import { siteConfig } from "@/lib/site-config";
 
+import { ReviewedBy } from "@/components/ReviewedBy";
 export const metadata: Metadata = {
   title: "MSK Symptom Checker — Free Musculoskeletal Screening",
   description:
@@ -73,6 +74,7 @@ export default function SymptomCheckerPage() {
               <h1 className="mt-5 max-w-4xl text-3xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-[3.35rem]">
                 Understand your MSK symptoms with a smarter clinical screening flow.
               </h1>
+<div className="mt-3 "><ReviewedBy tone="dark" /></div>
 
               <p className="mt-5 max-w-3xl text-base leading-7 text-slate-200 sm:text-lg">
                 Answer a short series of simple questions. The PNA screening engine organizes your symptoms into

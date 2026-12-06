@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import AtlasExplorer from "@/components/clinical-atlas/AtlasExplorer";
+import { ReviewedBy } from "@/components/ReviewedBy";
 import {
   atlasCategories,
   atlasRegions,
@@ -53,6 +54,7 @@ function ClinicalVisualAtlasPageBody() {
           <h1 className="mt-5 text-3xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">
             See the anatomy. Understand the pathology. Apply it clinically.
           </h1>
+<div className="mt-3 "><ReviewedBy tone="dark" /></div>
           <p className="mt-5 max-w-3xl text-base leading-7 text-cyan-50 sm:text-lg">
             A lightweight 3D-first learning library focused on clinically relevant
             anatomy and musculoskeletal pathology — without loading heavy 3D engines

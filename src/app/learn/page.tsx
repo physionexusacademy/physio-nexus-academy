@@ -5,6 +5,7 @@ import { teacherPaths } from "@/lib/teacher/paths";
 import { ClassroomFromCards, LessonCardsProvider, TeacherHomeFromCards } from "@/components/teacher/LessonCardsContext";
 import { TeacherAvatar } from "@/components/teacher/ui";
 
+import { ReviewedBy } from "@/components/ReviewedBy";
 const url = "https://physionexusacademy.com/learn";
 
 export const metadata: Metadata = {
@@ -126,6 +127,7 @@ export default async function LearnPage() {
           <h1 className="mt-2 text-3xl font-bold leading-tight text-navy-800 sm:text-5xl">
             Hard concepts. <span className="text-teal-700">Explained like a great teacher would.</span>
           </h1>
+<div className="mt-3 text-center"><ReviewedBy tone="light" /></div>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
             I talk you through physiotherapy step by step — with stories, analogies, interactive visuals and quick checks — in English or Roman Urdu. Tell me where you are, and I'll plan the route.
           </p>

@@ -60,6 +60,7 @@ export default function PatientServicesPage() {
         }}
       />
       <NexusHero
+      reviewed
         kicker="Clinic wing · Patient care"
         title={<>Physiotherapy services &amp; <span className="nx-gradient-text">patient appointments</span></>}
         lead="A clear pathway for patients: understand your symptoms, request a clinic appointment or a home visit, and our team will follow up to confirm the details."

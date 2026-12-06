@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, BookOpen, ClipboardList, SearchCheck, ShieldChec
 import { mskSpecialTests, mskTestCounts } from "@/lib/msk-special-tests";
 import { TestExplorer } from "@/components/msk-special-tests/TestExplorer";
 
+import { ReviewedBy } from "@/components/ReviewedBy";
 export const dynamic = "force-static";
 export const revalidate = false;
 
@@ -39,6 +40,7 @@ export default function MSKSpecialTestsPage() {
             <h1 className="mt-5 max-w-4xl font-serif text-4xl font-bold leading-tight tracking-tight text-[#102e40] sm:text-5xl">
               MSK Special Tests
             </h1>
+<div className="mt-3 "><ReviewedBy tone="light" /></div>
             <p className="mt-4 max-w-3xl text-[15px] leading-8 text-slate-600 sm:text-base">
               Learn what each test is for, exactly how to apply it, what makes it positive, and what the finding actually means. Clear, practical English for clinical learning, OSCE preparation and supervised practice.
             </p>

@@ -7,6 +7,8 @@ import {
   Home, Landmark, Layers, LibraryBig, MapPin, PersonStanding, Ruler, ScanLine, ShieldCheck, Smile, Sparkles, Star, Stethoscope, TestTube2, Trophy, Users } from "lucide-react";
 import { PnaPathwayArtwork } from "./PnaPathwayArtwork";
 import { motionReduced } from "@/lib/motion";
+import { useLang } from "@/lib/lang";
+import { GROUP_UR, LINK_UR, UI_UR } from "./pathway-ur";
 
 const icons = {
   library: LibraryBig, eye: Eye, hand: Hand, clipboard: ClipboardList,
@@ -102,7 +104,8 @@ const groups: Group[] = [
       { title: "Conditions & Treatment", description: "Assessment, staged rehab plans and when to progress.", href: "/conditions", icon: "clipboard" },
       { title: "Clinical Skills Lab", description: "Sharpen assessment skills — MMT, ROM, neuro exam, balance and outcome measures.", href: "/skills", icon: "skills" },
       { title: "Virtual Patient", description: "Work up 3D patients with hidden diagnoses — red flags included.", href: "/virtual-patient", icon: "patient" },
-      { title: "3D Full Body Scan", description: "Four phone views on a 3D skeleton: screen a client's posture and show them the numbers.", href: "/health-calculators/posture/scan", icon: "scan" },
+      { title: "Health Calculators", description: "BMI, heart-rate zones, one-rep max and outcome-change (MCID) calculators for your clients.", href: "/health-calculators", icon: "calculator" },
+      { title: "Full Posture Scan (3D)", description: "Four phone views on a 3D skeleton: screen a client's posture and show them the numbers.", href: "/health-calculators/posture/scan", icon: "scan" },
       { title: "Daily Clinical Challenge", description: "Five questions daily, points and public leaderboards.", href: "/daily-challenge", icon: "trophy" },
       { title: "RehabVerse for Your Patients", description: "Approve a home programme your patients follow with a 3D guide.", href: "/rehabverse", icon: "rehab" },
       { title: "Patient Handouts", description: "Printable exercise and warning-sign sheets in English and Roman Urdu.", href: "/handouts", icon: "handout" },
@@ -143,9 +146,15 @@ const groups: Group[] = [
 ];
 
 export function PremiumPathwayBrowser({ showAtlas = true }: { showAtlas?: boolean }) {
+  const [lang] = useLang();
+  const ur = lang === "ur";
+  const T = (en: string, key: keyof typeof UI_UR) => (ur ? UI_UR[key] : en);
+  const gx = (g: Group) => (ur && GROUP_UR[g.id] ? { ...g, ...GROUP_UR[g.id] } : g);
+  const lx = (g: Group, l: PortalLink) => (ur && LINK_UR[g.id + "|" + l.title]) || l.description;
   // Closed by default — open only when the visitor picks a pathway.
   const [selected, setSelected] = useState<GroupId | null>(null);
-  const active = selected ? groups.find(group => group.id === selected) ?? null : null;
+  const active0 = selected ? groups.find(group => group.id === selected) ?? null : null;
+  const active = active0 ? gx(active0) : null;
 
   useEffect(() => {
     const fragment = window.location.hash.replace("#pna-zone-", "");
@@ -177,15 +186,15 @@ export function PremiumPathwayBrowser({ showAtlas = true }: { showAtlas?: boolea
       <div className="container-content">
         <div className="pna-sig-header">
           <div>
-            <span className="pna-sig-overline"><span className="nx-live" /> Four entrances · one academy</span>
-            <h2 id="pna-sig-heading">Choose your entrance.</h2>
-            <p>Pick who you are today — we’ll open the doors that matter most for you.</p>
+            <span className="pna-sig-overline"><span className="nx-live" /> {T("Four entrances · one academy","overline")}</span>
+            <h2 id="pna-sig-heading">{T("Choose your entrance.","heading")}</h2>
+            <p>{T("Pick who you are today — we’ll open the doors that matter most for you.","sub")}</p>
           </div>
-          <span className="pna-sig-header-aside"><ShieldCheck size={17} aria-hidden="true"/> Learn · Practice · Grow · Care</span>
+          <span className="pna-sig-header-aside"><ShieldCheck size={17} aria-hidden="true"/> {T("Learn · Practice · Grow · Care","aside")}</span>
         </div>
 
         <div className="pna-vision-pathways" role="group" aria-label="Choose a PNA pathway">
-          {groups.map(group => (
+          {groups.map(g0 => { const group = gx(g0); return (
             <button
               type="button"
               key={group.id}
@@ -207,16 +216,16 @@ export function PremiumPathwayBrowser({ showAtlas = true }: { showAtlas?: boolea
                 loading="lazy"
                 decoding="async"
               />
-              <span className="pna-vision-pathway-state" aria-hidden="true">{selected === group.id ? "Selected" : "Explore"}</span>
+              <span className="pna-vision-pathway-state" aria-hidden="true">{selected === group.id ? T("Selected","selected") : T("Explore","explore")}</span>
               <span className="pna-vision-pathway-arrow"><ChevronRight size={18} aria-hidden="true"/></span>
             </button>
-          ))}
+          ); })}
         </div>
 
         {active ? (
         <section id="pna-pathway-details" className={"pna-sig-detail pna-sig-detail-" + active.id}
           aria-labelledby="pna-sig-active-heading" aria-live="polite">
-          <div className="pna-sig-detail-meta" aria-hidden="true"><span><span className="pna-sig-detail-meta-dot"/> SELECTED PATHWAY</span><strong>{active.number} / 04</strong></div>
+          <div className="pna-sig-detail-meta" aria-hidden="true"><span><span className="pna-sig-detail-meta-dot"/> {T("SELECTED PATHWAY","pathway")}</span><strong>{active.number} / 04</strong></div>
           <div className="pna-sig-detail-head">
             <div className="pna-sig-detail-head-main">
               <span className="pna-sig-overline">{active.kicker}</span>
@@ -246,22 +255,22 @@ export function PremiumPathwayBrowser({ showAtlas = true }: { showAtlas?: boolea
                     ) : (
                       <span className="pna-tile-glyph"><Icon size={34} /></span>
                     )}
-                    {link.featured && <em className="pna-tile-ribbon">Featured</em>}
+                    {link.featured && <em className="pna-tile-ribbon">{T("Featured","featured")}</em>}
                   </span>
                   <span className="pna-tile-body">
                     <span className="pna-tile-icon" aria-hidden="true"><Icon size={18} /></span>
                     <strong className="pna-tile-title">{link.title}<ArrowRight className="pna-tile-arrow" size={15} aria-hidden="true" /></strong>
-                    <span className="pna-tile-desc">{link.description}</span>
+                    <span className="pna-tile-desc">{lx(active0 as Group, link)}</span>
                   </span>
                 </a>
               );
             })}
           </div>
-          <p className="pna-sig-access-note">Looking for something else? Select another pathway above or use the search bar.</p>
+          <p className="pna-sig-access-note">{T("Looking for something else? Select another pathway above or use the search bar.","more")}</p>
         </section>
         ) : (
           <p className="pna-sig-access-note" style={{marginTop: "1.25rem", textAlign: "center"}}>
-            Tap a pathway above to open its menu.
+            {T("Tap a pathway above to open its menu.","tap")}
           </p>
         )}
       </div>

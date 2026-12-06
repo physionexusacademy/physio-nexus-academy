@@ -3,6 +3,7 @@ import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import Link from "next/link";
 import { ArrowRight, Calculator, HeartPulse, Layers, ScanLine } from "lucide-react";
 
+import { ReviewedBy } from "@/components/ReviewedBy";
 const url = "https://physionexusacademy.com/health-calculators";
 
 export const metadata: Metadata = {
@@ -59,6 +60,7 @@ export default function HealthCalculatorsPage() {
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-teal-700">Free tools</p>
       <h1 className="mt-2 text-3xl font-bold text-navy-800 sm:text-4xl">Health and clinical calculators</h1>
+<div className="mt-3 "><ReviewedBy tone="light" /></div>
       <p className="mt-3 max-w-2xl text-slate-600">Everything is calculated in your browser: nothing is sent or stored. They are teaching and screening aids and never replace a clinician&apos;s judgement.</p>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {tools.map((tool) => (

@@ -55,3 +55,7 @@ export function goalsOf(e: ExerciseDef): string[] {
   const text = `${(e.indications ?? []).join(" ")} ${e.summary.en} ${e.targets}`;
   return GOALS.filter((g) => g.re.test(text)).map((g) => g.id);
 }
+
+/** The McKenzie (mechanical diagnosis and therapy) exercises, authored in library/mckenzie.ts. Kept as ids here so the browser does not load that file. */
+export const MCKENZIE_IDS: readonly string[] = ["prone-press-up", "double-knees-to-chest", "standing-extension", "standing-flexion"];
+export const isMckenzie = (e: { id: string }) => MCKENZIE_IDS.includes(e.id);

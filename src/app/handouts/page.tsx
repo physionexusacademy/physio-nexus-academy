@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, FileText } from "lucide-react";
 import { handouts } from "@/lib/handouts";
 
+import { ReviewedBy } from "@/components/ReviewedBy";
 const url = "https://physionexusacademy.com/handouts";
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function HandoutsPage() {
     <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
       <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-teal-700">For patients and clinicians</p>
       <h1 className="mt-2 text-3xl font-bold text-navy-800 sm:text-4xl">Printable patient handouts</h1>
+<div className="mt-3 "><ReviewedBy tone="light" /></div>
       <p className="mt-3 max-w-2xl text-slate-600">
         Simple exercise and advice sheets in English and Roman Urdu, with the warning signs on every page. Open one, choose the language, and print it or save it as a PDF.
       </p>
