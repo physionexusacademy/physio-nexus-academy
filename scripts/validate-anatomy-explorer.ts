@@ -79,12 +79,23 @@ for (const rid of BASE) for (const p of index.regions[rid].parts) {
 ok(seen.size > 300, `the body has more than 300 structures (${seen.size})`);
 ok([...types].every((t) => ["bone", "muscle", "tendon", "ligament", "joint", "nerve", "vessel"].includes(t)), `every structure type is a layer (${[...types].join(", ")})`);
 
+/* 4b. the explorer loads a light, compressed copy of every file (the lens keeps the full-detail ones), small enough for a low-end phone */
+const LITE = "public/anatomy-explorer/models";
+let liteBytes = 0;
+for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith(".glb"))) {
+  ok(fs.existsSync(`${LITE}/${f}`), `${f}: light copy exists`);
+  if (fs.existsSync(`${LITE}/${f}`)) { const b = fs.statSync(`${LITE}/${f}`).size; liteBytes += b; ok(b < fs.statSync(`${DIR}/${f}`).size, `${f}: light copy is smaller`); }
+}
+ok(liteBytes < 8e6, `the light models are under 8 MB in total (${(liteBytes / 1e6).toFixed(1)} MB)`);
+ok(fs.existsSync(`${LITE}/regions.json`) && read(`${LITE}/regions.json`) === read(`${DIR}/regions.json`), "the light copy has the same regions index");
+
 /* 5. the page: credit, browser-only, no camera, nothing sent out */
 const explorer = read("src/app/anatomy-explorer/Explorer.tsx");
 const engine = read("src/components/anatomy-explorer/explorer-engine.ts");
 const loader = read("src/app/anatomy-explorer/ExplorerLoader.tsx");
 const page = read("src/app/anatomy-explorer/page.tsx");
 ok(/BodyParts3D/.test(explorer) && /CC BY 4\.0/.test(explorer) && /Database Center for Life Science/.test(explorer), "the page shows the BodyParts3D credit and licence");
+ok(/anatomy-explorer\/models/.test(explorer) && /MeshoptDecoder/.test(engine), "the explorer loads the light copy and decodes it");
 ok(/ssr:\s*false/.test(loader) && !/three/.test(page) && !/explorer-engine/.test(page), "the 3D code loads in the browser only and is not part of the server page");
 ok(!/getUserMedia|openCamera|formcheck/.test(explorer + engine), "the explorer does not use the camera");
 ok(!/POST|sendBeacon|XMLHttpRequest/.test(explorer + engine), "nothing is sent out");

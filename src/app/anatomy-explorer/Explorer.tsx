@@ -14,7 +14,7 @@ import { AREA_IDS, type AreaId } from "@/lib/anatomy-explorer/areas";
 import { loadCard, type TreatmentCard } from "@/lib/anatomy-explorer/treatment";
 import "./explorer.css";
 
-const MODELS = "/anatomy-lens/models/";
+const MODELS = "/anatomy-explorer/models/"; // light copy of the Anatomy Lens models (see scripts/optimize-explorer-models.mjs)
 const CREDIT = "Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0), adapted by Physio Nexus Academy.";
 const LAYER_NAME: Record<Layer, { en: string; ur: string; dot: string }> = {
   bone: { en: "Bones", ur: "Haddiyan", dot: "#e8dcc2" },

@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import type { ModelIndex, PartMeta, Side, V3 } from "../anatomy-lens/engine";
 import { groupOf } from "../../lib/anatomy-lens/groups";
 import { areaOf, anchorsOf, AREA_FOCUS, type AreaId, type BodyPoints } from "../../lib/anatomy-explorer/areas";
@@ -21,6 +22,8 @@ export type Item = {
   meshes: THREE.Mesh[]; base: THREE.Color; box: THREE.Box3; hidden: boolean;
 };
 
+/** phones with little memory or few cores get a lighter canvas (no edge smoothing, lower resolution) */
+const LOW_END = typeof navigator !== "undefined" && ((navigator as unknown as { deviceMemory?: number }).deviceMemory ?? 8) <= 4 || (typeof navigator !== "undefined" && (navigator.hardwareConcurrency ?? 8) <= 4);
 const BASE_REGIONS = ["spine-trunk", "head-neck", "shoulder", "hip-pelvis", "knee", "ankle-foot", "elbow-forearm", "wrist-hand"];
 const COLOR: Record<string, number> = { bone: 0xe8dcc2, ligament: 0xf4eed2, tendon: 0xf6f0d6, joint: 0x7fc4d8, nerve: 0xf2d33c, vessel: 0xd8342c };
 const hash = (s: string) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
@@ -58,8 +61,8 @@ export class ExplorerEngine {
   constructor(private canvas: HTMLCanvasElement, private index: ModelIndex) {
     this.body = index.points as BodyPoints;
     this.anchors = anchorsOf(this.body);
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !LOW_END, alpha: true, powerPreference: "high-performance" });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, LOW_END ? 1.25 : 2));
     canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
     canvas.addEventListener("webglcontextrestored", () => this.requestRender());
     this.renderer.setClearColor(0x000000, 0);
@@ -129,6 +132,7 @@ export class ExplorerEngine {
     this.failed = []; this.errors = {};
     files.sort((a, b) => Number(a.startsWith("supplement-")) - Number(b.startsWith("supplement-")) || (byFile.get(b)!.length - byFile.get(a)!.length));
     const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
     let done = 0;
     const queue = [...files];
     const worker = async () => {
