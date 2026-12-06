@@ -12,3 +12,10 @@ One whole 3D body built from the Anatomy Lens model (BodyParts3D, CC BY 4.0).
 Models: the explorer loads a light copy (`public/anatomy-explorer/models`, ~5 MB, made by `node scripts/optimize-explorer-models.mjs`: fewer triangles, quantised, meshopt-compressed); the Anatomy Lens keeps the full-detail files.
 Code: `src/app/anatomy-explorer/`, `src/components/anatomy-explorer/explorer-engine.ts`, `src/lib/anatomy-explorer/`.
 Check: `npm run validate:anatomy-explorer`.
+
+## Accuracy (what is real, what is a guide, what is missing)
+- Real (BodyParts3D 4.0, one average adult male): bones, ~55 muscles incl. the external oblique, spinal discs, a few ligaments. Left/right and joint positions checked on the model (343 sided structures, none on the wrong side).
+- Guide, marked "(approx.)": nerves, main arteries (`src/components/anatomy-lens/schematic.ts`), the four knee ligaments and the patellar tendon (`addConnective()` in the engine, drawn between the real bones on screen).
+- Not in the source ("unavailable" in the pack): sternum, internal oblique, transversus abdominis, rectus abdominis, latissimus dorsi, multifidus, menisci, labrum, rotator cuff tendons, spinal cord, organs, fascia, skin. The page lists these.
+- The abdominal muscle file is kept in `scripts/anatomy-explorer/source/` and compressed by `scripts/optimize-explorer-models.mjs`.
+- Problem lists, treatment cards and descriptions are general education, pending physiotherapist review.

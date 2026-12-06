@@ -25,7 +25,7 @@ export type Item = {
 /** phones with little memory or few cores get a lighter canvas (no edge smoothing, lower resolution) */
 const LOW_END = typeof navigator !== "undefined" && ((navigator as unknown as { deviceMemory?: number }).deviceMemory ?? 8) <= 4 || (typeof navigator !== "undefined" && (navigator.hardwareConcurrency ?? 8) <= 4);
 const BASE_REGIONS = ["spine-trunk", "head-neck", "shoulder", "hip-pelvis", "knee", "ankle-foot", "elbow-forearm", "wrist-hand"];
-const COLOR: Record<string, number> = { bone: 0xe8dcc2, ligament: 0xf4eed2, tendon: 0xf6f0d6, joint: 0x7fc4d8, nerve: 0xf2d33c, vessel: 0xd8342c };
+const COLOR: Record<string, number> = { bone: 0xe8dcc2, ligament: 0xf3d97a, tendon: 0xf8e59a, joint: 0x7fc4d8, nerve: 0xf2d33c, vessel: 0xd8342c };
 const hash = (s: string) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
 export const layerOfType = (t: string): Layer => (t === "joint" ? "disc" : (t as Layer));
 function colorFor(slug: string, type: string): THREE.Color {
@@ -123,13 +123,11 @@ export class ExplorerEngine {
 
   /** loads every file, base files first (bones and the main muscles), and adds each structure as soon as its file has arrived */
   failed: string[] = [];
-  /** why each file failed (shown on the screen so a problem on one phone can be diagnosed) */
-  errors: Record<string, string> = {};
 
   async load(base: string, opts: { onProgress?: (done: number, total: number) => void; onAdded?: () => void; skipSupplements?: boolean; only?: string[] } = {}) {
     const byFile = this.plan();
     const files = [...byFile.keys()].filter((f) => !(opts.skipSupplements && f.startsWith("supplement-")) && (!opts.only || opts.only.includes(f)));
-    this.failed = []; this.errors = {};
+    this.failed = [];
     files.sort((a, b) => Number(a.startsWith("supplement-")) - Number(b.startsWith("supplement-")) || (byFile.get(b)!.length - byFile.get(a)!.length));
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
@@ -142,7 +140,7 @@ export class ExplorerEngine {
           let gltf: Awaited<ReturnType<typeof loader.loadAsync>> | null = null;
           for (let attempt = 0; attempt < 3 && !gltf && !this.disposed; attempt++) {
             try { gltf = await loader.loadAsync(base + file); }
-            catch (e) { this.errors[file] = String((e as Error)?.message ?? e).slice(0, 80); await new Promise((r) => setTimeout(r, 800 * (attempt + 1))); }
+            catch { await new Promise((r) => setTimeout(r, 600 * (attempt + 1))); }
           }
           if (this.disposed) return;
           if (!gltf) { this.failed.push(file); opts.onProgress?.(++done, files.length); continue; }
@@ -156,7 +154,7 @@ export class ExplorerEngine {
         opts.onProgress?.(++done, files.length);
       }
     };
-    await Promise.all([worker()]);
+    await Promise.all([worker(), worker()]);
   }
 
   private addStructure(meta: PartMeta, node: THREE.Object3D | undefined) {
@@ -185,6 +183,58 @@ export class ExplorerEngine {
     const item: Item = { id: meta.n.split(":").pop()! + meta.s, slug, label: meta.l, type: meta.t, layer: layerOfType(meta.t), side: meta.s, gk: grp.k, gl: grp.l, area: areaOf([c.x, c.y, c.z], this.body, this.anchors), approx: false, meshes, base, box, hidden: false };
     for (const m of meshes) m.userData.item = item;
     this.items.push(item);
+  }
+
+  /**
+   * The ligaments, tendon and muscle band the source data does not have (it lists them as "unavailable"): the four knee ligaments and the patellar tendon.
+   * They are drawn as thin straps between the real bones that are already on the screen, so they sit in the right place for this body, but their exact shape is a guide.
+   * Named "(approx.)" and marked so the screen says so.
+   */
+  addConnective() {
+    if (this.items.some((i) => i.approx && i.type === "ligament")) return;
+    const find = (slug: string, side: Side) => this.items.find((i) => i.slug === slug && i.side === side && !i.approx);
+    const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+    const strap = (k: string, l: string, t: "ligament" | "tendon" | "muscle", side: Side, pts: THREE.Vector3[], r: number, flat = 1) => {
+      const curve = new THREE.CatmullRomCurve3(pts, false, "centripetal");
+      const geo = new THREE.TubeGeometry(curve, 40, r, 8, false);
+      if (flat !== 1) { // a flat band: squash the tube front-to-back
+        const c = geo.boundingBox ?? (geo.computeBoundingBox(), geo.boundingBox!);
+        const zc = (c.min.z + c.max.z) / 2; const pos = geo.attributes.position;
+        for (let n = 0; n < pos.count; n++) pos.setZ(n, zc + (pos.getZ(n) - zc) * flat);
+        geo.computeVertexNormals();
+      }
+      const base = colorFor(k, t);
+      const mat = new THREE.MeshStandardMaterial({ color: base.clone(), roughness: 0.5, metalness: 0, side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.frustumCulled = false;
+      geo.computeBoundingBox();
+      const box = geo.boundingBox!.clone(); const c = box.getCenter(new THREE.Vector3());
+      this.geometries.add(geo); this.root.add(mesh);
+      const item: Item = { id: k + side, slug: k, label: l, type: t, layer: layerOfType(t), side, gk: k + side, gl: l, area: areaOf([c.x, c.y, c.z], this.body, this.anchors), approx: true, meshes: [mesh], base, box, hidden: false };
+      mesh.userData.item = item; this.items.push(item);
+    };
+    for (const side of ["left", "right"] as Side[]) {
+      const sg = side === "left" ? 1 : -1; // +x is the person's left, so "lateral" is +sg
+      const K = this.body[side].knee, kn = V(K[0], K[1], K[2]);
+      const fem = find("femur", side), tib = find("tibia", side), fib = find("fibula", side), pat = find("patella", side);
+      if (!fem || !tib) continue;
+      const at = (dx: number, dy: number, dz: number) => V(kn.x + sg * dx, kn.y + dy, kn.z + dz);
+      // cruciates: crossed between the femoral notch and the tibial spine (the ACL runs from the back-outside of the notch forward and inward, the PCL the other way)
+      strap("anterior-cruciate-ligament", "Anterior cruciate ligament (approx.)", "ligament", side, [at(0.010, 0.016, -0.014), at(0.004, 0.002, -0.004), at(-0.004, -0.012, 0.010)], 0.0032);
+      strap("posterior-cruciate-ligament", "Posterior cruciate ligament (approx.)", "ligament", side, [at(-0.010, 0.016, 0.004), at(-0.004, 0.0, -0.006), at(0.0, -0.014, -0.022)], 0.0035);
+      // collaterals: medial one is the broad strap from the inner femoral condyle to the inner tibia, the lateral one the cord from the outer condyle to the fibular head
+      const tw = (tib.box.max.x - tib.box.min.x) / 2, tcx = (tib.box.max.x + tib.box.min.x) / 2;
+      const medialX = tcx - sg * tw * 0.92, lateralX = tcx + sg * tw * 0.92;
+      strap("medial-collateral-ligament", "Medial collateral ligament (approx.)", "ligament", side, [V(medialX, kn.y + 0.016, kn.z - 0.004), V(medialX - sg * 0.001, kn.y - 0.02, kn.z - 0.002), V(medialX, kn.y - 0.06, kn.z + 0.002)], 0.0042, 0.35);
+      const fx = fib ? (fib.box.max.x + fib.box.min.x) / 2 : lateralX, fz = fib ? (fib.box.max.z + fib.box.min.z) / 2 : kn.z;
+      strap("lateral-collateral-ligament", "Lateral collateral ligament (approx.)", "ligament", side, [V(lateralX, kn.y + 0.014, kn.z - 0.006), V((lateralX + fx) / 2, kn.y - 0.012, (kn.z + fz) / 2), V(fx, kn.y - 0.032, fz + 0.004)], 0.003);
+      // patellar tendon: the lower point of the kneecap down to the bump on the front of the tibia
+      if (pat) {
+        const px = (pat.box.max.x + pat.box.min.x) / 2;
+        strap("patellar-tendon", "Patellar tendon (approx.)", "tendon", side, [V(px, pat.box.min.y + 0.006, pat.box.max.z - 0.006), V(px, (pat.box.min.y + tib.box.max.y - 0.07) / 2 + 0.008, tib.box.max.z + 0.002), V(px, kn.y - 0.058, tib.box.max.z - 0.004)], 0.0058, 0.5);
+      }
+    }
+    this.applyState();
   }
 
   /** nerves and arteries as thin tubes along their usual course (approximate; named so on the screen) */
