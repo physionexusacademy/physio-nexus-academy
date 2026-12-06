@@ -70,6 +70,9 @@ export function HomeTestimonials() {
           </div>
         </section>
       ) : null}
+      <p className="container-content pb-10 text-center text-sm text-slate-600">
+        Used PNA? <a href="/feedback" className="font-bold text-teal-700 underline-offset-2 hover:underline">Share your experience</a> — good or bad, we read every one.
+      </p>
     </div>
   );
 }
