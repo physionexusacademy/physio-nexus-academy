@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { AlertTriangle, Bell, ClipboardList, FlaskConical, LayoutDashboard, MessageCircle, Phone, Sparkles, Users } from "lucide-react";
-import { getFollowups, getInbox, getRegistrations, getStudyQueue, getStudySettings } from "@/lib/rehabverse/api";
+import { getFollowups, getInbox, getRegistrations, getResearchMode, getStudyQueue, getStudySettings } from "@/lib/rehabverse/api";
 import { AccountRequests } from "@/components/rehabverse/admin/AccountRequests";
+import { ResearchModeSwitch } from "@/components/rehabverse/admin/ResearchModeSwitch";
 import { StudySetting } from "@/components/rehabverse/admin/StudySetting";
 import { requireAdmin } from "@/lib/supabase/require-admin";
 import { MarkRead } from "./MarkRead";
@@ -23,12 +24,13 @@ function Card({ title, count, children, tone }: { title: string; count: number; 
 
 export default async function RehabVerseInbox() {
   await requireAdmin();
-  const [inbox, followups, registrations, study, studyQueue] = await Promise.all([
+  const [inbox, followups, registrations, study, studyQueue, mode] = await Promise.all([
     getInbox(),
     getFollowups().catch(() => []), // follow-ups need the reminders migration; until then the list is simply empty
     getRegistrations().catch(() => ({ pending: [], recent: [] })), // account requests need the approval migration
     getStudySettings().catch(() => null), // the study setting needs the screening migration
     getStudyQueue().catch(() => null), // the Research Room needs its own migration
+    getResearchMode().catch(() => null), // the switch needs its own migration
   ]);
   const flagged = inbox.assessments.filter((a) => a.red_flag_level !== "none");
   const toReview = inbox.assessments.filter((a) => a.red_flag_level === "none");
@@ -50,7 +52,8 @@ export default async function RehabVerseInbox() {
         </div>
       </div>
 
-      <AccountRequests pending={registrations.pending} recent={registrations.recent} studyRecruiting={studyQueue?.recruiting === true} />
+      <AccountRequests pending={registrations.pending} recent={registrations.recent} studyRecruiting={studyQueue?.recruiting === true && mode?.on !== false} />
+      {mode ? <ResearchModeSwitch value={mode} /> : null}
       {study ? <StudySetting value={study.screening_visibility} /> : null}
 
       <div className="grid gap-4 lg:grid-cols-2">

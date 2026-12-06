@@ -39,11 +39,11 @@ const text = (value: unknown, max: number) => (typeof value === "string" ? value
 export async function saveFormCheckSetAction(input: SaveFormCheckInput): Promise<SaveFormCheckResult> {
   try {
     if (!(await gateAi("camera", "rehabverse/formcheck-actions#saveFormCheckSet")).allowed) return { ok: false, error: "ai_off" };
-    if (!(await liveStudyRules()).camera) return { ok: false, error: "ai_off" }; // a recruiting study that leaves the camera out
     if (!input || !specFor(input.specId) || (input.pass !== 1 && input.pass !== 2) || (input.side !== null && input.side !== "left" && input.side !== "right") || !input.summary) return { ok: false, error: "bad_request" };
     const overview = await getOverview();
     const patient = overview.patient;
     if (!patient) return { ok: false, error: "ai_off" };
+    if (!(await liveStudyRules(patient.id)).camera) return { ok: false, error: "ai_off" }; // a recruiting study that leaves the camera out (not while paused, unless enrolled)
 
     const s = input.summary;
     const sw = input.software;

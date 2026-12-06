@@ -134,6 +134,14 @@ export async function setScreeningVisibilityAction(value: "immediate" | "after_r
   } catch (e) { return fail(e); }
 }
 
+/** Turn research mode on or off (admin only; a reason is required and the change is logged). Off = the study is paused and the platform works normally for everyone not enrolled. */
+export async function setResearchModeAction(on: boolean, reason: string): Promise<Result<{ on: boolean }>> {
+  try {
+    const r = await rpc<{ on: boolean }>("rehab_admin_set_research_mode", { p_on: on, p_reason: reason });
+    return { ok: true, on: r.on };
+  } catch (e) { return fail(e); }
+}
+
 /** Approve or reject a new account request. The database refuses anyone who is not staff and writes the decision to the audit log. */
 export async function decideRegistrationAction(patientId: string, decision: "approve" | "reject", note?: string): Promise<Result<{ status: string; phone: string | null; fullName: string; language: "en" | "ru" }>> {
   try {
