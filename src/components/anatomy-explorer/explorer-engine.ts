@@ -120,11 +120,13 @@ export class ExplorerEngine {
 
   /** loads every file, base files first (bones and the main muscles), and adds each structure as soon as its file has arrived */
   failed: string[] = [];
+  /** why each file failed (shown on the screen so a problem on one phone can be diagnosed) */
+  errors: Record<string, string> = {};
 
   async load(base: string, opts: { onProgress?: (done: number, total: number) => void; onAdded?: () => void; skipSupplements?: boolean; only?: string[] } = {}) {
     const byFile = this.plan();
     const files = [...byFile.keys()].filter((f) => !(opts.skipSupplements && f.startsWith("supplement-")) && (!opts.only || opts.only.includes(f)));
-    this.failed = [];
+    this.failed = []; this.errors = {};
     files.sort((a, b) => Number(a.startsWith("supplement-")) - Number(b.startsWith("supplement-")) || (byFile.get(b)!.length - byFile.get(a)!.length));
     const loader = new GLTFLoader();
     let done = 0;
@@ -136,7 +138,7 @@ export class ExplorerEngine {
           let gltf: Awaited<ReturnType<typeof loader.loadAsync>> | null = null;
           for (let attempt = 0; attempt < 3 && !gltf && !this.disposed; attempt++) {
             try { gltf = await loader.loadAsync(base + file); }
-            catch { await new Promise((r) => setTimeout(r, 600 * (attempt + 1))); }
+            catch (e) { this.errors[file] = String((e as Error)?.message ?? e).slice(0, 80); await new Promise((r) => setTimeout(r, 800 * (attempt + 1))); }
           }
           if (this.disposed) return;
           if (!gltf) { this.failed.push(file); opts.onProgress?.(++done, files.length); continue; }
@@ -150,7 +152,7 @@ export class ExplorerEngine {
         opts.onProgress?.(++done, files.length);
       }
     };
-    await Promise.all([worker(), worker()]);
+    await Promise.all([worker()]);
   }
 
   private addStructure(meta: PartMeta, node: THREE.Object3D | undefined) {
