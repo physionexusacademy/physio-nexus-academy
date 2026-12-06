@@ -38,6 +38,14 @@ export default function Explorer() {
   const ur = lang === "ur";
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<ExplorerEngine | null>(null);
+  const [missing, setMissing] = useState(0);
+  const retryMissing = useCallback(async () => {
+    const eng = engine.current; if (!eng) return;
+    const only = eng.failed.slice();
+    setMissing(0); setProgress({ done: 0, total: only.length || 1 });
+    await eng.load(MODELS, { only, onProgress: (done, total) => setProgress({ done, total }), onAdded: () => setCount(eng.items.length) });
+    setProgress(null); setCount(eng.items.length); setMissing(eng.failed.length);
+  }, []);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>({ done: 0, total: 1 });
   const [error, setError] = useState(false);
   const [count, setCount] = useState(0);
@@ -71,7 +79,7 @@ export default function Explorer() {
           onProgress: (done, total) => alive && setProgress({ done, total }),
           onAdded: () => alive && setCount(eng.items.length),
         });
-        if (alive) { setProgress(null); setCount(eng.items.length); }
+        if (alive) { setProgress(null); setCount(eng.items.length); setMissing(eng.failed.length); }
       } catch { if (alive) { setError(true); setProgress(null); } }
     })();
     return () => { alive = false; engine.current?.dispose(); engine.current = null; };
@@ -173,6 +181,12 @@ export default function Explorer() {
           )}
           {error && <div className="ax-loading" role="alert">{t("The 3D model could not load. Check your connection and reload.", "3D model load nahi ho saka. Connection check karke dobara load karein.")}</div>}
           {!progress && !selected && !error && <p className="ax-hint">{t("Drag to turn · scroll or pinch to zoom · tap any part", "Ghumane ke liye drag · zoom ke liye scroll ya pinch · kisi bhi hisse par tap")}</p>}
+          {missing > 0 && !progress && (
+            <div className="ax-loading" role="alert">
+              <span>{t("Some parts did not load (weak connection).", "Kuch hisse load nahi hue (connection kamzor).")}</span>
+              <button type="button" className="ax-link" onClick={retryMissing}>{t("Try again", "Dobara koshish karein")}</button>
+            </div>
+          )}
           {saveData && <p className="ax-hint">{t("Data saver is on: muscles and ligaments were not loaded.", "Data saver on hai: muscles aur ligaments load nahi hue.")}</p>}
           {hidden > 0 && <button type="button" className="ax-restore" onClick={restore}><Eye aria-hidden="true" /> {t(`Show ${hidden} hidden`, `${hidden} chhupe hue dikhayein`)}</button>}
         </div>

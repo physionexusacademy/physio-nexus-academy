@@ -60,6 +60,8 @@ export class ExplorerEngine {
     this.anchors = anchorsOf(this.body);
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
+    canvas.addEventListener("webglcontextrestored", () => this.requestRender());
     this.renderer.setClearColor(0x000000, 0);
     this.scene.add(this.root);
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a97a3, 1.05));
@@ -117,9 +119,12 @@ export class ExplorerEngine {
   }
 
   /** loads every file, base files first (bones and the main muscles), and adds each structure as soon as its file has arrived */
-  async load(base: string, opts: { onProgress?: (done: number, total: number) => void; onAdded?: () => void; skipSupplements?: boolean } = {}) {
+  failed: string[] = [];
+
+  async load(base: string, opts: { onProgress?: (done: number, total: number) => void; onAdded?: () => void; skipSupplements?: boolean; only?: string[] } = {}) {
     const byFile = this.plan();
-    const files = [...byFile.keys()].filter((f) => !(opts.skipSupplements && f.startsWith("supplement-")));
+    const files = [...byFile.keys()].filter((f) => !(opts.skipSupplements && f.startsWith("supplement-")) && (!opts.only || opts.only.includes(f)));
+    this.failed = [];
     files.sort((a, b) => Number(a.startsWith("supplement-")) - Number(b.startsWith("supplement-")) || (byFile.get(b)!.length - byFile.get(a)!.length));
     const loader = new GLTFLoader();
     let done = 0;
@@ -127,19 +132,25 @@ export class ExplorerEngine {
     const worker = async () => {
       for (let file = queue.shift(); file && !this.disposed; file = queue.shift()) {
         try {
-          const gltf = await loader.loadAsync(base + file);
+          // a phone on a weak connection can drop a big file: try each one up to three times before giving up on it
+          let gltf: Awaited<ReturnType<typeof loader.loadAsync>> | null = null;
+          for (let attempt = 0; attempt < 3 && !gltf && !this.disposed; attempt++) {
+            try { gltf = await loader.loadAsync(base + file); }
+            catch { await new Promise((r) => setTimeout(r, 600 * (attempt + 1))); }
+          }
           if (this.disposed) return;
+          if (!gltf) { this.failed.push(file); opts.onProgress?.(++done, files.length); continue; }
           gltf.scene.updateMatrixWorld(true);
           const byName = new Map<string, THREE.Object3D>();
           gltf.scene.traverse((o) => { const n = (o.userData?.name as string | undefined) ?? o.name; if (n) byName.set(n, o); });
           for (const { meta } of byFile.get(file)!) this.addStructure(meta, byName.get(meta.n));
           this.applyState();
           opts.onAdded?.();
-        } catch { /* a file that does not load leaves its structures out; the rest still works */ }
+        } catch { this.failed.push(file); }
         opts.onProgress?.(++done, files.length);
       }
     };
-    await Promise.all([worker(), worker(), worker()]);
+    await Promise.all([worker(), worker()]);
   }
 
   private addStructure(meta: PartMeta, node: THREE.Object3D | undefined) {
