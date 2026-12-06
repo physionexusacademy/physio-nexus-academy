@@ -88,3 +88,14 @@
 .ax-about b{color:#0e2a47}
 /* the site's global heading style makes h1 text pale/gradient; the explorer's hero heading stays solid navy */
 .ax-hero h1{color:var(--ax-navy)!important;-webkit-text-fill-color:var(--ax-navy)!important;background:none!important;text-shadow:none!important}
+
+/* quiz */
+.ax-qopts{display:inline-flex;gap:6px}
+.ax-qopts select{min-height:40px;border-radius:12px;border:1px solid var(--ax-line);background:#fff!important;color:var(--ax-navy)!important;font-weight:700;padding:0 8px;font-size:14px}
+.ax-quizbar{position:absolute;left:10px;right:10px;top:10px;z-index:3;display:grid;gap:3px;justify-items:center;text-align:center;padding:10px 14px;border-radius:16px;background:#ffffffef;border:1px solid var(--ax-line);box-shadow:0 8px 26px -16px #174b63;color:var(--ax-navy)!important;pointer-events:auto}
+.ax-quizbar strong{font-size:17px;color:var(--ax-navy)!important}
+.ax-quizbar small{font-size:12.5px;color:#587286!important;font-weight:700}
+.ax-quizbar span{font-size:13.5px;color:#2d4458}
+.ax-quizbar .ax-qok{color:#0a7a45!important;font-weight:800}
+.ax-quizbar .ax-qno{color:#a1281f!important;font-weight:700;display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.ax-quizbar button{min-height:38px;border-radius:12px;border:1px solid #0b6b73;background:#0b6b73;color:#fff!important;font-weight:800;padding:0 14px;margin:2px 4px;cursor:pointer}

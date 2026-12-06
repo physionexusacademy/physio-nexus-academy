@@ -3,6 +3,7 @@ import { LENS_REGIONS } from "../src/lib/anatomy-lens/lens-regions.ts";
 import { CONDITION_TITLES } from "../src/lib/anatomy-lens/condition-titles.ts";
 import { AREA_FOCUS, AREA_IDS, anchorsOf, areaOf, type BodyPoints } from "../src/lib/anatomy-explorer/areas.ts";
 import { cardFromGuide, lead } from "../src/lib/anatomy-explorer/treatment.ts";
+import { buildPool, COMMON_SLUGS, isCorrect, makeRound, promptFor, type QItem } from "../src/lib/anatomy-explorer/quiz.ts";
 import { explorerHref, forCondition, forExercise, forLecture, LINK_SLUGS } from "../src/lib/anatomy-explorer/links.ts";
 
 /**
@@ -109,7 +110,7 @@ ok(/aria-label/.test(explorer) && /type="search"/.test(explorer), "the model has
 
 /* 6. links from the rest of the site: plain links, nothing of the 3D code on those pages, every structure they name exists in the model */
 const modelSlugs = new Set<string>();
-for (const rid of BASE) for (const p of index.regions[rid].parts) modelSlugs.add(p.k);
+for (const rid of BASE) for (const p of liteIdx.regions[rid].parts) modelSlugs.add(p.k);
 for (const sl of LINK_SLUGS) ok(modelSlugs.has(sl), `link structure ${sl} exists in the model`);
 ok(explorerHref({ area: "knee" }) === "/anatomy-explorer?area=knee" && explorerHref({ focus: ["soleus", "gastrocnemius"] }) === "/anatomy-explorer?focus=soleus,gastrocnemius" && explorerHref({}) === "/anatomy-explorer", "the link format");
 for (const r of LENS_REGIONS) for (const slug of r.problems) ok(LENS_REGIONS.filter((x) => x.problems.includes(slug)).some((x) => x.id === forCondition(slug, "whole")?.area), `${slug}: the guide links to an area that lists it`);
@@ -127,6 +128,24 @@ ok(exTotal === 0 || withLink > exTotal * 0.2, `a fair share of the exercises nam
 ok(/forCondition/.test(read("src/app/conditions/[slug]/page.tsx")) && /forLecture/.test(read("src/app/learn/[slug]/page.tsx")) && /forExercise/.test(read("src/components/rehabverse/ExerciseDetails.tsx")), "the condition guide, the lecture and the exercise page carry the link");
 ok(!/anatomy-explorer\/(Explorer|ExplorerLoader)|explorer-engine|from "three/.test(read("src/app/conditions/[slug]/page.tsx") + read("src/app/conditions/ConditionGuide.tsx") + read("src/app/learn/[slug]/page.tsx") + read("src/components/rehabverse/ExerciseDetails.tsx") + read("src/lib/anatomy-explorer/links.ts")), "those pages and the link helper import none of the 3D code");
 ok(/URLSearchParams/.test(explorer) && /focus/.test(explorer) && /area/.test(explorer), "the explorer reads ?area= and ?focus=");
+/* 7. the quiz: questions only from real structures, never the guides or the grouped hand and foot bones, a fixed set of common ones, and a tap is right only on the same structure and side */
+for (const sl of COMMON_SLUGS) ok(modelSlugs.has(sl), `quiz structure ${sl} exists in the model`);
+const qItems: QItem[] = [];
+const seenQ = new Set<string>();
+for (const rid of BASE) for (const p of liteIdx.regions[rid].parts) { const k = p.n + p.s; if (seenQ.has(k)) continue; seenQ.add(k); qItems.push({ slug: p.k, label: p.l, type: p.t, side: p.s as QItem["side"], gk: p.k, approx: false }); }
+qItems.push({ slug: "median-nerve", label: "Median nerve (approx.)", type: "nerve", side: "left", gk: "median-nerve", approx: true }, { slug: "x", label: "Fifth metacarpal", type: "bone", side: "left", gk: "g-metacarpals", approx: false });
+const muscles = buildPool(qItems, "muscle", "all"), bones = buildPool(qItems, "bone", "all"), common = buildPool(qItems, "both", "common");
+ok(muscles.length > 80 && bones.length > 100, `the quiz has enough muscles and bones (${muscles.length}, ${bones.length})`);
+ok(muscles.every((q) => q.type === "muscle") && bones.every((q) => q.type === "bone") && !bones.some((q) => q.slug === "x") && ![...muscles, ...bones].some((q) => q.slug === "median-nerve"), "a muscle quiz asks only about muscles, a bone quiz only bones, never an approximate guide or a grouped small bone");
+ok(common.length >= 40 && common.every((q) => COMMON_SLUGS.includes(q.slug)), `the common level has only common structures (${common.length} questions)`);
+ok(new Set(common.map((q) => q.slug + q.side)).size === common.length, "no question twice");
+let seedN = 7; const rnd = () => { seedN = (seedN * 16807) % 2147483647; return seedN / 2147483647; };
+const round = makeRound(common, 10, rnd);
+ok(round.length === 10 && new Set(round.map((q) => q.slug + q.side)).size === 10 && makeRound(common.slice(0, 3), 10, rnd).length === 3, "a round has ten different questions (fewer if the pool is smaller)");
+const q0 = { slug: "biceps-brachii", label: "Biceps brachii", type: "muscle", side: "left" as const };
+ok(isCorrect(q0, { slug: "biceps-brachii", side: "left" }) && !isCorrect(q0, { slug: "biceps-brachii", side: "right" }) && !isCorrect(q0, { slug: "triceps-brachii", side: "left" }) && !isCorrect(q0, null), "a tap is right only on the same structure and the same side");
+ok(promptFor(q0) === "Tap the left biceps brachii" && promptFor({ ...q0, label: "Sacrum", side: "mid" }) === "Tap the sacrum", "the question wording");
+ok(/startQuiz/.test(explorer) && /Quiz me/.test(explorer) && /quizRef/.test(explorer), "the explorer has the quiz");
 
 if (failures.length) { console.error(`3D Body Explorer: ${failures.length} problem(s)\n - ${failures.join("\n - ")}`); process.exit(1); }
 console.log(`3D Body Explorer: ${checks} checks passed (${AREA_IDS.length} areas, ${guides.size} guides, ${seen.size} structures).`);
