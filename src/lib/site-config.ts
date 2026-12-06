@@ -159,3 +159,6 @@ export const footerLinks = {
     { label: "Medical Disclaimer", href: "/legal/disclaimer" },
   ],
 };
+
+/** Where people leave a public Google review of Physio Nexus Academy (given by the clinic). */
+export const GOOGLE_REVIEW_URL = "https://share.google/kmt88FUazAfiXJfT6";

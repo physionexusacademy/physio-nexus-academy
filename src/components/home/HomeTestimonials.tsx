@@ -71,7 +71,7 @@ export function HomeTestimonials() {
         </section>
       ) : null}
       <p className="container-content pb-10 text-center text-sm text-slate-600">
-        Used PNA? <a href="/feedback" className="font-bold text-teal-700 underline-offset-2 hover:underline">Share your experience</a> — good or bad, we read every one.
+        Used PNA? <a href="/feedback" className="font-bold text-teal-700 underline-offset-2 hover:underline">Share your experience</a> — good or bad, we read every one. Or <a href="https://share.google/kmt88FUazAfiXJfT6" target="_blank" rel="noopener noreferrer" className="font-bold text-teal-700 underline-offset-2 hover:underline">review us on Google</a>.
       </p>
     </div>
   );
