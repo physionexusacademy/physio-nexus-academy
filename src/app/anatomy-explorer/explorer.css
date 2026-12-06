@@ -80,3 +80,9 @@
 .ax-page .ax-card h2,.ax-page .ax-conds h3,.ax-page .ax-treat h4{color:var(--ax-navy)!important}
 .ax-page .ax-search input{border:0!important;box-shadow:none!important;outline:none;-webkit-appearance:none;appearance:none;border-radius:0}
 @media (max-width:900px){.ax-stage{position:sticky;top:76px;z-index:3;height:min(46vh,430px)}}
+
+.ax-about{margin:10px 0 0;font-size:13px;color:#2d4458;line-height:1.6}
+.ax-about summary{cursor:pointer;font-weight:700;color:#0b6b73;padding:6px 0}
+.ax-about ul{margin:6px 0 0;padding-left:18px}
+.ax-about li{margin:0 0 6px;color:#2d4458}
+.ax-about b{color:#0e2a47}

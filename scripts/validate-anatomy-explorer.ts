@@ -87,7 +87,8 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith(".glb"))) {
   if (fs.existsSync(`${LITE}/${f}`)) { const b = fs.statSync(`${LITE}/${f}`).size; liteBytes += b; ok(b < fs.statSync(`${DIR}/${f}`).size, `${f}: light copy is smaller`); }
 }
 ok(liteBytes < 8e6, `the light models are under 8 MB in total (${(liteBytes / 1e6).toFixed(1)} MB)`);
-ok(fs.existsSync(`${LITE}/regions.json`) && read(`${LITE}/regions.json`) === read(`${DIR}/regions.json`), "the light copy has the same regions index");
+const liteIdx = JSON.parse(read(`${LITE}/regions.json`));
+ok(liteIdx.regions["spine-trunk"].parts.length === index.regions["spine-trunk"].parts.length + 2 && fs.existsSync(`${LITE}/supplement-spine-trunk-muscle-abdominals.glb`), "the light index is the lens's plus the external oblique");
 
 /* 5. the page: credit, browser-only, no camera, nothing sent out */
 const explorer = read("src/app/anatomy-explorer/Explorer.tsx");
@@ -101,6 +102,8 @@ ok(!/getUserMedia|openCamera|formcheck/.test(explorer + engine), "the explorer d
 ok(!/POST|sendBeacon|XMLHttpRequest/.test(explorer + engine), "nothing is sent out");
 ok(/approximate|approx/i.test(explorer) && /not a diagnosis/i.test(explorer), "the page says the nerves and arteries are approximate and that it is not a diagnosis");
 ok(/anatomy-explorer/.test(read("src/app/sitemap.ts")) && /anatomy-explorer/.test(read("src/lib/academy-map.ts")), "the page is in the sitemap and the site map");
+ok(/How accurate is this model\?/.test(explorer) && /Not in the data/.test(explorer), "the page says what is real, what is approximate and what is missing");
+ok(/addConnective/.test(engine) && /\(approx\.\)/.test(engine) && ["anterior-cruciate-ligament", "medial-collateral-ligament", "patellar-tendon", "external-oblique"].every((k) => /\n\s*"/.test("") || read("src/lib/anatomy-lens/descriptions.ts").includes(`"${k}"`)), "the added structures are marked approximate (where drawn) and have descriptions");
 ok(/aria-label/.test(explorer) && /type="search"/.test(explorer), "the model has a text alternative and a search");
 
 if (failures.length) { console.error(`3D Body Explorer: ${failures.length} problem(s)\n - ${failures.join("\n - ")}`); process.exit(1); }
