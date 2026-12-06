@@ -4,6 +4,7 @@ import { Ur } from "@/components/Ur";
 import { DEFAULT_OG_IMAGES } from "@/lib/seo/og";
 import AnatomyLensLoader from "./AnatomyLensLoader";
 import "./anatomy-lens.css";
+import "../tool-skin.css";
 
 const url = "https://physionexusacademy.com/anatomy-lens";
 
