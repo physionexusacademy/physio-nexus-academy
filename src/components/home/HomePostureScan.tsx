@@ -16,7 +16,7 @@ export function HomePostureScan() {
         <div className="hps-card">
           <div className="hps-copy">
             <span className="hps-badge"><Box className="h-3.5 w-3.5" aria-hidden="true" /> <Ur en="Free · Uses your phone camera" ur="Free · Phone camera se" /></span>
-            <h2 id="hps-title"><Ur en="3D Posture Scan" ur="3D Posture Scan" /> <span className="hps-sub"><Ur en="Four views. One 3D skeleton." ur="Chaar views. Aik 3D skeleton." /></span></h2>
+            <h2 id="hps-title"><Ur en="Full Posture Scan (3D)" ur="Full Posture Scan (3D)" /> <span className="hps-sub"><Ur en="Four views. One 3D skeleton." ur="Chaar views. Aik 3D skeleton." /></span></h2>
             <p className="hps-lead"><Ur en="Stand in front of your phone and turn through four short captures. You see head position, shoulder and hip level and knee alignment on a 3D skeleton, each number with its margin of error." ur="Phone ke saamne khade ho kar chaar chhoti captures lein. Aap ko head position, shoulder aur hip level aur knee alignment 3D skeleton par nazar aati hai, har number ke saath ghalti ki hadd." /></p>
             <ul className="hps-views" aria-label="The four views">
               {VIEWS.map((v, i) => <li key={v} style={{ ["--i" as string]: i }}>{v}</li>)}

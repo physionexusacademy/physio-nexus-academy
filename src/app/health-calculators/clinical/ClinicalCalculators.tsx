@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Activity, Dumbbell, Flame, HeartPulse, LineChart, Ruler, ShieldCheck } from "lucide-react";
 import { activityFactors, dailyEnergy, heartRateZones, loadAtPercent, maxHeartRate, mic, oneRepMax, outcomeChange, waistHipRatio, type OutcomeMeasure } from "@/lib/calculators";
@@ -229,6 +229,12 @@ function Change() {
 
 export default function ClinicalCalculators() {
   const [tab, setTab] = useState<Tab>("heart");
+  // a link such as /health-calculators/clinical#rm opens that calculator
+  useEffect(() => {
+    const wanted = window.location.hash.replace("#", "");
+    const found = tabs.find((t) => t.id === wanted);
+    if (found) setTab(found.id);
+  }, []);
   const current = tabs.find((t) => t.id === tab)!;
   return (
     <div className="cc-page">
