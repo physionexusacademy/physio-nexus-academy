@@ -28,13 +28,6 @@ const bodyTools: Tool[] = [
     fullLoad: true,
   },
   {
-    href: "/anatomy-lens",
-    icon: Layers,
-    title: "Anatomy Lens",
-    text: "Take a photo of any part of your body and see real 3D anatomy (bones, muscles, tendons, nerves) drawn on it, every structure named. Your photo stays on your phone.",
-    tag: "Draws on your photo",
-  },
-  {
     href: "/anatomy-explorer",
     icon: Layers,
     title: "3D Body Explorer",
@@ -76,7 +69,7 @@ export default function HealthCalculatorsPage() {
       <p className="mt-3 max-w-2xl text-slate-600">Everything is calculated in your browser: nothing is sent or stored. They are teaching and screening aids and never replace a clinician&apos;s judgement.</p>
       <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2 text-sm font-bold">
         <a href="#calculators" className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-teal-800">Calculators (6)</a>
-        <a href="#body-tools" className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-teal-800">Posture and 3D body tools (3)</a>
+        <a href="#body-tools" className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-teal-800">Posture and 3D body tools (2)</a>
       </nav>
       <h2 id="calculators" className="mt-8 scroll-mt-24 text-2xl font-bold text-navy-800">Calculators</h2>
       <p className="mt-1 text-sm text-slate-600">Type in a few numbers and get the result at once.</p>
