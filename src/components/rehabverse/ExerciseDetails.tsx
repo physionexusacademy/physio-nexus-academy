@@ -4,6 +4,7 @@ import { AlertTriangle, BookOpen, ChevronDown, Wind } from "lucide-react";
 import { ReviewedBy } from "@/components/ReviewedBy";
 import { CATEGORY_LABEL, REGION_LABEL, type Dosage, type ExerciseDef } from "@/lib/rehabverse/types";
 import { REFERENCES } from "@/lib/rehabverse/references";
+import { explorerHref, forExercise } from "@/lib/anatomy-explorer/links";
 import type { Lang } from "./ExercisePlayer";
 
 const t = (lang: Lang, v: { en: string; ru: string }) => (lang === "ru" ? v.ru : v.en);
@@ -116,7 +117,7 @@ export function ExerciseDetails({ exercise, lang, clinical = false, dose, compac
             <ChevronDown className="h-4 w-4 text-slate-400 transition group-open:rotate-180" aria-hidden="true" />
           </summary>
           <dl className="mt-3 space-y-3 text-sm leading-6 text-slate-700">
-            <div><dt className="font-bold text-navy-800">Target</dt><dd>{exercise.targets}</dd></div>
+            <div><dt className="font-bold text-navy-800">Target</dt><dd>{exercise.targets}{(() => { const m = forExercise(exercise.targets); return m ? <> <a className="ml-1 whitespace-nowrap font-bold text-teal-800 underline" href={explorerHref(m)}>See these muscles in the 3D body</a></> : null; })()}</dd></div>
             <div><dt className="font-bold text-navy-800">Indications</dt><dd><ul className="list-disc pl-5">{exercise.indications.map((x) => <li key={x}>{x}</li>)}</ul></dd></div>
             <div><dt className="font-bold text-rose-800">Contraindications / precautions</dt><dd><ul className="list-disc pl-5">{exercise.contraindications.map((x) => <li key={x}>{x}</li>)}</ul></dd></div>
             <div><dt className="font-bold text-navy-800">Progressions</dt><dd><ul className="list-disc pl-5">{exercise.progressions.map((x) => <li key={x}>{x}</li>)}</ul></dd></div>

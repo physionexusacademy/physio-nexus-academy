@@ -66,6 +66,7 @@ export default function Explorer() {
     const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
     const lite = !!conn?.saveData;
     setSaveData(lite);
+    const choose1 = (item: Item) => { const eng = engine.current; if (!eng) return; setSelected(item); const g = eng.groupOf(item); eng.select(g); eng.focusItems(g); };
     (async () => {
       try {
         const index = (await (await fetch(MODELS + "regions.json")).json()) as ModelIndex;
@@ -79,7 +80,18 @@ export default function Explorer() {
           onProgress: (done, total) => alive && setProgress({ done, total }),
           onAdded: () => alive && setCount(eng.items.length),
         });
-        if (alive) { eng.addConnective(); setProgress(null); setCount(eng.items.length); setMissing(eng.failed.length); }
+        if (alive) {
+          eng.addConnective(); setProgress(null); setCount(eng.items.length); setMissing(eng.failed.length);
+          // a link from another page: ?area=knee opens at that area, ?focus=gastrocnemius,soleus highlights those structures (see src/lib/anatomy-explorer/links.ts)
+          const q = new URLSearchParams(window.location.search);
+          const wanted = (q.get("focus") ?? "").split(",").filter(Boolean).slice(0, 12);
+          const items = wanted.length ? eng.items.filter((i) => wanted.includes(i.slug)) : [];
+          const a = q.get("area") as AreaId | null;
+          if (items.length) {
+            eng.setMode("highlight"); setMode("highlight"); setArea(items[0].area);
+            if (items.length === 1) choose1(items[0]); else { eng.select(items); eng.focusItems(items); }
+          } else if (a && (AREA_IDS as readonly string[]).includes(a)) { setArea(a); eng.focusArea(a); }
+        }
       } catch { if (alive) { setError(true); setProgress(null); } }
     })();
     return () => { alive = false; engine.current?.dispose(); engine.current = null; };

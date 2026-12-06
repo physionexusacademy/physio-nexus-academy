@@ -5,8 +5,9 @@ import { ReviewedBy } from "@/components/ReviewedBy";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowLeft, Clock3, GraduationCap, Layers, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock3, GraduationCap, Layers, Target } from "lucide-react";
 import { getLessonMeta, loadConceptLessons, loadLessonIndex } from "@/lib/teacher/lesson-index";
+import { areaName, explorerHref, forLecture } from "@/lib/anatomy-explorer/links";
 import { relatedLessons } from "@/lib/teacher/related-lessons";
 import { RelatedLessons } from "@/components/teacher/RelatedLessons";
 import { LessonPlayer } from "@/components/teacher/LessonPlayer";
@@ -82,6 +83,7 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
     ],
   };
   const related = relatedLessons(lesson, await loadLessonIndex());
+  const bodyView = forLecture(lesson.title, lesson.area);
 
   return (
     <div className="container-content pb-16 pt-6 sm:pt-8">
@@ -119,6 +121,12 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
         <LessonPlayer meta={lesson} />
       </div>
       <div className="mx-auto mt-8 max-w-3xl space-y-4">
+        {bodyView?.area ? (
+          <a href={explorerHref(bodyView)} className="flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-bold text-teal-900 hover:border-teal-400">
+            <span>See the {areaName(bodyView.area)} in the 3D body: rotate it, hide layers, tap any structure</span>
+            <ArrowRight className="h-4 w-4 flex-none" aria-hidden="true" />
+          </a>
+        ) : null}
         <RelatedLessons lessons={related} area={lesson.area} />
         <UsedInConditions links={await conditionsLinkingTo(lesson.href)} title="Use this lesson with these conditions" />
       </div>

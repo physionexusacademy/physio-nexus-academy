@@ -3,6 +3,7 @@ import { LENS_REGIONS } from "../src/lib/anatomy-lens/lens-regions.ts";
 import { CONDITION_TITLES } from "../src/lib/anatomy-lens/condition-titles.ts";
 import { AREA_FOCUS, AREA_IDS, anchorsOf, areaOf, type BodyPoints } from "../src/lib/anatomy-explorer/areas.ts";
 import { cardFromGuide, lead } from "../src/lib/anatomy-explorer/treatment.ts";
+import { explorerHref, forCondition, forExercise, forLecture, LINK_SLUGS } from "../src/lib/anatomy-explorer/links.ts";
 
 /**
  * The 3D Body Explorer: one whole 3D body made of the Anatomy Lens model, with layers, isolate and a tap-for-problems panel. Checks that the areas are the Anatomy Lens's own, that the
@@ -105,6 +106,27 @@ ok(/anatomy-explorer/.test(read("src/app/sitemap.ts")) && /anatomy-explorer/.tes
 ok(/How accurate is this model\?/.test(explorer) && /Not in the data/.test(explorer), "the page says what is real, what is approximate and what is missing");
 ok(/addConnective/.test(engine) && /\(approx\.\)/.test(engine) && ["anterior-cruciate-ligament", "medial-collateral-ligament", "patellar-tendon", "external-oblique"].every((k) => /\n\s*"/.test("") || read("src/lib/anatomy-lens/descriptions.ts").includes(`"${k}"`)), "the added structures are marked approximate (where drawn) and have descriptions");
 ok(/aria-label/.test(explorer) && /type="search"/.test(explorer), "the model has a text alternative and a search");
+
+/* 6. links from the rest of the site: plain links, nothing of the 3D code on those pages, every structure they name exists in the model */
+const modelSlugs = new Set<string>();
+for (const rid of BASE) for (const p of index.regions[rid].parts) modelSlugs.add(p.k);
+for (const sl of LINK_SLUGS) ok(modelSlugs.has(sl), `link structure ${sl} exists in the model`);
+ok(explorerHref({ area: "knee" }) === "/anatomy-explorer?area=knee" && explorerHref({ focus: ["soleus", "gastrocnemius"] }) === "/anatomy-explorer?focus=soleus,gastrocnemius" && explorerHref({}) === "/anatomy-explorer", "the link format");
+for (const r of LENS_REGIONS) for (const slug of r.problems) ok(LENS_REGIONS.filter((x) => x.problems.includes(slug)).some((x) => x.id === forCondition(slug, "whole")?.area), `${slug}: the guide links to an area that lists it`);
+ok(forCondition("zzz", "knee")?.area === "knee" && forCondition("zzz", "neuro") === null && forCondition("zzz", "whole") === null, "a guide the lens does not list uses its own body area, or gets no link");
+ok(forLecture("Knee Joint — Ligaments, Menisci and the Locking Mechanism", "Anatomy")?.area === "knee", "an anatomy lecture about one joint links to it");
+ok(forLecture("Hip Kinesiology — Femoral Angles", "Movement Science")?.area === "hip", "a kinesiology lecture links to its joint");
+ok(forLecture("Goniometry of the Hip, Knee and Ankle", "Movement Science") === null && forLecture("Hip, Knee and Ankle Muscles", "Anatomy") === null, "a lecture about several areas, or a skills one, gets no link");
+ok(forLecture("Pelvic Floor Muscles — The Floor of the Trunk", "Anatomy") === null && forLecture("Knee Pain Guidelines", "Pathology") === null, "structures the model does not have, and other subjects, get no link");
+ok(JSON.stringify(forExercise("Gastrocnemius and soleus (calf)")?.focus) === JSON.stringify(["gastrocnemius", "soleus"]) && forExercise("Hamstrings")?.focus?.length === 3 && forExercise("Ankle and hip stabilisers; balance") === null && forExercise("Biceps femoris")?.focus?.includes("biceps-brachii") === false && forExercise("Biceps femoris")?.focus?.includes("biceps-femoris") === true, "an exercise links to the muscles it names, and to none when it names none");
+let withLink = 0, exTotal = 0;
+for (const f of fs.readdirSync("public/rehabverse-data").filter((x) => x.endsWith(".json"))) {
+  try { const arr = JSON.parse(read(`public/rehabverse-data/${f}`)); for (const e of Array.isArray(arr) ? arr : (arr.exercises ?? [])) { if (typeof e?.targets !== "string") continue; exTotal++; if (forExercise(e.targets)) withLink++; } } catch { /* not an exercise file */ }
+}
+ok(exTotal === 0 || withLink > exTotal * 0.2, `a fair share of the exercises name a muscle the model has (${withLink} of ${exTotal})`);
+ok(/forCondition/.test(read("src/app/conditions/[slug]/page.tsx")) && /forLecture/.test(read("src/app/learn/[slug]/page.tsx")) && /forExercise/.test(read("src/components/rehabverse/ExerciseDetails.tsx")), "the condition guide, the lecture and the exercise page carry the link");
+ok(!/anatomy-explorer\/(Explorer|ExplorerLoader)|explorer-engine|from "three/.test(read("src/app/conditions/[slug]/page.tsx") + read("src/app/conditions/ConditionGuide.tsx") + read("src/app/learn/[slug]/page.tsx") + read("src/components/rehabverse/ExerciseDetails.tsx") + read("src/lib/anatomy-explorer/links.ts")), "those pages and the link helper import none of the 3D code");
+ok(/URLSearchParams/.test(explorer) && /focus/.test(explorer) && /area/.test(explorer), "the explorer reads ?area= and ?focus=");
 
 if (failures.length) { console.error(`3D Body Explorer: ${failures.length} problem(s)\n - ${failures.join("\n - ")}`); process.exit(1); }
 console.log(`3D Body Explorer: ${checks} checks passed (${AREA_IDS.length} areas, ${guides.size} guides, ${seen.size} structures).`);

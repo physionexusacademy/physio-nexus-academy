@@ -19,3 +19,10 @@ Check: `npm run validate:anatomy-explorer`.
 - Not in the source ("unavailable" in the pack): sternum, internal oblique, transversus abdominis, rectus abdominis, latissimus dorsi, multifidus, menisci, labrum, rotator cuff tendons, spinal cord, organs, fascia, skin. The page lists these.
 - The abdominal muscle file is kept in `scripts/anatomy-explorer/source/` and compressed by `scripts/optimize-explorer-models.mjs`.
 - Problem lists, treatment cards and descriptions are general education, pending physiotherapist review.
+
+## Links from the rest of the site
+Plain links (nothing of the 3D code or models loads on those pages); helper: `src/lib/anatomy-explorer/links.ts`.
+- Condition guides: "See the <area> in the 3D body" (`?area=`), from the Anatomy Lens problem lists, else the guide's own body area (not for heart/lung/neuro/whole-body guides).
+- Lectures (`/learn/<slug>`): anatomy lessons and kinesiology lessons whose title names exactly one body area; none for several areas, the pelvic floor, diaphragm, nerve-injury and skills lessons.
+- RehabVerse exercises (clinical details): "See these muscles in the 3D body" (`?focus=slug,slug`) when the "targets" line names muscles the model has.
+- The explorer reads `?area=` and `?focus=` once the model has loaded.

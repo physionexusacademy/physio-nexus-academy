@@ -86,3 +86,5 @@
 .ax-about ul{margin:6px 0 0;padding-left:18px}
 .ax-about li{margin:0 0 6px;color:#2d4458}
 .ax-about b{color:#0e2a47}
+/* the site's global heading style makes h1 text pale/gradient; the explorer's hero heading stays solid navy */
+.ax-hero h1{color:var(--ax-navy)!important;-webkit-text-fill-color:var(--ax-navy)!important;background:none!important;text-shadow:none!important}

@@ -1,3 +1,4 @@
+import { areaName, explorerHref, forCondition } from "@/lib/anatomy-explorer/links";
 import { fitDescription, fitTitle } from "@/lib/seo/text";
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import type { Metadata } from "next";
@@ -86,6 +87,7 @@ export default async function ConditionPage({ params }: PageProps) {
   const ld = <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />;
   if (detail?.book) {
     const region = regionForBodyArea(item.area);
+    const bodyView = forCondition(item.slug, item.area);
     return (
       <div className="container-content section-padding">
         {ld}
@@ -117,6 +119,7 @@ export default async function ConditionPage({ params }: PageProps) {
                 <a href="/msk-special-tests" className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-slate-700 hover:border-teal-300">Special tests library</a>
                 <a href="/manual-therapy" className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-slate-700 hover:border-teal-300">Manual therapy</a>
                 {region ? <a href={libraryHref(region, "condition")} className="rounded-xl border border-teal-300 bg-teal-50 px-4 py-2.5 text-teal-900 hover:border-teal-500">Watch {REGION_PLAIN[region].toLowerCase()} exercises in 3D ({REGION_COUNTS[region]})</a> : null}
+                {bodyView?.area ? <a href={explorerHref(bodyView)} className="rounded-xl border border-teal-300 bg-teal-50 px-4 py-2.5 text-teal-900 hover:border-teal-500">See the {areaName(bodyView.area)} in the 3D body</a> : null}
                 <a href="/rehabverse" className="rounded-xl bg-teal-700 px-4 py-2.5 text-white hover:bg-teal-800">Guided 3D home rehab</a>
               </div>
               {detail.links.length ? (
