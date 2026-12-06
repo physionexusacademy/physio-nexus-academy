@@ -184,6 +184,7 @@ export default function Explorer() {
           {missing > 0 && !progress && (
             <div className="ax-loading" role="alert">
               <span>{t("Some parts did not load (weak connection).", "Kuch hisse load nahi hue (connection kamzor).")}</span>
+              <small className="ax-note">{engine.current ? Object.entries(engine.current.errors).filter(([f]) => engine.current!.failed.includes(f)).map(([f, m]) => `${f.replace(".glb", "")}: ${m}`).join(" · ") : ""}</small>
               <button type="button" className="ax-link" onClick={retryMissing}>{t("Try again", "Dobara koshish karein")}</button>
             </div>
           )}
