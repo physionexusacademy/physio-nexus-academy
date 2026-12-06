@@ -44,7 +44,7 @@ export default function Explorer() {
     const only = eng.failed.slice();
     setMissing(0); setProgress({ done: 0, total: only.length || 1 });
     await eng.load(MODELS, { only, onProgress: (done, total) => setProgress({ done, total }), onAdded: () => setCount(eng.items.length) });
-    setProgress(null); setCount(eng.items.length); setMissing(eng.failed.length);
+    eng.addConnective(); setProgress(null); setCount(eng.items.length); setMissing(eng.failed.length);
   }, []);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>({ done: 0, total: 1 });
   const [error, setError] = useState(false);
@@ -79,7 +79,7 @@ export default function Explorer() {
           onProgress: (done, total) => alive && setProgress({ done, total }),
           onAdded: () => alive && setCount(eng.items.length),
         });
-        if (alive) { setProgress(null); setCount(eng.items.length); setMissing(eng.failed.length); }
+        if (alive) { eng.addConnective(); setProgress(null); setCount(eng.items.length); setMissing(eng.failed.length); }
       } catch { if (alive) { setError(true); setProgress(null); } }
     })();
     return () => { alive = false; engine.current?.dispose(); engine.current = null; };
@@ -252,6 +252,15 @@ export default function Explorer() {
         </aside>
       </div>
       <p className="ax-credit">{CREDIT} <Ur en="Educational use only: not a diagnosis. Nerves and arteries are drawn along their usual course (approximate)." ur="Sirf taleem ke liye: tashkhees nahi. Nerves aur arteries unke aam raaste par (andazan) bani hain." /></p>
+      <details className="ax-about">
+        <summary>{t("How accurate is this model?", "Ye model kitna durust hai?")}</summary>
+        <ul>
+          <li><b>{t("Real anatomy:", "Asli anatomy:")}</b> {t("the bones, about 55 muscles, the spinal discs and a few ligaments come from BodyParts3D, a scan-based atlas of one average adult male body. Left and right, and the joint positions, were checked on the model.", "Haddiyan, takreeban 55 muscles, reedh ki discs aur kuch ligaments BodyParts3D se hain, jo ek aam balig mard ke jism ka scan-based atlas hai. Left-right aur joints ki jagah model par check ki gayi hai.")}</li>
+          <li><b>{t("Drawn as a guide (marked \"approx.\"):", "Guide ke taur par bane (\"approx.\" likha):")}</b> {t("the nerves, the main arteries, the four knee ligaments and the patellar tendon. They sit between the real bones along their usual course; their exact shape is not from a scan.", "Nerves, bari arteries, ghutne ke chaar ligaments aur patellar tendon. Ye asli haddiyon ke darmiyan aam raaste par hain; inki sahi shakal scan se nahi.")}</li>
+          <li><b>{t("Not in the data, so not shown:", "Data mein nahi, isliye nahi dikhaye:")}</b> {t("the sternum, internal oblique, transversus abdominis, rectus abdominis, latissimus dorsi, multifidus, menisci, shoulder and hip labrum, individual rotator cuff tendons, the spinal cord, organs, fascia and skin.", "Sternum, internal oblique, transversus abdominis, rectus abdominis, latissimus dorsi, multifidus, menisci, shoulder aur hip labrum, alag rotator cuff tendons, spinal cord, andruni ajza, fascia aur jild.")}</li>
+          <li><b>{t("Real people differ:", "Asli logon mein farq hota hai:")}</b> {t("size, shape and the course of nerves and vessels vary from person to person. The problems and treatment cards are general education and are being reviewed by a physiotherapist; they are not a diagnosis.", "Qad, shakal aur nerves/vessels ka raasta har shakhs mein alag hota hai. Masail aur treatment cards aam taleem hain aur physiotherapist se review ho rahe hain; ye tashkhees nahi.")}</li>
+        </ul>
+      </details>
     </section>
   );
 }
