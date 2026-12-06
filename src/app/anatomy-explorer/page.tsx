@@ -4,6 +4,7 @@ import { Ur } from "@/components/Ur";
 import { DEFAULT_OG_IMAGES } from "@/lib/seo/og";
 import ExplorerLoader from "./ExplorerLoader";
 import "./explorer.css";
+import "../tool-skin.css";
 
 const url = "https://physionexusacademy.com/anatomy-explorer";
 

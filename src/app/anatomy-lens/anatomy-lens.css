@@ -106,3 +106,13 @@
 .al-field input,.al-field select{min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid #b9d2d8;font:inherit}
 .al-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0}
 .al-table th,.al-table td{border-bottom:1px solid #d6e4e8;padding:6px 8px;text-align:left}
+
+/* links under a structure's explanation */
+.al-info-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.al-chip-link{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(13,148,136,.45);background:rgba(13,148,136,.08);color:inherit;font-size:13px;font-weight:700;text-decoration:none}
+.al-chip-link svg{width:15px;height:15px}
+.al-chip-link:hover{background:rgba(13,148,136,.18)}
+.al-tour{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:8px 10px;border-radius:14px;border:1px dashed rgba(13,148,136,.5);font-weight:700;font-size:13px}
+.al-tour .al-btn{min-height:40px}
+/* the site-wide h1 style can render this heading almost invisible on the light hero */
+.al-hero h1{color:#12324a!important;-webkit-text-fill-color:#12324a!important;background:none!important;text-shadow:none!important}
