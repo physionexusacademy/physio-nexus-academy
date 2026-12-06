@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check, Eye, EyeOff, LoaderCircle, MailCheck, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { requestResetAction } from "@/app/rehabverse/actions";
 import { AccountLink, useAccountNav } from "@/components/student/AccountNav";
 
 type Mode = "login" | "register" | "forgot" | "reset";
@@ -86,7 +87,8 @@ export function AccountForm({ mode }: { mode: Mode }) {
         if (err) throw new Error(err.code === "email_not_confirmed" ? "Please confirm your email first — check your inbox for our message." : "Email or password is not correct. Check both, or use “Forgot password”.");
         nav.done();
       } else if (mode === "forgot") {
-        await supabase.auth.resetPasswordForEmail(form.email.trim(), { redirectTo: `${origin()}/rehabverse/auth/callback?next=/account/reset` });
+        const r = await requestResetAction(form.email.trim());
+        if (!r.ok) throw new Error(r.error === "rate_limited" ? "Too many tries. Please wait a few minutes and try again." : "Please enter a valid email address.");
         setSentTo("reset");
       } else {
         if (!checks.length || !checks.mix) throw new Error("Use a password of at least 10 characters with letters and a number or symbol.");

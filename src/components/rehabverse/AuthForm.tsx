@@ -173,7 +173,7 @@ function LoginForm({ notice }: { notice?: string }) {
       ) : null}
       <button type="submit" disabled={pending} className="rv-btn rv-btn-primary w-full"><LogIn className="h-4 w-4" aria-hidden="true" /> {pending ? (lang === "ru" ? "Ruk jayein…" : "Signing in…") : <T en="Sign in" ru="Sign in" />}</button>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-        <Link href="/rehabverse/forgot" className="font-bold text-slate-600 underline-offset-2 hover:underline"><T en="Forgot password?" ru="Password bhool gaye?" /></Link>
+        <Link href="/rehabverse/forgot" className="rv-btn rv-btn-ghost !min-h-[44px] !px-4 font-bold text-teal-700" data-testid="forgot-link"><KeyRound className="h-4 w-4" aria-hidden="true" /><T en="Forgot password?" ru="Password bhool gaye?" /></Link>
         <span className="text-slate-600"><T en="No account yet?" ru="Account nahi hai?" /> <Link href="/rehabverse/register" className="font-bold text-teal-700 underline-offset-2 hover:underline"><T en="Create one" ru="Banayein" /></Link></span>
       </div>
     </form>

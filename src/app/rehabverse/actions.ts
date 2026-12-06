@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { sendRecoveryEmail } from "@/lib/auth/recovery";
 import { isPublicFormRateLimited } from "@/lib/security/public-form-protection";
 import { RehabError, currentUser, getHistory, getMyOutcomes, getMyScreening, getNotifications, getOverview, getSession, isStaff, rpc } from "@/lib/rehabverse/api";
 import type { AccountStatus, FollowupPoint, MyScreening } from "@/lib/rehabverse/api-types";
@@ -163,10 +164,34 @@ export async function forgotPasswordAction(form: FormData): Promise<ActionResult
   if (isPublicFormRateLimited(`rv-forgot:${await clientIp()}`)) return { ok: false, error: "rate_limited" };
   const email = text(form, "email").toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return { ok: false, error: "bad_email" };
-  const supabase = await createClient();
   const origin = await siteOrigin();
+  if (await sendRecoveryEmail(email, "patient", origin)) return { ok: true };
+  // our own mail is not available: use the authentication service's reset e-mail instead
+  const supabase = await createClient();
   await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/rehabverse/auth/callback?next=/rehabverse/reset` });
   return { ok: true };
+}
+
+/** Students and members (the /account pages): the same reset e-mail, sent by the server. */
+export async function requestResetAction(email: string): Promise<ActionResult> {
+  if (isPublicFormRateLimited(`acct-forgot:${await clientIp()}`)) return { ok: false, error: "rate_limited" };
+  const clean = String(email ?? "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean) || clean.length > 254) return { ok: false, error: "bad_email" };
+  const origin = await siteOrigin();
+  if (await sendRecoveryEmail(clean, "student", origin)) return { ok: true };
+  const supabase = await createClient();
+  await supabase.auth.resetPasswordForEmail(clean, { redirectTo: `${origin}/rehabverse/auth/callback?next=/account/reset` });
+  return { ok: true };
+}
+
+/** The button on the e-mailed link's page: spends the one-time token, signs the person in and says where to go next. */
+export async function confirmRecoveryAction(tokenHash: string, audience: string): Promise<ActionResult<{ next: string }>> {
+  const hash = String(tokenHash ?? "");
+  if (!/^[A-Za-z0-9_-]{10,200}$/.test(hash)) return { ok: false, error: "link_expired" };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.verifyOtp({ token_hash: hash, type: "recovery" });
+  if (error) return { ok: false, error: "link_expired" };
+  return { ok: true, next: audience === "student" ? "/account?m=reset" : "/rehabverse/reset" };
 }
 
 export async function resendConfirmationAction(form: FormData): Promise<ActionResult> {
