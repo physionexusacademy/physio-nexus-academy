@@ -226,7 +226,7 @@ eq(reasonLabel("pain_below_minimum"), "Baseline pain below the minimum", "fixed 
   ok(/liveStudyRules\(\)\)\.aiModel/.test(model) && /lock \? \[lock\] : modelChain\(\)/.test(model), "model lock: a recruiting study's model is the only one the chats use (no fallback to another service)");
   const day = read("src/app/rehabverse/me/day/[id]/page.tsx");
   ok(/camera=\{ai && rules\.camera && validated\}/.test(day) && /\{camera && access === "open"/.test(read("src/components/rehabverse/DaySession.tsx")), "camera: shown only with AI on, when the recruiting study includes it and a validation record exists");
-  ok(/liveStudyRules\(\)\)\.camera/.test(read("src/app/rehabverse/formcheck-actions.ts")), "camera: the server refuses camera records when the study leaves the camera out");
+  ok(/liveStudyRules\(patient\.id\)\)\.camera/.test(read("src/app/rehabverse/formcheck-actions.ts")), "camera: the server refuses camera records when the study leaves the camera out");
   const live = read("src/lib/research-room/live.ts");
   ok(/eq\("status", "recruiting"\)/.test(live) && /camera: true \}/.test(live), "live rules: only a recruiting study changes anything; without one the camera stays as before");
   ok(!/live/.test(read("src/lib/research-room/index.ts")), "live rules stay server-only (not exported to the browser bundle)");
