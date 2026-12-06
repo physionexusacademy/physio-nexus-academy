@@ -100,6 +100,7 @@ export function Footer() {
         </section>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-[var(--nx-line)] pt-6 text-xs text-[var(--nx-dim)] sm:flex-row sm:items-center sm:justify-between">
+          <p><a href="/feedback" className="underline-offset-2 hover:underline"><Ur en="Share your experience" ur="Apna tajurba batayein" /></a></p>
           <p data-pna-reviewed="footer"><Ur en="Clinical content reviewed by Dr. Sajjad Raza PT." ur="Clinical content ka review Dr. Sajjad Raza PT ne kiya hai." /></p>
           <p>© {new Date().getFullYear()} Physio Nexus Academy. <Ur en={SHELL_TEXT.rights.en} ur={SHELL_TEXT.rights.ur} /></p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
