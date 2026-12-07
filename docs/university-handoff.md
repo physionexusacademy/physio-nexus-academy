@@ -41,7 +41,7 @@ Lesson files are numbered; check the highest number with `ls src/lib/teacher/les
 ### Phase 2: full syllabus (in progress)
 
 Each course is being expanded to its full HEC syllabus (about 25–35 topics), one course per PR, core subjects first. Add new topics to the
-existing units (keep titles unique), reuse an existing lesson where one fits, and write the rest. Done so far: DPT-101 Human Anatomy I (17 → 30 topics), DPT-102 Human Physiology I (14 → 26), DPT-103 Kinesiology I (13 → 30), DPT-104 Biochemistry I (11 → 22), DPT-105 Human Anatomy II (14 → 29), DPT-106 Human Physiology II (14 → 28), DPT-107 Kinesiology II (15 → 27), DPT-108 Biochemistry II (8 → 21). Year 1 is now fully expanded. Year 2 is also expanded (lessons 426–469): DPT-201 (23 topics), DPT-202 (21), DPT-203 (15), DPT-204 (16), DPT-205 (13), DPT-206 (17), DPT-207 (13), DPT-208 (12). Year 3 is also expanded (lessons 470–500): DPT-301 (17 topics), DPT-302 (13), DPT-303 (12), DPT-304 (13), DPT-305 (9), DPT-306 (13), DPT-307 (17), DPT-308 (10), DPT-309 (10). Year 4 is expanded too (lessons 501–516): DPT-401 (20 topics), DPT-402 (18), DPT-403 (11), DPT-404 (9), DPT-405 (9), DPT-406 (10), DPT-407 (11); these courses can still take more topics. Year 5 now has new lectures (517–528) in every course (DPT-501 10 topics, DPT-502 10, DPT-503 9, DPT-504 7, DPT-505 7, DPT-506 8, DPT-507 6, DPT-508 7); every course can still take more topics, so keep adding lectures where the HEC syllabus is not yet covered.
+existing units (keep titles unique), reuse an existing lesson where one fits, and write the rest. Done so far: DPT-101 Human Anatomy I (17 → 30 topics), DPT-102 Human Physiology I (14 → 26), DPT-103 Kinesiology I (13 → 30), DPT-104 Biochemistry I (11 → 22), DPT-105 Human Anatomy II (14 → 29), DPT-106 Human Physiology II (14 → 28), DPT-107 Kinesiology II (15 → 27), DPT-108 Biochemistry II (8 → 21). Year 1 is now fully expanded. Year 2 is also expanded (lessons 426–469): DPT-201 (23 topics), DPT-202 (21), DPT-203 (15), DPT-204 (16), DPT-205 (13), DPT-206 (17), DPT-207 (13), DPT-208 (12). Year 3 is also expanded (lessons 470–500): DPT-301 (17 topics), DPT-302 (13), DPT-303 (12), DPT-304 (13), DPT-305 (9), DPT-306 (13), DPT-307 (17), DPT-308 (10), DPT-309 (10). Year 4 is expanded too (lessons 501–516): DPT-401 (20 topics), DPT-402 (18), DPT-403 (30, lessons 563–569), DPT-404 (9), DPT-405 (9), DPT-406 (10), DPT-407 (11); these courses can still take more topics. Year 5 now has new lectures (517–528) in every course (DPT-501 10 topics, DPT-502 10, DPT-503 9, DPT-504 7, DPT-505 7, DPT-506 8, DPT-507 6, DPT-508 7); every course can still take more topics, so keep adding lectures where the HEC syllabus is not yet covered.
 
 ### Possible next steps (ask the owner first)
 
@@ -165,3 +165,10 @@ About 10–14 lectures per PR, one course at a time. Then:
 3. Run the workflow checks.
 4. Deploy and check it is live.
 5. Tell the owner in Roman Urdu what was added, the new course coverage, and the worker size.
+
+
+## Update: Years 4 and 5 expansion (round 2)
+
+Topic counts now (lessons 553-598 are new): DPT-401 40, 402 37, 403 30, 404 29, 405 25, 406 28, 407 27, 501 25, 502 27, 503 31, 504 25, 505 23, 506 28, 507 25, 508 23
+(880 topics, all with a lecture). Still below the 30-topic target: 404 (+1), 405 (+5), 406 (+2), 407 (+3), 501 (+5), 502 (+3), 504 (+5), 505 (+7), 506 (+2), 507 (+5), 508 (+7).
+Many topics reuse existing PNA Teacher lessons (cross-links); new lessons were written for the real gaps. New lessons are AI-drafted and need Dr. Raza's clinical review; verify references on PubMed.
