@@ -165,3 +165,10 @@ About 10–14 lectures per PR, one course at a time. Then:
 3. Run the workflow checks.
 4. Deploy and check it is live.
 5. Tell the owner in Roman Urdu what was added, the new course coverage, and the worker size.
+
+
+## Update: Years 4 and 5 expansion (round 2)
+
+Topic counts now (lessons 553-598 are new): DPT-401 40, 402 37, 403 30, 404 29, 405 25, 406 28, 407 27, 501 25, 502 27, 503 31, 504 25, 505 23, 506 28, 507 25, 508 23
+(880 topics, all with a lecture). Still below the 30-topic target: 404 (+1), 405 (+5), 406 (+2), 407 (+3), 501 (+5), 502 (+3), 504 (+5), 505 (+7), 506 (+2), 507 (+5), 508 (+7).
+Many topics reuse existing PNA Teacher lessons (cross-links); new lessons were written for the real gaps. New lessons are AI-drafted and need Dr. Raza's clinical review; verify references on PubMed.

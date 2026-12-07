@@ -2965,6 +2965,31 @@
          "lesson": "explaining-manual-therapy-effects"
         }
        ]
+      },
+      {
+       "title": "Lower quarter extras",
+       "topics": [
+        {
+         "t": "Knee Pain",
+         "lesson": "knee-pain-differential-diagnosis"
+        },
+        {
+         "t": "After a Total Knee Replacement",
+         "lesson": "total-knee-replacement-rehab"
+        },
+        {
+         "t": "After a Total Hip Replacement",
+         "lesson": "total-hip-replacement-rehab"
+        },
+        {
+         "t": "Spinal Surgery",
+         "lesson": "spinal-surgery-discectomy-and-fusion-rehabilitation"
+        },
+        {
+         "t": "Numb Hands",
+         "lesson": "carpal-tunnel-hand-nerve-examination"
+        }
+       ]
       }
      ]
     },
@@ -3434,6 +3459,39 @@
          "lesson": "orthostatic-hypotension-screen"
         }
        ]
+      },
+      {
+       "title": "Advanced devices",
+       "topics": [
+        {
+         "t": "Upper-Limb Prostheses",
+         "lesson": "upper-limb-prosthesis-training"
+        },
+        {
+         "t": "Phantom Limb and Residual Limb Pain",
+         "lesson": "phantom-limb-and-residual-limb-pain"
+        },
+        {
+         "t": "Ankle-Foot Orthoses",
+         "lesson": "ankle-foot-orthosis-selection-foot-drop"
+        },
+        {
+         "t": "KAFOs and Walking After Spinal Cord Injury",
+         "lesson": "kafo-and-walking-after-spinal-cord-injury"
+        },
+        {
+         "t": "Walking Aids and Biomechanics",
+         "lesson": "walking-aids-biomechanics"
+        },
+        {
+         "t": "Spinal Cord Injury",
+         "lesson": "spinal-cord-injury-rehabilitation-and-asia-classification"
+        },
+        {
+         "t": "Spinal Injury Precautions",
+         "lesson": "spinal-injury-precautions"
+        }
+       ]
       }
      ]
     },
@@ -3561,6 +3619,23 @@
          "lesson": "documenting-your-reasoning"
         }
        ]
+      },
+      {
+       "title": "Imaging and differential diagnosis",
+       "topics": [
+        {
+         "t": "Scans That Scare",
+         "lesson": "imaging-findings-that-do-not-matter"
+        },
+        {
+         "t": "Knee Pain",
+         "lesson": "knee-pain-differential-diagnosis"
+        },
+        {
+         "t": "Lumbar Manipulation and Clinical Prediction Rules",
+         "lesson": "lumbar-manipulation-and-clinical-prediction-rules"
+        }
+       ]
       }
      ]
     },
@@ -3661,6 +3736,10 @@
         {
          "t": "AI in Research",
          "lesson": "ai-in-research-verify-every-claim"
+        },
+        {
+         "t": "Scans That Scare",
+         "lesson": "imaging-findings-that-do-not-matter"
         }
        ]
       },
@@ -3815,6 +3894,51 @@
          "lesson": "becoming-a-clinician-researcher-12-month-plan"
         }
        ]
+      },
+      {
+       "title": "Study types and measures",
+       "topics": [
+        {
+         "t": "Randomised Trials for Therapists",
+         "lesson": "randomised-trials-for-therapists"
+        },
+        {
+         "t": "Diagnostic Accuracy Studies",
+         "lesson": "diagnostic-accuracy-studies-stard"
+        },
+        {
+         "t": "Prognostic Studies and Prediction Models",
+         "lesson": "prognostic-studies-and-prediction-models"
+        },
+        {
+         "t": "Systematic and Scoping Reviews",
+         "lesson": "systematic-and-scoping-reviews-prisma-grade"
+        },
+        {
+         "t": "Epidemiology Basics",
+         "lesson": "epidemiology-basics"
+        },
+        {
+         "t": "Types of Data",
+         "lesson": "types-of-data"
+        },
+        {
+         "t": "Measurement Properties",
+         "lesson": "measurement-properties-reliability-validity-mdc"
+        },
+        {
+         "t": "Health Economics for Therapists",
+         "lesson": "health-economics-for-therapists"
+        },
+        {
+         "t": "Implementation Science",
+         "lesson": "implementation-science-evidence-into-practice"
+        },
+        {
+         "t": "Single-Case Designs and N-of-1 Trials in Your Own Clinic",
+         "lesson": "single-case-and-n-of-1-trials-in-your-clinic"
+        }
+       ]
       }
      ]
     }
@@ -3925,10 +4049,47 @@
         {
          "t": "Flat Feet, In-Toeing and Bow Legs in Children",
          "lesson": "paediatric-flat-feet-in-toeing"
+        }
+       ]
+      },
+      {
+       "title": "Therapy approaches",
+       "topics": [
+        {
+         "t": "Cerebral palsy: goal-directed therapy",
+         "lesson": "cerebral-palsy-goal-directed-therapy"
         },
         {
-         "t": "Orthostatic Hypotension",
-         "lesson": "orthostatic-hypotension-screen"
+         "t": "Down Syndrome",
+         "lesson": "down-syndrome-physiotherapy"
+        },
+        {
+         "t": "Juvenile Idiopathic Arthritis",
+         "lesson": "juvenile-idiopathic-arthritis-exercise"
+        },
+        {
+         "t": "Clumsy Child, Autism and Movement",
+         "lesson": "developmental-coordination-disorder-and-autism-motor"
+        },
+        {
+         "t": "Spina Bifida",
+         "lesson": "spina-bifida"
+        },
+        {
+         "t": "Motor Learning & Neuroplasticity",
+         "lesson": "motor-learning-neuroplasticity"
+        },
+        {
+         "t": "Children's Chest Physiotherapy",
+         "lesson": "paediatric-respiratory-physiotherapy"
+        },
+        {
+         "t": "Assessing a Child",
+         "lesson": "paediatric-assessment-and-working-with-families"
+        },
+        {
+         "t": "Childhood Obesity and Physical Activity",
+         "lesson": "childhood-obesity-and-physical-activity"
         }
        ]
       }
@@ -4213,6 +4374,39 @@
          "lesson": "wheelchair-prescription-seating-and-pressure-care"
         }
        ]
+      },
+      {
+       "title": "Frailty, palliative and surgery",
+       "topics": [
+        {
+         "t": "Frailty and Comprehensive Geriatric Assessment",
+         "lesson": "frailty-and-comprehensive-geriatric-assessment"
+        },
+        {
+         "t": "Palliative Care Rehabilitation",
+         "lesson": "palliative-care-rehabilitation"
+        },
+        {
+         "t": "After a Total Knee Replacement",
+         "lesson": "total-knee-replacement-rehab"
+        },
+        {
+         "t": "After a Total Hip Replacement",
+         "lesson": "total-hip-replacement-rehab"
+        },
+        {
+         "t": "Preventing Falls in Older Adults",
+         "lesson": "falls-prevention-older-adults"
+        },
+        {
+         "t": "Balance Systems & Falls Assessment",
+         "lesson": "balance-falls-assessment"
+        },
+        {
+         "t": "The Physiology of Sleep",
+         "lesson": "sleep-physiology"
+        }
+       ]
       }
      ]
     },
@@ -4328,6 +4522,35 @@
          "lesson": "maternal-child-health-and-malnutrition-in-pakistan"
         }
        ]
+      },
+      {
+       "title": "Women's health practice",
+       "topics": [
+        {
+         "t": "After Breast Cancer Surgery",
+         "lesson": "breast-cancer-surgery-rehabilitation"
+        },
+        {
+         "t": "Caesarean Section Recovery",
+         "lesson": "caesarean-section-recovery"
+        },
+        {
+         "t": "Pelvic Floor Muscle Training",
+         "lesson": "pelvic-floor-training-programme-design"
+        },
+        {
+         "t": "Menopause and the Musculoskeletal System",
+         "lesson": "menopause-and-musculoskeletal-health"
+        },
+        {
+         "t": "Gestational Diabetes and Pregnancy Hypertension",
+         "lesson": "gestational-diabetes-and-hypertension-in-pregnancy"
+        },
+        {
+         "t": "Labour and Birth",
+         "lesson": "labour-and-birth-positions-breathing-and-comfort"
+        }
+       ]
       }
      ]
     },
@@ -4432,6 +4655,31 @@
         {
          "t": "Sepsis Recognition",
          "lesson": "sepsis-recognition-and-deterioration"
+        }
+       ]
+      },
+      {
+       "title": "Burns, grafts and ulcers",
+       "topics": [
+        {
+         "t": "Burn Rehabilitation",
+         "lesson": "burn-rehabilitation-contracture-and-scar-control"
+        },
+        {
+         "t": "Venous Leg Ulcers",
+         "lesson": "venous-leg-ulcers-and-compression"
+        },
+        {
+         "t": "Skin Grafts and Flaps",
+         "lesson": "skin-grafts-and-flaps-rehabilitation"
+        },
+        {
+         "t": "Scars",
+         "lesson": "scar-types-keloid-and-hypertrophic"
+        },
+        {
+         "t": "Wound Dressings and Spotting Infection",
+         "lesson": "wound-dressings-and-spotting-infection"
         }
        ]
       }
@@ -4574,6 +4822,10 @@
         {
          "t": "Headache and Dizziness",
          "lesson": "headache-and-dizziness-differential-diagnosis"
+        },
+        {
+         "t": "Wound Dressings and Spotting Infection",
+         "lesson": "wound-dressings-and-spotting-infection"
         }
        ]
       }
@@ -4686,6 +4938,35 @@
          "lesson": "thesis-and-supervisor-management"
         }
        ]
+      },
+      {
+       "title": "Communication and conduct",
+       "topics": [
+        {
+         "t": "Difficult Conversations",
+         "lesson": "difficult-conversations-in-the-clinic"
+        },
+        {
+         "t": "Professional Boundaries",
+         "lesson": "professional-boundaries"
+        },
+        {
+         "t": "Clinical Audit, Service Evaluation and Quality Improvement (PDSA)",
+         "lesson": "clinical-audit-and-quality-improvement"
+        },
+        {
+         "t": "Think Like an Expert",
+         "lesson": "clinical-reasoning-thinking-errors"
+        },
+        {
+         "t": "Incidents and Complaints",
+         "lesson": "incident-reporting-and-handling-complaints"
+        },
+        {
+         "t": "Working in a Team and Writing a Good Referral Letter",
+         "lesson": "working-in-a-team-and-writing-referral-letters"
+        }
+       ]
       }
      ]
     },
@@ -4741,6 +5022,75 @@
         {
          "t": "Posters and conference talks",
          "lesson": "posters-and-conference-talks"
+        }
+       ]
+      },
+      {
+       "title": "Statistics for your project",
+       "topics": [
+        {
+         "t": "Sample Size and Power",
+         "lesson": "sample-size-and-power-intuition"
+        },
+        {
+         "t": "Choosing a Statistical Test",
+         "lesson": "choosing-a-statistical-test"
+        },
+        {
+         "t": "Effect Sizes, Confidence Intervals and P-Values",
+         "lesson": "effect-sizes-confidence-intervals-p-values"
+        },
+        {
+         "t": "Absolute vs Relative Risk, NNT and NNH",
+         "lesson": "absolute-relative-risk-nnt-nnh"
+        },
+        {
+         "t": "Averages and Spread",
+         "lesson": "averages-and-spread"
+        },
+        {
+         "t": "Honest Graphs",
+         "lesson": "honest-graphs-for-therapists"
+        },
+        {
+         "t": "Subgroups, Multiple Testing and P-Hacking",
+         "lesson": "subgroups-multiple-testing-p-hacking"
+        },
+        {
+         "t": "Meta-Analysis",
+         "lesson": "meta-analysis-forest-plots-heterogeneity"
+        },
+        {
+         "t": "Survival Analysis and Hazard Ratios",
+         "lesson": "survival-analysis-and-hazard-ratios"
+        },
+        {
+         "t": "Interpreting Patient-Reported Outcomes",
+         "lesson": "interpreting-patient-reported-outcomes"
+        },
+        {
+         "t": "Research Ethics",
+         "lesson": "research-ethics-for-therapists"
+        },
+        {
+         "t": "AI in Research",
+         "lesson": "ai-in-research-verify-every-claim"
+        },
+        {
+         "t": "Types of Data",
+         "lesson": "types-of-data"
+        },
+        {
+         "t": "Critical Appraisal in Ten Minutes",
+         "lesson": "critical-appraisal-in-ten-minutes"
+        },
+        {
+         "t": "Research Integrity, Authorship and Misconduct",
+         "lesson": "research-integrity-authorship-misconduct"
+        },
+        {
+         "t": "Becoming a Clinician-Researcher",
+         "lesson": "becoming-a-clinician-researcher-12-month-plan"
         }
        ]
       }
