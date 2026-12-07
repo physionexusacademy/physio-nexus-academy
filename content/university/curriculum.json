@@ -3110,6 +3110,46 @@
         {
          "t": "Long COVID and post-viral fatigue",
          "lesson": "long-covid-and-post-viral-fatigue-rehabilitation"
+        },
+        {
+         "t": "Respiratory assessment: look, feel, listen",
+         "lesson": "respiratory-assessment-look-feel-listen"
+        },
+        {
+         "t": "Spirometry and lung function tests",
+         "lesson": "spirometry-lung-function-tests"
+        },
+        {
+         "t": "Chest X-ray for physiotherapists",
+         "lesson": "chest-xray-for-physiotherapists"
+        },
+        {
+         "t": "Asthma and COPD",
+         "lesson": "asthma-and-copd"
+        },
+        {
+         "t": "Pneumonia",
+         "lesson": "pneumonia"
+        },
+        {
+         "t": "Positioning and gravity-assisted drainage",
+         "lesson": "positioning-and-gravity-assisted-drainage"
+        },
+        {
+         "t": "Inspiratory muscle training",
+         "lesson": "inspiratory-muscle-training"
+        },
+        {
+         "t": "Cough augmentation in neuromuscular weakness",
+         "lesson": "cough-augmentation-neuromuscular-weakness"
+        },
+        {
+         "t": "Interstitial lung disease rehabilitation",
+         "lesson": "interstitial-lung-disease-rehabilitation"
+        },
+        {
+         "t": "Pulmonary embolism: recognition and rehabilitation",
+         "lesson": "pulmonary-embolism-recognition-and-rehabilitation"
         }
        ]
       },
@@ -3131,6 +3171,26 @@
         {
          "t": "Peripheral arterial disease and supervised walking",
          "lesson": "peripheral-arterial-disease-and-supervised-walking"
+        },
+        {
+         "t": "Chest pain and cardiac screening in the clinic",
+         "lesson": "chest-pain-and-cardiac-screening-in-the-clinic"
+        },
+        {
+         "t": "Exercise prescription after a heart attack",
+         "lesson": "exercise-prescription-after-heart-attack"
+        },
+        {
+         "t": "Atrial fibrillation and arrhythmias",
+         "lesson": "atrial-fibrillation-and-arrhythmias"
+        },
+        {
+         "t": "Pacemakers and ICDs: exercise precautions",
+         "lesson": "pacemakers-and-icds-exercise-precautions"
+        },
+        {
+         "t": "Cardiac surgery and sternotomy rehabilitation",
+         "lesson": "cardiac-surgery-sternotomy-rehabilitation"
         }
        ]
       },
