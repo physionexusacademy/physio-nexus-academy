@@ -172,3 +172,6 @@ About 10–14 lectures per PR, one course at a time. Then:
 Topic counts now (lessons 553-598 are new): DPT-401 40, 402 37, 403 30, 404 29, 405 25, 406 28, 407 27, 501 25, 502 27, 503 31, 504 25, 505 23, 506 28, 507 25, 508 23
 (880 topics, all with a lecture). Still below the 30-topic target: 404 (+1), 405 (+5), 406 (+2), 407 (+3), 501 (+5), 502 (+3), 504 (+5), 505 (+7), 506 (+2), 507 (+5), 508 (+7).
 Many topics reuse existing PNA Teacher lessons (cross-links); new lessons were written for the real gaps. New lessons are AI-drafted and need Dr. Raza's clinical review; verify references on PubMed.
+
+### Update: Years 4 and 5 to 30 topics (round 3)
+Lessons 599–604 added (athlete screening, return to play, methods writing, viva, SMA, diabetic foot screening) plus cross-links. Every Year 4/5 course now has at least 30 topics (926 topics in total). New lessons are AI-written and still need Dr. Raza's clinical review and PubMed checking of references.

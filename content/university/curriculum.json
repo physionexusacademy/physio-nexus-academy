@@ -3490,6 +3490,10 @@
         {
          "t": "Spinal Injury Precautions",
          "lesson": "spinal-injury-precautions"
+        },
+        {
+         "t": "Diabetic Foot Screening",
+         "lesson": "diabetic-foot-screening-and-risk-classification"
         }
        ]
       }
@@ -3559,6 +3563,22 @@
         {
          "t": "Inflammatory back pain and axial spondyloarthritis",
          "lesson": "inflammatory-back-pain-and-axial-spondyloarthritis"
+        },
+        {
+         "t": "UMN Signs at the Bedside",
+         "lesson": "upper-motor-neuron-signs-bedside"
+        },
+        {
+         "t": "MRI Films and Reports",
+         "lesson": "reading-mri-reports-spine-joints"
+        },
+        {
+         "t": "Pain Science Basics",
+         "lesson": "pain-science-basics"
+        },
+        {
+         "t": "Neck Manipulation Safety",
+         "lesson": "cervical-manipulation-safety-screening"
         }
        ]
       },
@@ -3572,6 +3592,10 @@
         {
          "t": "When to image",
          "lesson": "when-to-image-decision-rules"
+        },
+        {
+         "t": "Palpation of the Hip, Knee and Ankle",
+         "lesson": "palpation-lower-limb-ottawa-rules"
         }
        ]
       },
@@ -3740,6 +3764,14 @@
         {
          "t": "Scans That Scare",
          "lesson": "imaging-findings-that-do-not-matter"
+        },
+        {
+         "t": "Trial Registration, Pre-registration and Open Science",
+         "lesson": "trial-registration-preregistration-open-science"
+        },
+        {
+         "t": "Missing Data, Drop-outs and Bias",
+         "lesson": "missing-data-dropouts-and-bias"
         }
        ]
       },
@@ -3863,6 +3895,14 @@
         {
          "t": "Choosing a journal",
          "lesson": "choosing-a-journal-predatory-peer-review"
+        },
+        {
+         "t": "Writing the Methods Section",
+         "lesson": "writing-the-methods-section"
+        },
+        {
+         "t": "Writing a Statistical Analysis Plan for Your Research Project",
+         "lesson": "writing-a-statistical-analysis-plan"
         }
        ]
       },
@@ -3892,6 +3932,10 @@
         {
          "t": "Becoming a Clinician-Researcher",
          "lesson": "becoming-a-clinician-researcher-12-month-plan"
+        },
+        {
+         "t": "Missing Data, Drop-outs and Bias",
+         "lesson": "missing-data-dropouts-and-bias"
         }
        ]
       },
@@ -4003,6 +4047,22 @@
         {
          "t": "Brachial plexus birth palsy and congenital torticollis",
          "lesson": "brachial-plexus-birth-palsy-and-torticollis"
+        },
+        {
+         "t": "Neuromuscular Disease in Children",
+         "lesson": "spinal-muscular-atrophy-and-neuromuscular-care-in-children"
+        },
+        {
+         "t": "Cough Augmentation in Neuromuscular Weakness",
+         "lesson": "cough-augmentation-neuromuscular-weakness"
+        },
+        {
+         "t": "Asthma and COPD",
+         "lesson": "asthma-and-copd"
+        },
+        {
+         "t": "Bone Development and Ossification",
+         "lesson": "bone-development-ossification"
         }
        ]
       },
@@ -4020,6 +4080,10 @@
         {
          "t": "Paediatric hip disorders: DDH, Perthes and SUFE",
          "lesson": "paediatric-hip-disorders-ddh-perthes-and-sufe"
+        },
+        {
+         "t": "Nerve Injury and Regeneration",
+         "lesson": "nerve-injury-and-regeneration"
         }
        ]
       },
@@ -4237,6 +4301,18 @@
         {
          "t": "Tissue Load Tolerance and Overuse Injury",
          "lesson": "load-tolerance-and-overuse-injury"
+        },
+        {
+         "t": "Pre-Participation Screening",
+         "lesson": "pre-participation-screening-for-athletes"
+        },
+        {
+         "t": "Return to Play",
+         "lesson": "return-to-play-decisions-beyond-the-calendar"
+        },
+        {
+         "t": "Extracorporeal Shockwave Therapy",
+         "lesson": "extracorporeal-shockwave-therapy"
         }
        ]
       }
@@ -4520,6 +4596,26 @@
         {
          "t": "Maternal and Child Health and Malnutrition",
          "lesson": "maternal-child-health-and-malnutrition-in-pakistan"
+        },
+        {
+         "t": "Thyroid and Adrenal Hormones",
+         "lesson": "thyroid-adrenal-hormones"
+        },
+        {
+         "t": "Sex Hormones and Musculoskeletal Health",
+         "lesson": "sex-hormones-and-musculoskeletal-health"
+        },
+        {
+         "t": "Micturition and Bladder Control",
+         "lesson": "micturition-and-bladder-control"
+        },
+        {
+         "t": "Psoas, Iliacus and Quadratus Lumborum",
+         "lesson": "psoas-and-posterior-abdominal-wall"
+        },
+        {
+         "t": "The Endocrine Response to Exercise",
+         "lesson": "endocrine-response-to-exercise"
         }
        ]
       },
@@ -4655,6 +4751,34 @@
         {
          "t": "Sepsis Recognition",
          "lesson": "sepsis-recognition-and-deterioration"
+        },
+        {
+         "t": "Diabetic Foot Screening",
+         "lesson": "diabetic-foot-screening-and-risk-classification"
+        },
+        {
+         "t": "Nerve Injury and Regeneration",
+         "lesson": "nerve-injury-and-regeneration"
+        },
+        {
+         "t": "Infections of Bone and Joint",
+         "lesson": "infections-of-bone-and-joint"
+        },
+        {
+         "t": "Blood Supply and Veins of the Lower Limb",
+         "lesson": "lower-limb-blood-supply-veins"
+        },
+        {
+         "t": "Peripheral Arterial Disease",
+         "lesson": "peripheral-arterial-disease-and-supervised-walking"
+        },
+        {
+         "t": "Numb Hands",
+         "lesson": "carpal-tunnel-hand-nerve-examination"
+        },
+        {
+         "t": "Cryotherapy and Contrast Baths",
+         "lesson": "cryotherapy-and-contrast"
         }
        ]
       },
@@ -4826,6 +4950,18 @@
         {
          "t": "Wound Dressings and Spotting Infection",
          "lesson": "wound-dressings-and-spotting-infection"
+        },
+        {
+         "t": "Heat Illness",
+         "lesson": "heat-illness-and-exercising-in-hot-weather"
+        },
+        {
+         "t": "Reading a Bone X-ray",
+         "lesson": "reading-xray-fractures-joints"
+        },
+        {
+         "t": "Rules Every Physio Should Know",
+         "lesson": "clinical-rules-canadian-c-spine-nexus-wells"
         }
        ]
       }
@@ -4936,6 +5072,22 @@
         {
          "t": "Finishing Your Thesis and Working With Your Supervisor",
          "lesson": "thesis-and-supervisor-management"
+        },
+        {
+         "t": "Culture, Faith and Gender in Clinical Care",
+         "lesson": "culture-faith-and-gender-in-care"
+        },
+        {
+         "t": "Bloodborne Infections",
+         "lesson": "bloodborne-infections-hepatitis-and-hiv"
+        },
+        {
+         "t": "Choosing a Journal, Spotting Predatory Journals and Answering Reviewers",
+         "lesson": "choosing-a-journal-predatory-peer-review"
+        },
+        {
+         "t": "Clinical Practice Guidelines (applied)",
+         "lesson": "clinical-practice-guidelines-agree-ii"
         }
        ]
       },
@@ -4965,6 +5117,10 @@
         {
          "t": "Working in a Team and Writing a Good Referral Letter",
          "lesson": "working-in-a-team-and-writing-referral-letters"
+        },
+        {
+         "t": "Research in Low-Resource Settings and Community-Based Participatory Research",
+         "lesson": "research-in-low-resource-settings-cbpr"
         }
        ]
       }
@@ -5022,6 +5178,34 @@
         {
          "t": "Posters and conference talks",
          "lesson": "posters-and-conference-talks"
+        },
+        {
+         "t": "Writing the Methods Section",
+         "lesson": "writing-the-methods-section"
+        },
+        {
+         "t": "Defending Your Thesis",
+         "lesson": "defending-your-thesis-viva-preparation"
+        },
+        {
+         "t": "Choosing a Research Question That Matters (FINER)",
+         "lesson": "choosing-a-research-question-finer"
+        },
+        {
+         "t": "Writing a Research Proposal",
+         "lesson": "writing-a-research-proposal"
+        },
+        {
+         "t": "Qualitative Research",
+         "lesson": "qualitative-research-for-therapists"
+        },
+        {
+         "t": "Mixed-Methods Research",
+         "lesson": "mixed-methods-research"
+        },
+        {
+         "t": "Research in Low-Resource Settings and Community-Based Participatory Research",
+         "lesson": "research-in-low-resource-settings-cbpr"
         }
        ]
       },

@@ -1,0 +1,44 @@
+slug: writing-the-methods-section
+title: Writing the Methods Section — So Someone Could Repeat Your Study
+area: Research & Evidence
+level: Clinical
+best: Final year onwards
+minutes: 10
+hook: The methods section is the part a reader trusts most. If a stranger cannot repeat your study from it, it is not finished. || Methods section ko parhne wala sab se zyada bharosa karta hai. Agar koi ajnabi us se aap ki study dohra na sake to woh mukammal nahi.
+goal: By the end, you'll write a clear methods section with design, participants, outcomes, procedures, analysis and ethics. || End tak aap design, participants, outcomes, procedures, analysis aur ethics ke saath saaf methods section likhenge.
+
+say: A clear methods section answers seven questions: **What design? Who took part and how were they chosen (eligibility, sampling, sample size)? What did you measure and with what tool (outcomes)? What exactly was done (procedure, intervention details)? How was bias controlled (randomisation, blinding)? How were data analysed (tests, software)? What approvals were obtained (ethics, consent, registration)?** Write in the **past tense**, in the order things happened, and follow a **reporting guideline** (for example CONSORT for trials, STROBE for observational studies). || Saaf methods section saat sawalon ka jawab deta hai: **Kaun sa design? Kaun shamil hua aur kaise chuna gaya (eligibility, sampling, sample size)? Aap ne kya aur kis tool se naapa (outcomes)? Asal mein kya kiya gaya (procedure, intervention ki detail)? Bias kaise control hua (randomisation, blinding)? Data ka analysis kaise hua (tests, software)? Kaun si manzooriyan li gayin (ethics, consent, registration)?** **Maazi ke zamane** mein, waqiyat ke order mein likhein, aur **reporting guideline** follow karein (jaise trials ke liye CONSORT, observational studies ke liye STROBE).
+analogy: Think of a recipe. If it says only 'bake the cake', nobody can repeat it. It needs ingredients, amounts, temperature and time. || Recipe ko sochein. Sirf 'cake bake karein' likha ho to koi dohra nahi sakta. Is mein cheezein, amount, temperature aur waqt chahiye.
+steps: Write methods in four steps || Methods chaar qadam mein likhein
+step: List the questions :: Sawalon ki list || design, participants, outcomes, procedure, bias, analysis, ethics. :: design, participants, outcomes, procedure, bias, analysis, ethics.
+step: Draft in order :: Order mein draft || past tense, step by step, as events happened. :: maazi mein, qadam ba qadam, jaise hua.
+step: Add the detail :: Detail jorein || tool names, doses, timing, who delivered it. :: tool ke naam, dose, waqt, kis ne diya.
+step: Test with a stranger :: Ajnabi se test || ask a colleague to repeat the study from your text. :: colleague se kahein aap ke text se study dohrayein.
+check: Which sentence is clearer for a methods section? || Methods section ke liye kaun sa jumla zyada saaf hai?
+ok: 'Participants aged 40-65 with chronic knee pain were recruited from two outpatient clinics; those with recent surgery were excluded.' || '40-65 saal ke chronic knee pain wale participants do outpatient clinics se liye gaye; haal ki surgery wale shamil nahi kiye gaye.' || Yes — who, how, and criteria. || Haan — kaun, kaise aur criteria.
+no: 'We took some patients with knee problems.' || 'Hum ne knee ke masle wale kuch patients liye.' || Vague. || Dhundhla.
+no: 'The study was good.' || 'Study achhi thi.' || Not a method. || Method nahi.
+memory: **Seven questions, past tense, repeatable.** If a stranger can repeat it, it is clear. || **Saat sawal, maazi, dohraya ja sakne wala.** Ajnabi dohra sake to saaf hai.
+mistake: **Leaving out the detail.** Missing doses, timing or tools make the study unrepeatable. Put the numbers in. || **Detail chhor dena.** Dose, waqt ya tools na hon to study dohrayi nahi ja sakti. Numbers likhein.
+check: Which reporting guideline fits a randomised trial? || Randomised trial ke liye kaun si reporting guideline sahi hai?
+ok: CONSORT || CONSORT || Yes. || Haan.
+no: PRISMA || PRISMA || For systematic reviews. || Systematic reviews ke liye.
+no: AGREE II || AGREE II || For guidelines. || Guidelines ke liye.
+check: What tense is used in methods? || Methods mein kaun sa zamana use hota hai?
+ok: Past tense || Maazi || Yes — it describes what was done. || Haan — jo kiya gaya woh batata hai.
+no: Future tense || Mustaqbil || That is for a proposal. || Yeh proposal ke liye hai.
+no: Any mix || Mila julta || Be consistent. || Yaksan rahein.
+clinic: Write the methods while you collect data, not months later from memory. || Methods data jama karte waqt likhein, mahino baad yaad se nahi.
+reveal: Why register a trial before starting? || Shuru karne se pehle trial register kyun? || It shows the plan and outcomes in advance, so results cannot be quietly changed to look better. || Is se plan aur outcomes pehle se nazar aate hain, to nateeje achhe dikhane ke liye khamoshi se badle nahi ja sakte.
+safety: **Never include names, phone numbers or identifiers of participants in methods or tables.** Follow the ethics approval and data protection rules. || **Methods ya tables mein participants ke naam, phone number ya identifiers kabhi na likhein.** Ethics approval aur data protection ke rules follow karein.
+summary: Methods must allow someone to repeat the study. || Methods aise hon ke koi study dohra sake.
+summary: Answer seven questions in past tense. || Saat sawalon ke jawab maazi mein dein.
+summary: Follow a reporting guideline such as CONSORT. || CONSORT jaisi reporting guideline follow karein.
+card: Seven questions? || Saat sawal? || Design, participants, outcomes, procedure, bias, analysis, ethics. || Design, participants, outcomes, procedure, bias, analysis, ethics.
+card: Guideline for trials? || Trials ki guideline? || CONSORT. || CONSORT.
+card: Tense? || Zamana? || Past. || Maazi.
+card: Test of clarity? || Wazahat ka test? || A stranger can repeat it. || Ajnabi dohra sake.
+deeper: Writing a research proposal || /learn/writing-a-research-proposal || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
+deeper: Reporting guidelines map || /learn/reporting-guidelines-map-equator || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
+source: Schulz KF, Altman DG, Moher D; CONSORT Group. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. BMJ 2010;340:c332. || CONSORT 2010 statement updated guidelines reporting parallel group randomised trials
+source: von Elm E, Altman DG, Egger M, et al. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement. Lancet 2007;370:1453-1457. || STROBE statement strengthening reporting observational studies epidemiology
