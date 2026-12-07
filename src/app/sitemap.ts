@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { trainingHistory } from "@/lib/training-history";
 import { manualTherapyTechniques } from "@/lib/all-manual-therapy";
 import { worldManualApproaches } from "@/lib/manual-therapy-world";
@@ -87,16 +87,25 @@ function getRoutePriority(route: string): number {
   return 0.7;
 }
 
+/**
+ * Built once at deploy time and served as a static file. It used to be rendered on every request (it read the visitor's cookies), which listed
+ * ~900 addresses from several large indexes each time: search engines and crawlers fetch it constantly, and that is the kind of work that
+ * runs into the Worker's CPU limit. The published workshops are read when the site is built, so a new workshop appears in it after the next deploy.
+ */
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const conceptLessonMetas = await loadConceptLessons();
   const regionIndex = await loadRegionIndex();
   if (!regionIndex) throw new Error("Regional manual therapy index is missing: run npm run build:manual-therapy-data");
   const regionalManualApplications = regionIndex.items.filter((item) => item.listed);
-  const supabase = await createClient();
-  const { data: workshops } = await supabase
-    .from("workshops")
-    .select("slug, updated_at")
-    .eq("status", "published");
+  let workshops: { slug: string; updated_at: string | null }[] = [];
+  try {
+    const { data } = await createPublicClient().from("workshops").select("slug, updated_at").eq("status", "published");
+    workshops = data ?? [];
+  } catch {
+    workshops = []; // no database at build time: the workshop pages are simply left out until the next deploy
+  }
 
   const staticRoutes: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${base}${route}`,
@@ -110,7 +119,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  const workshopRoutes: MetadataRoute.Sitemap = (workshops ?? [])
+  const workshopRoutes: MetadataRoute.Sitemap = workshops
     .filter((workshop) => typeof workshop.slug === "string" && workshop.slug.length > 0)
     .map((workshop) => {
       const updatedAt = workshop.updated_at ? new Date(workshop.updated_at) : undefined;
