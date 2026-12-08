@@ -6,7 +6,7 @@
     "build": "next build",
     "dev": "next dev",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint src --max-warnings=100000",
     "validate:msk": "node --experimental-strip-types scripts/validate-msk-checker.ts && node --experimental-strip-types scripts/validate-msk-transparency.ts",
     "preview": "node scripts/fetch-formcheck-assets.mjs && opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "node scripts/fetch-formcheck-assets.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
