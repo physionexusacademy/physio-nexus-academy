@@ -225,7 +225,7 @@ function CourseSection({ year: y, course: c }: { year: UniYear; course: UniCours
             <span className="uni-prog-n">{cs.ready} of {cs.topics} topics have a lecture</span>
           </div>
         </header>
-        <CourseBody id={id} units={c.units.length}>
+        <CourseBody id={id} units={c.units.length} topics={cs.topics}>
         <div className="uni-course-grid">
           <div>
             <h3 className="uni-h3">Course outline</h3>
@@ -234,6 +234,7 @@ function CourseSection({ year: y, course: c }: { year: UniYear; course: UniCours
                 title: u.title,
                 ready: u.topics.filter((t) => t.href).length,
                 total: u.topics.length,
+                preview: u.topics.slice(0, 3).map((t) => t.t),
                 body: (
                   <ul className="uni-topics">
                     {u.topics.map((t) => (

@@ -3,7 +3,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 
-export type OutlineUnit = { title: string; ready: number; total: number; body: ReactNode };
+export type OutlineUnit = { title: string; ready: number; total: number; preview: string[]; body: ReactNode };
 
 /**
  * A course outline as a set of dropdowns: every unit is closed until it is clicked, and opens with a smooth slide. The topic lists are sent
@@ -12,7 +12,7 @@ export type OutlineUnit = { title: string; ready: number; total: number; body: R
  */
 export function CourseOutline({ units }: { units: OutlineUnit[] }) {
   const base = useId();
-  const [open, setOpen] = useState<boolean[]>(() => units.map(() => false));
+  const [open, setOpen] = useState<boolean[]>(() => units.map((_, i) => i === 0));
   const allOpen = open.every(Boolean);
   const toggle = (i: number) => setOpen((o) => o.map((v, k) => (k === i ? !v : v)));
   return (
@@ -32,8 +32,14 @@ export function CourseOutline({ units }: { units: OutlineUnit[] }) {
               <button type="button" className="uni-unit-btn" aria-expanded={isOpen} aria-controls={id} onClick={() => toggle(i)}>
                 <span className="uni-unit-n">Unit {i + 1}</span>
                 <strong className="uni-unit-title">{u.title}</strong>
-                <span className="uni-unit-count">{u.ready} of {u.total} lectures</span>
+                <span className="uni-unit-count">{u.total} topics</span>
                 <ChevronDown className="uni-unit-chev" size={20} aria-hidden="true" />
+                {!isOpen && (
+                  <span className="uni-unit-peek">
+                    {u.preview.join(" · ")}{u.total > u.preview.length ? ` · +${u.total - u.preview.length} more` : ""}
+                    <em>Tap to see all {u.total} topics</em>
+                  </span>
+                )}
               </button>
               <div id={id} className="uni-unit-body" role="region" aria-label={u.title} {...(isOpen ? {} : { inert: true })}>
                 <div className="uni-unit-inner">{u.body}</div>
