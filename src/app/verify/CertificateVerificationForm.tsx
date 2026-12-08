@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { BadgeCheck, Search, ShieldCheck, TriangleAlert } from "lucide-react";
 
 type CertificateRecord = {
@@ -34,6 +34,11 @@ export function CertificateVerificationForm() {
   const [certificate, setCertificate] = useState<CertificateRecord | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("id");
+    if (id && /^PNA-\d{2}-[A-Fa-f0-9]{16}$/.test(id)) setCertificateId(id.toUpperCase());
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -143,13 +148,15 @@ export function CertificateVerificationForm() {
               <dd className="mt-1 font-semibold text-navy-800">{certificate.workshop_title}</dd>
             </div>
             <div className="rounded-xl bg-grey-50 p-4">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-navy-400">Workshop Date</dt>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-navy-400">Date</dt>
               <dd className="mt-1 font-semibold text-navy-800">{formatDateRange(certificate.start_date, certificate.end_date)}</dd>
             </div>
-            <div className="rounded-xl bg-grey-50 p-4">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-navy-400">Contact Hours</dt>
-              <dd className="mt-1 font-semibold text-navy-800">{certificate.contact_hours ?? "Not specified"}</dd>
-            </div>
+            {certificate.contact_hours != null && (
+              <div className="rounded-xl bg-grey-50 p-4">
+                <dt className="text-xs font-semibold uppercase tracking-wide text-navy-400">Contact Hours</dt>
+                <dd className="mt-1 font-semibold text-navy-800">{certificate.contact_hours}</dd>
+              </div>
+            )}
           </dl>
 
           <div className="mt-5 flex items-start gap-2 rounded-xl border border-grey-200 bg-grey-50 p-4 text-sm text-navy-500">
