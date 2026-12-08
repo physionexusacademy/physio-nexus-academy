@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { COURSES, courseBySlug } from "@/lib/courses/catalog";
+import { COURSES, courseBySlug, moduleHref } from "@/lib/courses/catalog";
 import { CourseExam } from "./CourseExam";
 import { CourseProgress } from "./CourseProgress";
 import "../courses.css";
@@ -30,15 +30,15 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <p className="cc-meta">{c.level} · {c.hours}</p>
 
       <h2 className="cc-h1" style={{ fontSize: 22, marginTop: 28 }}>Step 1 — Learn ({c.modules.length} modules)</h2>
-      <ol className="cc-mods" data-course-lessons={c.modules.map((m) => m.lesson).join(",")}>
+      <ol className="cc-mods" data-course-lessons={c.modules.map((m) => m.lesson ?? "").join(",")}>
         {c.modules.map((m, i) => (
-          <li key={m.lesson} data-cc-lesson={m.lesson}>
+          <li key={moduleHref(m)} data-cc-lesson={m.lesson ?? ""}>
             <span className="n">{i + 1}</span>
-            <div><Link href={`/learn/${m.lesson}`}>{m.title}</Link><p>{m.blurb}</p></div>
+            <div><Link href={moduleHref(m)}>{m.title}</Link><p>{m.blurb}</p></div>
           </li>
         ))}
       </ol>
-      <p className="cc-meta" id="cc-progress">Open each lesson and finish it. Your progress is ticked here.</p>
+      <p className="cc-meta" id="cc-progress">Open each module and finish it. Finished lessons are ticked here.</p>
       <CourseProgress />
 
       <h2 className="cc-h1" style={{ fontSize: 22, marginTop: 28 }}>Step 2 — Take the exam</h2>

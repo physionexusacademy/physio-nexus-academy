@@ -35,7 +35,7 @@ export const goldenCases = [
   { q: "ghutne ka dard", lang: "ur", anyTop2: ["/conditions/knee-osteoarthritis#quick", "/conditions/knee-osteoarthritis#clinical", "/conditions/patellofemoral-pain#quick", "/conditions/patellofemoral-pain#clinical"] },
   { q: "gardan dard ka ilaj", lang: "ur", top: ["/conditions/mechanical-neck-pain#clinical", "/conditions/mechanical-neck-pain#quick"] },
   { q: "kandha jam gaya hai", anyTop2: ["/conditions/adhesive-capsulitis#quick", "/conditions/adhesive-capsulitis#clinical"] },
-  { q: "maitland grades kya hain", lang: "ur", top: ["/learn/maitland-grades"] },
+  { q: "maitland grades kya hain", lang: "ur", top: ["/learn/maitland-grades", "/learn/maitland-grades-and-dosing"] },
   { q: "mujhe ghutne mein dard hai", lang: "ur", any: ["/appointment"], anyTop2: ["/conditions/knee-osteoarthritis#quick", "/conditions/knee-osteoarthritis#clinical", "/conditions/patellofemoral-pain#quick", "/conditions/patellofemoral-pain#clinical"] },
   // --- Lay terms, abbreviations, typos
   { q: "frozen shoulder", top: ["/conditions/adhesive-capsulitis#quick", "/conditions/adhesive-capsulitis#clinical"] },
@@ -45,7 +45,7 @@ export const goldenCases = [
   { q: "plantar fasciitis exercises", anyTop2: ["/conditions/plantar-heel-pain#quick", "/conditions/plantar-heel-pain#clinical"] },
   { q: "heel pain", anyTop2: ["/conditions/plantar-heel-pain#quick", "/conditions/plantar-heel-pain#clinical"] },
   { q: "carpal tunnel", anyTop2: ["/conditions/carpal-tunnel-syndrome#quick", "/conditions/carpal-tunnel-syndrome#clinical"] },
-  { q: "maitlnd grades", top: ["/learn/maitland-grades"] },
+  { q: "maitlnd grades", top: ["/learn/maitland-grades", "/learn/maitland-grades-and-dosing"] },
   { q: "MET technique", anyTop2: ["/manual-therapy/muscle-energy-technique"] },
   { q: "SNAGs for neck", anyTop2: ["/manual-therapy/mulligan-snags-nags"] },
   { q: "cupping", anyTop2: ["/manual-therapy/myofascial-decompression-dry-cupping"] },
@@ -102,7 +102,7 @@ export const goldenCases = [
   { q: "Adhesive Capsulitis viva", anyTop2: ["/conditions/adhesive-capsulitis#quick", "/conditions/adhesive-capsulitis#clinical", "/learn/review", "/daily-challenge"], any: ["/conditions/adhesive-capsulitis#quick", "/conditions/adhesive-capsulitis#clinical"] },
   // --- Roman Urdu understanding and "what does PNA have?" (site guide)
   { q: "mujhe convex concave rule samjha do", lang: "ur", top: ["/learn/convex-concave-rule"] },
-  { q: "Maitland grades roman urdu mein samjhao", lang: "ur", top: ["/learn/maitland-grades"] },
+  { q: "Maitland grades roman urdu mein samjhao", lang: "ur", top: ["/learn/maitland-grades", "/learn/maitland-grades-and-dosing"] },
   { q: "mere ghar physio bhejein", lang: "ur", top: ["/home-visit"] },
   { q: "rehabverse kya hai account kaise banao", lang: "ur", top: ["/rehabverse"] },
   { q: "mera progress save kaise karun", lang: "ur", anyTop2: ["/account"] },
