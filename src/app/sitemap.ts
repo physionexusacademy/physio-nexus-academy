@@ -50,7 +50,6 @@ const routes = [
   "/faq",
   "/locations",
   "/feedback",
-  "/learn/review",
   "/legal/privacy",
   "/legal/terms",
   "/legal/disclaimer",
