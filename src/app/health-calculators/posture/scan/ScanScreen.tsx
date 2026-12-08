@@ -258,6 +258,15 @@ export default function ScanScreen() {
         <section className="ps-card" aria-labelledby="sc-terms">
           <h2 id="sc-terms"><ShieldCheck aria-hidden="true" /> {t(SCAN_TERMS.title)}</h2>
           <ul className="ps-terms">{SCAN_TERMS.items.map((i) => (<li key={i.en}>{t(i)}</li>))}</ul>
+          <div className="sc-check" role="note">
+            <strong>{t({ en: "Before you start, for numbers you can trust", ur: "Shuru se pehle, taake numbers qabil-e-aitbaar hon" })}</strong>
+            <ul>
+              <li>{t({ en: "Wear fitted clothes. Loose kurta or shawl hides the shoulders and hips.", ur: "Fitted kapde pehnein. Dheli kurta ya shawl kandhe aur hips chhupa deti hai." })}</li>
+              <li>{t({ en: "Phone at hip height, about 2.5 metres away, the whole body in the picture.", ur: "Phone kamar ki oonchai par, takreeban 2.5 meter door, poora jism tasveer mein." })}</li>
+              <li>{t({ en: "Flat floor, good light, plain wall if you can. Stand still during each capture.", ur: "Saaf zameen, achhi roshni, ho sake to saada deewar. Har capture mein saakin khare hon." })}</li>
+              <li>{t({ en: "To compare with an earlier scan, use the same clothes, room and distance.", ur: "Pichhle scan se muqabla karna ho to wahi kapde, kamra aur doori rakhein." })}</li>
+            </ul>
+          </div>
           <label className="ps-agree">
             <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
             <span>{t({ en: "I have read this and understand that it is a screen, the skeleton is an illustration, and neither is a diagnosis.", ur: "Maine yeh parha hai aur samajhta hoon ke yeh screen hai, skeleton tasveeri misaal hai, aur dono mein se koi tashkhees nahi." })}</span>

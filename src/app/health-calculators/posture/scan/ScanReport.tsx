@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { AlertTriangle, Download, Eye, EyeOff, FileText, Printer, RotateCcw, Save, Share2, Trash2 } from "lucide-react";
+import { AlertTriangle, Download, Eye, EyeOff, FileText, Printer, RotateCcw, Share2, Trash2 } from "lucide-react";
 import { useLang } from "@/lib/lang";
 import { band, metricDef, type PostureMetricId } from "@/lib/posture/measures";
-import { BEND_METRICS, REGIONS, bendNotes, compareScans, isSaved, regionSeverity, skeletonPose, summarise, toSaved, type BendMetricId, type Captures, type SavedScan, type ScanView } from "@/lib/posture/scan";
+import { BEND_METRICS, REGIONS, bendNotes, IDEAL_VALUE, compareScans, isSaved, regionSeverity, skeletonPose, summarise, toSaved, type BendMetricId, type Captures, type SavedScan, type ScanView } from "@/lib/posture/scan";
 import { BAND_TEXT, METRIC_TEXT, NEXT_STEPS, type Bi } from "@/lib/posture/text";
 import { BEND_NOTE_TEXT, BEND_TEXT, COMPARE_TEXT, FACTORS, REGION_FACTORS, REGION_TEXT, REPORT_SAFE, SEVERITY_TEXT, VIEW_TEXT, type FactorId } from "@/lib/posture/scan-text";
 import type { SkeletonApi, ViewerLabels } from "@/components/posture/SkeletonViewer";
@@ -30,8 +30,10 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
   const severities = useMemo(() => regionSeverity(summary), [summary]);
   const pose = useMemo(() => skeletonPose(summary), [summary]);
   const [showPhotos, setShowPhotos] = useState(true);
-  const [saved, setSaved] = useState<SavedScan[]>([]);
-  const [justSaved, setJustSaved] = useState(false);
+  const [earlier, setEarlier] = useState<SavedScan[] | null>(null);
+  const [remember, setRemember] = useState(true);
+  const [who, setWho] = useState("");
+  const [at] = useState(() => new Date().toISOString());
   const [skel, setSkel] = useState<SkeletonApi | null>(null);
   const [pdfName, setPdfName] = useState("");
   const [pdfPhotos, setPdfPhotos] = useState(true);
@@ -40,7 +42,12 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
   const [pdfState, setPdfState] = useState<"idle" | "making" | "done" | "failed">("idle");
   const [canShare, setCanShare] = useState(false);
   useEffect(() => { setPdfLang(lang === "ur" ? "ur" : "en"); }, [lang]);
-  useEffect(() => { setSaved(loadSaved()); }, []);
+  useEffect(() => { setEarlier(loadSaved()); }, []);
+  // The numbers of this scan (never a picture) are kept on this device so that the next scan can be compared; turning "remember" off removes them again.
+  useEffect(() => {
+    if (earlier === null) return;
+    writeSaved(remember ? [...earlier, toSaved(summary, at, who)] : earlier);
+  }, [earlier, remember, who, summary, at]);
 
   const labels: ViewerLabels = {
     front: t({ en: "Front", ur: "Saamne" }), side: t({ en: "Side", ur: "Side" }), back: t({ en: "Back", ur: "Peeche" }),
@@ -52,8 +59,13 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
   };
 
   const metricIds = (Object.keys(summary) as (keyof typeof summary)[]).filter((k): k is PostureMetricId => k in METRIC_TEXT && !!summary[k as PostureMetricId]);
-  const last = saved[saved.length - 1];
-  const changes = last ? metricIds.map((id) => ({ id, c: compareScans(last.summary[id], summary[id]) })).filter((x): x is { id: PostureMetricId; c: "better" | "worse" | "same" } => x.c !== null) : [];
+  const sameWho = (a?: string) => (a ?? "").trim().toLowerCase() === who.trim().toLowerCase();
+  const last = [...(earlier ?? [])].reverse().find((e) => sameWho(e.who));
+  const unsure = (id: PostureMetricId) => summary[id]?.steady === false || summary[id]?.disagree === true || last?.summary[id]?.steady === false || last?.summary[id]?.disagree === true;
+  const changes = last ? metricIds.map((id) => ({ id, before: last.summary[id], after: summary[id], c: unsure(id) ? null : compareScans(last.summary[id], summary[id], IDEAL_VALUE[id] ?? 0), unsure: unsure(id) })).filter((x) => x.before && x.after) : [];
+  const shaky = metricIds.filter((id) => summary[id]?.steady === false);
+  const opposite = metricIds.filter((id) => summary[id]?.disagree === true);
+  const num = (v: number, id: PostureMetricId) => `${v}${metricDef(id).unit === "deg" ? "°" : "%"}`;
   const concern = REGIONS.filter((r) => (severities[r] ?? 0) >= 1);
   const factors = Array.from(new Set(concern.flatMap((r) => REGION_FACTORS[r]))) as FactorId[];
   const skipped = (["front", "side", "back", "bend"] as ScanView[]).filter((v) => !captures[v]?.ok);
@@ -136,8 +148,7 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
   };
   useEffect(() => { setCanShare(typeof navigator !== "undefined" && typeof navigator.share === "function" && typeof navigator.canShare === "function"); }, []);
 
-  const save = () => { const next = [...saved, toSaved(summary)]; if (writeSaved(next)) { setSaved(next.slice(-5)); setJustSaved(true); } };
-  const clear = () => { try { window.localStorage.removeItem(STORE); } catch { /* nothing to clear */ } setSaved([]); setJustSaved(false); };
+  const clear = () => { try { window.localStorage.removeItem(STORE); } catch { /* nothing to clear */ } setEarlier([]); setRemember(false); };
 
   return (
     <section className="ps-card sc-report" aria-labelledby="sc-report-h">
@@ -148,6 +159,18 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
           {t({ en: "Not done or not readable: ", ur: "Nahi hua ya parha nahi ja saka: " })}{skipped.map((v) => t(VIEW_TEXT[v].name)).join(", ")}. {t({ en: "The matching parts of the picture are left plain.", ur: "Tasveer ke mutaliq hissay saade chhode gaye hain." })}{" "}
           {skipped.map((v) => (<button key={v} type="button" className="sc-link" data-print-hide onClick={() => onMore(v)}>{t({ en: `Do the ${VIEW_TEXT[v].name.en.toLowerCase()}`, ur: `${VIEW_TEXT[v].name.ur} karein` })}</button>))}
         </p>
+      )}
+
+      {(shaky.length > 0 || opposite.length > 0) && (
+        <div className="sc-check" role="note">
+          <strong>{t({ en: "Scan check: some numbers are less certain", ur: "Scan check: kuch numbers kam yaqeeni hain" })}</strong>
+          <ul>
+            {shaky.length > 0 && <li>{t({ en: "The person moved while this was measured: ", ur: "In ko naapte waqt shakhs hila: " })}{shaky.map((id) => t(METRIC_TEXT[id].label)).join(", ")}.</li>}
+            {opposite.length > 0 && <li>{t({ en: "The front and back views disagree: ", ur: "Saamne aur peeche ke views mein ikhtilaf: " })}{opposite.map((id) => t(METRIC_TEXT[id].label)).join(", ")}.</li>}
+          </ul>
+          <p className="ps-note">{t({ en: "Tips for a better repeat: wear fitted clothes (loose clothes hide the shoulders and hips), stand still on a flat floor in good light, and keep the phone at hip height about 2.5 metres away.", ur: "Behtar dobara scan ke liye: fitted kapde pehnein (dhele kapde kandhe aur hips chhupa dete hain), saaf zameen par achhi roshni mein saakin khare hon, aur phone kamar ki oonchai par takreeban 2.5 meter door rakhein." })}</p>
+          <button type="button" className="ps-btn ps-ghost" data-print-hide onClick={onAgain}><RotateCcw aria-hidden="true" /> {t({ en: "Scan again", ur: "Dobara scan karein" })}</button>
+        </div>
       )}
 
       {glance.length > 0 && (
@@ -259,16 +282,28 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
       )}
 
       <h3>{t({ en: "Compare with last time", ur: "Pichhli baar se muqabla" })}</h3>
+      <div className="sc-remember" data-print-hide>
+        <label>{t({ en: "First name (optional, so a shared phone does not mix up people)", ur: "Pehla naam (marzi, taake shared phone par logon ke scans mix na hon)" })}
+          <input type="text" autoComplete="off" maxLength={40} value={who} onChange={(e) => setWho(e.target.value)} />
+        </label>
+        <label className="sc-pdf-check"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> <span>{t({ en: "Remember these numbers on this device so the next scan can be compared", ur: "Yeh numbers is device par yaad rakhein taake agla scan muqabla kar sake" })}<small>{t({ en: "Only numbers are kept, never a picture. They stay in this browser on this phone. Clearing the browser's data or using another phone or browser removes them.", ur: "Sirf numbers rakhe jate hain, tasveer kabhi nahi. Woh is phone ke isi browser mein rehte hain. Browser ka data saaf karne ya doosra phone ya browser use karne se woh nahi milte." })}</small></span></label>
+      </div>
       {last && changes.length > 0 ? (
         <>
-          <p className="ps-note">{t({ en: `Your last saved scan on this device: ${new Date(last.at).toLocaleDateString()}. A change smaller than the margin of error of both scans is not called a change.`, ur: `Is device par aap ka pichhla save shuda scan: ${new Date(last.at).toLocaleDateString()}. Jo tabdeeli dono scans ki ghalti ki hadd se chhoti ho use tabdeeli nahi kaha jata.` })}</p>
-          <ul className="sc-changes">{changes.map(({ id, c }) => (<li key={id} data-c={c}><span>{t(METRIC_TEXT[id].label)}</span><strong>{t(COMPARE_TEXT[c])}</strong></li>))}</ul>
+          <p className="ps-note">{t({ en: `Compared with the scan saved on ${new Date(last.at).toLocaleDateString()}. A change smaller than the margin of error of both scans is not called a change. If the clothes, room or camera distance were different, differences can be larger than shown here.`, ur: `${new Date(last.at).toLocaleDateString()} ke save shuda scan se muqabla. Jo tabdeeli dono scans ki ghalti ki hadd se chhoti ho use tabdeeli nahi kaha jata. Agar kapde, kamra ya camera ki doori alag thi to farq yahan dikhaye se zyada ho sakta hai.` })}</p>
+          <ul className="sc-changes">{changes.map(({ id, before, after, c, unsure: u }) => (
+            <li key={id} data-c={c ?? "na"}>
+              <span>{t(METRIC_TEXT[id].label)}</span>
+              <span className="sc-vals">{num(before!.value, id)} → {num(after!.value, id)}</span>
+              <strong>{c ? t(COMPARE_TEXT[c]) : u ? t({ en: "Not compared: one of the scans is unsure", ur: "Muqabla nahi: ek scan kam yaqeeni hai" }) : ""}</strong>
+            </li>))}</ul>
         </>
-      ) : <p className="ps-note">{t({ en: "No earlier scan is saved on this device. Saving keeps only the numbers, never a picture, and stays on this device.", ur: "Is device par koi purana scan save nahi. Save karne se sirf numbers rakhe jate hain, tasveer kabhi nahi, aur woh isi device par rehte hain." })}</p>}
-      <div className="ps-row" data-print-hide>
-        <button type="button" className="ps-btn ps-ghost" onClick={save} disabled={justSaved}><Save aria-hidden="true" /> {t({ en: justSaved ? "Saved on this device" : "Save numbers on this device", ur: justSaved ? "Is device par save ho gaya" : "Numbers is device par save karein" })}</button>
-        {saved.length > 0 && <button type="button" className="ps-btn ps-ghost" onClick={clear}><Trash2 aria-hidden="true" /> {t({ en: "Delete saved scans", ur: "Save shuda scans mita dein" })}</button>}
-      </div>
+      ) : <p className="ps-note">{t({ en: "No earlier scan is saved on this device for this name. This scan has been remembered, so next time it will be compared.", ur: "Is device par is naam ka koi purana scan save nahi. Yeh scan yaad rakha gaya hai, agli baar is se muqabla hoga." })}</p>}
+      {(earlier?.length ?? 0) > 0 && (
+        <div className="ps-row" data-print-hide>
+          <button type="button" className="ps-btn ps-ghost" onClick={clear}><Trash2 aria-hidden="true" /> {t({ en: "Delete saved scans", ur: "Save shuda scans mita dein" })}</button>
+        </div>
+      )}
 
       <section className="sc-pdf" aria-labelledby="sc-pdf-h">
         <h3 id="sc-pdf-h"><FileText aria-hidden="true" /> {t(PDF_TEXT.panelTitle)}</h3>
