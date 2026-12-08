@@ -13,6 +13,7 @@ import { courseSlug, roman, type UniCourse, type UniYear } from "@/lib/universit
 import { Crest } from "@/components/university/Crest";
 import { Admission } from "@/components/university/Admission";
 import { UniProgress } from "@/components/university/UniProgress";
+import { dptYear } from "@/lib/university/year-label";
 import { CourseOutline } from "@/components/university/CourseOutline";
 import { CourseBody } from "@/components/university/CourseBody";
 
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const y = slug[0] === "year" && slug.length === 2 ? (await loadCurriculum()).years.find((x) => String(x.n) === slug[1]) : undefined;
   if (!y) return {};
   return {
-    title: { absolute: `DPT Year ${y.n}: ${y.name} Courses | PNA Academia` },
+    title: { absolute: `${dptYear(y.n)} (${y.name}) Courses | PNA Academia` },
     description: fitDescription(`DPT Year ${y.n} (${y.tagline.toLowerCase()}): ${y.courses.map((c) => c.title).join(", ")}. Outlines, outcomes, textbooks and lectures.`, "Free DPT course outlines and lectures."),
     alternates: { canonical: `${site}/academia/year/${y.n}` },
   };
@@ -102,8 +103,8 @@ async function CampusView() {
             return (
               <a key={y.n} href={`/academia/year/${y.n}`} className="uni-hall" style={{ ["--hall" as string]: y.colour }} data-uni-lessons={lessons.join(",")}>
                 <span className="uni-hall-arch" aria-hidden="true"><span className="uni-hall-num">{roman(y.n)}</span></span>
-                <span className="uni-hall-year">Year {y.n}</span>
-                <strong className="uni-hall-name">{y.name}</strong>
+                <span className="uni-hall-year">{y.name}</span>
+                <strong className="uni-hall-name">{dptYear(y.n)}</strong>
                 <span className="uni-hall-tag">{y.tagline}</span>
                 <span className="uni-hall-meta">{stats[i].courses} courses · {stats[i].topics} topics</span>
                 <span className="uni-prog"><span className="uni-prog-bar"><i /></span><span className="uni-prog-n">{lessons.length} lectures</span></span>
@@ -145,7 +146,7 @@ async function YearView({ n }: { n: string }) {
   const ld = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `DPT Year ${y.n}: ${y.name}`,
+    name: `${dptYear(y.n)} (${y.name})`,
     itemListElement: y.courses.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -164,12 +165,12 @@ async function YearView({ n }: { n: string }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <header className="uni-year-head">
         <div className="uni-wrap">
-          <nav className="uni-crumbs" aria-label="Breadcrumb"><a href="/academia">PNA Academia</a><span aria-hidden="true">/</span><span>Year {y.n}</span></nav>
+          <nav className="uni-crumbs" aria-label="Breadcrumb"><a href="/academia">PNA Academia</a><span aria-hidden="true">/</span><span>{dptYear(y.n)}</span></nav>
           <div className="uni-year-title">
             <span className="uni-year-roman" aria-hidden="true">{roman(y.n)}</span>
             <div>
-              <p className="uni-kicker">Year {y.n} · Doctor of Physical Therapy</p>
-              <h1 className="uni-display uni-display-sm">{y.name}</h1>
+              <p className="uni-kicker">{y.name} · Doctor of Physical Therapy</p>
+              <h1 className="uni-display uni-display-sm">{dptYear(y.n)}</h1>
               <p className="uni-year-tag">{y.tagline}</p>
             </div>
           </div>
@@ -201,8 +202,8 @@ async function YearView({ n }: { n: string }) {
       {y.courses.map((c) => <CourseSection key={c.code} year={y} course={c} />)}
       <div className="uni-wrap">
         <nav className="uni-pager" aria-label="Other years">
-          {prev ? <a href={`/academia/year/${prev.n}`}><ArrowLeft size={16} aria-hidden="true" /> Year {prev.n}: {prev.name}</a> : <a href="/academia"><ArrowLeft size={16} aria-hidden="true" /> Campus</a>}
-          {next ? <a href={`/academia/year/${next.n}`}>Year {next.n}: {next.name} <ArrowRight size={16} aria-hidden="true" /></a> : <span />}
+          {prev ? <a href={`/academia/year/${prev.n}`}><ArrowLeft size={16} aria-hidden="true" /> {dptYear(prev.n)}</a> : <a href="/academia"><ArrowLeft size={16} aria-hidden="true" /> Campus</a>}
+          {next ? <a href={`/academia/year/${next.n}`}>{dptYear(next.n)} <ArrowRight size={16} aria-hidden="true" /></a> : <span />}
         </nav>
       </div>
       <UniProgress />
