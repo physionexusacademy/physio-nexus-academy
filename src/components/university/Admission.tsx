@@ -1,5 +1,6 @@
 "use client";
 
+import { dptYear } from "@/lib/university/year-label";
 import { useEffect, useState } from "react";
 import { ArrowRight, GraduationCap, Pencil } from "lucide-react";
 import { Crest } from "./Crest";
@@ -51,7 +52,7 @@ export function Admission({ years }: { years: { n: number; name: string }[] }) {
           </div>
         </div>
         <p className="uni-idcard-name">{card.name}</p>
-        <p className="uni-idcard-line">Doctor of Physical Therapy · Year {card.year}{y ? ` · ${y.name}` : ""}</p>
+        <p className="uni-idcard-line">Doctor of Physical Therapy · {dptYear(card.year)}{y ? ` · ${y.name}` : ""}</p>
         <p className="uni-idcard-no">{card.no}</p>
         <div className="uni-idcard-actions">
           <a className="uni-btn uni-btn-gold" href={`/academia/year/${card.year}`}>Enter your year <ArrowRight size={16} aria-hidden="true" /></a>
@@ -67,7 +68,7 @@ export function Admission({ years }: { years: { n: number; name: string }[] }) {
       <p className="uni-admit-kicker"><GraduationCap size={16} aria-hidden="true" /> Admission</p>
       <p className="uni-admit-title">Enrol in seconds, free</p>
       <label className="uni-field">Your name<input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder="e.g. Ayesha Khan" autoComplete="name" /></label>
-      <label className="uni-field">Your year<select value={year} onChange={(e) => setYear(Number(e.target.value))}>{years.map((y) => <option key={y.n} value={y.n}>Year {y.n} · {y.name}</option>)}</select></label>
+      <label className="uni-field">Your year<select value={year} onChange={(e) => setYear(Number(e.target.value))}>{years.map((y) => <option key={y.n} value={y.n}>{dptYear(y.n)} · {y.name}</option>)}</select></label>
       <button type="submit" className="uni-btn uni-btn-gold" disabled={!name.trim()}>Get my student card <ArrowRight size={16} aria-hidden="true" /></button>
       <p className="uni-admit-note">Kept on this device only.</p>
     </form>

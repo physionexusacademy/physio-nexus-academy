@@ -1,3 +1,4 @@
+import { dptYear } from "@/lib/university/year-label";
 import { ArrowRight } from "lucide-react";
 import { Ur } from "@/components/Ur";
 import { loadCurriculum, yearStats } from "@/lib/university/load";
@@ -25,8 +26,8 @@ export async function HomeAcademia() {
             <li key={y.n} style={{ ["--hall" as string]: y.colour }}>
               <a href={`/academia/year/${y.n}`} className="ha-hall">
                 <span className="ha-arch" aria-hidden="true"><b>{roman(y.n)}</b></span>
-                <span className="ha-year">Year {y.n}</span>
-                <strong className="ha-name">{y.name}</strong>
+                <span className="ha-year">{y.name}</span>
+                <strong className="ha-name">{dptYear(y.n)}</strong>
                 <span className="ha-tag">{y.tagline}</span>
                 <span className="ha-meta">{s.courses} courses · {s.topics} topics</span>
                 <span className="ha-enter"><Ur en="Enter" ur="Andar jayein" /> <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
