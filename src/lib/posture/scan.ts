@@ -281,15 +281,17 @@ export function skeletonPose(summary: Summary): SkeletonPose {
 }
 
 /** Plain-number copy of a summary for keeping on the person's own device: only the numbers, never a picture. */
-export type SavedScan = { v: 1; at: string; summary: Summary };
-export const toSaved = (summary: Summary, at = new Date().toISOString()): SavedScan => ({ v: 1, at, summary });
+export type SavedScan = { v: 1; at: string; summary: Summary; /** optional first name or nickname, so scans of different people on a shared phone are not mixed up */ who?: string };
+export const toSaved = (summary: Summary, at = new Date().toISOString(), who = ""): SavedScan => ({ v: 1, at, summary, ...(who.trim() ? { who: who.trim().slice(0, 40) } : {}) });
+/** The value a measure is "best" at, when that is not zero: an ear-shoulder angle of 90 is stacked, a straight knee is 180. */
+export const IDEAL_VALUE: Partial<Record<PostureMetricId, number>> = { earShoulderAngle: 90, kneeAngle: 180 };
 export const isSaved = (x: unknown): x is SavedScan => typeof x === "object" && x !== null && (x as SavedScan).v === 1 && typeof (x as SavedScan).at === "string" && typeof (x as SavedScan).summary === "object";
 
 /** How a number moved between two scans, said with the uncertainty of both: a change smaller than the two uncertainties together is not called a change. */
 export type Change = "better" | "worse" | "same";
-export function compareScans(before: Combined | undefined, after: Combined | undefined, direction: "toward_zero" = "toward_zero"): Change | null {
-  if (!before || !after || direction !== "toward_zero") return null;
-  const delta = Math.abs(after.value) - Math.abs(before.value);
+export function compareScans(before: Combined | undefined, after: Combined | undefined, ideal = 0): Change | null {
+  if (!before || !after) return null;
+  const delta = Math.abs(after.value - ideal) - Math.abs(before.value - ideal);
   const noise = before.plusMinus + after.plusMinus;
   return Math.abs(delta) <= noise ? "same" : delta < 0 ? "better" : "worse";
 }

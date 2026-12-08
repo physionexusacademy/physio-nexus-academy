@@ -85,3 +85,11 @@
 .sc-pdf-check input{width:22px;height:22px;margin-top:2px;accent-color:#2ee6d6}
 .sc-pdf-check small{display:block;margin-top:2px;font-weight:400;color:#a9bfd6}
 @media print{.sc-pdf{display:none}}
+
+.sc-changes li .sc-vals{font-variant-numeric:tabular-nums;color:#506070}
+.sc-changes li[data-c="worse"] strong{color:#b4421d}
+.sc-check{margin:14px 0;padding:14px 16px;border-radius:14px;border:1px solid #f0c36a;background:#fff8e6;color:#4a3a10}
+.sc-check ul{margin:8px 0 6px 18px;padding:0}
+.sc-remember{display:grid;gap:10px;margin:10px 0}
+.sc-remember label{display:grid;gap:4px;font-size:.92rem}
+.sc-remember input[type=text]{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--ps-line)}

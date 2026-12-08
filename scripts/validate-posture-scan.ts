@@ -137,6 +137,8 @@ const make = (view: "front" | "back" | "side", results: { id: string; value: num
   assert.equal(compareScans(c(2, 1), c(1.5, 1)), "same");
   assert.equal(compareScans(c(-1, 1), c(-5, 1)), "worse", "the size matters, not the sign");
   assert.equal(compareScans(undefined, c(1, 1)), null);
+  assert.equal(compareScans(c(52, 2), c(66, 2), 90), "better", "an ear-shoulder angle closer to 90 is better, not worse");
+  assert.equal(compareScans(c(174, 2), c(160, 2), 180), "worse", "a knee further from straight is worse");
 }
 
 // ---- Saving keeps numbers only
@@ -204,7 +206,7 @@ const make = (view: "front" | "back" | "side", results: { id: string; value: num
   }
   for (const j of ["hip_l", "knee_l", "ankle_l", "shoulder_l", "hip_r", "knee_r", "ankle_r", "shoulder_r"]) assert.ok(Array.isArray(meta.joints[j]), `joint ${j}`);
   assert.doesNotMatch(report, /\.src\b[^;]*localStorage|localStorage[^;]*photos|photos[^;]*localStorage/, "pictures must never be written to storage");
-  assert.match(report, /toSaved\(summary\)/, "only the numbers are saved");
+  assert.match(report, /toSaved\(summary/, "only the numbers are saved");
   assert.doesNotMatch(screen, /localStorage|sessionStorage/, "the capture screen stores nothing");
   assert.match(screen, /reloadIfPolicyBlocksCamera/, "the scan must load itself as its own document when an in-app link left it with the previous page's camera policy");
   assert.match(screen, /opened\.problem === "policy" && reloadIfPolicyBlocksCamera\(\)/);
