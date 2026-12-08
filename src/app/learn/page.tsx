@@ -97,7 +97,8 @@ export default async function LearnPage() {
     inLanguage: ["en", "ur-Latn"],
     isAccessibleForFree: true,
     // Name and address only: the page lists 600+ lessons, and the full descriptions here made the page about 700 KB heavier (each lesson's own page carries its description).
-    hasPart: conceptLessonMetas.map((lesson) => ({
+    // The sitemap lists every lesson; here only the first 100 are named, which keeps this block (sent twice in the page) from weighing about 230 KB.
+    hasPart: conceptLessonMetas.slice(0, 100).map((lesson) => ({
       "@type": "LearningResource",
       name: lesson.title,
       url: `${url}/${lesson.slug}`,

@@ -66,7 +66,11 @@ function mountHeroShow(root: HTMLElement) {
       else slide.setAttribute("aria-hidden", "true");
     });
     dots.forEach((dot, i) => {
-      if (i === index) dot.setAttribute("aria-current", "true");
+      if (i === index) {
+        dot.setAttribute("aria-current", "true");
+        const row = dot.closest<HTMLElement>(".hs-dots"), cell = dot.parentElement;
+        if (row && cell && row.scrollWidth > row.clientWidth) row.scrollTo({ left: cell.offsetLeft - (row.clientWidth - cell.offsetWidth) / 2, behavior: "smooth" });
+      }
       else dot.removeAttribute("aria-current");
     });
     if (now) now.textContent = String(index + 1).padStart(2, "0");

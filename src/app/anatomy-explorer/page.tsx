@@ -12,7 +12,7 @@ const url = "https://physionexusacademy.com/anatomy-explorer";
 export const metadata: Metadata = {
   title: "3D Body Explorer | Bones, Muscles, Tendons, Nerves and Arteries",
   description:
-    "Turn a whole 3D body, show or hide bones, muscles, tendons, ligaments, nerves and arteries, isolate any structure, and see the common problems and treatment approach for the area you tap. Free.",
+    "Turn a whole 3D body, show or hide bones, muscles, nerves and arteries, isolate any structure, and see the common problems and treatment for the area you tap. Free.",
   keywords: ["3D anatomy", "3D body", "muscle anatomy", "bone anatomy", "tendon", "ligament", "nerves and arteries", "physiotherapy anatomy", "Physio Nexus Academy"],
   alternates: { canonical: url },
   openGraph: { title: "3D Body Explorer | Physio Nexus Academy", description: "A whole 3D body to turn, peel by layer and tap: every structure named, with the common problems and treatment approach of the area.", url, siteName: "Physio Nexus Academy", type: "website", images: DEFAULT_OG_IMAGES },

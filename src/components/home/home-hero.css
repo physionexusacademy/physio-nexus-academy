@@ -343,12 +343,16 @@
 .hs-dots {
   display: flex;
   flex: 1;
+  min-width: 0;
   gap: 4px;
+  overflow-x: auto; /* ten dots at a 24 px minimum may not fit a narrow phone: the row scrolls and follows the card on screen */
+  scrollbar-width: none;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.hs-dots li { flex: 1 1 0; min-width: 0; }
+.hs-dots::-webkit-scrollbar { display: none; }
+.hs-dots li { flex: 1 0 24px; min-width: 24px; }
 .hs-dot {
   position: relative;
   display: block;
