@@ -21,11 +21,11 @@ step: F1 :: Non-displaced facet fracture with a fragment smaller than 1 cm and l
 step: F2 :: Facet fracture with a larger or displaced fragment, a potentially unstable pattern. || F2 :: Facet fracture jis mein fragment bara ya displaced ho, potentially unstable pattern.
 step: F3 :: A floating lateral mass, where the pedicle and lamina are both broken so the facet block is free. || F3 :: Floating lateral mass, jahan pedicle aur lamina dono tootay hon aur facet ka hissa azad ho.
 step: F4 :: A pathologic facet subluxation or perched or dislocated facet. Unstable. || F4 :: Pathologic facet subluxation ya perched ya dislocated facet. Unstable.
-step: Unilateral and bilateral dislocation :: A unilateral facet dislocation shifts the body forward by less than 50% of its width and may spare the cord. A bilateral one shifts it by more than 50% and the cord is often injured. || Unilateral aur bilateral dislocation :: Unilateral facet dislocation body ko apni width ke 50% se kam aage khisakti hai aur cord bach sakta hai. Bilateral 50% se zyada aur cord aksar zakhmi.
+step: Unilateral and bilateral dislocation :: A unilateral facet dislocation shifts the body forward by about 25% of its width (up to roughly a third) and may spare the cord. A bilateral one shifts it by about 50% or more and the cord is often injured. || Unilateral aur bilateral dislocation :: Unilateral facet dislocation body ko apni width ka around 25% (zyada se zyada aik tihai) aage khisakti hai aur cord bach sakta hai. Bilateral around 50% ya zyada aur cord aksar zakhmi.
 
 check: A lateral X-ray shows C5 shifted forward by about 60% of the width of C6. Which injury is most likely? || Lateral X-ray mein C5 C6 ki width ke around 60% aage khisaka hai. Sab se mumkin chot kaun si hai?
-ok: A bilateral facet dislocation, with high risk of cord injury || Bilateral facet dislocation, cord injury ka bara khatra || Yes. Forward slip over 50% implies both facets are dislocated. || Sahi. 50% se zyada aage phislan ka matlab dono facets dislocate hain.
-no: A unilateral facet dislocation || Unilateral facet dislocation || Unilateral shifts by less than 50%. || Unilateral 50% se kam khisakta hai.
+ok: A bilateral facet dislocation, with high risk of cord injury || Bilateral facet dislocation, cord injury ka bara khatra || Yes. A forward slip of about 50% or more implies both facets are dislocated. || Sahi. Lagbhag 50% ya zyada aage phislan ka matlab dono facets dislocate hain.
+no: A unilateral facet dislocation || Unilateral facet dislocation || Unilateral shifts by about 25%. || Unilateral around 25% khisakta hai.
 no: A type A0 injury || Type A0 chot || A0 is a minor fracture with no translation. || A0 chhota fracture hai, translation nahi.
 
 memory: **A body, B band, C complete displacement.** Facets F1 to F4: from "small and stable" to "dislocated". || **A body, B band, C mukammal displacement.** Facets F1 se F4: "chhota aur stable" se "dislocated" tak.
@@ -45,13 +45,13 @@ safety: **A suspected neck fracture stays in a collar with the head supported un
 evidence: The AO Spine Subaxial Cervical Spine Injury Classification was published by Vaccaro et al. in 2016. The F-modifier fragment cut-offs (1 cm and 40% of the lateral mass) are those given in the lecture. The Canadian C-spine rule is from Stiell et al. (JAMA 2001). || AO Spine Subaxial Cervical Spine Injury Classification Vaccaro et al. ne 2016 mein publish ki. F-modifier ke fragment cut-offs (1 cm aur lateral mass ka 40%) lecture ke hain. Canadian C-spine rule Stiell et al. (JAMA 2001) ki hai.
 
 summary: AO Spine subaxial types are A (body), B (tension band), C (translation), plus facet modifiers F1 to F4. || AO Spine subaxial types A (body), B (tension band), C (translation), aur facet modifiers F1 se F4.
-summary: Bilateral facet dislocation (over 50% slip) often injures the cord; unilateral (under 50%) may not. || Bilateral facet dislocation (50% se zyada phislan) aksar cord ko zakhmi karti hai; unilateral (50% se kam) shayad nahi.
+summary: Bilateral facet dislocation (about 50% or more slip) often injures the cord; unilateral (about 25% slip) may not. || Bilateral facet dislocation (around 50% ya zyada phislan) aksar cord ko zakhmi karti hai; unilateral (around 25%) shayad nahi.
 summary: Collar, imaging and specialist review always come before any physiotherapy treatment of a suspected neck fracture. || Shak hone par physiotherapy se pehle hamesha collar, imaging aur specialist review.
 
 card: Name the four subaxial morphology types. || Subaxial ki chaar morphology types? || A (compression), B (tension band), C (translation), plus facet injury F modifiers. || A (compression), B (tension band), C (translation), aur facet injury F modifiers.
 card: What is F3? || F3 kya hai? || A floating lateral mass: pedicle and lamina both fractured. || Floating lateral mass: pedicle aur lamina dono tootay.
-card: Unilateral facet dislocation slip? || Unilateral facet dislocation ki phislan? || Less than 50% of the vertebral width. || Vertebral width ke 50% se kam.
-card: Bilateral facet dislocation slip? || Bilateral facet dislocation ki phislan? || More than 50% of the vertebral width; cord often injured. || Vertebral width ke 50% se zyada; cord aksar zakhmi.
+card: Unilateral facet dislocation slip? || Unilateral facet dislocation ki phislan? || About 25% of the vertebral width (up to roughly a third). || Vertebral width ka around 25% (zyada se zyada aik tihai).
+card: Bilateral facet dislocation slip? || Bilateral facet dislocation ki phislan? || About 50% or more of the vertebral width; cord often injured. || Vertebral width ka around 50% ya zyada; cord aksar zakhmi.
 card: Who is the Canadian C-spine rule for? || Canadian C-spine rule kis ke liye hai? || Alert and stable trauma patients. || Alert aur stable trauma mareez.
 
 deeper: Odontoid fractures || /learn/odontoid-fractures-anderson-dalonzo-types-and-management || The upper cervical injuries. || Upar ki gardan ki chotein.
