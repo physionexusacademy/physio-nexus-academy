@@ -23,6 +23,10 @@ export async function loadExam(slug: string): Promise<ExamQuestion[] | null> {
     case "iastm": return spread((await import("./exams/iastm")).questions);
     case "myofascial-release": return spread((await import("./exams/myofascial-release")).questions);
     case "exercise-therapy-prescription": return spread((await import("./exams/exercise-therapy-prescription")).questions);
+    case "mphil-msk-exam-ais-core-shoulder-spine": return spread((await import("./exams/mphil-exam-ais-core-shoulder-spine")).questions);
+    case "mphil-msk-exam-limbs-chronic-pain-osteoporosis": return spread((await import("./exams/mphil-exam-limbs-chronic-pain-osteoporosis")).questions);
+    case "mphil-msk-exam-fractures-as-mckenzie": return spread((await import("./exams/mphil-exam-fractures-as-mckenzie")).questions);
+    case "mphil-msk-exam-notebook-high-yield": return spread((await import("./exams/mphil-exam-notebook-high-yield")).questions);
     default: return null;
   }
 }

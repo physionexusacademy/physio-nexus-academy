@@ -1,0 +1,33 @@
+import type { ExamQuestion } from "../exam-types";
+
+/** Server-only answer key. Never import this from a client component. From the MPhil MSK MCQ Bank; needs clinical review by Dr. Sajjad Raza PT before the course is promoted. */
+export const questions: ExamQuestion[] = [
+  { q: "Lateral epicondylalgia (tennis elbow) mainly involves which tendon?", options: ["Common flexor", "Extensor carpi radialis brevis", "Biceps", "Triceps"], answer: 1, why: "ECRB origin." },
+  { q: "Golfer's elbow affects the:", options: ["Lateral epicondyle", "Medial epicondyle flexor-pronator origin", "Olecranon bursa", "Radial head"], answer: 1, why: "See the lesson." },
+  { q: "De Quervain's tenosynovitis involves:", options: ["Flexor carpi radialis", "APL and EPB", "EPL", "Extensor digitorum"], answer: 1, why: "First dorsal compartment; Finkelstein's test." },
+  { q: "Carpal tunnel syndrome involves compression of the:", options: ["Ulnar nerve", "Median nerve", "Radial nerve", "Musculocutaneous nerve"], answer: 1, why: "Phalen's and Tinel's tests." },
+  { q: "Swan-neck deformity of the finger is:", options: ["PIP flexion + DIP hyperextension", "PIP hyperextension + DIP flexion", "MCP hyperextension only", "DIP nodes"], answer: 1, why: "Boutonniere is the opposite pattern." },
+  { q: "Boutonniere deformity results from rupture of the:", options: ["Volar plate", "Central slip of the extensor tendon", "FDP", "Collateral ligament"], answer: 1, why: "PIP flexion, DIP hyperextension." },
+  { q: "Hip OA typically limits which motion first?", options: ["Flexion", "Internal rotation", "Extension", "Adduction"], answer: 1, why: "Then flexion and abduction." },
+  { q: "FAI (femoroacetabular impingement) presents with pain on:", options: ["Hip flexion + adduction + internal rotation", "Hip extension only", "Knee extension", "Ankle dorsiflexion"], answer: 0, why: "FADIR test positive." },
+  { q: "Patellofemoral pain is aggravated by:", options: ["Level walking", "Stairs, squatting and prolonged sitting", "Lying", "Swimming"], answer: 1, why: "See the lesson." },
+  { q: "Lachman's test assesses the:", options: ["PCL", "ACL", "MCL", "Meniscus"], answer: 1, why: "Most sensitive ACL test." },
+  { q: "Which structure is commonly injured in an ankle inversion sprain?", options: ["Deltoid ligament", "ATFL", "Syndesmosis", "Achilles tendon"], answer: 1, why: "Anterior talofibular ligament." },
+  { q: "Gastrocnemius tightness is tested with the knee:", options: ["Flexed", "Extended", "At 90\u00b0 hip flexion", "Weight-bearing only"], answer: 1, why: "Soleus is tested with the knee flexed." },
+  { q: "Meralgia paraesthetica involves the:", options: ["Femoral nerve", "Lateral femoral cutaneous nerve", "Obturator nerve", "Saphenous nerve"], answer: 1, why: "Burning numbness lateral thigh." },
+  { q: "Heberden's nodes are found at the:", options: ["PIP joints", "DIP joints", "MCP joints", "Wrist"], answer: 1, why: "Bouchard's nodes = PIP." },
+  { q: "Short-arc quadriceps exercises are used in knee OA to:", options: ["Stretch hamstrings", "Strengthen quads with limited, pain-friendly range", "Train balance only", "Increase ROM at end range"], answer: 1, why: "See the lesson." },
+  { q: "The strongest-evidence exercise for fibromyalgia is:", options: ["Heavy resistance only", "Aerobic exercise", "Static stretching only", "Bed rest"], answer: 1, why: "Start low and progress slowly." },
+  { q: "ACR 2016 fibromyalgia criteria use:", options: ["18 tender points only", "Widespread pain index + symptom severity scale", "CRP level", "MRI"], answer: 1, why: "WPI and SSS." },
+  { q: "A myofascial trigger point is characterised by:", options: ["Taut band with a tender nodule and referred pain", "Joint effusion", "Nerve root signs", "Bone tenderness"], answer: 0, why: "See the lesson." },
+  { q: "Dry needling targets:", options: ["Joint capsule", "Myofascial trigger points", "Nerve roots", "Bursae"], answer: 1, why: "See the lesson." },
+  { q: "Osteoarthritis is mainly a disease of:", options: ["Synovial inflammation only", "Cartilage degeneration with bone remodelling", "Muscle fibre loss", "Immune complex deposition"], answer: 1, why: "See the lesson." },
+  { q: "First-line management of knee OA is:", options: ["Surgery", "Education, exercise and weight management", "Opioids", "Immobilisation"], answer: 1, why: "See the lesson." },
+  { q: "WOMAC is an outcome measure for:", options: ["Osteoporosis", "Hip and knee OA", "AS", "Scoliosis"], answer: 1, why: "Pain, stiffness, function." },
+  { q: "Osteoporosis by DXA is defined as a T-score of:", options: ["-1.0 or above", "Between -1.0 and -2.5", "-2.5 or below", "-4 only"], answer: 2, why: "See the lesson." },
+  { q: "The commonest site of osteoporotic fracture is the:", options: ["Skull", "Vertebral body", "Tibial shaft", "Clavicle"], answer: 1, why: "Also hip and distal radius." },
+  { q: "Osteoporosis exercise should emphasise:", options: ["Weight-bearing, resistance and balance training", "Forceful spinal flexion", "High-impact twisting only", "Complete rest"], answer: 0, why: "Avoid loaded flexion/rotation." },
+  { q: "Which exercise is CONTRAINDICATED in osteoporosis?", options: ["Back extension", "Loaded forward flexion (e.g. sit-ups)", "Walking", "Balance training"], answer: 1, why: "Vertebral compression risk." },
+  { q: "Postmenopausal osteoporosis is mainly due to:", options: ["Oestrogen deficiency", "Excess vitamin D", "High calcium", "Overuse"], answer: 0, why: "See the lesson." },
+  { q: "The fall-risk test commonly used in osteoporosis is:", options: ["Timed Up and Go", "Schober", "Phalen", "Lachman"], answer: 0, why: "See the lesson." },
+];
