@@ -1241,6 +1241,72 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-regional-upper-limb",
+    title: "MPhil MSK: Shoulder, Elbow and Wrist by Region",
+    tagline: {
+      en: "Nine shoulder conditions plus elbow and wrist problems, each with differential, tests, red flags, treatment, exercise and reassessment. Built from the postgraduate lectures of Asst Prof Ahad Hasan, PT.",
+      ur: "Shoulder ke nau masail aur elbow aur wrist ke masail, har aik differential, tests, red flags, treatment, exercise aur reassessment ke sath. Asst Prof Ahad Hasan, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Separate cuff, capsular, instability, labral, AC and biceps problems", ur: "Cuff, capsular, instability, labral, AC aur biceps masail alag karna" },
+      { en: "Decide when the neck or thoracic outlet is the source", ur: "Tay karna ke source gardan ya thoracic outlet hai" },
+      { en: "Choose elbow and wrist tests and spot red flags like septic bursitis and scaphoid fracture", ur: "Elbow aur wrist ke tests chunna aur septic bursitis aur scaphoid fracture jaise red flags pehchanna" },
+      { en: "Plan treatment, exercise and reassessment", ur: "Treatment, exercise aur reassessment plan karna" },
+    ],
+    steps: [
+      { id: "ul-1", kind: "lesson", lesson: "rotator-cuff-disorders-and-subacromial-pain-syndrome-tests-reasoning-and-treatment" },
+      { id: "ul-2", kind: "lesson", lesson: "adhesive-capsulitis-stages-capsular-pattern-and-stage-based-treatment" },
+      { id: "ul-3", kind: "lesson", lesson: "glenohumeral-instability-and-slap-labral-lesions-tests-and-rehabilitation" },
+      { id: "ul-4", kind: "lesson", lesson: "ac-joint-disorders-and-biceps-tendinopathy-tests-and-graded-return" },
+      { id: "ul-5", kind: "lesson", lesson: "neck-or-shoulder-cervical-referred-pain-and-thoracic-outlet-syndrome-in-the-shoulder-clinic" },
+      { id: "ul-6", kind: "lesson", lesson: "elbow-conditions-epicondylalgia-ulnar-neuropathy-olecranon-bursitis-and-osteoarthritis" },
+      { id: "ul-7", kind: "lesson", lesson: "wrist-conditions-carpal-tunnel-de-quervain-tfcc-osteoarthritis-and-tendinopathy" },
+      {
+        id: "ul-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
+  {
+    slug: "mphil-regional-lower-limb",
+    title: "MPhil MSK: Hip, Knee and Ankle by Region",
+    tagline: {
+      en: "Hip, knee and ankle conditions with the same seven-step framework: differential, assessment, tests, red flags, treatment, exercise and reassessment. Built from the postgraduate lectures of Asst Prof Ahad Hasan, PT.",
+      ur: "Hip, knee aur ankle ke masail wohi saat qadam ke framework ke sath: differential, assessment, tests, red flags, treatment, exercise aur reassessment. Asst Prof Ahad Hasan, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Sort hip, knee and ankle pain by site and mechanism", ur: "Hip, knee aur ankle pain ko jagah aur mechanism se sort karna" },
+      { en: "Choose the right special tests and the Ottawa rules", ur: "Sahi special tests aur Ottawa rules chunna" },
+      { en: "Spot red flags such as fracture, septic arthritis and Achilles rupture", ur: "Fracture, septic arthritis aur Achilles rupture jaise red flags pehchanna" },
+      { en: "Reassess with HOOS, KOOS and FAAM", ur: "HOOS, KOOS aur FAAM se reassess karna" },
+    ],
+    steps: [
+      { id: "ll-1", kind: "lesson", lesson: "hip-pain-osteoarthritis-fai-gtps-labral-and-referred-causes-with-tests-and-rehab" },
+      { id: "ll-2", kind: "lesson", lesson: "knee-pain-patellofemoral-osteoarthritis-patellar-tendinopathy-itbs-and-bursitis" },
+      { id: "ll-3", kind: "lesson", lesson: "ankle-conditions-sprains-syndesmosis-achilles-tendon-instability-and-impingement" },
+      {
+        id: "ll-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {
