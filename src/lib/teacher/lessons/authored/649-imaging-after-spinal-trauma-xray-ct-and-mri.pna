@@ -1,0 +1,58 @@
+slug: imaging-after-spinal-trauma-xray-ct-and-mri
+title: Imaging After Spinal Trauma: X-ray, CT and MRI
+area: MPhil MSK · Spinal Fractures
+level: Clinical
+best: MPhil and postgraduate musculoskeletal students
+minutes: 12
+hook: Each scan answers a different question. Learn what X-ray, CT and MRI show about a fracture, and what a physiotherapist should ask for and read in a report. || Har scan alag sawal ka jawab deta hai. Seekhein X-ray, CT aur MRI fracture ke baare mein kya dikhate hain, aur physiotherapist ko report mein kya dekhna aur maangna chahiye.
+goal: By the end, you'll match each imaging method to the clinical question it answers and read the key phrases in a spine imaging report. || Aakhir tak aap har imaging method ko us clinical sawal se mila saken ge jis ka woh jawab deta hai, aur spine imaging report ke ahem alfaaz parh saken ge.
+
+say: **X-ray** is quick and shows alignment and obvious fractures. **CT** shows bone in fine detail and is the standard for fracture pattern, canal narrowing and facet injuries. **MRI** shows soft tissue: the spinal cord, discs, ligaments (including the posterior ligamentous complex), bleeding, oedema and tumour. The physiotherapist does not order scans alone, but must know which one fits the question. || **X-ray** tez hai aur alignment aur wazeh fractures dikhata hai. **CT** haddi ko barik detail mein dikhata hai aur fracture pattern, canal ki tangi aur facet injuries ke liye standard hai. **MRI** soft tissue dikhata hai: spinal cord, discs, ligaments (posterior ligamentous complex sameit), khoon, oedema aur tumour. Physiotherapist akela scan order nahi karta, magar jaanna chahiye ke kaun sa scan kis sawal ke liye hai.
+analogy: X-ray is a **shadow photo** of a building, CT is a **cut-away architectural drawing** of every floor, and MRI is an **inspection of the wiring and pipes** inside the walls. || X-ray imarat ki **parchhai wali tasveer** hai, CT har manzil ka **cut-away naqsha**, aur MRI deewaron ke andar **taaron aur pipes ka mu'ainah**.
+
+compare: What each scan answers || Har scan kya batata hai
+head: Scan || Scan ;; Best for || Behtareen kis ke liye ;; Limit || Hadd
+row: X-ray || X-ray ;; Alignment, obvious fracture, kyphosis angle, height loss || Alignment, wazeh fracture, kyphosis angle, height loss ;; Misses subtle fractures, ligaments and cord || Halke fractures, ligaments aur cord miss karta hai
+row: CT || CT ;; Bone detail: burst, facets, canal compromise, surgical planning || Haddi ki detail: burst, facets, canal compromise, surgical planning ;; Radiation; weak on cord and ligaments || Radiation; cord aur ligaments mein kamzor
+row: MRI || MRI ;; Cord, discs, ligaments, haematoma, bone oedema, tumour, infection || Cord, discs, ligaments, haematoma, bone oedema, tumour, infection ;; Slower; metal implants and some devices limit use || Sust; metal implants aur kuch devices hadd lagate hain
+
+check: Which scan is best to see whether a ligament complex is torn? || Ligament complex phata hai ya nahi, yeh dekhne ke liye behtareen scan kaun sa hai?
+ok: MRI || MRI || Yes. MRI shows soft tissue such as the posterior ligamentous complex. || Sahi. MRI soft tissue jaise posterior ligamentous complex dikhata hai.
+no: Plain X-ray || Plain X-ray || X-ray shows bone, not ligaments. || X-ray haddi dikhata hai, ligaments nahi.
+no: Bone scan || Bone scan || A bone scan shows metabolic activity, not ligament integrity. || Bone scan metabolic activity dikhata hai, ligament ki salamati nahi.
+check: Which scan is the standard for describing a burst fracture and facet injury? || Burst fracture aur facet injury bayan karne ke liye standard scan kaun sa hai?
+ok: CT || CT || Yes. CT shows fine bony detail. || Sahi. CT bareek haddi ki detail dikhata hai.
+no: Ultrasound || Ultrasound || Ultrasound cannot see the spine well. || Ultrasound spine ko achi tarah nahi dekh sakta.
+no: Gait lab || Gait lab || That is not imaging. || Yeh imaging nahi.
+
+steps: Report phrases to know || Report ke ahem alfaaz
+step: Retropulsion :: Bone fragment pushed back toward the canal. || Retropulsion :: Haddi ka tukra peeche canal ki taraf dhakela gaya.
+step: Canal compromise or stenosis :: Percent narrowing of the spinal canal. || Canal compromise ya stenosis :: Spinal canal ke tang hone ka percent.
+step: Kyphotic angle :: Measured on lateral films; growing angle suggests instability. || Kyphotic angle :: Lateral films par naapa jata hai; barhta angle instability ka ishara hai.
+step: Bone marrow oedema :: Bright signal on MRI that suggests a recent fracture. || Bone marrow oedema :: MRI par roshan signal jo haal ke fracture ka ishara hai.
+step: Cord signal change :: Haematoma or oedema in the cord on MRI, linked to neurological outcome. || Cord signal change :: MRI par cord mein haematoma ya oedema, jo neurological anjam se jura hai.
+
+check: On MRI a vertebra shows bone marrow oedema. What does this usually suggest? || MRI par vertebra mein bone marrow oedema hai. Aam tor par yeh kya batata hai?
+ok: A recent (acute) fracture or active bone process || Haal ka (acute) fracture ya active haddi ka amal || Yes. Oedema marks recent injury or active pathology. || Sahi. Oedema haal ki chot ya active pathology ka nishan hai.
+no: An old healed fracture || Purana theek hua fracture || Healed old fractures usually lack oedema. || Purane theek huay fractures mein aam tor par oedema nahi hota.
+no: A normal vertebra || Normal vertebra || Oedema is not normal in a vertebral body. || Vertebral body mein oedema normal nahi.
+
+mistake: **Reading a normal X-ray as "no fracture".** Many fractures, especially in osteoporotic bone and in the cervical spine, are invisible on plain films. If suspicion is high, a normal X-ray does not clear the patient. || **Normal X-ray ko "fracture nahi" samajhna.** Bohat se fractures, khaas kar osteoporotic haddi aur gardan mein, plain films par nazar nahi aate. Shak zyada ho to normal X-ray mareez ko clear nahi karti.
+clinic: **Ask the right question.** "Is the posterior ligamentous complex intact?" gets you an MRI. "What is the exact fracture pattern?" gets you a CT. Say the clinical question when you refer. || **Sahi sawal poochhein.** "Kya posterior ligamentous complex salamat hai?" MRI dilata hai. "Fracture ka sahi pattern kya hai?" CT dilata hai. Refer karte waqt clinical sawal likhein.
+reveal: Why is CT preferred over X-ray in major trauma? || Major trauma mein X-ray ke muqable CT ko priority kyun? || CT is much more sensitive for fractures and shows canal narrowing and facet injury that plain films miss. It also reconstructs the spine in all planes, which supports classification and surgical planning. || CT fractures ke liye kahin zyada sensitive hai aur canal ki tangi aur facet injury dikhata hai jo plain films miss karti hain. Yeh spine ko har plane mein dobara banata hai jo classification aur surgical planning mein madad karta hai.
+safety: **A normal scan does not clear a patient with progressive neurology or severe unexplained pain.** Escalate and re-image per the medical team. || **Normal scan barhti neurology ya severe be-wajah dard wale mareez ko clear nahi karta.** Medical team ke hisaab se escalate karein aur dobara imaging karwayen.
+evidence: Imaging choices follow trauma and spine guidelines and local protocols. The comparisons above are standard teaching and reflect the lecture's emphasis on matching the scan to the question. || Imaging ke choice trauma aur spine guidelines aur local protocols ke hisaab se hain. Upar ka muqabla standard taleem hai aur lecture ke is zor ko dikhata hai ke scan ko sawal se milaya jaye.
+
+summary: X-ray shows alignment, CT shows bone detail and canal, MRI shows soft tissue, cord and oedema. || X-ray alignment, CT haddi aur canal ki detail, MRI soft tissue, cord aur oedema dikhata hai.
+summary: A normal X-ray does not exclude fracture. || Normal X-ray fracture ko rad nahi karti.
+summary: Choose the scan by the clinical question. || Scan clinical sawal ke hisaab se chunein.
+
+card: Best scan for bone detail? || Haddi ki detail ke liye behtareen scan? || CT. || CT.
+card: Best scan for cord and ligaments? || Cord aur ligaments ke liye behtareen scan? || MRI. || MRI.
+card: What does retropulsion mean? || Retropulsion ka kya matlab? || A bone fragment pushed back into the canal. || Haddi ka tukra peeche canal mein dhakela gaya.
+card: What does bone marrow oedema suggest? || Bone marrow oedema kya batata hai? || A recent fracture or active bone process. || Haal ka fracture ya active haddi ka amal.
+
+deeper: Differential diagnosis of vertebral collapse || /learn/differential-diagnosis-of-vertebral-collapse || What else a collapse can be. || Collapse aur kya ho sakta hai.
+deeper: AO Spine subaxial cervical classification || /learn/ao-spine-subaxial-cervical-classification-and-facet-injuries || Why CT matters for facets. || Facets ke liye CT kyun ahem hai.
+source: Hasan A. Spinal Fractures: Classification, Assessment and Prognosis. Postgraduate MSK lecture, Ziauddin University (used with permission).
+source: Vaccaro AR, Lehman RA Jr, Hurlbert RJ, et al. A new classification of thoracolumbar injuries. Spine 2005;30(20):2325-2333. || Vaccaro new classification of thoracolumbar injuries

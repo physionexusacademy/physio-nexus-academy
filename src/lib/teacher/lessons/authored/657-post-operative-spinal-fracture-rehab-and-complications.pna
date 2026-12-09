@@ -1,0 +1,57 @@
+slug: post-operative-spinal-fracture-rehab-and-complications
+title: Post-Operative Spinal Fracture Rehab and Complications
+area: MPhil MSK · Spinal Fractures
+level: Clinical
+best: MPhil and postgraduate musculoskeletal students
+minutes: 13
+hook: After surgery, the operative note is your map. Learn how to read it, run the early phases safely and watch for complications that need the surgeon, not a new exercise. || Surgery ke baad operative note aap ka naqsha hai. Isay parhna, early phases mehfooz chalana aur woh complications pehchanna seekhein jin ke liye surgeon chahiye, nayi exercise nahi.
+goal: By the end, you'll extract the key facts from an operative note, run post-operative phases 1 to 3 and list complications that mean stop and escalate. || Aakhir tak aap operative note se ahem facts nikal saken ge, post-operative phases 1 se 3 chala saken ge aur woh complications ginwa saken ge jin mein ruk kar escalate karna hai.
+
+say: Before you treat, **read the operative note**: fracture levels, approach, decompression, fixation levels, fusion, cage or vertebral reconstruction and any complication. Then confirm **weight-bearing, brace, ROM, lifting, wound and follow-up restrictions**. Two traps: **posterior fixation does not mean unlimited spinal motion**, and **fusion does not mean immediate biological fusion**. If restrictions are unclear, coordinate with the surgeon. || Ilaaj se pehle **operative note parhein**: fracture ke levels, approach, decompression, fixation levels, fusion, cage ya vertebral reconstruction aur koi complication. Phir **weight-bearing, brace, ROM, lifting, zakhm aur follow-up ki pabandiyan** confirm karein. Do jaal: **posterior fixation ka matlab spine ki be-hadd movement nahi**, aur **fusion ka matlab foran biological fusion nahi**. Pabandiyan wazeh na hon to surgeon se rabta karein.
+analogy: The operative note is like a **builder's handover file** for a repaired bridge: which spans were reinforced, which are still setting, and what traffic is allowed. You would never open the bridge without reading it. || Operative note repair shuda pul ki **builder ki handover file** jaisa hai: kaun se hisse mazboot huay, kaun se abhi jam rahe hain, aur kaun si traffic ki ijazat hai. Isay parhe baghair pul nahi kholte.
+
+steps: Post-operative phases || Post-operative phases
+step: Phase 1 :: Protect the wound and construct, prevent lung, DVT and pressure complications, restore basic mobility: log roll if prescribed, sit-to-stand with safe mechanics, short frequent walks, ankle pumps, breathing, gentle limb ROM, low-load activation. Monitor wound, fever, new neurological signs, orthostatic symptoms and pain. || Phase 1 :: Zakhm aur construct ki protection, lungs, DVT aur pressure complications se bachao, basic mobility behal: agar suggestion ho to log roll, mehfooz mechanics ke sath sit-to-stand, chhoti baar baar sair, ankle pumps, saans, halki limb ROM, low-load activation. Zakhm, bukhar, nayi neurological signs, orthostatic symptoms aur dard ki monitoring.
+step: Phase 2 :: Walking endurance, posture, lower-limb strength and controlled functional tasks. || Phase 2 :: Chalne ki endurance, posture, tangon ki strength aur control wale functional kaam.
+step: Phase 3 :: Progressive resistance, trunk and hip capacity, balance and work-specific tasks. || Phase 3 :: Progressive resistance, trunk aur hip capacity, balance aur kaam se mutalliq tasks.
+step: Progression rule :: Needs medical clearance where required, especially after complex reconstruction or neurological injury. Do not treat "6 weeks" or "12 weeks" as automatic permission for a load. Use protocol, healing evidence and criteria. || Progression qaida :: Jahan zaroori ho medical clearance chahiye, khaas kar complex reconstruction ya neurological chot ke baad. "6 haftay" ya "12 haftay" ko load ki khud-ba-khud ijazat na samjhein. Protocol, healing ki shahadat aur criteria istemal karein.
+
+compare: Complications to monitor || Monitoring ke complications
+head: Type || Qism ;; Signs || Nishaniyan ;; Action || Action
+row: Neurological || Neurological ;; New weakness, sensory loss, gait change, saddle symptoms, bowel or bladder dysfunction || Nayi kamzori, sun hona, chaal ki change, saddle symptoms, bowel ya bladder dysfunction ;; Stop and escalate at once || Foran ruk kar escalate
+row: Mechanical || Mechanical ;; Increasing deformity or kyphosis, severe escalating focal pain, instability or hardware concern || Barhta bigaar ya kyphosis, severe barhta local dard, instability ya hardware ka shak ;; Stop loading; contact surgeon || Loading rok dein; surgeon se rabta
+row: Medical || Medical ;; DVT or PE, chest problems, orthostatic intolerance, pressure injury, infection || DVT ya PE, chest ke masle, orthostatic intolerance, pressure injury, infection ;; Medical review or emergency care || Medical review ya emergency care
+row: Wound || Zakhm ;; Drainage, redness, fever, new radicular symptoms, unexpected pain || Behna, surkhi, bukhar, nayi radicular symptoms, ghair-mutawaqqa dard ;; Report to the surgical team || Surgical team ko report
+
+check: Which sign after spinal surgery needs immediate escalation? || Spinal surgery ke baad kaun si nishani foran escalation maangti hai?
+ok: New leg weakness with urinary retention || Nayi tangon ki kamzori aur peshab ka ruk jana || Yes. This is a neurological emergency. || Sahi. Yeh neurological emergency hai.
+no: Mild muscle soreness the day after walking || Sair ke agle din halka muscle dard || This is expected activity soreness. || Yeh activity ka expected dard hai.
+no: Tiredness after a short walk || Chhoti sair ke baad thakawat || Mild tiredness is normal early on. || Shuru mein halki thakawat normal hai.
+check: What does "posterior fixation" mean for spinal movement? || "Posterior fixation" ka spinal movement ke liye kya matlab hai?
+ok: It stabilises the fixed levels but does not mean unlimited motion elsewhere or free loading || Yeh fixed levels ko stable karta hai magar doosri jagah be-hadd movement ya khula loading nahi || Yes. Restrictions still apply while fusion matures. || Sahi. Fusion pakne tak pabandiyan lagu rehti hain.
+no: The spine can move freely at once || Spine foran azadi se hil sakti hai || Fixation is for stability, not freedom. || Fixation stability ke liye hai, azadi ke liye nahi.
+no: Fusion is complete on day one || Fusion pehle din mukammal hai || Biological fusion takes months. || Biological fusion mahine leti hai.
+check: What do you check first before treating a post-operative patient? || Post-operative mareez ko treat karne se pehle sab se pehle kya dekhte hain?
+ok: The operative note and written restrictions || Operative note aur likhi hui pabandiyan || Yes. They tell you what is safe. || Sahi. Yeh batate hain ke kya mehfooz hai.
+no: How fast the patient can walk || Mareez kitni tez chal sakta hai || Safety limits come before performance. || Safety hadein performance se pehle hain.
+no: The patient's social media || Mareez ka social media || That is not a clinical check. || Yeh clinical check nahi.
+
+mistake: **Following a calendar protocol blindly.** A rule like "no lifting for 12 weeks" may be too strict or too loose for this patient's bone, fusion, levels and job. Use protocol plus criteria plus surgeon advice. || **Calendar protocol par andha bharosa.** "12 haftay tak uthana nahi" jaisa qaida is mareez ki haddi, fusion, levels aur kaam ke liye zyada sakht ya dheela ho sakta hai. Protocol, criteria aur surgeon ki salah mila kar chalein.
+clinic: **Keep a one-line restriction card in the notes:** "L1-L3 fusion, posterior approach, no bending/lifting >5 kg until review, walk as tolerated." Update it after every surgeon contact. || **Notes mein ek line ka restriction card rakhein:** "L1-L3 fusion, posterior approach, review tak bending ya 5 kg se zyada uthana nahi, bardasht tak sair." Har surgeon rabte ke baad update karein.
+reveal: Why monitor orthostatic symptoms after spinal surgery? || Spinal surgery ke baad orthostatic symptoms ki monitoring kyun? || Early upright positions can cause dizziness from low blood pressure after bed rest, blood loss or neurological injury. Checking symptoms and vital signs when sitting and standing prevents falls and flags medical problems. || Bed rest, khoon ke nuqsan ya neurological chot ke baad jaldi seedha hone se low blood pressure se chakkar aa sakta hai. Baithne aur khare hone par symptoms aur vital signs dekhne se girna rukta hai aur medical masle pakray jate hain.
+safety: **Stop PT and escalate for: new or progressive neurological deficit, new bowel or bladder dysfunction or saddle anaesthesia, sudden severe pain after a movement or fall, new deformity, fever with wound or spinal symptoms, suspected DVT or PE.** Then reassess with the medical team. || **PT rok kar escalate karein: nayi ya barhti neurological kami, nayi bowel ya bladder dysfunction ya saddle anaesthesia, movement ya girne ke baad achanak severe dard, naya bigaar, zakhm ya spinal symptoms ke sath bukhar, DVT ya PE ka shak.** Phir medical team ke sath dobara assess karein.
+evidence: Operative-note reading, the three post-operative phases, the complication list and the stop-and-escalate list follow the lecture (citing Bloemers et al. 2024). Specific restrictions always come from the operating team. || Operative-note parhna, teen post-operative phases, complications ki list aur ruk kar escalate karne ki list lecture ke hisaab se hain (Bloemers et al. 2024 ka hawala). Khaas pabandiyan hamesha operating team deti hai.
+
+summary: Read the operative note and written restrictions before you treat. || Treat karne se pehle operative note aur likhi pabandiyan parhein.
+summary: Post-op phases: protect and mobilise, endurance and posture, then progressive resistance and work tasks, by criteria. || Post-op phases: protection aur movement, endurance aur posture, phir progressive resistance aur work tasks, criteria se.
+summary: Neurological, mechanical, medical and wound complications mean stop and escalate. || Neurological, mechanical, medical aur zakhm ke complications ka matlab ruk kar escalate.
+
+card: What does the operative note tell you? || Operative note kya batata hai? || Levels, approach, decompression, fixation, fusion, restrictions. || Levels, approach, decompression, fixation, fusion, pabandiyan.
+card: Does fixation equal fusion? || Kya fixation ka matlab fusion hai? || No; fusion takes months. || Nahi; fusion mahine leti hai.
+card: Four complication types? || Chaar complication types? || Neurological, mechanical, medical, wound. || Neurological, mechanical, medical, zakhm.
+card: Is 6 weeks automatic permission? || Kya 6 haftay khud-ba-khud ijazat hain? || No; use protocol, healing evidence and criteria. || Nahi; protocol, healing ki shahadat aur criteria.
+
+deeper: Surgical management || /learn/surgical-management-of-spinal-fractures-approaches-and-selection || Why surgery was chosen. || Surgery kyun chuni gayi.
+deeper: Return to work and the home programme || /learn/return-to-work-and-the-home-programme-after-spinal-fracture || The later phases. || Baad ke phases.
+source: Hasan A. Physical Therapy After Spinal Fractures. MPhil postgraduate lecture, Ziauddin University (used with permission).
+source: Bloemers et al., 2024, on post-operative rehabilitation after thoracolumbar fracture surgery (cited in the lecture; check the original before quoting). || Bloemers 2024 rehabilitation after thoracolumbar fracture surgery

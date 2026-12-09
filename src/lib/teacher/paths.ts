@@ -1095,6 +1095,46 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-spinal-fractures",
+    title: "MPhil MSK: Spinal Fractures",
+    tagline: {
+      en: "From the three-column model to AO Spine, TLICS and ASIA, then safe rehab and return to work. Built from the postgraduate lectures of Asst Prof Ahad Hasan, PT.",
+      ur: "Three-column model se AO Spine, TLICS aur ASIA tak, phir mehfooz rehab aur kaam par wapsi. Asst Prof Ahad Hasan, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Classify spinal fractures with AO Spine and score TLICS", ur: "Spinal fractures ko AO Spine se classify karna aur TLICS score nikalna" },
+      { en: "Examine safely and run the ASIA/ISNCSCI neurological exam", ur: "Mehfooz tareeqe se examine karna aur ASIA/ISNCSCI neurological exam karna" },
+      { en: "Choose non-operative, brace or surgical pathways and understand each", ur: "Non-operative, brace ya surgical raste chunna aur har ek ko samajhna" },
+      { en: "Plan phased rehab, outcome measures and return to work", ur: "Phased rehab, outcome measures aur kaam par wapsi ka plan banana" },
+    ],
+    steps: [
+      { id: "sf-1", kind: "lesson", lesson: "spinal-fractures-definitions-epidemiology-and-the-thoracolumbar-junction" },
+      { id: "sf-2", kind: "lesson", lesson: "three-column-model-and-spinal-stability" },
+      { id: "sf-3", kind: "lesson", lesson: "ao-spine-thoracolumbar-type-a-compression-fractures" },
+      { id: "sf-4", kind: "lesson", lesson: "tlics-scoring-step-by-step-with-worked-examples" },
+      { id: "sf-5", kind: "lesson", lesson: "jefferson-and-hangmans-fractures" },
+      { id: "sf-6", kind: "lesson", lesson: "signs-symptoms-red-flags-and-yellow-flags-of-spinal-fracture" },
+      { id: "sf-7", kind: "lesson", lesson: "neurological-exam-cord-conus-and-cauda-equina-after-fracture" },
+      { id: "sf-8", kind: "lesson", lesson: "asia-isncsci-step-by-step-sacral-sparing-and-grades-a-to-e" },
+      { id: "sf-9", kind: "lesson", lesson: "bracing-early-mobilisation-and-vertebral-augmentation" },
+      { id: "sf-10", kind: "lesson", lesson: "spinal-fracture-rehab-rom-strength-balance-and-function" },
+      { id: "sf-11", kind: "lesson", lesson: "osteoporotic-vertebral-fracture-rehabilitation-five-phases" },
+      { id: "sf-12", kind: "lesson", lesson: "pbl-case-putting-it-all-together-in-spinal-fracture-care" },
+      {
+        id: "sf-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {
