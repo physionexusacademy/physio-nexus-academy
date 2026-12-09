@@ -11,9 +11,14 @@ const { ciHeaders } = createRequire(import.meta.url)("./ci-members-pass.cjs");
 const BASE = (process.env.SEO_BASE ?? "https://physionexusacademy.com").replace(/\/$/, "");
 const PUBLIC = "https://physionexusacademy.com";
 
-const HUBS = ["/", "/learn", "/skills", "/virtual-patient", "/rehabverse", "/rehabverse/library", "/conditions", "/symptom-checker", "/daily-challenge", "/leagues", "/account",
+import { readFileSync } from "node:fs";
+const disabledConfig = JSON.parse(readFileSync(new URL("../disabled-features.json", import.meta.url), "utf8"));
+const disabledPrefixes = disabledConfig.disabled.flatMap((name) => disabledConfig.features[name]?.sitemapPrefixes ?? []);
+const ALL_HUBS = ["/", "/learn", "/skills", "/virtual-patient", "/rehabverse", "/rehabverse/library", "/conditions", "/symptom-checker", "/daily-challenge", "/leagues", "/account",
   "/manual-therapy", "/manual-therapy/regions", "/msk-special-tests", "/clinical-visual-atlas", "/workshops", "/training", "/resources", "/about", "/founder",
   "/contact", "/appointment", "/home-visit", "/patient-services", "/faq", "/research", "/locations/karachi", "/locations/hyderabad"];
+// features switched off in disabled-features.json (temporary) are not expected in the sitemap
+const HUBS = ALL_HUBS.filter((hub) => !disabledPrefixes.some((p) => hub === p || hub.startsWith(p + "/")));
 // pages that legitimately have no Breadcrumb/entity block of their own beyond the site-wide graph
 const NO_PAGE_SCHEMA = new Set(["/"]);
 
