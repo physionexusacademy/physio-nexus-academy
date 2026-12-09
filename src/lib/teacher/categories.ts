@@ -21,7 +21,8 @@ export type TeacherCategoryId =
   | "imaging"
   | "career"
   | "safety"
-  | "culture";
+  | "culture"
+  | "mphil-msk";
 
 export type TeacherCategory = {
   id: TeacherCategoryId;
@@ -180,6 +181,15 @@ export const teacherCategories: TeacherCategory[] = [
     icon: "person",
     glow: ["#2ee6d6", "#a3e635"],
     areas: ["Culture & Context"],
+  },
+  {
+    id: "mphil-msk",
+    title: "MPhil Musculoskeletal PT",
+    tagline: "Postgraduate musculoskeletal physiotherapy: spine trauma, scoliosis, regional conditions and chronic pain.",
+    taglineUr: "Postgraduate musculoskeletal physiotherapy: spine trauma, scoliosis, regional conditions aur chronic pain.",
+    icon: "bandage",
+    glow: ["#38bdf8", "#a78bfa"],
+    areas: ["MPhil MSK · Spinal Fractures"],
   },
 ];
 

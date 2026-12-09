@@ -1,0 +1,64 @@
+slug: neurological-exam-cord-conus-and-cauda-equina-after-fracture
+title: Neurological Exam After Fracture: Cord, Conus and Cauda Equina
+area: MPhil MSK · Spinal Fractures
+level: Clinical
+best: MPhil and postgraduate musculoskeletal students
+minutes: 14
+hook: Where the spinal cord ends decides what a fracture does to the legs, bladder and reflexes. Learn to tell the three syndromes apart in minutes. || Spinal cord kahan khatam hoti hai, yeh tay karta hai ke fracture tangon, bladder aur reflexes ko kya karta hai. Teen syndromes ko minton mein alag karna seekhein.
+goal: By the end, you'll explain why the cord ends near L1-L2, tell upper from lower motor neuron signs, and separate cord, conus medullaris and cauda equina syndromes at the bedside. || Aakhir tak aap samjha saken ge ke cord L1-L2 ke qareeb kyun khatam hoti hai, upper aur lower motor neuron signs alag kar saken ge, aur bedside par cord, conus medullaris aur cauda equina syndromes mein farq kar saken ge.
+
+say: The **spinal cord** ends at about **L1-L2** (the conus medullaris). Below that, the **cauda equina** is a bundle of nerve roots, like a horse's tail. A fracture above L1 can injure the **cord** (upper motor neuron signs). A fracture at L1-L2 can injure the **conus** (mixed signs). A fracture below L2 injures **roots** (lower motor neuron signs). || **Spinal cord** around **L1-L2** par khatam hoti hai (conus medullaris). Us ke neeche **cauda equina** nerve roots ka gucha hai, ghore ki dum jaisa. L1 ke upar fracture **cord** ko zakhmi kar sakta hai (upper motor neuron signs). L1-L2 par **conus** (mixed signs). L2 ke neeche **roots** (lower motor neuron signs).
+analogy: Picture a **cable that splits into loose wires** at the end of a trunk. Damage the cable (cord) and the whole signal is cut with strong reflexes. Damage the loose wires (cauda equina) and individual signals fail with weak reflexes. || Socho ek **cable jo aakhir mein dheelay taaron mein bant jati hai**. Cable (cord) kharab ho to poora signal kat jata hai aur reflexes tez ho jate hain. Dheelay taar (cauda equina) kharab hon to alag alag signals fail hote hain aur reflexes kamzor.
+
+compare: UMN versus LMN signs || UMN aur LMN signs
+head: Feature || Nishani ;; Upper motor neuron (cord) || Upper motor neuron (cord) ;; Lower motor neuron (roots) || Lower motor neuron (roots)
+row: Tone || Tone ;; Increased: spasticity || Zyada: spasticity ;; Reduced: flaccid || Kam: dheela
+row: Reflexes || Reflexes ;; Brisk, clonus || Tez, clonus ;; Reduced or absent || Kam ya khatam
+row: Plantar response || Plantar response ;; Extensor (Babinski) || Extensor (Babinski) ;; Flexor or absent || Flexor ya khatam
+row: Muscle bulk || Muscle bulk ;; Preserved at first || Shuru mein barqarar ;; Wasting with fasciculations || Wasting aur fasciculations
+
+check: A patient with a lumbar fracture has absent ankle reflexes, a flaccid foot and saddle numbness. Where is the injury? || Lumbar fracture ke mareez ka ankle reflex khatam, paon dheela aur saddle sun hai. Chot kahan hai?
+ok: Cauda equina (nerve roots) || Cauda equina (nerve roots) || Yes. Flaccid, areflexic and saddle numbness point to roots below the conus. || Sahi. Dheela, reflexes ke baghair aur saddle sun hona conus ke neeche roots ki taraf ishara hai.
+no: Cervical cord || Cervical cord || That would give brisk reflexes and spasticity. || Is mein tez reflexes aur spasticity hoti.
+no: Thoracic cord || Thoracic cord || That would also give upper motor neuron signs below the level. || Is mein bhi level ke neeche upper motor neuron signs hote.
+
+compare: Conus medullaris versus cauda equina || Conus medullaris aur cauda equina
+head: Feature || Nishani ;; Conus medullaris (L1-L2) || Conus medullaris (L1-L2) ;; Cauda equina (below L2) || Cauda equina (L2 se neeche)
+row: Motor signs || Motor signs ;; Mixed UMN and LMN || Mixed UMN aur LMN ;; LMN: flaccid, absent reflexes || LMN: dheela, reflexes khatam
+row: Onset and symmetry || Shuruaat aur symmetry ;; Sudden, often symmetrical || Achanak, aksar symmetrical ;; Gradual, often asymmetrical || Dheere dheere, aksar asymmetrical
+row: Pain || Pain ;; Less severe, perineal || Kam, perineal ;; Severe radicular pain || Severe radicular dard
+row: Bladder and bowel || Bladder aur bowel ;; Areflexic bladder and bowel || Areflexic bladder aur bowel ;; Areflexic bladder and bowel || Areflexic bladder aur bowel
+
+steps: A quick neurological screen || Tez neurological screen
+step: Myotomes :: Test C5 to T1 in the arms and L2 to S1 in the legs by resisted contraction. || Myotomes :: Bazu mein C5 se T1 aur tangon mein L2 se S1 muqabil movement se test karein.
+step: Dermatomes :: Light touch and pin prick over key points on both sides. || Dermatomes :: Dono taraf key points par light touch aur pin prick.
+step: Reflexes :: Biceps, triceps, knee, ankle and plantar response. || Reflexes :: Biceps, triceps, ghutna, takhna aur plantar response.
+step: Sacral and sphincter check :: Perianal sensation, voluntary anal contraction and ask about bladder and bowel. || Sacral aur sphincter check :: Perianal sensation, marzi se gudda sikoRna aur bladder aur bowel ke baare mein poochhna.
+
+mistake: **Skipping the sacral and bladder questions because the legs "look fine".** Cauda equina can start with only saddle numbness and urinary retention, and delay in decompression worsens outcome. || **Sacral aur bladder ke sawal chhor dena kyunke tangein "theek" lagti hain.** Cauda equina sirf saddle sun hona aur peshab ruk jane se shuru ho sakta hai, aur decompression mein der natija bigaarti hai.
+clinic: **Document the neurology before any treatment, with the time.** A baseline lets you spot deterioration and protects you clinically. || **Kisi bhi ilaaj se pehle neurology waqt ke sath likhein.** Baseline bigaar ko pakadne mein madad deti hai aur aap ko clinically tahaffuz deti hai.
+check: Brisk reflexes and a Babinski sign indicate which lesion? || Tez reflexes aur Babinski kis lesion ka ishara hain?
+ok: Upper motor neuron (cord) lesion || Upper motor neuron (cord) lesion || Yes. Spasticity and brisk reflexes are UMN signs. || Sahi. Spasticity aur tez reflexes UMN signs hain.
+no: Lower motor neuron lesion || Lower motor neuron lesion || LMN signs are flaccid with reduced reflexes. || LMN signs dheelay aur kam reflexes wale hote hain.
+no: Normal finding || Normal finding || A Babinski is abnormal in adults. || Baalighon mein Babinski unusual hai.
+check: Where does the spinal cord normally end? || Spinal cord aam tor par kahan khatam hoti hai?
+ok: Around L1-L2 as the conus medullaris || Around L1-L2 par conus medullaris ke tor par || Yes. || Sahi.
+no: At the sacrum || Sacrum par || The sacrum holds only nerve roots. || Sacrum mein sirf nerve roots hain.
+no: At T6 || T6 par || The cord continues well below T6. || Cord T6 se bohat neeche tak jati hai.
+reveal: Why can a fracture at L1 cause both UMN and LMN signs? || L1 ka fracture UMN aur LMN dono signs kyun de sakta hai? || The conus (end of the cord) and the first lumbar roots sit at that level, so cord tissue and nerve roots can both be damaged. || Us level par conus (cord ka sira) aur pehli lumbar roots dono hain, is liye cord tissue aur nerve roots dono zakhmi ho sakte hain.
+safety: **New saddle numbness, urinary retention, bowel incontinence or progressive leg weakness is a surgical emergency.** Arrange immediate transfer; do not wait for the next session. || **Naya saddle sun hona, peshab ka ruk jana, bowel incontinence ya barhti hui tangon ki kamzori surgical emergency hai.** Foran transfer karwayen; agle session ka intezaar na karein.
+evidence: Cauda equina syndrome is identified clinically and confirmed by urgent MRI; outcomes are better with earlier decompression. Teaching figures here follow standard neuroanatomy and the lecture. || Cauda equina syndrome clinically pehchana jata hai aur urgent MRI se confirm hota hai; jaldi decompression se natija behtar hota hai. Yahan ki taleem standard neuroanatomy aur lecture ke hisaab se hai.
+
+summary: The cord ends near L1-L2; above is cord (UMN), at L1-L2 conus (mixed), below L2 cauda equina (LMN). || Cord L1-L2 ke qareeb khatam hoti hai; upar cord (UMN), L1-L2 par conus (mixed), L2 ke neeche cauda equina (LMN).
+summary: UMN means spastic with brisk reflexes and a Babinski; LMN means flaccid with absent reflexes. || UMN: spastic, tez reflexes aur Babinski; LMN: dheela, reflexes khatam.
+summary: Saddle numbness plus bladder change is an emergency. || Saddle sun hona aur bladder ki change emergency hai.
+
+card: Where does the cord end? || Cord kahan khatam hoti hai? || About L1-L2 (conus medullaris). || Around L1-L2 (conus medullaris).
+card: Cauda equina signs? || Cauda equina ke signs? || LMN, severe radicular pain, saddle numbness, areflexic bladder. || LMN, severe radicular dard, saddle sun hona, areflexic bladder.
+card: Cord injury signs? || Cord injury ke signs? || UMN: spasticity, brisk reflexes, Babinski. || UMN: spasticity, tez reflexes, Babinski.
+card: What is the first emergency question? || Pehla emergency sawal? || Saddle numbness, bladder and bowel change. || Saddle sun hona, bladder aur bowel ki change.
+
+deeper: ASIA/ISNCSCI step by step || /learn/asia-isncsci-step-by-step-sacral-sparing-and-grades-a-to-e || The standard scoring of neurology. || Neurology ki standard scoring.
+deeper: Pbl case: cauda equina in a fragility fracture || /learn/pbl-case-cauda-equina-in-a-fragility-fracture || Apply this to a patient. || Mareez par lagayen.
+source: Hasan A. Spinal Fractures: Classification, Assessment and Prognosis. Postgraduate MSK lecture, Ziauddin University (used with permission).
+source: Gardner A, Gardner E, Morley T. Cauda equina syndrome: a review of the current clinical and medico-legal position. Eur Spine J 2011;20(5):690-697. || Gardner cauda equina syndrome review current clinical and medico-legal position

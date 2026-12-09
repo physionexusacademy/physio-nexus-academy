@@ -1,0 +1,73 @@
+slug: ao-spine-type-b-type-c-and-the-n-and-m-modifiers
+title: AO Spine Type B, Type C and the N and M Modifiers
+area: MPhil MSK · Spinal Fractures
+level: Clinical
+best: MPhil and postgraduate musculoskeletal students
+minutes: 15
+hook: Type A is the bone breaking. Types B and C are the ligaments failing. Learn the tension band, translation and the two modifiers that complete every AO Spine description. || Type A haddi ka tootna hai. Types B aur C ligaments ka fail hona hain. Tension band, translation aur do modifiers seekhein jo har AO Spine bayan mukammal karte hain.
+goal: By the end, you'll define B1, B2, B3 and C, assign N0 to N4, NX and the M modifiers, and write a full AO Spine description such as "A4 + B2 + N2". || Aakhir tak aap B1, B2, B3 aur C ki definition de saken ge, N0 se N4, NX aur M modifiers laga saken ge, aur poora AO Spine bayan jaise "A4 + B2 + N2" likh saken ge.
+
+say: Type A fails by **compression**. **Type B** fails by **tension**: the **tension band** (the posterior ligaments and bone behind the spine, or in some cases the anterior structures) is torn. **Type C** fails by **translation**: one vertebra is displaced on another in any plane, so all three columns are gone. B and C are the injuries that cannot be judged from the vertebral body alone. || Type A **compression** se fail hota hai. **Type B** **tension** se: **tension band** (spine ke peeche ke ligaments aur haddi, ya kabhi agle structures) phat jata hai. **Type C** **translation** se: ek vertebra kisi bhi plane mein doosri par khisak jati hai, is liye teeno columns khatam. B aur C ko sirf vertebral body dekh kar nahi parkha ja sakta.
+analogy: Think of a **suspension bridge**. Type A is a pillar crushing under weight. Type B is a cable snapping, so the deck sags even if pillars stand. Type C is the whole deck sliding off its supports. || Socho **jhoola pul**. Type A wazan se pillar ka pichak jana hai. Type B cable ka toot'na hai, pillars khare hon tab bhi deck jhuk jata hai. Type C poore deck ka apni tekon se phisal jana hai.
+
+compare: Type B and Type C subtypes || Type B aur Type C ki qismein
+head: Type || Type ;; What fails || Kya fail hota hai ;; Remember || Yaad rakhein
+row: B1 || B1 ;; Transosseous tension-band disruption: a purely bony "Chance-type" fracture through the posterior, middle and anterior elements || Transosseous tension-band disruption: sirf haddi ka "Chance-type" fracture jo posterior, middle aur anterior elements se guzarta hai ;; Bony Chance || Haddi ka Chance
+row: B2 || B2 ;; Posterior tension-band (PLC) disruption, with or without facet fracture; may sit on top of a Type A fracture || Posterior tension-band (PLC) disruption, facet fracture ke sath ya bina; Type A fracture ke upar bhi ho sakta hai ;; Ligament torn at the back || Peeche ka ligament phata
+row: B3 || B3 ;; Hyperextension injury: anterior tension band fails through disc or body; classic in fused spines (ankylosing spondylitis, DISH) || Hyperextension chot: agla tension band disc ya body se fail hota hai; fused spines (ankylosing spondylitis, DISH) mein classic ;; Rigid spine snaps like a long bone || Sakht spine lambi haddi ki tarah toot'ti hai
+row: C || C ;; Translation: displacement in any plane, all three columns disrupted. The most severe and unstable || Translation: kisi bhi plane mein displacement, teeno columns toote. Sab se severe aur unstable ;; Slide = three-column failure || Khisakna = teen-column failure
+
+memory: **A crushes, B tears, C slides.** Compression, tension, translation. || **A pichakta hai, B phatta hai, C khisakta hai.** Compression, tension, translation.
+
+check: An MRI shows high signal in the interspinous ligament above a burst fracture. What does this add to the description? || MRI mein burst fracture ke upar interspinous ligament mein high signal hai. Yeh bayan mein kya increase karta hai?
+ok: A B2 (posterior tension band) component || B2 (posterior tension band) ka hissa || Yes. Ligament oedema at the PLC suggests posterior tension-band disruption, so the injury is A-type bone plus a B2 component. || Sahi. PLC mein ligament ki soojan posterior tension-band ke tootne ki taraf ishara hai, yani A-type haddi aur B2 ka hissa.
+no: Nothing, it is a normal finding || Kuch nahi, yeh normal finding hai || High signal in the interspinous space is abnormal and points to PLC injury. || Interspinous space mein high signal ghair-normal hai aur PLC chot ki taraf ishara karta hai.
+no: A Type C injury || Type C chot || Type C needs displacement, not only ligament signal. || Type C ke liye displacement chahiye, sirf ligament signal nahi.
+
+say: Now the **neurological modifier (N)**. It is added after the letter, so "A4 N2" means a complete burst with a nerve-root problem. || Ab **neurological modifier (N)**. Yeh harf ke baad lagta hai, is liye "A4 N2" ka matlab nerve-root masle ke sath complete burst hai.
+steps: Neurological modifiers N0 to NX || Neurological modifiers N0 se NX
+step: N0 :: Neurologically intact. || N0 :: Neurologically intact.
+step: N1 :: A transient deficit that has gone by the time of examination. || N1 :: Waqti deficit jo muaaina tak khatam ho chuka.
+step: N2 :: Radicular signs or symptoms (a nerve-root problem). || N2 :: Radicular signs ya symptoms (nerve-root ka masla).
+step: N3 :: Incomplete spinal cord injury, or any degree of cauda equina injury. || N3 :: Incomplete spinal cord injury, ya cauda equina ki kisi bhi darje ki chot.
+step: N4 :: Complete spinal cord injury. || N4 :: Complete spinal cord injury.
+step: NX :: The patient cannot be examined, for example intoxication or intubation. || NX :: Mareez ka muaaina nahi ho sakta, jaise nashe ya intubation mein.
+
+say: The **patient-specific modifier (M)** has two forms. **M1** means the posterior ligament status is **indeterminate** and needs more work-up. **M2** means a **comorbidity** changes treatment, for example ankylosing spondylitis or osteoporosis. || **Patient-specific modifier (M)** ki do shaklein hain. **M1** ka matlab posterior ligament ki halat **indeterminate** hai aur aur jaanch chahiye. **M2** ka matlab koi **comorbidity** treatment badal deti hai, jaise ankylosing spondylitis ya osteoporosis.
+
+sort: Assign the modifier family: N (neurology) or M (patient factor)? || Modifier ka khandan batayen: N (neurology) ya M (patient factor)?
+cats: N (neurological) || N (neurological) ;; M (patient-specific) || M (patient-specific)
+item: Right great toe extension 4/5 with root pain || Daaen angoothe ki extension 4/5, root dard ke sath || 0 || A nerve-root deficit is N2. || Nerve-root deficit N2 hai.
+item: The patient has ankylosing spondylitis || Mareez ko ankylosing spondylitis hai || 1 || A comorbidity that changes treatment is M2. || Comorbidity jo treatment badalti hai M2 hai.
+item: Posterior ligament integrity is uncertain on imaging || Imaging par posterior ligament ki halat ghair-yaqeeni || 1 || Indeterminate PLC status is M1. || Ghair-yaqeeni PLC status M1 hai.
+item: Patient is intubated and cannot be examined || Mareez intubate hai, muaaina nahi ho sakta || 0 || Not examinable is NX, part of the neurological family. || Muaaina nahi ho sakta NX hai, neurological khandan ka hissa.
+
+mistake: **Writing only the letter.** "A4" says nothing about neurology or ligaments. Always write the full string, for example **A4 + B2 + N2**, so the team knows about bone, ligament and nerve at once. Also avoid calling a hyperextension injury in an ankylosed spine "minor": B3 injuries behave like long-bone fractures and can be unstable with a trivial fall. || **Sirf harf likhna.** "A4" neurology ya ligaments ke baare mein kuch nahi batata. Hamesha poori string likhein, jaise **A4 + B2 + N2**, taake team ko haddi, ligament aur nerve ka ek sath pata chale. Fused spine mein hyperextension chot ko "minor" na kahein: B3 chotein lambi haddi ki tarah behave karti hain aur mamooli girne se bhi unstable ho sakti hain.
+clinic: **Ask the PLC question every time.** After you grade the bone, ask: what does MRI or CT show about the posterior ligamentous complex? That one answer can turn a conservative plan into a surgical one, and it feeds the TLICS score in the next lesson. || **Har baar PLC ka sawal poochhein.** Haddi grade karne ke baad poochhein: MRI ya CT PLC ke baare mein kya dikhate hain? Yeh ek jawab conservative plan ko surgical bana sakta hai, aur agle lesson ke TLICS score mein jata hai.
+check: What does N3 mean? || N3 ka kya matlab hai?
+ok: Incomplete spinal cord injury, or any cauda equina injury || Incomplete spinal cord injury, ya koi bhi cauda equina injury || Yes. N3 covers incomplete cord injury and cauda equina injury of any degree. || Sahi. N3 incomplete cord injury aur kisi bhi darje ki cauda equina injury ko cover karta hai.
+no: Transient deficit that has resolved || Waqti deficit jo khatam ho gaya || That is N1. || Woh N1 hai.
+no: A nerve-root deficit || Nerve-root deficit || That is N2. || Woh N2 hai.
+check: In the AO Spine neurological modifiers, what does N3 mean? || AO Spine neurological modifiers mein N3 ka kya matlab hai?
+ok: Incomplete spinal cord injury or any cauda equina injury || Incomplete spinal cord injury ya koi bhi cauda equina injury || Yes. N3 flags a significant neurological injury. || Sahi. N3 ek significant neurological chot dikhata hai.
+no: Neurologically intact || Neurologically intact || That is N0. || Yeh N0 hai.
+no: Complete spinal cord injury || Complete spinal cord injury || That is N4. || Yeh N4 hai.
+reveal: Why is B3 especially dangerous in ankylosing spondylitis or DISH? || Ankylosing spondylitis ya DISH mein B3 khaas tor par khatarnak kyun hai? || The fused spine acts like one long rigid bone. A hyperextension force cannot be absorbed by moving segments, so the anterior tension band fails through the disc or body and the injury can be unstable with only minor trauma. || Fused spine ek lambi sakht haddi ki tarah kaam karti hai. Hyperextension force movement karne wale segments se absorb nahi ho sakti, is liye agla tension band disc ya body se fail hota hai aur mamooli chot se bhi chot unstable ho sakti hai.
+safety: **Do not manipulate or heavily load a spine with a B or C injury or an M2 comorbidity until the spine team clears it.** Ligament failure is invisible on the surface and can displace with ordinary movement. || **B ya C chot ya M2 comorbidity wali spine ko spine team ki clearance tak manipulate ya heavy load na karein.** Ligament ka fail hona upar se nazar nahi aata aur aam movement se bhi displace ho sakta hai.
+evidence: The A, B, C morphology with N and M modifiers is from Vaccaro et al. (2013). It was designed to improve agreement between surgeons across regions by using simple morphological rules and a shared set of modifiers. || A, B, C morphology aur N, M modifiers Vaccaro et al. (2013) ke hain. Is ka goal different khitton ke surgeons mein agreement behtar karna tha, saade morphological principle aur mushtarka modifiers ke through.
+
+summary: Type B is a tension-band injury (B1 bony, B2 posterior ligament, B3 hyperextension); Type C is translation of all three columns. || Type B tension-band chot hai (B1 haddi, B2 posterior ligament, B3 hyperextension); Type C teeno columns ki translation hai.
+summary: N0 intact, N1 transient, N2 radicular, N3 incomplete cord or cauda equina, N4 complete cord, NX not examinable. || N0 theek, N1 waqti, N2 radicular, N3 incomplete cord ya cauda equina, N4 complete cord, NX muaaina nahi.
+summary: M1 means indeterminate ligament status; M2 means a comorbidity such as AS or osteoporosis. Always write the full string. || M1 ka matlab ghair-yaqeeni ligament halat; M2 ka matlab AS ya osteoporosis jaisi comorbidity. Hamesha poori string likhein.
+
+card: A, B, C in one line each. || A, B, C ek ek line mein. || A compression, B tension-band failure, C translation. || A compression, B tension-band ka fail hona, C translation.
+card: What is B2? || B2 kya hai? || Posterior tension-band (PLC) disruption, with or without a facet fracture. || Posterior tension-band (PLC) disruption, facet fracture ke sath ya bina.
+card: Where is B3 classically seen? || B3 classic tor par kahan milta hai? || Hyperextension injuries of ankylosed spines such as AS or DISH. || Ankylosed spines ki hyperextension chotein jaise AS ya DISH.
+card: What is N2? || N2 kya hai? || Radicular signs or symptoms. || Radicular signs ya symptoms.
+card: What do M1 and M2 mean? || M1 aur M2 ka kya matlab? || M1 indeterminate PLC; M2 comorbidity that affects treatment. || M1 ghair-yaqeeni PLC; M2 comorbidity jo treatment ko affected karti hai.
+
+deeper: TLICS scoring step by step || /learn/tlics-scoring-step-by-step-with-worked-examples || Turn the same variables into a number. || Wohi variables ek number mein.
+deeper: Inflammatory back pain and axial spondyloarthritis || /learn/inflammatory-back-pain-and-axial-spondyloarthritis || Why fused spines are special. || Fused spines khaas kyun hain.
+source: Hasan A. Spinal Fractures: Classification, Assessment and Prognosis. Postgraduate MSK lecture, Ziauddin University (used with permission).
+source: Vaccaro AR, Oner C, Kepler CK, et al. AOSpine thoracolumbar spine injury classification system: fracture description, neurological status, and key modifiers. Spine 2013;38(23):2028-2037. || Vaccaro AOSpine thoracolumbar spine injury classification system 2013
+source: Patel AA, Vaccaro AR. Thoracolumbar spine trauma classification. J Am Acad Orthop Surg 2010;18(2):63-71. || Patel Vaccaro thoracolumbar spine trauma classification

@@ -144,7 +144,8 @@ export type TeacherArea =
   | "Skills · Measurement"
   | "Skills · Posture & Palpation"
   | "Skills · Vitals & Monitoring"
-  | "Skills · Balance & Function";
+  | "Skills · Balance & Function"
+  | "MPhil MSK · Spinal Fractures";
 
 export type TeacherLesson = {
   slug: string;

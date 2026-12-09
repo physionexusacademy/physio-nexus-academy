@@ -1,0 +1,61 @@
+slug: assessing-a-suspected-spinal-fracture-history-observation-palpation-and-safe-testing
+title: Assessing a Suspected Spinal Fracture: History, Observation, Palpation and Safe Testing
+area: MPhil MSK · Spinal Fractures
+level: Clinical
+best: MPhil and postgraduate musculoskeletal students
+minutes: 13
+hook: The safest fracture exam adds little force. Learn which tests are useful, which are risky, and when you must stop and send for imaging. || Sab se mehfooz fracture exam kam se kam force daalta hai. Seekhein kaun se tests kaam ke hain, kaun se khatarnak, aur kab ruk kar imaging bhejni hai.
+goal: By the end, you'll run a stepwise, low-force assessment for a suspected spinal fracture and know when to stop and refer. || Aakhir tak aap shak wale spinal fracture ka step-by-step, kam force wala assessment kar saken ge aur jaan saken ge ke kab rukna aur refer karna hai.
+
+say: Assessment is a **funnel**: start with the **history**, move to **observation**, then **gentle palpation and percussion**, then a **neurological screen**, and only then think about movement. If at any step the picture says "fracture", stop. Fracture cannot be confirmed by a physical test: only **imaging** confirms it. || Assessment ek **funnel** hai: pehle **history**, phir **observation**, phir **narmi se palpation aur percussion**, phir **neurological screen**, aur tab hi movement ke baare mein sochein. Kisi bhi qadam par tasveer "fracture" kahe to ruk jayen. Fracture physical test se confirm nahi hota: sirf **imaging** karti hai.
+analogy: Examining a suspected fracture is like **defusing something you do not want to shake**. You look first, tap lightly, and avoid any test that loads the structure. || Shak wale fracture ka exam aisa hai jaise **aisi cheez ko theek karna jise hilana nahi**. Pehle dekhte hain, halka thapthapate hain, aur har woh test chhor dete hain jo structure par load daale.
+
+steps: A stepwise safe assessment || Step-by-step mehfooz assessment
+step: 1 History :: Mechanism, timing, pain pattern, bone health (osteoporosis, steroids, cancer), neurology, bladder and bowel, red and yellow flags. || 1 History :: Mechanism, waqt, dard ka pattern, haddi ki sehat (osteoporosis, steroid, cancer), neurology, bladder aur bowel, red aur yellow flags.
+step: 2 Observation :: Posture, kyphosis, height, guarding, skin changes, how the patient moves from sitting to standing and lying. || 2 Observation :: Posture, kyphosis, qad, guarding, skin ki change, mareez baithne se khare hone aur letne mein kaise movement karta hai.
+step: 3 Palpation :: Light touch along the spinous processes to find a step, swelling or marked tenderness. || 3 Palpation :: Spinous processes par halka touch, taake step, soojan ya wazeh tenderness mile.
+step: 4 Percussion :: A gentle fist or finger tap over each spinous process. Pain that is sharp and well localised raises suspicion of fracture. || 4 Percussion :: Har spinous process par halka mukka ya ungli ka tap. Tez aur wazeh local dard fracture ka shak barhata hai.
+step: 5 Neurological screen :: Myotomes, dermatomes, reflexes and, if indicated, sacral and upper motor neuron signs. || 5 Neurological screen :: Myotomes, dermatomes, reflexes aur zaroorat ho to sacral aur upper motor neuron signs.
+step: 6 Decide :: If fracture is likely or neurology is abnormal, stop, keep the spine protected and refer for imaging. || 6 Faisla :: Fracture mumkin ho ya neurology unusual ho to ruk jayen, spine ko mehfooz rakhein aur imaging ke liye refer karein.
+
+sort: Safe or risky when a fracture is suspected? || Fracture ka shak ho to mehfooz ya khatarnak?
+cats: Reasonable || Sahi ;; Avoid || Bachein
+item: Taking a full history || Mukammal history lena || 0 || History carries no load on the spine. || History spine par load nahi daalti.
+item: Light palpation and percussion || Halka palpation aur percussion || 0 || Low force and informative. || Kam force aur maloomat dene wala.
+item: Myotome and dermatome screen || Myotome aur dermatome screen || 0 || Essential and low force. || Zaroori aur kam force.
+item: End-range flexion and rotation tests || End-range flexion aur rotation tests || 1 || Loads the injured segment. || Zakhmi segment par load daalte hain.
+item: Spinal manipulation or mobilisation || Spinal manipulation ya mobilisation || 1 || Can displace an unstable fracture. || Unstable fracture ko hila sakta hai.
+item: Repeated loaded movements to see if pain changes || Dard badalne ke liye dohrai gayi loaded harkatein || 1 || Unsafe until the fracture is excluded. || Fracture exclude hone tak ghair-mehfooz.
+
+check: Which finding in the exam means you must stop and refer? || Exam mein kaun sa finding rukne aur refer karne ka matlab hai?
+ok: Sharp localised spinous process pain on percussion plus new leg weakness || Percussion par spinous process ka tez local dard aur tangon mein nayi kamzori || Yes. Suspected fracture with neurological change is an emergency. || Sahi. Fracture ka shak aur neurological change emergency hai.
+no: Mild stiffness that eases after warming up || Halki akrahat jo garam hone par kam ho || That is not a fracture pattern. || Yeh fracture pattern nahi.
+no: Tenderness over the paraspinal muscles only || Sirf paraspinal muscles par tenderness || Muscle tenderness alone is non-specific. || Sirf muscle tenderness non-specific hai.
+
+mistake: **Doing a full movement exam to "see what hurts".** Repeated flexion, rotation or compression can turn a stable fracture into an unstable one. Let history and gentle palpation decide whether to go further. || **"Dekhne" ke liye mukammal movement exam karna ke kya dukhta hai.** Dohrai flexion, rotation ya compression stable fracture ko unstable bana sakti hai. Agay barhna hai ya nahi, yeh history aur halka palpation tay kare.
+clinic: **If you are unsure, treat it as a fracture until imaging says otherwise.** A day of caution costs little; a missed unstable fracture costs a lot. || **Shak ho to imaging ke jawab tak fracture samjhein.** Ek din ki caution sasti hai; chhoota hua unstable fracture bohat mehnga.
+check: Which test is acceptable early in a suspected fracture? || Shak wale fracture mein shuru mein kaun sa test sahi hai?
+ok: Light percussion of the spinous processes || Spinous processes ki halki percussion || Yes. Low force and informative. || Sahi. Kam force aur maloomat dene wala.
+no: Repeated end-range flexion || Dohrai end-range flexion || That loads the injured segment. || Yeh zakhmi segment par load daalta hai.
+no: Rotational manipulation || Rotational manipulation || This can displace a fracture. || Is se fracture hil sakta hai.
+check: If you are unsure whether a fracture exists, what do you do? || Agar fracture ka yaqeen na ho to kya karein?
+ok: Treat it as a fracture and refer for imaging || Fracture samjhein aur imaging ke liye refer karein || Yes. Caution is cheap. || Sahi. Caution sasti hai.
+no: Continue with a movement exam || Movement exam jari rakhein || This risks harm. || Is mein nuqsan ka khatra hai.
+no: Wait a week and re-test || Ek haftay baad dobara test || A fracture should not wait. || Fracture intezaar nahi karta.
+reveal: Why is percussion tenderness useful but not enough? || Percussion tenderness kaam ki hai magar kaafi kyun nahi? || It is quick and low-force and raises suspicion, but it can be absent in some fractures and present in infection or tumour. Only imaging separates them. || Yeh tez aur kam force wali hai aur shak barhati hai, lekin kuch fractures mein na ho aur infection ya tumour mein ho sakti hai. Sirf imaging unhein alag karti hai.
+safety: **Never test spinal stability by applying force to the spine in the clinic.** Instability is judged from imaging, not from provocative tests. Keep the patient supported and log roll or transfer with the protocol. || **Clinic mein spine par force laga kar stability test na karein.** Instability imaging se jaanchi jati hai, provocative tests se nahi. Mareez ko supported rakhein aur protocol ke hisaab se log roll ya transfer karein.
+evidence: Physical tests such as percussion tenderness help raise or lower suspicion but do not replace imaging. Local pathways and the treating team's instructions apply. || Percussion tenderness jaise physical tests shak barhate ya ghatate hain magar imaging ki jagah nahi lete. Local pathways aur treating team ki instructions lagu hoti hain.
+
+summary: Assess in steps: history, observation, palpation, percussion, neurology, then decide. || Qadam ba qadam: history, observation, palpation, percussion, neurology, phir faisla.
+summary: Avoid end-range, loaded or manipulative tests when a fracture is suspected. || Fracture ka shak ho to end-range, loaded ya manipulative tests se bachein.
+summary: Only imaging confirms a fracture; unsure means treat as fracture. || Sirf imaging fracture confirm karti hai; shak ho to fracture samjhein.
+
+card: First step of the assessment? || Assessment ka pehla qadam? || A thorough history. || Mukammal history.
+card: What does percussion tenderness suggest? || Percussion tenderness kya batati hai? || A possible fracture at that level. || Us level par mumkin fracture.
+card: Which tests to avoid? || Kaun se tests se bachein? || End-range, repeated loaded movements, manipulation. || End-range, dohrai loaded harkatein, manipulation.
+card: What confirms a fracture? || Fracture kya confirm karta hai? || Imaging. || Imaging.
+
+deeper: Neurological exam after fracture || /learn/neurological-exam-cord-conus-and-cauda-equina-after-fracture || What to examine in step 5. || Step 5 mein kya examine karna hai.
+deeper: Imaging after spinal trauma || /learn/imaging-after-spinal-trauma-xray-ct-and-mri || What each scan shows. || Har scan kya dikhata hai.
+source: Hasan A. Spinal Fractures: Classification, Assessment and Prognosis. Postgraduate MSK lecture, Ziauddin University (used with permission).
+source: Finucane LM, Downie A, Mercer C, et al. International framework for red flags for potential serious spinal pathologies. J Orthop Sports Phys Ther 2020;50(7):350-372. || Finucane international framework for red flags for potential serious spinal pathologies
