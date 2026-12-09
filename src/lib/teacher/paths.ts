@@ -1209,6 +1209,38 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-regional-spine-and-pelvis",
+    title: "MPhil MSK: Spine and Pelvis by Region",
+    tagline: {
+      en: "Upper cervical, cervico-thoracic, thoraco-lumbar and pelvic conditions with one reasoning framework: differential, tests, red flags, treatment, exercise and reassessment. Built from the postgraduate lectures of Asst Prof Ahad Hasan, PT.",
+      ur: "Upper cervical, cervico-thoracic, thoraco-lumbar aur pelvic conditions aik reasoning framework ke sath: differential, tests, red flags, treatment, exercise aur reassessment. Asst Prof Ahad Hasan, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Apply the seven-step framework to any spinal or pelvic region", ur: "Saat qadam ka framework kisi bhi spinal ya pelvic region par lagana" },
+      { en: "Separate the common pain patterns in each region", ur: "Har region ke aam pain patterns alag karna" },
+      { en: "Choose the right tests and spot red flags", ur: "Sahi tests chunna aur red flags pehchanna" },
+      { en: "Plan treatment, exercise and reassessment", ur: "Treatment, exercise aur reassessment plan karna" },
+    ],
+    steps: [
+      { id: "rg-1", kind: "lesson", lesson: "upper-cervical-spine-headache-vertebral-artery-screening-and-the-reasoning-framework" },
+      { id: "rg-2", kind: "lesson", lesson: "cervico-thoracic-spine-radiculopathy-myofascial-pain-and-thoracic-outlet" },
+      { id: "rg-3", kind: "lesson", lesson: "thoraco-lumbar-spine-mechanical-pain-radiculopathy-stenosis-and-spondylolysis" },
+      { id: "rg-4", kind: "lesson", lesson: "pelvis-sacroiliac-joint-pubic-symphysis-and-pelvic-girdle-pain" },
+      {
+        id: "rg-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {

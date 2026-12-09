@@ -149,7 +149,8 @@ export type TeacherArea =
   | "Skills · Balance & Function"
   | "MPhil MSK · Spinal Fractures"
   | "MPhil MSK · Scoliosis (AIS)"
-  | "MPhil MSK · Core Stability";
+  | "MPhil MSK · Core Stability"
+  | "MPhil MSK · Regional Conditions";
 
 export type TeacherLesson = {
   slug: string;
