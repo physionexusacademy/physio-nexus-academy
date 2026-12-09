@@ -19,5 +19,5 @@ export default {
 	 * files, so every deploy it made switched the posture screen's and RehabVerse's camera pose engine off ("The camera could not start").
 	 * A file that does not match its locked SHA-256 fails the build: nothing is deployed with a wrong file.
 	 */
-	buildCommand: "node scripts/fetch-formcheck-assets.mjs && npm run build",
+	buildCommand: "node scripts/fetch-formcheck-assets.mjs && npm run build && node scripts/slim-route-manifests.mjs",
 };

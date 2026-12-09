@@ -31,7 +31,7 @@ const cases = [
   },
   {
     query: "what are the signs of cauda equina syndrome",
-    expectedHref: "/learn/red-flags-screening",
+    expectedHref: "/learn/cauda-equina-syndrome-recognition-and-urgent-referral",
     expectedSafety: null,
     label: "academic red-flag question is taught, not alarmed",
   },
