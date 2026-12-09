@@ -1278,7 +1278,7 @@ export const teacherPaths: TeacherPath[] = [
   },
   {
     slug: "mphil-regional-lower-limb",
-    title: "MPhil MSK: Hip, Knee and Ankle by Region",
+    title: "MPhil MSK: Lumbar Spine, Pelvis, Hip, Knee and Ankle",
     tagline: {
       en: "Hip, knee and ankle conditions with the same seven-step framework: differential, assessment, tests, red flags, treatment, exercise and reassessment. Built from the postgraduate lectures of Asst Prof Ahad Hasan, PT.",
       ur: "Hip, knee aur ankle ke masail wohi saat qadam ke framework ke sath: differential, assessment, tests, red flags, treatment, exercise aur reassessment. Asst Prof Ahad Hasan, PT ke postgraduate lectures par mabni.",
@@ -1291,9 +1291,11 @@ export const teacherPaths: TeacherPath[] = [
       { en: "Reassess with HOOS, KOOS and FAAM", ur: "HOOS, KOOS aur FAAM se reassess karna" },
     ],
     steps: [
-      { id: "ll-1", kind: "lesson", lesson: "hip-pain-osteoarthritis-fai-gtps-labral-and-referred-causes-with-tests-and-rehab" },
-      { id: "ll-2", kind: "lesson", lesson: "knee-pain-patellofemoral-osteoarthritis-patellar-tendinopathy-itbs-and-bursitis" },
-      { id: "ll-3", kind: "lesson", lesson: "ankle-conditions-sprains-syndesmosis-achilles-tendon-instability-and-impingement" },
+      { id: "ll-1", kind: "lesson", lesson: "thoraco-lumbar-spine-mechanical-pain-radiculopathy-stenosis-and-spondylolysis" },
+      { id: "ll-2", kind: "lesson", lesson: "pelvis-sacroiliac-joint-pubic-symphysis-and-pelvic-girdle-pain" },
+      { id: "ll-3", kind: "lesson", lesson: "hip-pain-osteoarthritis-fai-gtps-labral-and-referred-causes-with-tests-and-rehab" },
+      { id: "ll-4", kind: "lesson", lesson: "knee-pain-patellofemoral-osteoarthritis-patellar-tendinopathy-itbs-and-bursitis" },
+      { id: "ll-5", kind: "lesson", lesson: "ankle-conditions-sprains-syndesmosis-achilles-tendon-instability-and-impingement" },
       {
         id: "ll-m",
         kind: "mission",
