@@ -6,6 +6,7 @@ import { worldManualApproaches } from "@/lib/manual-therapy-world";
 import { loadRegionIndex } from "@/lib/manual-therapy-chapter-loader";
 import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import foundations from "@/lib/conditions/generated/foundations.json";
+import disabledFeatures from "../../disabled-features.json";
 import { atlasPublished, clinicalVisualAtlas } from "@/lib/clinical-visual-atlas";
 import { getAllCitySlugs } from "@/lib/locations";
 import { loadConceptLessons } from "@/lib/teacher/lesson-index";
@@ -99,6 +100,10 @@ function getRoutePriority(route: string): number {
  */
 export const dynamic = "force-static";
 
+// Features switched off in disabled-features.json (temporary, to free Worker space) are left out of the sitemap.
+const disabledPrefixes = disabledFeatures.disabled.flatMap((name) => (disabledFeatures.features as Record<string, { sitemapPrefixes: string[] }>)[name]?.sitemapPrefixes ?? []);
+const isDisabledUrl = (url: string) => disabledPrefixes.some((prefix) => { const path = url.replace(/^https?:\/\/[^/]+/, ""); return path === prefix || path.startsWith(prefix + "/"); });
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const conceptLessonMetas = await loadConceptLessons();
   const regionIndex = await loadRegionIndex();
@@ -106,6 +111,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const regionalManualApplications = regionIndex.items.filter((item) => item.listed);
   let workshops: { slug: string; updated_at: string | null }[] = [];
   try {
+    if (isDisabledUrl("/workshops")) throw new Error("workshops are switched off");
     const { data } = await createPublicClient().from("workshops").select("slug, updated_at").eq("status", "published");
     workshops = data ?? [];
   } catch {
@@ -231,6 +237,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Keep each canonical URL only once if content collections overlap.
   const uniqueEntries = new Map<string, MetadataRoute.Sitemap[number]>();
   for (const entry of sitemapEntries) {
+    if (isDisabledUrl(entry.url)) continue;
     if (!uniqueEntries.has(entry.url)) uniqueEntries.set(entry.url, entry);
   }
 

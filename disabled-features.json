@@ -1,0 +1,21 @@
+{
+  "_note": "Features listed here are switched off at BUILD time (their pages become a 'temporarily unavailable' page) to free Cloudflare Worker space. Nothing is deleted. To bring a feature back, set its name to false or remove it and deploy. Run `node scripts/disabled-features.mjs list` to see the state.",
+  "disabled": ["workshops", "leagues", "clinical-atlas"],
+  "features": {
+    "workshops": {
+      "title": "Workshops",
+      "dirs": ["src/app/workshops", "src/app/admin/(dashboard)/workshops"],
+      "sitemapPrefixes": ["/workshops"]
+    },
+    "leagues": {
+      "title": "Leagues",
+      "dirs": ["src/app/leagues"],
+      "sitemapPrefixes": ["/leagues"]
+    },
+    "clinical-atlas": {
+      "title": "Clinical Visual Atlas",
+      "dirs": ["src/app/clinical-visual-atlas"],
+      "sitemapPrefixes": ["/clinical-visual-atlas"]
+    }
+  }
+}
