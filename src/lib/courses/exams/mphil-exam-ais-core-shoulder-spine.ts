@@ -1,0 +1,33 @@
+import type { ExamQuestion } from "../exam-types";
+
+/** Server-only answer key. Never import this from a client component. From the MPhil MSK MCQ Bank; needs clinical review by Dr. Sajjad Raza PT before the course is promoted. */
+export const questions: ExamQuestion[] = [
+  { q: "Scoliosis is defined as a Cobb angle of more than:", options: ["5\u00b0", "10\u00b0", "20\u00b0", "25\u00b0"], answer: 1, why: "Cobb >10\u00b0 with rotation." },
+  { q: "Which Lenke curve type is a main thoracic curve?", options: ["Type 1", "Type 3 only", "Type 5", "Type 6"], answer: 0, why: "Lenke 1 = main thoracic (proximal thoracic and lumbar are non- structural)." },
+  { q: "The Risser sign assesses:", options: ["Curve flexibility", "Skeletal maturity by iliac apophysis", "Rib hump", "Vertebral rotation"], answer: 1, why: "Risser 0-5 shows iliac crest ossification." },
+  { q: "Schroth method mainly uses:", options: ["Passive traction", "3D elongation, de-rotation and rotational breathing", "Only core stabilisation", "Manipulation"], answer: 1, why: "Curve-specific 3D correction." },
+  { q: "Which trial showed that bracing reduces progression to surgery threshold in AIS?", options: ["BrAIST", "SOSORT", "Lenke", "Denis"], answer: 0, why: "BrAIST: more hours of brace wear = better outcome." },
+  { q: "The Adam's forward bend test detects:", options: ["Leg length", "Rib hump / trunk rotation", "Hip contracture", "Disc prolapse"], answer: 1, why: "Measured with a scoliometer." },
+  { q: "In AIS, the concave side muscles are typically:", options: ["Lengthened", "Tight / shortened", "Denervated", "Hypertrophied only"], answer: 1, why: "Convex side is lengthened and weak." },
+  { q: "The main deep local stabilisers of the lumbar spine include all EXCEPT:", options: ["Transversus abdominis", "Multifidus", "Pelvic floor", "Rectus abdominis"], answer: 3, why: "Rectus abdominis is a global mover." },
+  { q: "The core \"canister\" has the diaphragm on top and which structure at the bottom?", options: ["Gluteus maximus", "Pelvic floor", "Hamstrings", "Psoas"], answer: 1, why: "Pelvic floor forms the base." },
+  { q: "Drawing-in manoeuvre primarily activates:", options: ["Rectus abdominis", "Transversus abdominis", "External oblique", "Erector spinae"], answer: 1, why: "Pre-activation for segmental stability." },
+  { q: "Multifidus mainly provides:", options: ["Gross trunk flexion", "Segmental spinal stability", "Hip flexion", "Trunk rotation range"], answer: 1, why: "Deep segmental control." },
+  { q: "Which test is used for painful arc in rotator cuff-related pain?", options: ["60-120\u00b0 abduction painful arc", "Spurling", "Thomas", "Ober"], answer: 0, why: "Painful arc + impingement cluster suggests cuff-related pain." },
+  { q: "Painful arc + impingement cluster with PRESERVED strength suggests:", options: ["Full- thickness tear", "Subacromial pain syndrome", "Frozen shoulder", "AC dislocation"], answer: 1, why: "SAPS, not tear." },
+  { q: "Frozen shoulder (adhesive capsulitis) shows loss of:", options: ["Passive and active external rotation first", "Only abduction", "Only flexion", "Only strength"], answer: 0, why: "Capsular pattern: ER > abduction > IR." },
+  { q: "SICK scapula is typically seen in:", options: ["Elderly sedentary", "Throwers", "Children", "Swimmers only"], answer: 1, why: "Scapular malposition, Inferior medial border prominence, Coracoid pain, dysKinesis." },
+  { q: "SLAP lesion refers to a tear of the:", options: ["Superior labrum anterior to posterior", "Rotator cuff tendon", "Capsule only", "AC ligament"], answer: 0, why: "Biceps-labral complex." },
+  { q: "Muscles commonly stretched in forward-head posture include:", options: ["Upper trapezius and levator scapulae", "Deep neck flexors", "Lower trapezius", "Serratus anterior"], answer: 0, why: "Also pectorals and SCM; strengthen deep neck flexors and lower trapezius." },
+  { q: "The key test for cervicogenic headache is the:", options: ["Sharp-Purser", "Cervical Flexion- Rotation Test", "Spurling", "Slump"], answer: 1, why: "C1-C2 rotation restriction." },
+  { q: "Sharp-Purser test assesses:", options: ["Atlanto-axial instability", "Cervical radiculopathy", "Thoracic outlet", "Facet joint pain"], answer: 0, why: "Transverse ligament integrity." },
+  { q: "Positive SIJ provocation cluster means at least:", options: ["1 positive test", "2 positive tests", "3 or more positive tests", "All tests"], answer: 2, why: "Three or more positive tests." },
+  { q: "The one-finger test for SIJ pain localises pain:", options: ["Above L5", "Below L5 over the PSIS", "Over the greater trochanter", "Over the sacrum midline only"], answer: 1, why: "Typical SIJ pain location." },
+  { q: "Gaenslen's test applies stress to the:", options: ["Hip only", "SIJ torsionally", "Lumbar facets", "Pubic symphysis"], answer: 1, why: "Torsional stress across the SIJ." },
+  { q: "Positive slump/SLR with myotome weakness and reflex change suggests:", options: ["Facet pain", "Lumbar radiculopathy / sciatica", "SIJ pain", "Muscle strain"], answer: 1, why: "Neural tension with neuro deficit." },
+  { q: "Red flag for cauda equina syndrome is:", options: ["Morning stiffness", "Saddle anaesthesia with bladder dysfunction", "Pain on sitting", "Muscle spasm"], answer: 1, why: "Urgent referral." },
+  { q: "Mechanical low back pain usually:", options: ["Improves with rest", "Is worse at night and eased by exercise", "Starts before age 40 insidiously", "Has morning stiffness over 1 hour"], answer: 0, why: "Options B-D describe inflammatory back pain." },
+  { q: "Occipital neuralgia presents with:", options: ["Dull frontal headache", "Sharp shooting occipital pain with scalp paraesthesia", "Jaw pain", "Bilateral hand numbness"], answer: 1, why: "Greater occipital nerve." },
+  { q: "Pelvic girdle pain in pregnancy is assessed with which outcome measure?", options: ["ODI", "Pelvic Girdle Questionnaire", "DASH", "WOMAC"], answer: 1, why: "PGQ." },
+  { q: "ASLR (active straight leg raise) tests:", options: ["Hip ROM", "Load transfer through the pelvis", "Cervical stability", "Shoulder strength"], answer: 1, why: "Pelvic girdle load transfer." },
+];
