@@ -1342,6 +1342,40 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-chronic-pain-conditions",
+    title: "MPhil MSK: Osteoarthritis, Fibromyalgia and Myofascial Pain",
+    tagline: {
+      en: "Three chronic musculoskeletal pain conditions: how each works, how to assess it and how to treat it with exercise, education, manual therapy and pacing. Built from the postgraduate lectures of Asst Prof Ahad Hasan, PT.",
+      ur: "Teen musculoskeletal pain conditions: har aik kaise kaam karti hai, kaise assess karein aur exercise, education, manual therapy aur pacing se kaise treat karein. Asst Prof Ahad Hasan, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Explain OA, central sensitisation and trigger points", ur: "OA, central sensitisation aur trigger points samjhana" },
+      { en: "Assess with the right tests and outcome measures", ur: "Sahi tests aur outcome measures se assess karna" },
+      { en: "Dose exercise and pacing for each condition", ur: "Har condition ke liye exercise aur pacing ki dose dena" },
+      { en: "Use manual therapy and needling safely as adjuncts", ur: "Manual therapy aur needling ko mehfooz adjuncts ke taur par istemal karna" },
+    ],
+    steps: [
+      { id: "cp-1", kind: "lesson", lesson: "osteoarthritis-pathology-risk-factors-presentation-and-assessment-with-outcome-measures" },
+      { id: "cp-2", kind: "lesson", lesson: "osteoarthritis-management-education-exercise-manual-therapy-gait-weight-and-joint-replacement" },
+      { id: "cp-3", kind: "lesson", lesson: "fibromyalgia-central-sensitisation-presentation-diagnostic-criteria-and-assessment" },
+      { id: "cp-4", kind: "lesson", lesson: "fibromyalgia-management-graded-exercise-mind-body-pacing-pain-education-and-team-care" },
+      { id: "cp-5", kind: "lesson", lesson: "myofascial-pain-syndrome-trigger-points-referral-patterns-and-how-to-find-them" },
+      { id: "cp-6", kind: "lesson", lesson: "myofascial-pain-treatment-release-needling-exercise-ergonomics-and-preventing-recurrence" },
+      {
+        id: "cp-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {
