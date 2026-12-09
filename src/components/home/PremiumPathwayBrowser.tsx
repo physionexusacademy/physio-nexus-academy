@@ -49,6 +49,7 @@ const featureVisuals: Record<string, { file: string; width: number }> = {
   "/training": { file: "training-archive", width: 384 },
   "/research": { file: "research-support", width: 384 },
   "/verify": { file: "verify-certificate", width: 285 },
+  "/courses": { file: "verify-certificate", width: 285 },
   "/symptom-checker": { file: "msk-symptom-checker", width: 295 },
   "/patient-services": { file: "appointment", width: 330 },
   "/appointment": { file: "appointment", width: 330 },
@@ -81,6 +82,7 @@ const groups: Group[] = [
     links: [
       { title: "PNA Academia", description: "DPT Year 1 to 5: every core course with its outline, textbooks and lectures.", href: "/academia", icon: "university", featured: true },
       { title: "PNA Teacher", description: "Hard concepts explained step by step — with checks, visuals and Roman Urdu.", href: "/learn", icon: "teacher" },
+      { title: "Certified Courses", description: "Finish a course, pass the timed exam and earn a PNA certificate.", href: "/courses", icon: "certificate" },
       { title: "Clinical Skills Lab", description: "MMT, goniometry, neuro exam and more — expert-depth lessons, 3D demos and OSCE practice.", href: "/skills", icon: "skills" },
       { title: "Virtual Patient", description: "Examine a realistic 3D patient, make the diagnosis and get an OSCE score.", href: "/virtual-patient", icon: "patient" },
       { title: "3D Body Explorer", description: "Turn a whole 3D body, peel bones, muscles and nerves, tap a part and take the quiz.", href: "/anatomy-explorer", icon: "eye" },

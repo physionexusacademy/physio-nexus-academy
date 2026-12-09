@@ -2,6 +2,7 @@ import { fitDescription, fitTitle } from "@/lib/seo/text";
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import { withSeoOverride } from "@/lib/seo/overrides";
 import { ReviewedBy } from "@/components/ReviewedBy";
+import { CourseBanner } from "@/components/courses/CourseBanner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -115,6 +116,7 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
         </header>
       </div>
 
+      <CourseBanner lessonSlug={lesson.slug} />
       <ConceptLab slug={lesson.slug} initialData={lab} />
 
       <div className="mt-6">

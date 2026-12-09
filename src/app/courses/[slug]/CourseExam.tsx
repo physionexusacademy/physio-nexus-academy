@@ -18,12 +18,21 @@ export function CourseExam({ slug, title }: { slug: string; title: string }) {
   const [result, setResult] = useState<Result | null>(null);
   const [name, setName] = useState("");
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [earned, setEarned] = useState<Cert | null>(null);
   const ticket = useRef("");
   const answers = useRef<(number | null)[]>([]);
   const picked = useRef<number | null>(null);
   const [, force] = useState(0);
 
-  useEffect(() => { setSignedIn(hasStudentSession()); }, []);
+  useEffect(() => {
+    const on = hasStudentSession();
+    setSignedIn(on);
+    if (!on) return;
+    fetch("/api/courses/mine", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j: { certificates?: (Cert & { course_slug: string })[] }) => setEarned(j.certificates?.find((c) => c.course_slug === slug) ?? null))
+      .catch(() => {});
+  }, [slug]);
 
   const submit = useCallback(async (nm: string) => {
     setPhase("sending"); setErr("");
@@ -93,6 +102,16 @@ export function CourseExam({ slug, title }: { slug: string; title: string }) {
             <span>Right answer: {qs[i]?.options[r.right]}. {r.why}</span>
           </div>
         ))}
+      </section>
+    );
+  }
+
+  if (earned) {
+    return (
+      <section>
+        <p className="cc-lead"><b>You have already earned this certificate.</b> It is saved to your account, so you can open it here any time.</p>
+        <Certificate cert={earned} />
+        <p style={{ marginTop: 16 }}><button type="button" className="cc-btn" onClick={() => window.print()}>Print or save as PDF</button></p>
       </section>
     );
   }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { BookOpenCheck, Brain, Hand, Lightbulb, MessagesSquare, Repeat2 } from "lucide-react";
 import { loadLessonIndex } from "@/lib/teacher/lesson-index";
@@ -133,6 +134,12 @@ export default async function LearnPage() {
             I talk you through physiotherapy step by step — with stories, analogies, interactive visuals and quick checks — in English or Roman Urdu. Tell me where you are, and I'll plan the route.
           </p>
         </header>
+
+        <section className="mx-auto mt-8 max-w-3xl rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-slate-800" aria-label="PNA Certified Courses">
+          <p className="font-extrabold text-amber-900">🎓 New: PNA Certified Courses</p>
+          <p className="mt-1.5 leading-6">Follow a course from start to finish, take a timed exam (30 seconds per question, 75% to pass) and earn a certificate you can verify online. Maitland, Mulligan, McKenzie, dry needling, cupping, IASTM, myofascial release, electrotherapy, exercise therapy and more.</p>
+          <p className="mt-3"><Link href="/courses" className="inline-flex min-h-11 items-center rounded-full bg-teal-700 px-4 py-2 font-bold text-white hover:bg-teal-800">See the courses</Link></p>
+        </section>
 
         <section className="mx-auto mt-8 max-w-3xl" aria-label="Your personal teacher">
           <TeacherHomeFromCards paths={teacherPaths} />
