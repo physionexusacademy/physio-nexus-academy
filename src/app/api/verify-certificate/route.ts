@@ -37,7 +37,24 @@ export async function POST(request: Request) {
     );
   }
 
-  const certificate = Array.isArray(data) ? data[0] : null;
+  let certificate = Array.isArray(data) ? data[0] : null;
+
+  if (!certificate) {
+    // Not a workshop certificate: try the online-course certificates (same ID format).
+    const course = await supabase.rpc("verify_course_certificate", { p_certificate_id: certificateId });
+    const c = Array.isArray(course.data) ? course.data[0] : null;
+    if (c) {
+      certificate = {
+        certificate_id: c.certificate_id,
+        participant_name: c.participant_name,
+        workshop_title: `${c.course_title} (PNA online course, exam score ${c.score_percent}%)`,
+        start_date: String(c.issued_at).slice(0, 10),
+        end_date: null,
+        contact_hours: null,
+        status: c.status,
+      };
+    }
+  }
 
   if (!certificate) {
     return NextResponse.json(
