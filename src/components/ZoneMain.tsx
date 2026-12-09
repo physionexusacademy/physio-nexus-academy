@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { LoginGate } from "@/components/LoginGate";
 
 /**
  * The page's <main>. Every page sits in the dark 3D zone (src/app/dark-zone.css) except the patient side of
@@ -13,6 +14,7 @@ export function ZoneMain({ children }: { children: React.ReactNode }) {
   return (
     <main id="main-content" className={light ? "flex-1" : "nx-dz flex-1"}>
       {children}
+      <LoginGate />
     </main>
   );
 }
