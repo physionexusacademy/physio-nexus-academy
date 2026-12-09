@@ -189,7 +189,7 @@ export const teacherCategories: TeacherCategory[] = [
     taglineUr: "Postgraduate musculoskeletal physiotherapy: spine trauma, scoliosis, regional conditions aur chronic pain.",
     icon: "bandage",
     glow: ["#38bdf8", "#a78bfa"],
-    areas: ["MPhil MSK · Spinal Fractures"],
+    areas: ["MPhil MSK · Spinal Fractures", "MPhil MSK · Scoliosis (AIS)", "MPhil MSK · Core Stability"],
   },
 ];
 

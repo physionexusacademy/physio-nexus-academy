@@ -186,7 +186,7 @@ export const subjects: Subject[] = [
   },
   {
     id: "mphil-msk", title: "MPhil Musculoskeletal PT", titleUr: "MPhil Musculoskeletal PT",
-    tagline: "Postgraduate musculoskeletal physiotherapy, taught step by step: spine trauma first, then more units.", taglineUr: "Postgraduate musculoskeletal physiotherapy, qadam ba qadam: pehle spine trauma, phir aur units.",
+    tagline: "Postgraduate musculoskeletal physiotherapy, taught step by step: spine trauma, scoliosis and core stability so far, more units coming.", taglineUr: "Postgraduate musculoskeletal physiotherapy, qadam ba qadam: ab tak spine trauma, scoliosis aur core stability, aur units aa rahi hain.",
     icon: "activity", glow: ["#38bdf8", "#a78bfa"],
     credit: "Based on postgraduate lecture material by Asst Prof Ahad Hasan, PT, Faculty of Allied Health Sciences, Ziauddin University (used with permission), expanded and re-explained by PNA.",
     units: [
@@ -196,6 +196,11 @@ export const subjects: Subject[] = [
       { id: "sf-management", title: "Medical and surgical management", titleUr: "Medical aur surgical management", slugs: ["bracing-early-mobilisation-and-vertebral-augmentation", "surgical-management-of-spinal-fractures-approaches-and-selection"] },
       { id: "sf-rehab", title: "Rehabilitation", titleUr: "Rehabilitation", slugs: ["spinal-fracture-rehab-reasoning-and-the-first-days", "spinal-fracture-rehab-rom-strength-balance-and-function", "osteoporotic-vertebral-fracture-rehabilitation-five-phases", "post-operative-spinal-fracture-rehab-and-complications", "return-to-work-and-the-home-programme-after-spinal-fracture"] },
       { id: "sf-cases", title: "Problem-based cases", titleUr: "Problem-based cases", slugs: ["pbl-case-lumbar-burst-fracture-ao-spine-and-tlics", "pbl-case-cauda-equina-in-a-fragility-fracture", "pbl-case-putting-it-all-together-in-spinal-fracture-care"] },
+      { id: "ais-assessment", title: "Scoliosis (AIS): recognise, examine, image", titleUr: "Scoliosis (AIS): pehchan, examination, imaging", slugs: ["adolescent-idiopathic-scoliosis-what-it-is-types-numbers-and-causes", "examining-a-child-with-scoliosis-adams-test-scoliometer-and-the-xray", "skeletal-maturity-and-the-risser-sign-how-much-growth-is-left", "measuring-the-cobb-angle-step-by-step-and-finding-the-apex"] },
+      { id: "ais-lenke", title: "Scoliosis (AIS): Lenke classification", titleUr: "Scoliosis (AIS): Lenke classification", slugs: ["lenke-classification-vocabulary-the-25-degree-rule-and-the-six-types", "lenke-modifiers-csvl-sagittal-profile-and-worked-examples"] },
+      { id: "ais-treatment", title: "Scoliosis (AIS): treatment, Schroth and a case", titleUr: "Scoliosis (AIS): treatment, Schroth aur case", slugs: ["choosing-ais-treatment-observation-bracing-surgery-and-the-braist-trial", "physiotherapy-for-ais-goals-evidence-and-the-five-phase-plan", "the-schroth-method-body-blocks-curve-patterns-and-the-five-elements", "running-schroth-sessions-dosage-teaching-tips-and-a-12-week-plan", "pbl-case-a-13-year-old-with-a-28-degree-right-thoracic-curve"] },
+      { id: "core-anatomy", title: "Core stability: anatomy and control", titleUr: "Core stability: anatomy aur control", slugs: ["core-stability-the-canister-model-and-the-deep-stabilisers", "global-trunk-muscles-intra-abdominal-pressure-and-spinal-stiffness", "lumbopelvic-control-load-transfer-and-feedforward-activation"] },
+      { id: "core-rehab", title: "Core stability: assessment and rehabilitation", titleUr: "Core stability: assessment aur rehabilitation", slugs: ["assessing-core-control-pressure-biofeedback-and-endurance-tests", "drawing-in-versus-bracing-and-static-and-dynamic-stabilisation-exercises", "core-stability-in-function-sport-and-beyond-back-pain-with-reassessment", "pbl-case-core-stability-for-chronic-low-back-pain-in-an-office-worker"] },
     ],
   },
   {

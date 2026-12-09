@@ -260,6 +260,7 @@ function LessonConversation({
           if (!beat) return "";
           if (beat.type === "widget" || beat.type === "demo") return pick(beat.intro, lang);
           if (beat.type === "check") return pick(beat.question, lang);
+          if (beat.type === "figure") return pick(beat.caption, lang);
           if (beat.type === "try") return `${pick(beat.title, lang)}. ${beat.steps.map((step) => pick(step, lang)).join(". ")}. ${pick(beat.ask, lang)}`;
           if (beat.type === "sort") return pick(beat.prompt, lang);
           if (beat.type === "compare") return pick(beat.title, lang);
@@ -399,6 +400,14 @@ function LessonConversation({
           <TeacherBubble key={key} {...common}>
             <RichText text={pick(beat.text, lang)} />
           </TeacherBubble>
+        );
+      case "figure":
+        return (
+          <figure key={key} className="my-3 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={beat.src} width={beat.w} height={beat.h} loading="lazy" decoding="async" alt={plainText(pick(beat.caption, "en"))} className="mx-auto h-auto w-full max-w-[760px]" />
+            <figcaption className="px-3 py-2 text-sm text-slate-600">{pick(beat.caption, lang)}</figcaption>
+          </figure>
         );
       case "check":
         return (

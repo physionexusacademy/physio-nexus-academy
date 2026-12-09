@@ -30,7 +30,7 @@ function quad(value: string, where: string): [BiText, BiText] {
 }
 
 const SIMPLE = new Set(["say", "analogy", "memory", "mistake", "clinic", "safety", "evidence"]);
-const BEAT_KEYS = new Set([...SIMPLE, "widget", "demo", "check", "reveal", "steps", "compare", "sort", "case", "try"]);
+const BEAT_KEYS = new Set([...SIMPLE, "widget", "demo", "check", "reveal", "steps", "compare", "sort", "case", "try", "figure"]);
 
 type Line = { key: string; value: string; n: number };
 
@@ -102,6 +102,11 @@ export function parseLesson(text: string, file: string): TeacherLesson {
       if (next.length && (key === "say" || key === "analogy")) {
         (beats[beats.length - 1] as { simpler?: BiText }).simpler = pair(next[0].value, at(next[0]));
       } else if (next.length) throw new Error(`${at(next[0])}: "simpler" only follows say or analogy`);
+    } else if (key === "figure") {
+      const p = value.split(" :: ");
+      const dims = /^(\d+)x(\d+)$/.exec((p[1] ?? "").trim());
+      if (p.length !== 3 || !dims) throw new Error(`${where}: figure needs "/teacher-img/x.webp :: WIDTHxHEIGHT :: caption EN || caption UR"`);
+      beats.push({ type: "figure", src: p[0].trim(), w: Number(dims[1]), h: Number(dims[2]), caption: pair(p[2], where) });
     } else if (key === "widget") {
       const [widget, rest] = value.split(" :: ");
       beats.push({ type: "widget", widget: widget.trim() as never, intro: pair(rest ?? "", where) });

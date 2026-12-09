@@ -1135,6 +1135,80 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-adolescent-idiopathic-scoliosis",
+    title: "MPhil MSK: Adolescent Idiopathic Scoliosis",
+    tagline: {
+      en: "From the Adams test and Cobb angle to Lenke classification, bracing decisions and the Schroth method. Built from the postgraduate lectures of Asst Prof Ahad Hasan, PT.",
+      ur: "Adams test aur Cobb angle se Lenke classification, brace ke faislon aur Schroth method tak. Asst Prof Ahad Hasan, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Examine a child with scoliosis and read the X-ray (Cobb, Risser)", ur: "Scoliosis ke bachche ko examine karna aur X-ray parhna (Cobb, Risser)" },
+      { en: "Classify a curve with the Lenke system", ur: "Curve ko Lenke system se classify karna" },
+      { en: "Choose observation, brace or referral using curve size and growth", ur: "Curve size aur growth se observation, brace ya referral chunna" },
+      { en: "Plan scoliosis-specific exercise and teach the Schroth elements", ur: "Scoliosis-specific exercise ka plan banana aur Schroth elements sikhana" },
+    ],
+    steps: [
+      { id: "ais-1", kind: "lesson", lesson: "adolescent-idiopathic-scoliosis-what-it-is-types-numbers-and-causes" },
+      { id: "ais-2", kind: "lesson", lesson: "examining-a-child-with-scoliosis-adams-test-scoliometer-and-the-xray" },
+      { id: "ais-3", kind: "lesson", lesson: "skeletal-maturity-and-the-risser-sign-how-much-growth-is-left" },
+      { id: "ais-4", kind: "lesson", lesson: "measuring-the-cobb-angle-step-by-step-and-finding-the-apex" },
+      { id: "ais-5", kind: "lesson", lesson: "lenke-classification-vocabulary-the-25-degree-rule-and-the-six-types" },
+      { id: "ais-6", kind: "lesson", lesson: "lenke-modifiers-csvl-sagittal-profile-and-worked-examples" },
+      { id: "ais-7", kind: "lesson", lesson: "choosing-ais-treatment-observation-bracing-surgery-and-the-braist-trial" },
+      { id: "ais-8", kind: "lesson", lesson: "physiotherapy-for-ais-goals-evidence-and-the-five-phase-plan" },
+      { id: "ais-9", kind: "lesson", lesson: "the-schroth-method-body-blocks-curve-patterns-and-the-five-elements" },
+      { id: "ais-10", kind: "lesson", lesson: "running-schroth-sessions-dosage-teaching-tips-and-a-12-week-plan" },
+      { id: "ais-11", kind: "lesson", lesson: "pbl-case-a-13-year-old-with-a-28-degree-right-thoracic-curve" },
+      {
+        id: "ais-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
+  {
+    slug: "mphil-core-stability",
+    title: "MPhil MSK: Core Stability",
+    tagline: {
+      en: "The canister model, intra-abdominal pressure, feedforward control, tests and a progression from drawing-in to functional training. Built from the postgraduate lectures of Asst Prof Ahad Hasan, PT.",
+      ur: "Canister model, intra-abdominal pressure, feedforward control, tests aur drawing-in se functional training tak progression. Asst Prof Ahad Hasan, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Explain the canister, deep stabilisers and intra-abdominal pressure", ur: "Canister, deep stabilisers aur intra-abdominal pressure samjhana" },
+      { en: "Assess core control with biofeedback and endurance tests", ur: "Biofeedback aur endurance tests se core control assess karna" },
+      { en: "Choose drawing-in or bracing and build a stabilisation ladder", ur: "Drawing-in ya bracing chunna aur stabilisation ladder banana" },
+      { en: "Reassess and progress core work towards function and sport", ur: "Core work ko reassess kar ke function aur sport ki taraf progress karna" },
+    ],
+    steps: [
+      { id: "cs-1", kind: "lesson", lesson: "core-stability-the-canister-model-and-the-deep-stabilisers" },
+      { id: "cs-2", kind: "lesson", lesson: "global-trunk-muscles-intra-abdominal-pressure-and-spinal-stiffness" },
+      { id: "cs-3", kind: "lesson", lesson: "lumbopelvic-control-load-transfer-and-feedforward-activation" },
+      { id: "cs-4", kind: "lesson", lesson: "assessing-core-control-pressure-biofeedback-and-endurance-tests" },
+      { id: "cs-5", kind: "lesson", lesson: "drawing-in-versus-bracing-and-static-and-dynamic-stabilisation-exercises" },
+      { id: "cs-6", kind: "lesson", lesson: "core-stability-in-function-sport-and-beyond-back-pain-with-reassessment" },
+      { id: "cs-7", kind: "lesson", lesson: "pbl-case-core-stability-for-chronic-low-back-pain-in-an-office-worker" },
+      {
+        id: "cs-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {
