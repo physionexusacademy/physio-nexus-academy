@@ -1309,6 +1309,39 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-osteoporosis",
+    title: "MPhil MSK: Osteoporosis",
+    tagline: {
+      en: "Bone biology, Type I and II, T-scores and DXA, safe examination, four-phase exercise, falls prevention and a practice case. Built from the postgraduate lectures of Asst Prof Ahad Hasan, PT.",
+      ur: "Bone biology, Type I aur II, T-scores aur DXA, mehfooz examination, chaar phases ki exercise, falls prevention aur aik practice case. Asst Prof Ahad Hasan, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Classify osteoporosis and screen its risk factors", ur: "Osteoporosis classify karna aur risk factors screen karna" },
+      { en: "Read a DXA report and examine posture, strength and balance safely", ur: "DXA report parhna aur posture, strength aur balance mehfooz tareeqe se examine karna" },
+      { en: "Run the four-phase exercise plan and apply bone-loading principles", ur: "Chaar phases ka exercise plan chalana aur bone-loading ke usool lagana" },
+      { en: "Build a falls-prevention plan and advise on pain, bracing and calcium", ur: "Falls-prevention plan banana aur dard, bracing aur calcium par mashwara dena" },
+    ],
+    steps: [
+      { id: "op-1", kind: "lesson", lesson: "osteoporosis-what-it-is-bone-remodelling-type-i-type-ii-and-secondary-causes" },
+      { id: "op-2", kind: "lesson", lesson: "osteoporosis-diagnosis-t-score-dxa-frax-clinical-features-and-why-the-spine-fractures" },
+      { id: "op-3", kind: "lesson", lesson: "physiotherapy-examination-in-osteoporosis-history-posture-strength-balance-and-fall-risk" },
+      { id: "op-4", kind: "lesson", lesson: "osteoporosis-management-four-phases-bone-loading-principles-and-extension-over-flexion" },
+      { id: "op-5", kind: "lesson", lesson: "osteoporosis-falls-prevention-pain-bracing-calcium-and-a-practice-case" },
+      {
+        id: "op-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {
