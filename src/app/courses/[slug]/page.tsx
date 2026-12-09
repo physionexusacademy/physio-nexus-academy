@@ -28,6 +28,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <h1 className="cc-h1">{c.title}</h1>
       <p className="cc-lead">{c.tagline}</p>
       <p className="cc-meta">{c.level} · {c.hours}</p>
+      <p className="cc-meta"><b>How this works:</b> 1) finish the {c.modules.length} modules below, 2) take the timed exam, 3) score {c.passPercent}% or more to get your certificate.</p>
 
       <h2 className="cc-h1" style={{ fontSize: 22, marginTop: 28 }}>Step 1 — Learn ({c.modules.length} modules)</h2>
       <ol className="cc-mods" data-course-lessons={c.modules.map((m) => m.lesson ?? "").join(",")}>
@@ -38,15 +39,15 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           </li>
         ))}
       </ol>
-      <p className="cc-meta" id="cc-progress">Open each module and finish it. Finished lessons are ticked here.</p>
-      <CourseProgress />
+      <CourseProgress firstHref={moduleHref(c.modules[0])} courseSlug={c.slug} />
 
-      <h2 className="cc-h1" style={{ fontSize: 22, marginTop: 28 }}>Step 2 — Take the exam</h2>
+      <h2 className="cc-h1" id="exam" style={{ fontSize: 22, marginTop: 28 }}>Step 2 — Take the exam and get your certificate</h2>
       <div className="cc-rules">
         <span>⏱ Every question has <b>{c.secondsPerQuestion} seconds</b>. When time ends, it moves on.</span>
         <span>✅ You need <b>{c.passPercent}%</b> to earn the certificate.</span>
         <span>🔁 If you do not pass, you can try again.</span>
         <span>🔐 You need a free My PNA account, so your certificate is saved to you.</span>
+        <span>🎓 Pass, and your certificate appears right here, with its ID. It stays on this page whenever you sign in.</span>
       </div>
       <CourseExam slug={c.slug} title={c.title} />
     </main>

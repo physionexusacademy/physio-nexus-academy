@@ -228,3 +228,13 @@ export const COURSES: Course[] = [
 export const moduleHref = (m: CourseModule) => m.href ?? `/learn/${m.lesson}`;
 
 export const courseBySlug = (slug: string) => COURSES.find((c) => c.slug === slug);
+
+/** Which courses a PNA Teacher lesson belongs to, and its place in each, so the lesson page can say so. */
+export function coursesForLesson(lessonSlug: string) {
+  const out: { course: Course; index: number }[] = [];
+  for (const course of COURSES) {
+    const index = course.modules.findIndex((m) => m.lesson === lessonSlug);
+    if (index >= 0) out.push({ course, index });
+  }
+  return out;
+}

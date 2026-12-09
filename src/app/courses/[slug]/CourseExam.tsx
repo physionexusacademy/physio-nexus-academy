@@ -18,12 +18,25 @@ export function CourseExam({ slug, title }: { slug: string; title: string }) {
   const [result, setResult] = useState<Result | null>(null);
   const [name, setName] = useState("");
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [earned, setEarned] = useState<Cert | null>(null);
+  const [fixedName, setFixedName] = useState(false);
   const ticket = useRef("");
   const answers = useRef<(number | null)[]>([]);
   const picked = useRef<number | null>(null);
   const [, force] = useState(0);
 
-  useEffect(() => { setSignedIn(hasStudentSession()); }, []);
+  useEffect(() => {
+    const on = hasStudentSession();
+    setSignedIn(on);
+    if (!on) return;
+    fetch("/api/courses/mine", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j: { certificates?: (Cert & { course_slug: string })[]; name?: string }) => {
+        setEarned(j.certificates?.find((c) => c.course_slug === slug) ?? null);
+        if (j.name && j.name.length >= 2) { setName(j.name); setFixedName(true); }
+      })
+      .catch(() => {});
+  }, [slug]);
 
   const submit = useCallback(async (nm: string) => {
     setPhase("sending"); setErr("");
@@ -97,13 +110,32 @@ export function CourseExam({ slug, title }: { slug: string; title: string }) {
     );
   }
 
+  if (earned) {
+    return (
+      <section>
+        <p className="cc-lead"><b>You have already earned this certificate.</b> It is saved to your account, so you can open it here any time.</p>
+        <Certificate cert={earned} />
+        <p style={{ marginTop: 16 }}><button type="button" className="cc-btn" onClick={() => window.print()}>Print or save as PDF</button></p>
+      </section>
+    );
+  }
+
   return (
     <section>
       {signedIn === false && <p className="cc-lead"><a href="/account?m=login">Sign in</a> or <a href="/account?m=register">create a free account</a> first, then come back and start the exam.</p>}
       <div className="cc-rules">
-        <label htmlFor="cc-name"><b>Your full name as it should appear on the certificate</b></label>
-        <input id="cc-name" className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" />
-        <span>Check the spelling. A certificate cannot be edited after it is issued.</span>
+        {fixedName ? (
+          <>
+            <span><b>Name on the certificate:</b> {name}</span>
+            <span>This is the name on your My PNA account. To change it, update your account name before the exam.</span>
+          </>
+        ) : (
+          <>
+            <label htmlFor="cc-name"><b>Your full name as it should appear on the certificate</b></label>
+            <input id="cc-name" className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" />
+            <span>Your account has no name saved, so type it here. Check the spelling. A certificate cannot be edited after it is issued.</span>
+          </>
+        )}
       </div>
       {err && <p role="alert" style={{ color: "#c0392b" }}>{err}</p>}
       <p><button type="button" className="cc-btn" onClick={start} disabled={phase === "loading" || phase === "sending" || signedIn === false || name.trim().length < 2}>{phase === "loading" ? "Starting…" : phase === "sending" ? "Checking…" : `Start the ${title} exam`}</button></p>

@@ -38,7 +38,9 @@ export async function POST(request: Request) {
   const result = { correct, total: exam.length, percent, passed, passPercent: course.passPercent, review };
   if (!passed) return NextResponse.json(result, { headers: NO_STORE });
 
-  const name = String(body.name ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
+  // The certificate carries the name on the student's own account. A typed name is used only for an older account that has none.
+  const accountName = String((user.user_metadata as { display_name?: unknown } | null)?.display_name ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
+  const name = accountName.length >= 2 ? accountName : String(body.name ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
   if (name.length < 2) return NextResponse.json({ ...result, needName: true }, { headers: NO_STORE });
 
   const admin = createAdminClient();

@@ -66,6 +66,9 @@ export function AccountApp() {
   const read = useCallback(() => {
     const params = new URLSearchParams(window.location.search);
     const m = params.get("m") as AccountMode | null;
+    // After sign-in, go back to the page that asked for it (same-site paths only).
+    const back = params.get("next") ?? "";
+    if (hasStudentSession() && /^\/(?!\/)[\w\-./]*$/.test(back)) { window.location.replace(back); return; }
     setView({ mode: m && modes.includes(m) ? m : "landing", signedIn: hasStudentSession(), notice: params.get("notice") ?? "" });
     window.dispatchEvent(new Event(SESSION_EVENT));
   }, []);
@@ -78,13 +81,15 @@ export function AccountApp() {
 
   const nav = useMemo<AccountNavApi>(() => ({
     go: (mode, notice) => {
-      const query = [mode === "landing" ? "" : `m=${mode}`, notice ? `notice=${notice}` : ""].filter(Boolean).join("&");
+      const keep = new URLSearchParams(window.location.search).get("next");
+      const query = [mode === "landing" ? "" : `m=${mode}`, notice ? `notice=${notice}` : "", keep ? `next=${encodeURIComponent(keep)}` : ""].filter(Boolean).join("&");
       window.history.pushState(null, "", `/account${query ? `?${query}` : ""}`);
       window.scrollTo(0, 0);
       read();
     },
     done: () => {
-      window.history.replaceState(null, "", "/account");
+      const keep = new URLSearchParams(window.location.search).get("next");
+      window.history.replaceState(null, "", keep ? `/account?next=${encodeURIComponent(keep)}` : "/account");
       window.scrollTo(0, 0);
       read();
     },

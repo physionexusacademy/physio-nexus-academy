@@ -24,6 +24,7 @@ const Demo3D = dynamic(loadDemo, {
 /** The topics the PNA Teacher covers, in tour order (shown as small chips; each is a real page). */
 const TOPICS: { label: string; href: string }[] = [
   { label: "PNA Teacher", href: "/learn" },
+  { label: "Certified Courses", href: "/courses" },
   { label: "Skills Lab", href: "/skills" },
   { label: "Virtual Patient", href: "/virtual-patient" },
   { label: "RehabVerse", href: "/rehabverse" },
