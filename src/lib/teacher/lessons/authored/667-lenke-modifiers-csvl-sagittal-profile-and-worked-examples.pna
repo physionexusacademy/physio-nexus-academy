@@ -1,0 +1,62 @@
+slug: lenke-modifiers-csvl-sagittal-profile-and-worked-examples
+title: Lenke Modifiers (CSVL and Sagittal Profile) and Worked Examples
+area: MPhil MSK · Scoliosis (AIS)
+level: Clinical
+best: MPhil and postgraduate musculoskeletal students
+minutes: 14
+hook: The type is only the first third of a Lenke code. Two modifiers finish it: where the lumbar spine sits (A, B, C) and how much thoracic kyphosis there is (−, N, +). Then you can read "1AN" like a sentence. || Type Lenke code ka sirf pehla hissa hai. Do modifiers ise mukammal karte hain: lumbar spine kahan baithi hai (A, B, C) aur thoracic kyphosis kitna hai (−, N, +). Phir aap "1AN" ko jumle ki tarah parh sakte hain.
+goal: By the end, you'll draw the CSVL and pick A, B or C, grade the thoracic sagittal profile, and complete a full Lenke code from a short description. || Aakhir tak aap CSVL bana kar A, B ya C chun saken ge, thoracic sagittal profile grade kar saken ge, aur chhote description se poora Lenke code bana saken ge.
+
+say: A Lenke code has **three components**: the **curve type** (1 to 6), the **lumbar modifier** (A, B or C) and the **thoracic sagittal modifier** (−, N or +). Example: **1BN**. The lumbar modifier uses the **CSVL** (central sacral vertical line): a vertical line drawn **upward from the middle of the sacrum**. You look at where it falls relative to the **apical lumbar vertebra**. || Lenke code ke **teen components** hain: **curve type** (1 se 6), **lumbar modifier** (A, B ya C) aur **thoracic sagittal modifier** (−, N ya +). Example: **1BN**. Lumbar modifier **CSVL** (central sacral vertical line) use karta hai: sacrum ke beech se **seedhi upar** jati vertical line. Dekhte hain ke ye **apical lumbar vertebra** ke comparison mein kahan girti hai.
+figure: /teacher-img/ais/lumbar-modifier-types.webp :: 631x355 :: Lumbar modifier types A, B and C: where the CSVL falls against the apical lumbar vertebra. || Lumbar modifier types A, B aur C: CSVL apical lumbar vertebra ke comparison mein kahan girti hai.
+compare: Lumbar modifier || Lumbar modifier
+head: Modifier || Modifier ;; Where the CSVL falls || CSVL kahan girti hai ;; Meaning || Matlab
+row: A || A ;; Between the pedicles of the apical lumbar vertebra || Apical lumbar vertebra ke pedicles ke beech ;; Lumbar spine well centred || Lumbar spine theek center mein
+row: B || B ;; Touches the apical vertebral body, not between the pedicles || Apical vertebral body ko touch karti hai, pedicles ke beech nahi ;; Moderate shift || Moderate shift
+row: C || C ;; Completely medial to the apical vertebral body || Apical vertebral body se mukammal andar ki taraf ;; Lumbar curve well off the midline || Lumbar curve midline se door
+check: The CSVL passes completely medial to the apical lumbar vertebral body. Which modifier? || CSVL apical lumbar vertebral body se mukammal andar se guzarti hai. Kaun sa modifier?
+ok: C || C || Yes. C means completely medial to the apical vertebral body. || Sahi. C ka matlab apical vertebral body se mukammal andar.
+no: A || A || A means it falls between the pedicles. || A ka matlab pedicles ke beech.
+no: B || B || B means it touches the apical body. || B ka matlab apical body ko touch karti hai.
+figure: /teacher-img/ais/csvl-modifiers.webp :: 529x351 :: CSVL drawn on the film for lumbar modifiers A, B and C. || A, B aur C ke liye film par bani CSVL.
+say: The **thoracic sagittal modifier** is measured on the **lateral standing X-ray** as the Cobb angle from the **top of T5 to the bottom of T12**. **−** is **hypokyphosis**, **less than 10°** (the upper back is too flat, common in AIS, and can reduce lung space). **N** is **normal**, **10° to 40°**. **+** is **hyperkyphosis**, **more than 40°** (too rounded). || **Thoracic sagittal modifier** **lateral standing X-ray** par T5 ke top se T12 ke bottom tak Cobb angle se napa jata hai. **−** **hypokyphosis** hai, **10° se kam** (upar ki peeth bohat flat, AIS mein aam, lungs ki jagah kam kar sakti hai). **N** **normal**, **10° se 40°**. **+** **hyperkyphosis**, **40° se zyada** (bohat gol).
+memory: **Minus is flat, N is normal, plus is round: 10 and 40 are the borders.** || **Minus flat, N normal, plus gol: 10 aur 40 hadd hain.**
+steps: Classify any curve in five steps || Kisi bhi curve ko paanch qadam mein classify karein
+step: Measure every curve :: PT, MT and TL/L on the standing film. || Har curve napein :: Standing film par PT, MT aur TL/L.
+step: Find the major curve :: The largest Cobb angle; always structural. || Major curve dhoondein :: Sab se bara Cobb angle; hamesha structural.
+step: Test the minor curves :: Side-bending film: 25° or more (or +20° kyphosis) means structural. || Minor curves test karein :: Side-bending film: 25° ya zyada (ya +20° kyphosis) matlab structural.
+step: Choose the type :: Count and name the structural curves, then pick 1 to 6. || Type chunein :: Structural curves gin kar naam lein, phir 1 se 6 chunein.
+step: Add the two modifiers :: Lumbar A, B or C, then sagittal −, N or +. Example: 1BN. || Do modifiers jodein :: Lumbar A, B ya C, phir sagittal −, N ya +. Example: 1BN.
+try: Classify this patient. MT curve structural. PT curve non-structural. Lumbar curve non-structural. CSVL passes between the pedicles. Thoracic kyphosis is 25°. || Is mareez ko classify karein. MT curve structural. PT curve non-structural. Lumbar curve non-structural. CSVL pedicles ke beech se guzarti hai. Thoracic kyphosis 25° hai.
+tstep: Only the MT is structural, so type 1. || Sirf MT structural hai, is liye type 1.
+tstep: The CSVL passes between the pedicles, so lumbar modifier A. || CSVL pedicles ke beech se guzarti hai, is liye lumbar modifier A.
+tstep: Kyphosis 25° is within 10 to 40°, so sagittal modifier N. || Kyphosis 25° 10 se 40° ke andar hai, is liye sagittal modifier N.
+ask: What is the full Lenke code? || Poora Lenke code kya hai? 
+topt: 1AN || 1AN || Correct: type 1, lumbar A, sagittal normal. || Durust: type 1, lumbar A, sagittal normal.
+topt: 3AN || 3AN || Type 3 needs a structural TL/L curve, which this patient does not have. || Type 3 ke liye structural TL/L curve chahiye jo is mareez mein nahi.
+topt: 1CN || 1CN || The CSVL passes between the pedicles, which is A, not C. || CSVL pedicles ke beech se guzarti hai jo A hai, C nahi.
+mistake: **Drawing the CSVL from the middle of the lumbar spine or the T1 plumb line.** The Lenke CSVL always starts from the **middle of the sacrum** and goes straight up. A different starting point can change A to B or C. || **CSVL ko lumbar spine ke beech ya T1 plumb line se banana.** Lenke CSVL hamesha **sacrum ke beech** se shuru ho kar seedhi upar jati hai. Doosra starting point A ko B ya C bana sakta hai.
+analogy: The CSVL is a **plumb line dropped from a hanging lamp**. Whether the lumbar curve sits under the lamp (A), brushes the line (B) or is well off to one side (C) tells you how far the lower back is from the centre of the pelvis. || CSVL **latakti hui lamp se girai gayi plumb line** hai. Lumbar curve lamp ke neeche hai (A), line ko chhoota hai (B) ya side mein door hai (C), ye batata hai ke lower back pelvis ke center se kitni door hai.
+clinic: **Write the full code in the note, with the sizes.** "Lenke 1AN: MT 28° right, PT and TL/L non-structural, kyphosis 25°" is more useful to the next clinician than "right thoracic scoliosis". || **Note mein poora code sizes ke sath likhen.** "Lenke 1AN: MT 28° right, PT aur TL/L non-structural, kyphosis 25°" agle clinician ke liye "right thoracic scoliosis" se zyada kaam ka hai.
+check: Thoracic kyphosis T5 to T12 measures 8°. Which sagittal modifier? || Thoracic kyphosis T5 se T12 8° napi gayi. Kaun sa sagittal modifier?
+ok: − (hypokyphosis) || − (hypokyphosis) || Yes. Less than 10° is minus. || Sahi. 10° se kam minus hai.
+no: N || N || Normal is 10° to 40°. || Normal 10° se 40° hai.
+no: + || + || Plus is more than 40°. || Plus 40° se zyada hai.
+check: A film shows structural MT and TL/L curves with MT larger by 3°. Which type? || Film mein structural MT aur TL/L curves hain aur MT 3° bara hai. Kaun si type?
+ok: Type 3 (double major) || Type 3 (double major) || Yes. MT is major, and the TL/L is structural. || Sahi. MT major hai, aur TL/L structural.
+no: Type 6 || Type 6 || Type 6 needs the TL/L bigger than the MT by 5° or more. || Type 6 mein TL/L MT se 5° ya zyada bara hona chahiye.
+no: Type 1 || Type 1 || Type 1 has only the MT structural. || Type 1 mein sirf MT structural.
+
+summary: Lenke code = type (1 to 6) + lumbar modifier (A, B, C) + sagittal modifier (−, N, +). || Lenke code = type (1 se 6) + lumbar modifier (A, B, C) + sagittal modifier (−, N, +).
+summary: The CSVL rises from the middle of the sacrum; A between the pedicles, B touching, C completely medial. || CSVL sacrum ke beech se upar jati hai; A pedicles ke beech, B touch karti, C mukammal andar.
+summary: Sagittal modifier uses T5 to T12 kyphosis: under 10° minus, 10 to 40° N, over 40° plus. || Sagittal modifier T5 se T12 kyphosis use karta hai: 10° se kam minus, 10 se 40° N, 40° se zyada plus.
+
+card: What is the CSVL? || CSVL kya hai? || A vertical line rising from the middle of the sacrum. || Sacrum ke beech se upar jati vertical line.
+card: Lumbar modifier A? || Lumbar modifier A? || CSVL between the pedicles of the apical lumbar vertebra. || CSVL apical lumbar vertebra ke pedicles ke beech.
+card: Sagittal modifier N range? || Sagittal modifier N ki range? || 10° to 40° thoracic kyphosis (T5 to T12). || 10° se 40° thoracic kyphosis (T5 se T12).
+card: What does Lenke 1AN mean? || Lenke 1AN ka matlab? || Type 1 main thoracic, lumbar A, normal sagittal profile. || Type 1 main thoracic, lumbar A, normal sagittal profile.
+
+deeper: Lenke vocabulary, the 25° rule and the six types || /learn/lenke-classification-vocabulary-the-25-degree-rule-and-the-six-types || The first third of the code. || Code ka pehla hissa.
+deeper: Measuring the Cobb angle step by step || /learn/measuring-the-cobb-angle-step-by-step-and-finding-the-apex || The numbers feeding the code. || Wo numbers jo code banate hain.
+source: Hasan A. Adolescent Idiopathic Scoliosis: assessment, classification and physiotherapy. Postgraduate MSK lecture, Ziauddin University (used with permission).
+source: Lenke LG, Betz RR, Harms J, et al. Adolescent idiopathic scoliosis: a new classification to determine extent of spinal arthrodesis. J Bone Joint Surg Am 2001;83(8):1169-1181. || Lenke new classification to determine extent of spinal arthrodesis 2001

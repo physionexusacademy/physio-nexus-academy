@@ -110,6 +110,12 @@ for (const lesson of allTeacherLessons) {
       case "evidence":
         bi(beat.text, where);
         break;
+      case "figure":
+        bi(beat.caption, where);
+        check(/^\/teacher-img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(beat.src), `${where}: figure src must be /teacher-img/<folder>/<name>.webp`);
+        check(fs.existsSync(path.join(process.cwd(), "public", beat.src)), `${where}: figure file is missing: ${beat.src}`);
+        check(fs.existsSync(path.join(process.cwd(), "public", beat.src)) && fs.statSync(path.join(process.cwd(), "public", beat.src)).size <= 110 * 1024, `${where}: figure must be 110 KB or smaller (keep pages light)`);
+        break;
       case "steps":
         bi(beat.title, where);
         check(beat.steps.length >= 3, `${where}: needs 3+ steps`);

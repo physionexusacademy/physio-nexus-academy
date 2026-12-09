@@ -1,0 +1,51 @@
+slug: measuring-the-cobb-angle-step-by-step-and-finding-the-apex
+title: Measuring the Cobb Angle Step by Step and Finding the Apex
+area: MPhil MSK · Scoliosis (AIS)
+level: Clinical
+best: MPhil and postgraduate musculoskeletal students
+minutes: 12
+hook: Every decision in scoliosis (watch, brace, refer) starts with one number: the Cobb angle. Measure it the same way every time, and know that it carries an error of about 5°. || Scoliosis ka har faisla (dekhna, brace, refer) aik number se shuru hota hai: Cobb angle. Isay har dafa aik hi tareeqe se napein, aur yaad rakhen ke is mein around 5° ka error hota hai.
+goal: By the end, you'll find the apex and the end vertebrae, draw the Cobb lines, read a change correctly against the measurement error, and describe the 3D deformity. || Aakhir tak aap apex aur end vertebrae dhoond saken ge, Cobb lines bana saken ge, measurement error ke comparison mein change sahi parh saken ge, aur 3D deformity explain kar saken ge.
+
+say: The **apex** is the vertebra (or disc) that sits **farthest from the midline**. If two vertebrae share the apex, use the disc between them (the **apical disc**). It is also the most rotated vertebra. The two **end vertebrae** are the most tilted vertebrae above and below the apex. || **Apex** wo vertebra (ya disc) hai jo **midline se sab se door** ho. Agar do vertebrae apex share karein to un ke beech wala disc lein (**apical disc**). Ye sab se zyada rotate hui vertebra bhi hoti hai. Do **end vertebrae** apex ke upar aur neeche sab se tilted vertebrae hain.
+figure: /teacher-img/ais/apical-vertebra.webp :: 566x380 :: The apical vertebra (left) or apical disc (right) is the one farthest from the midline. || Apical vertebra (left) ya apical disc (right) midline se sab se door hota hai.
+steps: Measure the Cobb angle in four steps || Cobb angle chaar qadam mein napein
+step: Find the apex :: The vertebra or disc farthest to the side. || Apex dhoondein :: Wo vertebra ya disc jo side mein sab se door ho.
+step: Find the end vertebrae :: The most tilted vertebra above and the most tilted below the apex. || End vertebrae dhoondein :: Apex ke upar aur neeche sab se zyada tilted vertebrae.
+step: Draw the endplate lines :: Along the top of the upper end vertebra and along the bottom of the lower end vertebra. || Endplate lines banayen :: Upar wali end vertebra ke top par aur neeche wali ke bottom par.
+step: Draw the perpendiculars :: A line at 90° to each of those two lines. The angle where these two perpendiculars meet is the Cobb angle. || Perpendiculars banayen :: In dono lines par 90° ki line. Jahan ye dono milti hain wo angle Cobb angle hai.
+check: Which lines meet to form the Cobb angle? || Cobb angle kin lines ke milne se banta hai?
+ok: Perpendiculars drawn from the two endplate lines || Do endplate lines se banai gayi perpendiculars || Yes. You can also measure the angle between the endplate lines themselves; it is the same angle. || Sahi. Aap endplate lines ke beech ka angle bhi napsakte hain; wo wohi angle hota hai.
+no: Lines through the spinous processes || Spinous processes se guzarti lines || The Cobb method uses endplates, not spinous processes. || Cobb method endplates use karta hai, spinous processes nahi.
+no: A line from C7 to the sacrum || C7 se sacrum tak line || That is the plumb line, not the Cobb angle. || Ye plumb line hai, Cobb angle nahi.
+
+check: Which vertebra is the apex of a curve? || Curve ki apex kaun si vertebra hoti hai?
+ok: The one farthest from the midline (the apical disc if two share it) || Midline se sab se door wali (do share karein to apical disc) || Yes. It is also the most rotated vertebra. || Sahi. Ye sab se zyada rotate hui vertebra bhi hoti hai.
+no: The most tilted vertebra || Sab se tilted vertebra || That describes the end vertebrae. || Ye end vertebrae ki description hai.
+no: The vertebra at the top of the curve || Curve ke top par wali vertebra || The top of the curve is the upper end region, not the apex. || Curve ka top upper end region hai, apex nahi.
+
+say: **Measurement error.** Two clinicians measuring the same film differ by about **3 to 5°**, even the same person on different days. So a change **smaller than about 5°** may not be real progression. Use the **same end vertebrae**, the same method and, ideally, the same reader each time. || **Measurement error.** Aik hi film par do clinicians ka farq around **3 se 5°** hota hai, aik hi shakhs ka bhi alag dino mein. Is liye **around 5° se chhota** change asli progression nahi bhi ho sakta. Har dafa **wohi end vertebrae**, wohi method aur behtar hai wohi parhne wala.
+mistake: **Calling a 4° increase "progression" and changing the plan.** Within measurement error, 4° is not proof. Compare with the earlier films, the ATR, the child's growth and symptoms before acting. A real rise of 5° or more, or a trend over two films, deserves a discussion with the doctor. || **4° ke increase ko "progression" keh kar plan badal dena.** Measurement error ke andar 4° evidence nahi. Action se pehle pichli films, ATR, bachche ki growth aur symptoms se muqabla karein. 5° ya zyada ka asli increase, ya do films par trend, doctor se baat ka mustahiq hai.
+reveal: Why is the apex also described as the most rotated vertebra? || Apex ko sab se zyada rotate hui vertebra kyun kehte hain? || In the 3D deformity the vertebrae rotate toward the convex side, and the rotation is greatest where the sideways shift is greatest. That is why the rib hump sits over the apex, and why the scoliometer is placed there. || 3D deformity mein vertebrae convex side ki taraf rotate hoti hain aur rotation wahan sab se zyada hoti hai jahan side shift sab se zyada ho. Is liye rib hump apex ke upar hoti hai aur scoliometer wahin rakha jata hai.
+say: **The deformity in three planes.** In the **coronal** plane the spine bends and shifts sideways. In the **sagittal** plane the normal curves flatten, with loss of thoracic kyphosis. In the **axial** plane the vertebrae rotate toward the convex side and create the rib hump. The Cobb angle measures only the coronal part, so it never tells the whole story. || **Teen planes mein deformity.** **Coronal** plane mein spine side mein mudti aur shift hoti hai. **Sagittal** plane mein normal curves flat ho jate hain, thoracic kyphosis kam ho jati hai. **Axial** plane mein vertebrae convex side ki taraf rotate hoti hain aur rib hump banti hai. Cobb angle sirf coronal hissa napta hai, is liye ye poori kahani nahi batata.
+analogy: Measuring a Cobb angle is like **reading the lean of a leaning tower from its photograph**. It gives the lean, but not the twist of the tower or how it sits on its base. That is why we also use ATR, the lateral film and function scores. || Cobb angle napna **jhuke hue meenar ki tasveer se uska jhukao parhna** hai. Jhukao mil jata hai, lekin meenar ka twist aur uski base par position nahi. Isi liye ATR, lateral film aur function scores bhi use karte hain.
+clinic: **Record the Cobb angle with its levels.** "Right main thoracic 28° (T6 to T12), 20° on side-bending" lets the next clinician repeat your measurement on the same vertebrae. || **Cobb angle ke sath levels bhi likhen.** "Right main thoracic 28° (T6 se T12), side-bending par 20°" agle clinician ko usi vertebrae par aap ki measurement dohrane deta hai.
+check: Two films 6 months apart give 26° and 29°. What is the best interpretation? || Do films 6 mahine ke farq se 26° aur 29° deti hain. Behtar interpretation kya hai?
+ok: A change within measurement error; look at trend, ATR and growth || Measurement error ke andar change; trend, ATR aur growth dekhen || Yes. 3° is within the 3 to 5° error. || Sahi. 3° 3 se 5° error ke andar hai.
+no: Clear progression: brace immediately || Wazeh progression: foran brace || A 3° rise is within error. || 3° ka increase error ke andar hai.
+no: The curve improved || Curve behtar hua || It went up, but not by a reliable amount. || Barha hai, lekin kisi bharose ke qabil amount mein nahi.
+
+summary: The apex is the vertebra or disc farthest from the midline; end vertebrae are the most tilted above and below it. || Apex midline se sab se door vertebra ya disc hai; end vertebrae uske upar neeche sab se tilted hain.
+summary: Cobb angle = angle between perpendiculars to the two endplate lines; error is about 3 to 5°. || Cobb angle = do endplate lines ki perpendiculars ke beech ka angle; error around 3 se 5°.
+summary: AIS is 3D (coronal, sagittal, axial) and the Cobb angle shows only the coronal part. || AIS 3D hai (coronal, sagittal, axial) aur Cobb angle sirf coronal hissa dikhata hai.
+
+card: What is the apex? || Apex kya hai? || The vertebra or disc farthest from the midline. || Midline se sab se door vertebra ya disc.
+card: What are end vertebrae? || End vertebrae kya hain? || The most tilted vertebrae above and below the apex. || Apex ke upar aur neeche sab se tilted vertebrae.
+card: Cobb measurement error? || Cobb measurement error? || About 3 to 5°. || Around 3 se 5°.
+card: Which plane shows the rib hump? || Rib hump kis plane mein hoti hai? || The axial (rotation) plane. || Axial (rotation) plane.
+
+deeper: Skeletal maturity and the Risser sign || /learn/skeletal-maturity-and-the-risser-sign-how-much-growth-is-left || Pair the angle with growth left. || Angle ko baqi growth se jorain.
+deeper: Examining a child with scoliosis || /learn/examining-a-child-with-scoliosis-adams-test-scoliometer-and-the-xray || From the bend test to the X-ray. || Bend test se X-ray tak.
+source: Hasan A. Adolescent Idiopathic Scoliosis: assessment, classification and physiotherapy. Postgraduate MSK lecture, Ziauddin University (used with permission).
+source: Cobb JR. Outline for the study of scoliosis. Instr Course Lect 1948;5:261-275. || Cobb outline for the study of scoliosis 1948
+source: Weinstein SL, Dolan LA, Cheng JC, et al. Adolescent idiopathic scoliosis. Lancet 2008;371(9623):1527-1537. || Weinstein adolescent idiopathic scoliosis Lancet 2008

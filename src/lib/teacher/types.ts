@@ -42,6 +42,8 @@ export type CheckOption = {
 };
 
 export type TeacherBeat =
+  /** A small light picture (static WebP in public/teacher-img) with a bilingual caption; lazy-loaded. */
+  | { type: "figure"; src: string; w: number; h: number; caption: BiText }
   /** Plain teacher explanation, optionally with an even simpler re-explanation. */
   | { type: "say"; text: BiText; simpler?: BiText }
   /** Everyday comparison that makes an abstract idea concrete. */
@@ -145,7 +147,9 @@ export type TeacherArea =
   | "Skills · Posture & Palpation"
   | "Skills · Vitals & Monitoring"
   | "Skills · Balance & Function"
-  | "MPhil MSK · Spinal Fractures";
+  | "MPhil MSK · Spinal Fractures"
+  | "MPhil MSK · Scoliosis (AIS)"
+  | "MPhil MSK · Core Stability";
 
 export type TeacherLesson = {
   slug: string;
