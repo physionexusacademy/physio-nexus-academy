@@ -840,6 +840,19 @@ function LessonConversation({
             </p>
             <p className="pna-hud-title truncate">{lesson.title}</p>
           </div>
+          <div className="flex shrink-0 rounded-full border border-white/20 p-0.5" role="group" aria-label={t(lang, "Language", "Zubaan")}>
+            {(["en", "ur"] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => changeLang(code)}
+                aria-pressed={lang === code}
+                className={"rounded-full px-2 py-1 text-[11px] font-bold leading-none " + (lang === code ? "bg-teal-300 text-slate-900" : "text-slate-300")}
+              >
+                {code === "en" ? "EN" : "UR"}
+              </button>
+            ))}
+          </div>
           <span className="pna-stat" title={t(lang, "XP you will earn: 30 plus 5 for every check answered right at the first try", "Aap ko milne wala XP: 30 aur har pehli koshish ke sahi jawab par 5")}>
             <Zap className="h-4 w-4 text-amber-300" aria-hidden="true" />
             {xpNow}
