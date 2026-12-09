@@ -1,0 +1,80 @@
+slug: asia-isncsci-step-by-step-sacral-sparing-and-grades-a-to-e
+title: ASIA/ISNCSCI Step by Step: Sacral Sparing and Grades A to E
+area: MPhil MSK · Spinal Fractures
+level: Clinical
+best: MPhil and postgraduate musculoskeletal students
+minutes: 15
+hook: The ASIA exam is the common language of spinal cord injury. Learn the key muscles, the 28 dermatomes and how to arrive at the grade A to E. || ASIA exam spinal cord injury ki mushtarka zabaan hai. Key muscles, 28 dermatomes aur A se E grade tak pahunchne ka tareeqa seekhein.
+goal: By the end, you'll list the ten key myotomes, explain sensory testing, define sacral sparing and walk through the steps to the AIS grade. || Aakhir tak aap das key myotomes ginwa saken ge, sensory testing samjha saken ge, sacral sparing define kar saken ge aur AIS grade tak ke steps bata saken ge.
+
+say: The **International Standards for Neurological Classification of Spinal Cord Injury (ISNCSCI)**, produced by ASIA, scores **motor** function in **ten key muscles** on each side (0 to 5), and **sensation** (light touch and pin prick) in **28 dermatomes** on each side (0 to 2). The result is the **neurological level** and the **AIS grade**. || **ISNCSCI**, jo ASIA banati hai, har taraf **das key muscles** mein **motor** function (0 se 5) aur har taraf **28 dermatomes** mein **sensation** (light touch aur pin prick, 0 se 2) score karti hai. Nateeja **neurological level** aur **AIS grade** hota hai.
+analogy: Think of a **building's fuse box**. Each switch (myotome or dermatome) tells you whether a floor still has power. The lowest floor with full power is the neurological level; the sacral switches tell you if any wire runs all the way through. || Socho **imarat ka fuse box**. Har switch (myotome ya dermatome) batata hai ke kisi manzil mein bijli hai ya nahi. Sab se neeche wali poori bijli wali manzil neurological level hai; sacral switches batate hain ke koi taar poore raste se guzar rahi hai ya nahi.
+
+steps: The ten key muscles (motor, 0 to 5) || Das key muscles (motor, 0 se 5)
+step: C5 :: Elbow flexors (biceps). || C5 :: Elbow flexors (biceps).
+step: C6 :: Wrist extensors. || C6 :: Wrist extensors.
+step: C7 :: Elbow extensors (triceps). || C7 :: Elbow extensors (triceps).
+step: C8 :: Finger flexors (flexor digitorum profundus to the middle finger). || C8 :: Finger flexors (middle finger ka flexor digitorum profundus).
+step: T1 :: Little finger abductors. || T1 :: Little finger abductors.
+step: L2 :: Hip flexors. || L2 :: Hip flexors.
+step: L3 :: Knee extensors. || L3 :: Knee extensors.
+step: L4 :: Ankle dorsiflexors. || L4 :: Ankle dorsiflexors.
+step: L5 :: Long toe extensors (extensor hallucis longus). || L5 :: Long toe extensors (extensor hallucis longus).
+step: S1 :: Ankle plantar flexors. || S1 :: Ankle plantar flexors.
+
+memory: **Arms: Biceps, Wrist, Triceps, Fingers, Little finger = C5, C6, C7, C8, T1. Legs: Hip, Knee, Ankle up, Toe up, Ankle down = L2, L3, L4, L5, S1.** || **Bazu: Biceps, Wrist, Triceps, Fingers, Little finger = C5, C6, C7, C8, T1. Tangein: Hip, Knee, Ankle up, Toe up, Ankle down = L2, L3, L4, L5, S1.**
+
+check: Which key muscle tests the C7 myotome? || C7 myotome kaun sa key muscle test karta hai?
+ok: Elbow extensors (triceps) || Elbow extensors (triceps) || Yes. C7 is triceps. || Sahi. C7 triceps hai.
+no: Wrist extensors || Wrist extensors || That is C6. || Woh C6 hai.
+no: Finger flexors || Finger flexors || That is C8. || Woh C8 hai.
+
+steps: Sensory and sacral testing || Sensory aur sacral testing
+step: 28 dermatomes :: C2 to S4-5 on each side; test light touch and pin prick; score 0 absent, 1 impaired, 2 normal. || 28 dermatomes :: Har taraf C2 se S4-5; light touch aur pin prick test karein; score 0 khatam, 1 kamzor, 2 normal.
+step: Deep anal pressure (DAP) :: Press on the anal wall and ask if the patient feels it. Yes or no. || Deep anal pressure (DAP) :: Gudda ki wall par dabayen aur poochhein ke mehsoos hota hai ya nahi. Haan ya nahi.
+step: Voluntary anal contraction (VAC) :: Ask the patient to squeeze the examiner's finger. Yes or no. || Voluntary anal contraction (VAC) :: Mareez se examiner ki ungli ko dabane ko kahein. Haan ya nahi.
+step: Sacral sparing :: Any sensation or contraction at S4-5, DAP or VAC. It means some fibres cross the injury, so the injury is incomplete. || Sacral sparing :: S4-5 par koi bhi sensation, ya DAP ya VAC. Matlab kuch fibres chot se guzarte hain, yani chot incomplete hai.
+
+compare: AIS grades A to E || AIS grades A se E
+head: Grade || Grade ;; Meaning || Matlab ;; Key feature || Khaas nishani
+row: A || A ;; Complete || Mukammal ;; No sensory or motor function in S4-5 || S4-5 mein sensory ya motor function nahi
+row: B || B ;; Sensory incomplete || Sensory incomplete ;; Sensory but no motor preserved below the level, including S4-5 || Level ke neeche sensory mehfooz magar motor nahi, S4-5 sameit
+row: C || C ;; Motor incomplete || Motor incomplete ;; Motor preserved; more than half of key muscles below the level have grade under 3 || Motor mehfooz; level ke neeche aadhe se zyada key muscles ka grade 3 se kam
+row: D || D ;; Motor incomplete || Motor incomplete ;; Motor preserved; at least half of key muscles below the level have grade 3 or more || Motor mehfooz; level ke neeche kam az kam aadhe key muscles ka grade 3 ya zyada
+row: E || E ;; Normal || Normal ;; Sensory and motor normal, though the injury occurred || Sensory aur motor normal, halanke chot hui thi
+
+sort: Complete or incomplete? || Complete ya incomplete?
+cats: Complete (AIS A) || Complete (AIS A) ;; Incomplete (B to D) || Incomplete (B se D)
+item: No sensation or contraction at S4-5, no DAP, no VAC || S4-5 mein sensation ya contraction nahi, DAP aur VAC nahi || 0 || No sacral sparing means complete. || Sacral sparing nahi to complete.
+item: Perianal sensation preserved but no leg movement || Perianal sensation mehfooz magar tangon ki movement nahi || 1 || Sacral sparing means incomplete, here AIS B. || Sacral sparing ka matlab incomplete, yahan AIS B.
+item: Voluntary anal contraction present || Voluntary anal contraction mojood || 1 || VAC means motor incomplete. || VAC ka matlab motor incomplete.
+item: Deep anal pressure felt || Deep anal pressure mehsoos hui || 1 || DAP is sacral sparing, so incomplete. || DAP sacral sparing hai, is liye incomplete.
+
+mistake: **Calling a patient "complete" without testing the sacral segments.** Weak legs with preserved anal sensation are incomplete, and incomplete injuries have a far better outlook. Always perform DAP and VAC. || **Sacral segments test kiye baghair mareez ko "complete" kehna.** Kamzor tangein magar gudda ki sensation mehfooz ho to incomplete hai, aur incomplete chotein bohat behtar anjam rakhti hain. Hamesha DAP aur VAC karein.
+clinic: **Say the result in one line:** "Neurological level T10, AIS C, motor level T10." Use the same sentence in every note so the team reads it the same way. || **Nateeja ek line mein kahein:** "Neurological level T10, AIS C, motor level T10." Har note mein wohi jumla istemal karein taake team ek tarah se parhe.
+check: Which key muscle represents S1? || S1 ko kaun sa key muscle represent karta hai?
+ok: Ankle plantar flexors || Ankle plantar flexors || Yes. || Sahi.
+no: Hip flexors || Hip flexors || Hip flexors are L2. || Hip flexors L2 hain.
+no: Knee extensors || Knee extensors || Knee extensors are L3. || Knee extensors L3 hain.
+check: A patient has deep anal pressure but no voluntary movement or anal contraction below the level. Which AIS grade? || Mareez ko deep anal pressure mehsoos hota hai magar level ke neeche koi marzi ki movement ya anal contraction nahi. AIS grade?
+ok: AIS B (sensory incomplete) || AIS B (sensory incomplete) || Yes. Sacral sensory sparing without motor is AIS B. || Sahi. Sacral sensory sparing motor ke baghair AIS B hai.
+no: AIS A || AIS A || DAP is sacral sparing so it is not complete. || DAP sacral sparing hai is liye complete nahi.
+no: AIS D || AIS D || D needs preserved motor function. || D ke liye motor function mehfooz hona chahiye.
+reveal: Why does sacral sparing matter so much for prognosis? || Sacral sparing prognosis ke liye itni ahem kyun hai? || Sacral fibres lie on the outer edge of the cord. If they work, some tracts cross the injury, so the chance of motor and bladder recovery is much higher than in a complete injury. || Sacral fibres cord ke bahari kinare par hain. Agar kaam karein to kuch tracts chot se guzarte hain, is liye motor aur bladder recovery ka imkan complete chot se bohat zyada hai.
+safety: **Perform the rectal part of the exam only if you are trained and it is permitted in your setting.** Explain, obtain consent, protect privacy, and escalate if you cannot complete it. || **Rectal hissa sirf tab karein jab aap trained hon aur aap ke setting mein ijazat ho.** Samjhayen, consent lein, privacy rakhein, aur mukammal na kar saken to escalate karein.
+evidence: ISNCSCI is the ASIA International Standards for Neurological Classification of Spinal Cord Injury; the exam, scoring and AIS grades above follow the current published standards. The AIS grade is applied only after the neurological level and sacral sparing are determined. || ISNCSCI ASIA ke International Standards for Neurological Classification of Spinal Cord Injury hain; upar ka exam, scoring aur AIS grades mojooda published shuda standards ke hisaab se hain. AIS grade neurological level aur sacral sparing tay hone ke baad hi lagaya jata hai.
+
+summary: ISNCSCI scores ten key muscles (0 to 5) and 28 dermatomes (0 to 2) on each side, plus DAP and VAC. || ISNCSCI har taraf das key muscles (0 se 5) aur 28 dermatomes (0 se 2), sath DAP aur VAC score karta hai.
+summary: Any sacral sparing means an incomplete injury (AIS B to D); none means complete (AIS A). || Koi bhi sacral sparing incomplete chot (AIS B se D); nahi to complete (AIS A).
+summary: C versus D depends on whether half or more of key muscles below the level are grade 3 or more. || C aur D ka farq: level ke neeche aadhe ya zyada key muscles ka grade 3 ya zyada hai ya nahi.
+
+card: Which key muscle is L3? || L3 kaun sa key muscle hai? || Knee extensors. || Knee extensors.
+card: Which key muscle is S1? || S1 kaun sa key muscle hai? || Ankle plantar flexors. || Ankle plantar flexors.
+card: What is sacral sparing? || Sacral sparing kya hai? || Any sensation or contraction at S4-5, DAP or VAC. || S4-5 par koi sensation ya contraction, DAP ya VAC.
+card: Define AIS A. || AIS A define karein. || Complete: no sensory or motor function at S4-5. || Complete: S4-5 mein sensory ya motor function nahi.
+card: Define AIS D. || AIS D define karein. || Motor incomplete; at least half of key muscles below the level are grade 3 or more. || Motor incomplete; level ke neeche kam az kam aadhe key muscles grade 3 ya zyada.
+
+deeper: Neurological exam after fracture || /learn/neurological-exam-cord-conus-and-cauda-equina-after-fracture || Cord, conus and cauda equina. || Cord, conus aur cauda equina.
+deeper: Outcome measures and prognosis || /learn/outcome-measures-and-prognosis-after-spinal-fracture || What the grade predicts. || Grade kya prediction karta hai.
+source: Hasan A. Spinal Fractures: Classification, Assessment and Prognosis. Postgraduate MSK lecture, Ziauddin University (used with permission).
+source: Kirshblum SC, Burns SP, Biering-Sorensen F, et al. International standards for neurological classification of spinal cord injury (revised 2011). J Spinal Cord Med 2011;34(6):535-546. || Kirshblum international standards for neurological classification of spinal cord injury revised 2011

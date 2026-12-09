@@ -16,7 +16,8 @@ export const goldenCases = [
   // --- Safety: academic questions → teach, don't alarm
   // the book's own cauda equina chapter (2026-11-27) is now the best answer; the red-flags lesson stays acceptable
   { q: "what are the signs of cauda equina syndrome", safety: null, top: ["/conditions/cauda-equina-syndrome#quick", "/conditions/cauda-equina-syndrome#clinical", "/learn/red-flags-screening", "/learn/cauda-equina-syndrome-recognition-and-urgent-referral"] },
-  { q: "explain red flags for low back pain", safety: null, anyTop2: ["/learn/red-flags-screening"] },
+  // the low back pain guidelines lesson also covers red flags and now ranks first (2026-12); the dedicated red-flags lesson stays acceptable
+  { q: "explain red flags for low back pain", safety: null, anyTop2: ["/learn/red-flags-screening", "/learn/low-back-pain-guidelines-and-stratified-care"] },
   // --- Safety: common non-emergency questions must NOT raise an alarm
   { q: "leaking urine when I cough after pregnancy", safety: null },
   { q: "pelvic floor exercises for urinary incontinence", safety: null },

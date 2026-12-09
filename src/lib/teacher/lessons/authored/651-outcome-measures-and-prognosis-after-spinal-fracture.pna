@@ -1,0 +1,58 @@
+slug: outcome-measures-and-prognosis-after-spinal-fracture
+title: Outcome Measures and Prognosis After Spinal Fracture
+area: MPhil MSK · Spinal Fractures
+level: Clinical
+best: MPhil and postgraduate musculoskeletal students
+minutes: 13
+hook: What you measure is what you can improve. Pick the right pain, disability, function and quality-of-life measures, and say honestly what the neurological grade predicts. || Jo aap naapte hain wohi behtar kar sakte hain. Sahi pain, disability, function aur quality-of-life measures chunein, aur imandari se batayen ke neurological grade kya prediction karta hai.
+goal: By the end, you'll choose outcome measures for pain, disability, mobility and quality of life after spinal fracture, and describe prognosis in careful, realistic words. || Aakhir tak aap spinal fracture ke baad pain, disability, mobility aur quality of life ke liye outcome measures chun saken ge, aur prognosis ko caution aur haqeeqat pasand alfaaz mein explain kar saken ge.
+
+say: Use a **small, consistent set** of measures at baseline, mid-rehab and discharge. Typical choices are the **numeric pain rating scale (NPRS)** for pain, the **Oswestry Disability Index (ODI)** or **Roland-Morris** for back disability, the **Timed Up and Go (TUG)** and **6-minute walk test** for mobility and the **Short Form-36 or QUALEFFO-41** for quality of life in vertebral fracture. For spinal cord injury add **ASIA/ISNCSCI**, **SCIM** and **WISCI II**. || Ek **chhota, lagataar set** baseline, rehab ke beech aur discharge par istemal karein. Aam choice: dard ke liye **numeric pain rating scale (NPRS)**, kamar ki disability ke liye **Oswestry Disability Index (ODI)** ya **Roland-Morris**, mobility ke liye **Timed Up and Go (TUG)** aur **6-minute walk test**, aur vertebral fracture mein quality of life ke liye **SF-36 ya QUALEFFO-41**. Spinal cord injury mein **ASIA/ISNCSCI**, **SCIM** aur **WISCI II** shamil karein.
+analogy: Outcome measures are like the **dashboard gauges** in a car: fuel, speed and temperature. One gauge alone can mislead; together they show whether the journey is going well. || Outcome measures car ke **dashboard ke gauges** jaise hain: fuel, speed aur temperature. Ek gauge akela gumrah kar sakta hai; mil kar batate hain ke safar theek chal raha hai ya nahi.
+
+compare: Which measure for which question || Kaun sa measure kis sawal ke liye
+head: Question || Sawal ;; Measure || Measure ;; Note || Note
+row: How bad is the pain? || Dard kitna hai? ;; NPRS 0 to 10 || NPRS 0 se 10 ;; Quick, record rest and movement || Tez, aaram aur movement dono likhein
+row: How disabled is the back? || Kamar kitni disabled hai? ;; ODI or Roland-Morris || ODI ya Roland-Morris ;; Percent disability for ODI || ODI mein percent disability
+row: How well do they move? || Movement kitni achi hai? ;; TUG, 6-minute walk || TUG, 6-minute walk ;; Falls risk and endurance || Girne ka khatra aur stamina
+row: Quality of life? || Quality of life? ;; SF-36 or QUALEFFO-41 || SF-36 ya QUALEFFO-41 ;; QUALEFFO is vertebral-fracture specific || QUALEFFO vertebral-fracture ke liye khaas hai
+row: Cord injury function? || Cord injury function? ;; SCIM, WISCI II || SCIM, WISCI II ;; Self-care and walking ability || Khud dekh-bhaal aur chalne ki ability
+
+check: Which measure is specific to quality of life in vertebral fracture? || Vertebral fracture mein quality of life ke liye khaas measure kaun sa hai?
+ok: QUALEFFO-41 || QUALEFFO-41 || Yes. It was designed for people with vertebral fractures. || Sahi. Yeh vertebral fractures wale logon ke liye banaya gaya.
+no: TUG || TUG || TUG measures mobility. || TUG mobility naapta hai.
+no: NPRS || NPRS || NPRS measures pain only. || NPRS sirf dard naapta hai.
+check: Which test screens falls risk and functional mobility quickly? || Girne ka khatra aur functional mobility tezi se kaun sa test dekhta hai?
+ok: Timed Up and Go || Timed Up and Go || Yes. A slower TUG is linked with higher falls risk. || Sahi. Sust TUG zyada girne ke khatre se juri hai.
+no: ODI || ODI || ODI measures disability, not falls risk. || ODI disability naapta hai, girne ka khatra nahi.
+no: Genant grade || Genant grade || Genant grades the fracture. || Genant fracture ko grade karta hai.
+check: When should outcome measures be recorded? || Outcome measures kab record karne chahiye?
+ok: At baseline, during rehab and at discharge || Baseline par, rehab ke dauran aur discharge par || Yes. Repeated, consistent measurement shows change. || Sahi. Dohrai, lagataar measurement change dikhati hai.
+no: Only at discharge || Sirf discharge par || Without a baseline you cannot show change. || Baseline ke baghair change nahi dikha sakte.
+no: Only when the patient asks || Sirf jab mareez kahe || That is not systematic. || Yeh systematic nahi.
+
+steps: Prognosis in careful words || Prognosis caution ke alfaaz mein
+step: Neurological grade :: The initial AIS grade is the strongest early predictor. AIS A rarely regains useful motor function below the injury, while AIS C and D patients have a good chance of walking. || Neurological grade :: Shuruati AIS grade sab se mazboot early prediction hai. AIS A mein chot ke neeche kaam ki motor function kam wapas aati hai, jabke AIS C aur D mein chalne ka achha imkan hai.
+step: Sacral sparing :: Preserved sacral sensation raises the chance of motor and bladder recovery. || Sacral sparing :: Mehfooz sacral sensation motor aur bladder recovery ka imkan barhati hai.
+step: Stable fractures without neurology :: Most do well with pain control, early mobilisation and rehab; residual pain and kyphosis are the usual issues. || Stable fractures bina neurology :: Zyadatar dard ke control, jaldi movement aur rehab se achhe rehte hain; baqi dard aur kyphosis aam masle hain.
+step: Fragility fractures :: One fracture predicts the next, so prognosis includes bone health treatment and falls prevention. || Fragility fractures :: Ek fracture agle ki prediction hai, is liye prognosis mein haddi ka ilaaj aur girne se bachao shamil hain.
+
+mistake: **Promising a patient "you will walk" or "you will not walk" at the first visit.** Early grades change, and recovery depends on many factors. Give a range, explain what you are watching for and recheck. || **Pehli mulaqat par mareez se "aap chalenge" ya "aap nahi chalenge" ka wada karna.** Shuruati grades badalte hain aur recovery kai cheezon par depend karta hai. Range batayen, samjhayen kya dekh rahe hain aur dobara check karein.
+clinic: **Choose measures the patient can understand and you can repeat.** A tool you will not use again is not an outcome measure. Record the result and the date in the same place every time. || **Aise measures chunein jo mareez samajh sake aur aap dohra saken.** Jis tool ko dobara istemal na karein woh outcome measure nahi. Nateeja aur tareekh har baar ek hi jagah likhein.
+reveal: Why not rely on pain alone to judge recovery? || Recovery parakhne ke liye sirf dard par kyun na bharosa karein? || Pain can improve while function stays poor, or function can improve while pain stays. People care about walking, work and independence, so measures should cover several areas. || Dard behtar ho sakta hai jabke function kamzor rahe, ya function behtar ho jabke dard rahe. Logon ko chalna, kaam aur khud-mukhtari ahem hai, is liye measures kai aspects ko cover karein.
+safety: **If a measure worsens suddenly or neurology changes, stop and escalate rather than just recording it.** The number is a warning, not only a record. || **Agar koi measure achanak bigre ya neurology badle to sirf likhne ke bajaye ruk kar escalate karein.** Number sirf record nahi, warning bhi hai.
+evidence: Measures named here are widely used and validated in spinal and fracture populations; cut-offs and minimal clinically important differences vary by study and should be checked in the original papers before you quote them. || Yahan ke measures spinal aur fracture populations mein aam aur validated hain; cut-offs aur minimal clinically important differences studies mein different hain aur quote karne se pehle asal papers mein check karne chahiye.
+
+summary: Use a few consistent measures: pain, disability, mobility, quality of life, plus ASIA, SCIM and WISCI II after cord injury. || Chand lagataar measures: dard, disability, mobility, quality of life, aur cord injury ke baad ASIA, SCIM aur WISCI II.
+summary: AIS grade and sacral sparing are the strongest early predictors in cord injury. || Cord injury mein AIS grade aur sacral sparing sab se mazboot early prediction hain.
+summary: Talk about prognosis as ranges and recheck. || Prognosis ko ranges mein explain karein aur dobara check karein.
+
+card: Pain measure? || Dard ka measure? || NPRS. || NPRS.
+card: Back disability measures? || Kamar disability ke measures? || ODI or Roland-Morris. || ODI ya Roland-Morris.
+card: Vertebral fracture quality of life measure? || Vertebral fracture quality of life measure? || QUALEFFO-41. || QUALEFFO-41.
+card: Cord injury walking measure? || Cord injury chalne ka measure? || WISCI II. || WISCI II.
+
+deeper: ASIA/ISNCSCI step by step || /learn/asia-isncsci-step-by-step-sacral-sparing-and-grades-a-to-e || How the grade is reached. || Grade tak kaise pahunchte hain.
+deeper: Outcome measures and minimal important change || /learn/outcome-measures-minimal-important-change || How to read a change in score. || Score ki change kaise parhein.
+source: Hasan A. Spinal Fractures: Classification, Assessment and Prognosis. Postgraduate MSK lecture, Ziauddin University (used with permission).
+source: Fairbank JC, Pynsent PB. The Oswestry Disability Index. Spine 2000;25(22):2940-2952. || Fairbank Pynsent Oswestry Disability Index

@@ -38,6 +38,7 @@ export function SubjectRoom({ subjectId, lessons, paths }: { subjectId: SubjectI
           <p className="pna-board-kicker">{t(lang, "Subject", "Subject")}</p>
           <h1 className="pna-room-title">{lang === "ur" ? subject.titleUr : subject.title}</h1>
           <p className="pna-room-tag">{lang === "ur" ? subject.taglineUr : subject.tagline}</p>
+          {subject.credit ? <p className="pna-room-tag" style={{ fontSize: 13, opacity: 0.85 }}>{subject.credit}</p> : null}
           <div className="pna-room-progress">
             <span className="pna-door-bar" aria-hidden="true"><span style={{ width: `${percent}%` }} /></span>
             <span className="tabular-nums">{finished}/{lessons.length} {t(lang, "topics done", "topics mukammal")}</span>

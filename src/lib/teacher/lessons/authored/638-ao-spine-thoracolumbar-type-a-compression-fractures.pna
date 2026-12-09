@@ -1,0 +1,63 @@
+slug: ao-spine-thoracolumbar-type-a-compression-fractures
+title: AO Spine Thoracolumbar Type A: From A0 to A4 Compression Fractures
+area: MPhil MSK · Spinal Fractures
+level: Clinical
+best: MPhil and postgraduate musculoskeletal students
+minutes: 14
+hook: Five small codes, A0 to A4, describe every compression fracture. Learn to grade them from a CT in under a minute. || Paanch chhote codes, A0 se A4, har compression fracture ko explain karte hain. CT se ek minute mein grade karna seekhein.
+goal: By the end, you'll grade a compression fracture from A0 to A4 using endplates and the posterior wall, and say what each grade means for stability. || Aakhir tak aap endplates aur posterior wall dekh kar compression fracture ko A0 se A4 grade kar saken ge, aur batayen ge ke har grade ka stability ke liye kya matlab hai.
+
+say: The **AO Spine thoracolumbar classification** (Vaccaro 2013) describes an injury with three parts: the **morphology** (Type A, B or C), a **neurological modifier** (N) and a **patient-specific modifier** (M). **Type A** means a mainly **compression** injury of the vertebral body. It runs from A0 (almost nothing) to A4 (complete burst). || **AO Spine thoracolumbar classification** (Vaccaro 2013) chot ko teen hisson mein explain karti hai: **morphology** (Type A, B ya C), **neurological modifier** (N) aur **patient-specific modifier** (M). **Type A** ka matlab vertebral body ki zyadatar **compression** chot hai. Yeh A0 (lagbhag kuch nahi) se A4 (mukammal burst) tak jati hai.
+analogy: Picture a **tin can** crushed from the top. A0: you only bent the lid tab. A1: one end dented. A2: split down the side so both ends are affected. A3: one end collapses and the back wall cracks. A4: both ends collapse and the back wall cracks right through. || Socho **tin ka dabba** jo upar se dabaya gaya. A0: sirf dhakkan ka tab murra. A1: ek sira dabba. A2: side se phat gaya aur dono siray affected. A3: ek sira beth gaya aur peechli wall mein daraar. A4: dono siray beth gaye aur peechli wall poori tarah phat gayi.
+
+compare: Type A subtypes || Type A ki qismein
+head: Subtype || Qism ;; Description || Bayan ;; Key imaging feature || CT ki nishani
+row: A0 || A0 ;; Minor, non-structural fracture || Minor, non-structural fracture ;; Isolated transverse or spinous process fracture; stability preserved || Sirf transverse ya spinous process ka fracture; stability barqarar
+row: A1 || A1 ;; Wedge-impaction || Wedge-impaction ;; One endplate involved; posterior wall intact || Ek endplate shamil; peechli wall salamat
+row: A2 || A2 ;; Split (pincer) || Split (pincer) ;; Both endplates through a coronal split; posterior wall intact || Dono endplates coronal split se; peechli wall salamat
+row: A3 || A3 ;; Incomplete burst || Incomplete burst ;; One endplate plus posterior wall fracture || Ek endplate aur peechli wall ka fracture
+row: A4 || A4 ;; Complete burst || Complete burst ;; Both endplates plus posterior wall fracture through both cortices || Dono endplates aur peechli wall dono cortices se toot'ti hai
+
+memory: **Two questions grade Type A: how many endplates? Is the back wall broken?** A1: one endplate, wall safe. A2: two, wall safe. A3: one, wall broken. A4: two, wall broken. A0: neither (process only). || **Do sawal Type A ko grade karte hain: kitni endplates? Peechli wall tooti hai?** A1: ek endplate, wall salamat. A2: do, wall salamat. A3: ek, wall tooti. A4: do, wall tooti. A0: koi nahi (sirf process).
+
+steps: Grade a Type A fracture on CT || CT par Type A grade karein
+step: Look for the posterior wall :: Use the sagittal and axial cuts. Any break or fragment of the back wall means A3 or A4. || Peechli wall dekhein :: Sagittal aur axial cuts istemal karein. Peechli wall mein koi toot ya tukra A3 ya A4 hai.
+step: Count the endplates :: One endplate involved is A1 (wall safe) or A3 (wall broken). Both is A2 or A4. || Endplates ginein :: Ek endplate A1 (wall salamat) ya A3 (wall tooti). Dono A2 ya A4.
+step: Check for a coronal split :: A split through the body, both endplates, with the wall intact is the pincer pattern, A2. || Coronal split dekhein :: Body ke beech split, dono endplates, wall salamat: pincer pattern, A2.
+step: Add the other modifiers :: Then record the N (neurology) and M (special factors) modifiers. Type A alone is not the full description. || Doosre modifiers likhein :: Phir N (neurology) aur M (khaas factors) modifiers likhein. Akela Type A poori detail nahi.
+
+check: A CT shows collapse of the upper endplate only, with the back wall intact. Which subtype? || CT mein sirf upar wali endplate dabi hai aur peechli wall salamat. Kaun si qism?
+ok: A1 (wedge-impaction) || A1 (wedge-impaction) || Yes. One endplate, posterior wall intact. || Sahi. Ek endplate, peechli wall salamat.
+no: A3 (incomplete burst) || A3 (incomplete burst) || A3 needs a posterior wall fracture. || A3 mein peechli wall ka fracture hona chahiye.
+no: A4 (complete burst) || A4 (complete burst) || A4 needs both endplates and a posterior wall fracture. || A4 mein dono endplates aur peechli wall ka fracture chahiye.
+
+check: Both endplates are broken, with fracture through the back wall and both cortices. What is it? || Dono endplates tooti hain aur peechli wall aur dono cortices mein fracture hai. Yeh kya hai?
+ok: A4 (complete burst) || A4 (complete burst) || Correct. Two endplates plus a broken back wall through both cortices. || Durust. Do endplates aur dono cortices se tooti peechli wall.
+no: A2 (split) || A2 (split) || A2 keeps the posterior wall intact. || A2 mein peechli wall salamat rehti hai.
+no: B1 (bony Chance) || B1 (bony Chance) || B is a tension injury, not a compression pattern. || B tension chot hai, compression pattern nahi.
+
+mistake: **Calling an A3 or A4 "just a compression fracture".** Once the back wall is broken, bone may enter the canal. These patients need a careful neurological exam, a CT for canal compromise and a surgical opinion about stability. A0 and A1 are the true low-risk end. || **A3 ya A4 ko "sirf compression fracture" kehna.** Peechli wall tootne par haddi canal mein ja sakti hai. Aise mareezon ko neurological exam, canal ke liye CT aur stability par surgical raye chahiye. A0 aur A1 asal low-risk wale hain.
+clinic: **Say the grade out loud when you hand over.** "L1 A3, neurology intact" tells the team more in four words than "compression fracture of L1". It also points to the next question: what about the posterior ligaments? || **Handover mein grade bol kar batayen.** "L1 A3, neurology intact" chaar lafzon mein "L1 ka compression fracture" se zyada batata hai. Yeh agla sawal bhi uthata hai: posterior ligaments ka kya haal hai?
+check: Which AO Spine type A subtype is a complete burst fracture? || AO Spine type A ka kaun sa subtype complete burst fracture hai?
+ok: A4 || A4 || Yes. A4 involves both endplates and the posterior wall. || Sahi. A4 mein dono endplates aur posterior wall shamil hain.
+no: A1 || A1 || A1 is a wedge compression of a single endplate without the posterior wall. || A1 ek endplate ka wedge compression hai, posterior wall ke baghair.
+no: A0 || A0 || A0 is a minor fracture such as a spinous or transverse process fracture. || A0 chhota fracture hai jaise spinous ya transverse process.
+reveal: Why is Type A "a spectrum" and not a separate disease for each grade? || Type A "spectrum" kyun hai, har grade alag bimari kyun nahi? || Because it is one mechanism, compression, with increasing involvement of the front and middle columns. A0 to A4 simply shows how far the failure has gone. || Kyunke yeh ek hi mechanism, compression, hai jis mein agle aur beech wale columns ka involvement barhta jata hai. A0 se A4 sirf yeh batata hai ke failure kitna aage gaya.
+safety: **A new bladder or bowel symptom, saddle numbness or progressive weakness after any burst pattern is an emergency.** Stop physiotherapy loading and send the patient for urgent medical or spinal review. || **Burst pattern ke baad naya bladder ya bowel masla, saddle numbness ya barhti kamzori emergency hai.** Physiotherapy ki loading rok dein aur mareez ko foran medical ya spinal review ke liye bhejein.
+evidence: The AO Spine thoracolumbar classification (Vaccaro et al., 2013) describes fracture morphology (A, B, C), a neurological modifier and clinical modifiers. It builds on the Magerl system. Reliability studies were reported with the original paper and later work; use the system as a shared language alongside clinical judgement. || AO Spine thoracolumbar classification (Vaccaro et al., 2013) fracture ki shakal (A, B, C), ek neurological modifier aur clinical modifiers explain karti hai. Yeh Magerl system par bani hai. Reliability studies asal paper aur baad ke kaam mein aayi; isay clinical judgement ke sath mushtarka zabaan ki tarah istemal karein.
+
+summary: Type A is the compression family, graded by endplates involved and whether the back wall is broken. || Type A compression ka khandan hai, jo endplates aur peechli wall ke tootne se grade hota hai.
+summary: A0 minor process fracture; A1 one endplate; A2 split both endplates, wall safe; A3 one endplate plus wall; A4 both plus wall. || A0 minor process fracture; A1 ek endplate; A2 dono endplates split, wall salamat; A3 ek endplate aur wall; A4 dono aur wall.
+summary: A broken back wall (A3, A4) means canal risk, so check neurology and CT carefully. || Tooti peechli wall (A3, A4) ka matlab canal ka khatra hai, is liye neurology aur CT ghor se dekhein.
+
+card: What defines AO Spine Type A? || AO Spine Type A kise kehte hain? || A mainly compression injury of the vertebral body. || Vertebral body ki zyadatar compression chot.
+card: Define A1. || A1 ki definition? || Wedge-impaction: one endplate involved, posterior wall intact. || Wedge-impaction: ek endplate shamil, peechli wall salamat.
+card: Define A2. || A2 ki definition? || Split (pincer): both endplates through a coronal split, posterior wall intact. || Split (pincer): dono endplates coronal split se, peechli wall salamat.
+card: Define A3 and A4. || A3 aur A4 ki definition? || A3 incomplete burst: one endplate plus posterior wall. A4 complete burst: both endplates plus posterior wall through both cortices. || A3 incomplete burst: ek endplate aur peechli wall. A4 complete burst: dono endplates aur peechli wall dono cortices se.
+card: What is A0? || A0 kya hai? || An isolated transverse or spinous process fracture; stability is preserved. || Sirf transverse ya spinous process ka fracture; stability barqarar.
+
+deeper: Type B, Type C and modifiers || /learn/ao-spine-type-b-type-c-and-the-n-and-m-modifiers || The next two types and the N and M codes. || Agli do types aur N, M codes.
+deeper: Reading X-rays for fractures || /learn/reading-xray-fractures-joints || The basics of reading bone images. || Haddi ki tasveeron ko parhne ke buniyadi principle.
+source: Hasan A. Spinal Fractures: Classification, Assessment and Prognosis. Postgraduate MSK lecture, Ziauddin University (used with permission).
+source: Vaccaro AR, Oner C, Kepler CK, et al. AOSpine thoracolumbar spine injury classification system: fracture description, neurological status, and key modifiers. Spine 2013;38(23):2028-2037. || Vaccaro AOSpine thoracolumbar spine injury classification system 2013
+source: Magerl F, Aebi M, Gertzbein SD, Harms J, Nazarian S. A comprehensive classification of thoracic and lumbar injuries. Eur Spine J 1994;3(4):184-201. || Magerl comprehensive classification of thoracic and lumbar injuries

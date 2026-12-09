@@ -18,6 +18,7 @@ export type SubjectId =
   | "sports"
   | "imaging"
   | "research"
+  | "mphil-msk"
   | "safety"
   | "career";
 
@@ -43,6 +44,8 @@ export type Subject = {
   /** Two colours of the subject's glow. */
   glow: [string, string];
   units: SubjectUnit[];
+  /** Shown under the subject title when the lessons are based on someone's teaching material. */
+  credit?: string;
 };
 
 const RESEARCH_THINKING = [
@@ -179,6 +182,20 @@ export const subjects: Subject[] = [
       { id: "designs", title: "Study designs", titleUr: "Study designs", slugs: RESEARCH_DESIGNS },
       { id: "numbers", title: "Numbers made clear", titleUr: "Numbers ko samajhna", slugs: RESEARCH_NUMBERS },
       { id: "doing", title: "Doing and publishing research", titleUr: "Research karna aur publish karna", slugs: RESEARCH_DOING },
+    ],
+  },
+  {
+    id: "mphil-msk", title: "MPhil Musculoskeletal PT", titleUr: "MPhil Musculoskeletal PT",
+    tagline: "Postgraduate musculoskeletal physiotherapy, taught step by step: spine trauma first, then more units.", taglineUr: "Postgraduate musculoskeletal physiotherapy, qadam ba qadam: pehle spine trauma, phir aur units.",
+    icon: "activity", glow: ["#38bdf8", "#a78bfa"],
+    credit: "Based on postgraduate lecture material by Asst Prof Ahad Hasan, PT, Faculty of Allied Health Sciences, Ziauddin University (used with permission), expanded and re-explained by PNA.",
+    units: [
+      { id: "sf-foundations", title: "Foundations: terms, anatomy and stability", titleUr: "Buniyad: terms, anatomy aur stability", slugs: ["spinal-fractures-definitions-epidemiology-and-the-thoracolumbar-junction", "three-column-model-and-spinal-stability", "how-spinal-fractures-happen-injury-mechanisms", "traumatic-vs-fragility-fractures-and-the-five-fracture-types"] },
+      { id: "sf-classification", title: "Classification systems", titleUr: "Classification systems", slugs: ["ao-spine-thoracolumbar-type-a-compression-fractures", "ao-spine-type-b-type-c-and-the-n-and-m-modifiers", "tlics-scoring-step-by-step-with-worked-examples", "jefferson-and-hangmans-fractures", "odontoid-fractures-anderson-dalonzo-types-and-management", "ao-spine-subaxial-cervical-classification-and-facet-injuries", "genant-grading-and-the-consequences-of-vertebral-fracture"] },
+      { id: "sf-assessment", title: "Assessment, neurology and imaging", titleUr: "Assessment, neurology aur imaging", slugs: ["signs-symptoms-red-flags-and-yellow-flags-of-spinal-fracture", "assessing-a-suspected-spinal-fracture-history-observation-palpation-and-safe-testing", "neurological-exam-cord-conus-and-cauda-equina-after-fracture", "asia-isncsci-step-by-step-sacral-sparing-and-grades-a-to-e", "imaging-after-spinal-trauma-xray-ct-and-mri", "differential-diagnosis-of-vertebral-collapse", "outcome-measures-and-prognosis-after-spinal-fracture"] },
+      { id: "sf-management", title: "Medical and surgical management", titleUr: "Medical aur surgical management", slugs: ["bracing-early-mobilisation-and-vertebral-augmentation", "surgical-management-of-spinal-fractures-approaches-and-selection"] },
+      { id: "sf-rehab", title: "Rehabilitation", titleUr: "Rehabilitation", slugs: ["spinal-fracture-rehab-reasoning-and-the-first-days", "spinal-fracture-rehab-rom-strength-balance-and-function", "osteoporotic-vertebral-fracture-rehabilitation-five-phases", "post-operative-spinal-fracture-rehab-and-complications", "return-to-work-and-the-home-programme-after-spinal-fracture"] },
+      { id: "sf-cases", title: "Problem-based cases", titleUr: "Problem-based cases", slugs: ["pbl-case-lumbar-burst-fracture-ao-spine-and-tlics", "pbl-case-cauda-equina-in-a-fragility-fracture", "pbl-case-putting-it-all-together-in-spinal-fracture-care"] },
     ],
   },
   {
