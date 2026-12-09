@@ -152,7 +152,9 @@ export type TeacherArea =
   | "MPhil MSK · Core Stability"
   | "MPhil MSK · Regional Conditions"
   | "MPhil MSK · Osteoporosis"
-  | "MPhil MSK · Chronic Pain Conditions";
+  | "MPhil MSK · Chronic Pain Conditions"
+  | "MPhil MSK · Ankylosing Spondylitis"
+  | "MPhil MSK · McKenzie Concept";
 
 export type TeacherLesson = {
   slug: string;

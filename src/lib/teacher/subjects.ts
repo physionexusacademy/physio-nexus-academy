@@ -209,6 +209,8 @@ export const subjects: Subject[] = [
       { id: "chronic-oa", title: "Osteoarthritis", titleUr: "Osteoarthritis", slugs: ["osteoarthritis-pathology-risk-factors-presentation-and-assessment-with-outcome-measures", "osteoarthritis-management-education-exercise-manual-therapy-gait-weight-and-joint-replacement"] },
       { id: "chronic-fm", title: "Fibromyalgia", titleUr: "Fibromyalgia", slugs: ["fibromyalgia-central-sensitisation-presentation-diagnostic-criteria-and-assessment", "fibromyalgia-management-graded-exercise-mind-body-pacing-pain-education-and-team-care"] },
       { id: "chronic-mps", title: "Myofascial pain syndrome", titleUr: "Myofascial pain syndrome", slugs: ["myofascial-pain-syndrome-trigger-points-referral-patterns-and-how-to-find-them", "myofascial-pain-treatment-release-needling-exercise-ergonomics-and-preventing-recurrence"] },
+      { id: "ankylosing-spondylitis", title: "Ankylosing spondylitis", titleUr: "Ankylosing spondylitis", slugs: ["ankylosing-spondylitis-what-it-is-inflammatory-back-pain-classification-and-imaging", "ankylosing-spondylitis-physical-examination-spinal-metrology-basmi-and-outcome-measures", "ankylosing-spondylitis-physiotherapy-phases-one-to-three-educate-control-the-flare-restore-mobility", "ankylosing-spondylitis-strength-aerobic-fitness-lifelong-self-management-advanced-disease-and-a-case"] },
+      { id: "mckenzie", title: "McKenzie concept", titleUr: "McKenzie concept", slugs: ["mckenzie-lumbar-derangement-the-seven-presentations-dosage-and-progression", "mckenzie-examination-techniques-why-extension-fails-sciatica-and-anterior-derangement"] },
     ],
   },
   {

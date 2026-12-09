@@ -1376,6 +1376,68 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-ankylosing-spondylitis",
+    title: "MPhil MSK: Ankylosing Spondylitis",
+    tagline: {
+      en: "From inflammatory back pain to a lifelong exercise plan: classification, imaging, spinal metrology, BASMI and a five-phase physiotherapy programme. Built from the postgraduate lectures of Asst Prof Ahad Hasan, PT.",
+      ur: "Inflammatory back pain se umar bhar ke exercise plan tak: classification, imaging, spinal metrology, BASMI aur paanch phases ka physiotherapy programme. Asst Prof Ahad Hasan, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Recognise inflammatory back pain and classify axial spondyloarthritis", ur: "Inflammatory back pain pehchanna aur axial spondyloarthritis classify karna" },
+      { en: "Measure with BASMI and spinal metrology", ur: "BASMI aur spinal metrology se naapna" },
+      { en: "Run the five-phase physiotherapy programme", ur: "Paanch phases ka physiotherapy programme chalana" },
+    ],
+    steps: [
+      { id: "as-1", kind: "lesson", lesson: "ankylosing-spondylitis-what-it-is-inflammatory-back-pain-classification-and-imaging" },
+      { id: "as-2", kind: "lesson", lesson: "ankylosing-spondylitis-physical-examination-spinal-metrology-basmi-and-outcome-measures" },
+      { id: "as-3", kind: "lesson", lesson: "ankylosing-spondylitis-physiotherapy-phases-one-to-three-educate-control-the-flare-restore-mobility" },
+      { id: "as-4", kind: "lesson", lesson: "ankylosing-spondylitis-strength-aerobic-fitness-lifelong-self-management-advanced-disease-and-a-case" },
+      {
+        id: "as-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
+  {
+    slug: "mphil-mckenzie-derangement",
+    title: "MPhil MSK: McKenzie Derangement and Directional Preference",
+    tagline: {
+      en: "The McKenzie method end to end: classification, the seven derangement presentations, movement examination, dosage, lateral shift, why extension fails and anterior derangement. Built from the postgraduate lectures of Asst Prof Ahad Hasan, PT.",
+      ur: "McKenzie method shuru se aakhir tak: classification, derangement ki saat presentations, movement examination, dose, lateral shift, extension kyun nakam hoti hai aur anterior derangement. Asst Prof Ahad Hasan, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Classify the seven derangement presentations", ur: "Derangement ki saat presentations classify karna" },
+      { en: "Examine with repeated movements and read centralisation", ur: "Repeated movements se examine karna aur centralisation parhna" },
+      { en: "Dose and progress treatment safely", ur: "Treatment ki mehfooz dose aur progression" },
+    ],
+    steps: [
+      { id: "mk-1", kind: "lesson", lesson: "mckenzie-mdt-classification-and-repeated-movements" },
+      { id: "mk-2", kind: "lesson", lesson: "mckenzie-lumbar-derangement-the-seven-presentations-dosage-and-progression" },
+      { id: "mk-3", kind: "lesson", lesson: "mckenzie-examination-techniques-why-extension-fails-sciatica-and-anterior-derangement" },
+      { id: "mk-4", kind: "lesson", lesson: "thoraco-lumbar-spine-mechanical-pain-radiculopathy-stenosis-and-spondylolysis" },
+      {
+        id: "mk-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {
