@@ -25,6 +25,8 @@ ok: Incomplete cord or conus injury, or cauda equina (3) || Incomplete cord ya c
 no: Complete cord injury (2) || Complete cord injury (2) || A complete injury scores 2, lower than incomplete. || Complete chot 2 score karti hai, incomplete se kam.
 no: Nerve root injury (2) || Nerve root injury (2) || A root injury also scores 2. || Root chot bhi 2 score karti hai.
 
+figure: /teacher-img/fx/tlics-table.webp :: 460x376 :: The TLICS score table: morphology, neurological status and posterior ligamentous complex. (From the lecture slides.) || TLICS score table: morphology, neurological status aur posterior ligamentous complex. (Lecture slides se.)
+figure: /teacher-img/fx/tlics-guide.webp :: 346x247 :: TLICS total and management: under 4 non-surgical, 4 either, over 4 surgical. (From the lecture slides.) || TLICS total aur management: 4 se kam non-surgical, 4 donon, 4 se zyada surgical. (Lecture slides se.)
 steps: Score any injury in five moves || Kisi bhi chot ko paanch qadam mein score karein
 step: Pick the morphology :: Compression 1, burst 2, translation or rotation 3, distraction 4. If several, take the highest. || Morphology chunein :: Compression 1, burst 2, translation ya rotation 3, distraction 4. Kai hon to sab se oonchi.
 step: Rate the PLC :: Intact 0, suspected or indeterminate 2, injured 3. Use MRI or the CT signs of widening and facet displacement. || PLC rate karein :: Salamat 0, shak ya ghair-yaqeeni 2, zakhmi 3. MRI ya CT ki widening aur facet displacement ki nishaniyan dekhein.
