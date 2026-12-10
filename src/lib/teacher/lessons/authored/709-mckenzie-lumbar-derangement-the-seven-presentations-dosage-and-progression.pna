@@ -39,6 +39,7 @@ check: What is the first step when a patient with a derangement is started on tr
 ok: Prone lying (static extension), then progress if it centralises || Prone lying (static extension), phir centralise ho to aage barhein || Yes. Passive first, active after. || Sahi. Pehle passive, phir active.
 no: Manipulation straight away || Seedhe manipulation || Manipulation comes last, after stabilising. || Manipulation aakhir mein, permanent hone ke baad.
 no: Flexion in lying || Flexion in lying || Flexion is only for anterior derangement. || Flexion sirf anterior derangement ke liye hai.
+figure: /teacher-img/mck/extension-progression.webp :: 900x445 :: The extension sequence: prone lying, prone on elbows, press-up and extension in standing. (From the lecture slides.) || Extension sequence: prone lying, prone on elbows, press-up aur extension in standing. (Lecture slides se.)
 steps: The clinical decision flow || Clinical decision flow
 step: 1. Start with prone static lying :: If it centralises, progress. || 1. Prone static lying se shuru karein :: Centralise ho to aage barhein.
 step: 2. Advance to active sagittal extension :: Monitor the response; if there is a lateral preference, add lateral extension and shift correction. || 2. Active sagittal extension tak barhein :: Response monitor karein; lateral preference ho to lateral extension aur shift correction shamil karein.
