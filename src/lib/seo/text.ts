@@ -23,7 +23,12 @@ export function fitTitle(raw: string, max = 54): string {
   if (out.length >= 18 && out.length <= max) return out;
   const cut = text.slice(0, max + 1);
   const space = cut.lastIndexOf(" ");
-  return (space > 24 ? cut.slice(0, space) : text.slice(0, max)).replace(/[\s,;:—–\-(]+$/, "");
+  const trimmed = (space > 24 ? cut.slice(0, space) : text.slice(0, max)).replace(/[\s,;:—–\-(]+$/, "");
+  // Never leave a title hanging on a joining word ("... Menisci and the").
+  const dangling = /[\s,;:—–\-(]+(?:and|or|the|a|an|of|to|in|on|at|by|for|with|from|vs|versus|as|its|your)$/i;
+  let res = trimmed;
+  while (dangling.test(res) && res.length > 24) res = res.replace(dangling, "");
+  return res.replace(/[\s,;:—–\-(]+$/, "");
 }
 
 /** 100–158 characters: cuts at a sentence or word boundary; short text gets the fallback sentence appended. */

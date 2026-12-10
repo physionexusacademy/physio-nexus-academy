@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { fitTitle } from "@/lib/seo/text";
 import { COURSES, courseBySlug, moduleHref } from "@/lib/courses/catalog";
 import { CourseExam } from "./CourseExam";
 import { CourseProgress } from "./CourseProgress";
@@ -12,9 +13,10 @@ export const generateStaticParams = () => COURSES.map((c) => ({ slug: c.slug }))
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = courseBySlug((await params).slug);
   if (!c) return {};
+  const clip = (t: string, n: number) => (t.length <= n ? t : `${t.slice(0, n - 1).replace(/\s+\S*$/, "")}…`);
   return {
-    title: `${c.title} — PNA Certified Course`,
-    description: `${c.tagline} Finish ${c.modules.length} lessons, pass the timed exam (${c.passPercent}%) and earn a verifiable PNA certificate.`,
+    title: fitTitle(c.title, 52),
+    description: clip(`${c.tagline} ${c.modules.length} lessons, a timed exam (${c.passPercent}%) and a verifiable PNA certificate.`, 158),
     alternates: { canonical: `https://physionexusacademy.com/courses/${c.slug}` },
   };
 }
@@ -22,8 +24,34 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const c = courseBySlug((await params).slug);
   if (!c) notFound();
+  const site = "https://physionexusacademy.com";
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      name: c.title,
+      description: c.tagline,
+      url: `${site}/courses/${c.slug}`,
+      educationalLevel: c.level,
+      inLanguage: ["en", "ur-Latn"],
+      isAccessibleForFree: true,
+      provider: { "@type": "EducationalOrganization", name: "Physio Nexus Academy", url: site },
+      hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: c.hours },
+      hasPart: c.modules.slice(0, 60).map((m) => ({ "@type": "LearningResource", name: m.title, url: `${site}${moduleHref(m)}` })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site },
+        { "@type": "ListItem", position: 2, name: "Courses", item: `${site}/courses` },
+        { "@type": "ListItem", position: 3, name: c.title, item: `${site}/courses/${c.slug}` },
+      ],
+    },
+  ];
   return (
     <main className="cc-wrap">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <p className="cc-kicker"><Link href="/courses">PNA Certified Courses</Link></p>
       <h1 className="cc-h1">{c.title}</h1>
       <p className="cc-lead">{c.tagline}</p>
