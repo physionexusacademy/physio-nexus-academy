@@ -27,7 +27,8 @@
       "/rehabverse-data/*",
       "/ai-data/*",
       "/related-data/*",
-      "/daily-content/*"
+      "/daily-content/*",
+      "/exam-data/*"
     ]
   },
   "services": [

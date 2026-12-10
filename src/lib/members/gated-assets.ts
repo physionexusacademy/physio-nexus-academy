@@ -19,3 +19,10 @@ export const GATED_ASSET_PREFIXES = [
 ] as const;
 
 export const isGatedAsset = (pathname: string) => GATED_ASSET_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+
+/**
+ * Never public, not even to members: the certified-course answer keys (public/exam-data/). The server reads them through the ASSETS binding, which does not go through
+ * the Worker; any outside request for this folder is answered 404 by custom-worker.ts. Listed in wrangler.jsonc's run_worker_first as well.
+ */
+export const PRIVATE_ASSET_PREFIX = "/exam-data/";
+export const isPrivateAsset = (pathname: string) => pathname.startsWith(PRIVATE_ASSET_PREFIX);
