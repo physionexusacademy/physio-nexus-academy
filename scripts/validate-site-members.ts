@@ -177,11 +177,14 @@ ok((await gateRequest(req("/learn"), { ...env, MEMBERS_ONLY: "1" }, io(false)))?
   const { GATED_ASSET_PREFIXES, isGatedAsset } = await import("../src/lib/members/gated-assets.ts");
   const wr = read("wrangler.jsonc");
   const listed = [...(/"run_worker_first":\s*\[([^\]]*)\]/.exec(wr)?.[1] ?? "").matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  ok(listed.length === GATED_ASSET_PREFIXES.length && GATED_ASSET_PREFIXES.every((p) => listed.includes(p + "*")), "wrangler.jsonc run_worker_first lists exactly the gated content prefixes");
+  const { PRIVATE_ASSET_PREFIX, isPrivateAsset } = await import("../src/lib/members/gated-assets.ts");
+  ok(listed.length === GATED_ASSET_PREFIXES.length + 1 && [...GATED_ASSET_PREFIXES, PRIVATE_ASSET_PREFIX].every((p) => listed.includes(p + "*")), "wrangler.jsonc run_worker_first lists exactly the gated content prefixes plus the private exam-data folder");
+  ok(isPrivateAsset("/exam-data/dry-needling.json") && !isPrivateAsset("/teacher-data/x.json") && !isGatedAsset("/exam-data/dry-needling.json"), "the exam answer keys are private (never served, not even to members)");
   ok(["/teacher-data/lessons/x.json", "/conditions-data/x.json", "/manual-therapy-data/x.json", "/skills-data/x.json", "/virtual-patient/cases.json"].every(isGatedAsset), "lesson, condition, chapter, skill and patient-case data are gated");
   ok(["/images/a.png", "/icons/a.png", "/_next/static/a.js", "/posture-skeleton/skeleton-male.glb", "/sw.js"].every((p) => !isGatedAsset(p)), "pictures, scripts and the skeleton model stay served directly");
   const worker = read("custom-worker.ts");
   const handle = worker.slice(worker.indexOf("async function handle("));
+  ok(/isPrivateAsset\(url\.pathname\)\) return new Response\("Not found", \{ status: 404/.test(handle) && handle.indexOf("isPrivateAsset(") < handle.indexOf("gateRequest("), "the Worker answers 404 to any outside request for the exam answer keys");
   ok(handle.indexOf("gateRequest(") < handle.indexOf("isGatedAsset(") && /assets\.fetch\(request\)/.test(handle), "after the gate the Worker serves a gated data file from the ASSETS binding");
   const { isPublicPath } = await import("../src/lib/members/paths.ts");
   ok(["/api/physio-nexus-ai", "/api/daily-challenge/leaderboard", "/api/resources/abc/download", "/api/book-cover"].every((p) => !isPublicPath(p)), "the AI answers, the daily-challenge data, resource downloads and book covers need an approved member");

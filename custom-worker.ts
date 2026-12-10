@@ -24,7 +24,7 @@ import openNextWorker from "./.open-next/worker.js";
 import { runReminderJob, type ReminderEnv } from "./src/lib/reminders/job";
 import { backupRobotsTxt, isBackupHost, withBackupHeaders } from "./src/lib/host-policy";
 import { gateRequest, type GateEnv } from "./src/lib/members/worker-gate";
-import { isGatedAsset } from "./src/lib/members/gated-assets";
+import { isGatedAsset, isPrivateAsset } from "./src/lib/members/gated-assets";
 // @ts-ignore — re-exported so Wrangler still finds OpenNext's Durable Object classes
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from "./.open-next/worker.js";
 
@@ -93,6 +93,8 @@ export default {
 };
 
 async function handle(request: Request, url: URL, env: unknown, ctx: Ctx): Promise<Response> {
+  // the certified-course answer keys are static files the server reads itself (through the ASSETS binding); nobody can fetch them from outside
+  if (isPrivateAsset(url.pathname)) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
   // members-only mode (switched in Admin > Members access): before any cache or page, anyone who is not an approved member is sent to sign in
   const gated = await gateRequest(request, (env ?? {}) as GateEnv);
   if (gated) return gated;

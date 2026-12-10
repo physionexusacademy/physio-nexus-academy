@@ -102,6 +102,10 @@ jobs:
         if: steps.auth.outputs.ready == 'true'
         run: npm run validate:teacher
 
+      - name: Validate the private course exam answer keys
+        if: steps.auth.outputs.ready == 'true'
+        run: npm run validate:exam-data
+
       - name: Validate the Form Check engine (pixel geometry, smoothing, repetition and hold counting, set-up check, cue wording rules)
         if: steps.auth.outputs.ready == 'true'
         run: npm run validate:formcheck
