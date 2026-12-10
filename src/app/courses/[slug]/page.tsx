@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { fitTitle } from "@/lib/seo/text";
 import { COURSES, courseBySlug, moduleHref } from "@/lib/courses/catalog";
 import { CourseExam } from "./CourseExam";
 import { CourseProgress } from "./CourseProgress";
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!c) return {};
   const clip = (t: string, n: number) => (t.length <= n ? t : `${t.slice(0, n - 1).replace(/\s+\S*$/, "")}…`);
   return {
-    title: fitTitle(c.title, 52),
+    title: wordClip(c.title, 58),
     description: clip(`${c.tagline} ${c.modules.length} lessons, a timed exam (${c.passPercent}%) and a verifiable PNA certificate.`, 158),
     alternates: { canonical: `https://physionexusacademy.com/courses/${c.slug}` },
   };
