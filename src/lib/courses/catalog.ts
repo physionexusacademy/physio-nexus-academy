@@ -135,7 +135,7 @@ export const COURSES: Course[] = [
     title: "Dry Needling: Trigger Points, Safety & Practice",
     tagline: "Trigger point assessment, danger zones, hygiene, consent and aftercare, with the evidence stated honestly.",
     level: "Clinical · final year onwards and practising clinicians",
-    hours: "7 modules + a 20-question timed exam",
+    hours: "12 modules + a 32-question timed exam",
     secondsPerQuestion: SECONDS_PER_QUESTION,
     passPercent: PASS_PERCENT,
     modules: [
@@ -146,6 +146,11 @@ export const COURSES: Course[] = [
       { title: "After needling", blurb: "Soreness, adverse events and follow-up.", lesson: "after-dry-needling-soreness-adverse-events-and-follow-up" },
       { title: "Trigger point compression guide", blurb: "A non-invasive option to consider first.", href: "/manual-therapy/trigger-point-compression" },
       { title: "Cupping, IASTM and MFR claims audit", blurb: "A critical look at popular hands-on claims.", lesson: "cupping-iastm-myofascial-release-claims-audit" },
+      { title: "Upper body needling", blurb: "Neck, shoulder and thoracic routes.", lesson: "dry-needling-upper-body-neck-shoulder-and-thoracic-muscles-safely" },
+      { title: "Lower body needling", blurb: "Gluteal, lumbar, thigh and calf routes.", lesson: "dry-needling-lower-body-gluteal-lumbar-thigh-and-calf-muscles-safely" },
+      { title: "Technique and dose", blurb: "Fixed, pistoning, superficial and electrical.", lesson: "dry-needling-technique-dose-local-twitch-response-and-electrical-dry-needling" },
+      { title: "Evidence by condition", blurb: "Neck, shoulder, back, heel and knee.", lesson: "dry-needling-evidence-by-condition-neck-shoulder-back-heel-and-knee" },
+      { title: "Practice, consent and cases", blurb: "Pathway, emergencies and cases.", lesson: "dry-needling-in-practice-pathway-consent-regulation-emergencies-and-cases" },
     ],
   },
   {
