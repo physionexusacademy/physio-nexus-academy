@@ -1,0 +1,44 @@
+slug: glucose-hba1c-and-lipid-tests-diabetes-hypoglycaemia-and-cholesterol
+title: Glucose, HbA1c and Lipid Tests: Diabetes, Hypoglycaemia and Cholesterol
+area: Imaging & Reports
+level: Clinical
+best: Final year onwards
+minutes: 12
+hook: Diabetes and high cholesterol are in almost every clinic. Knowing the diagnostic cut-offs and the exercise dangers lets you treat them safely. || Diabetes aur zyada cholesterol lagbhag har clinic mein hain. Diagnosis ki hadd aur exercise ke khatre jaan kar aap mehfooz ilaaj kar sakte hain.
+goal: By the end you will read fasting glucose, HbA1c and a lipid profile, spot hypoglycaemia and decide when exercise should wait. || End tak aap fasting glucose, HbA1c aur lipid profile parhenge, hypoglycaemia pehchanenge aur tay karenge ke exercise kab rukna chahiye.
+say: **Diabetes** is diagnosed by a **fasting glucose of 7.0 mmol/L (126 mg/dL) or more**, an **HbA1c of 6.5 percent (48 mmol/mol) or more**, a two-hour glucose of 11.1 mmol/L (200 mg/dL) or more, or a random glucose of 11.1 with symptoms. **HbA1c** reflects the average over about three months. **Hypoglycaemia** is a glucose below **4.0 mmol/L (70 mg/dL)**; symptoms are shaking, sweating, hunger, confusion and in severe cases collapse. Before exercise on insulin or sulphonylureas, check glucose: below about 5.6 mmol/L (100 mg/dL) take carbohydrate first, and above 13.9 mmol/L (250 mg/dL) with ketones do not exercise. In a **lipid profile**, LDL cholesterol is the main target, and the goal is set by cardiovascular risk. || **Diabetes** ki diagnosis **fasting glucose 7.0 mmol/L (126 mg/dL) ya zyada**, **HbA1c 6.5 feesad (48 mmol/mol) ya zyada**, do ghante ka glucose 11.1 mmol/L (200 mg/dL) ya zyada, ya symptoms ke saath random glucose 11.1 se hoti hai. **HbA1c** lagbhag teen mahine ka ausat dikhata hai. **Hypoglycaemia** glucose **4.0 mmol/L (70 mg/dL)** se kam hai; symptoms kapkapi, pasina, bhook, uljhan aur severe mein behoshi hain. Insulin ya sulphonylurea par exercise se pehle glucose dekhein: lagbhag 5.6 mmol/L (100 mg/dL) se kam ho to pehle carbohydrate lein, aur 13.9 mmol/L (250 mg/dL) se zyada ho aur ketones hon to exercise na karein. **Lipid profile** mein LDL cholesterol mukhya hadaf hai, aur hadaf dil ke khatre se tay hota hai.
+analogy: **HbA1c is a three-month school report**, while a finger-prick glucose is **today's quiz mark**. You need both to judge how well the sugar is controlled and whether it is safe to train now. || **HbA1c teen mahine ki school report** hai, jabke finger-prick glucose **aaj ke quiz ke number**. Sugar kitni control mein hai aur ab training mehfooz hai ya nahi, dono chahiye.
+compare: Glucose and HbA1c cut-offs || Glucose aur HbA1c ki hadein
+head: Result || Result ;; Normal || Normal ;; Diabetes || Diabetes
+row: Fasting glucose || Fasting glucose ;; Below 5.6 mmol/L || 5.6 mmol/L se kam ;; 7.0 mmol/L or more || 7.0 mmol/L ya zyada
+row: HbA1c || HbA1c ;; Below 5.7 percent || 5.7 feesad se kam ;; 6.5 percent or more || 6.5 feesad ya zyada
+row: Two-hour glucose || Do ghante ka glucose ;; Below 7.8 mmol/L || 7.8 mmol/L se kam ;; 11.1 mmol/L or more || 11.1 mmol/L ya zyada
+row: Prediabetes range || Prediabetes range ;; Fasting 5.6 to 6.9 || Fasting 5.6 se 6.9 ;; HbA1c 5.7 to 6.4 || HbA1c 5.7 se 6.4
+check: A patient on insulin has a pre-exercise glucose of 4.5 mmol/L. What do you advise? || Insulin lene wale ka exercise se pehle glucose 4.5 mmol/L hai. Aap kya salah denge?
+ok: "Take fast-acting carbohydrate, recheck and then exercise" || "Tez asar carbohydrate lein, dobara check karein phir exercise" || Yes: it is low or borderline for exercise. || Haan: ye exercise ke liye kam ya sarhad par hai.
+no: "Start a hard session at once" || "Foran sakht session" || Risk of hypoglycaemia. || Hypoglycaemia ka khatra.
+no: "Take extra insulin" || "Aur insulin" || Dangerous. || Khatarnak.
+check: What does HbA1c show? || HbA1c kya dikhata hai?
+ok: "Average glucose over about three months" || "Lagbhag teen mahine ka ausat glucose" || Yes. || Haan.
+no: "Glucose right now" || "Abhi ka glucose" || That is a finger-prick test. || Wo finger-prick test hai.
+no: "Cholesterol" || "Cholesterol" || That is a lipid test. || Wo lipid test hai.
+check: A diabetic patient becomes sweaty, shaky and confused during therapy. What is the first action? || Diabetic mareez therapy mein pasina, kapkapi aur uljhan mehsoos karta hai. Pehla qadam?
+ok: "Stop, check glucose and give fast-acting sugar if awake" || "Ruk jayein, glucose check karein aur hosh mein ho to tez sugar dein" || Yes: treat as hypoglycaemia. || Haan: hypoglycaemia ki tarah ilaaj.
+no: "Continue and encourage fluids" || "Jaari rakhein aur paani peene ko kahein" || Unsafe. || Ghair mehfooz.
+no: "Lie flat and wait" || "Let kar intezar" || Needs sugar. || Sugar chahiye.
+mistake: **Exercising a type 1 patient with ketones.** High glucose with ketones means insulin is lacking and exercise can worsen it. Check, and send for medical review. || **Ketones wale type 1 mareez se exercise karwana.** Zyada glucose ke saath ketones ka matlab insulin ki kami hai aur exercise bigaad sakti hai. Check karein aur medical review ke liye bhejein.
+clinic: **Keep fast-acting sugar in the clinic**: glucose tablets or juice. Ask what the patient last ate and when they last took their medicine. || **Clinic mein tez asar sugar rakhein**: glucose ki goliyan ya juice. Poochein ke aakhri baar kya khaya aur dawai kab li.
+safety: **A person who cannot swallow safely or is unconscious needs an ambulance**, not food or drink. Place them in the recovery position and call for help. || **Jo nigal na sake ya behosh ho usay ambulance chahiye**, khana ya peena nahi. Recovery position mein rakhein aur madad bulayein.
+memory: **Seven, six-five, four, five-six.** (Fasting 7.0, HbA1c 6.5, hypo below 4.0, take carbohydrate below 5.6.) || **Saat, chhe-paanch, chaar, paanch-chhe.** (Fasting 7.0, HbA1c 6.5, hypo 4.0 se kam, 5.6 se kam par carbohydrate.)
+summary: Diabetes is diagnosed by fasting glucose 7.0, HbA1c 6.5 or a high two-hour glucose. || Diabetes ki diagnosis fasting glucose 7.0, HbA1c 6.5 ya zyada do ghante ke glucose se hoti hai.
+summary: Hypoglycaemia is glucose below 4.0 and needs fast sugar. || Hypoglycaemia glucose 4.0 se kam hai aur tez sugar chahiye.
+summary: Check glucose before exercise in people on insulin and know when to wait. || Insulin lene walon mein exercise se pehle glucose dekhein aur rukna kab hai jaanein.
+card: Fasting glucose for diabetes? || Diabetes ke liye fasting glucose? || 7.0 mmol/L or more. || 7.0 mmol/L ya zyada.
+card: HbA1c for diabetes? || Diabetes ke liye HbA1c? || 6.5 percent or more. || 6.5 feesad ya zyada.
+card: Hypoglycaemia level? || Hypoglycaemia ka level? || Below 4.0 mmol/L. || 4.0 mmol/L se kam.
+card: What is the main lipid target? || Mukhya lipid hadaf? || LDL cholesterol. || LDL cholesterol.
+deeper: Diabetes drugs and exercise || /learn/diabetes-drugs-and-exercise || Drug detail. || Dawai ki detail.
+deeper: Insulin, glucagon and blood glucose || /learn/insulin-glucagon-blood-glucose || The physiology. || Physiology.
+source: American Diabetes Association Professional Practice Committee. 2. Diagnosis and classification of diabetes: Standards of Care in Diabetes 2024. Diabetes Care 2024;47(Suppl 1):S20-S42. || American Diabetes Association Standards of Care 2024 diagnosis classification of diabetes Diabetes Care
+source: Riddell MC, Gallen IW, Smart CE, et al. Exercise management in type 1 diabetes: a consensus statement. Lancet Diabetes Endocrinol 2017;5:377-390. || Riddell Gallen Smart exercise management type 1 diabetes consensus statement Lancet Diabetes Endocrinol 2017
+source: Mach F, Baigent C, Catapano AL, et al. 2019 ESC/EAS guidelines for the management of dyslipidaemias. Eur Heart J 2020;41:111-188. || Mach Baigent Catapano 2019 ESC EAS guidelines management of dyslipidaemias Eur Heart J 2020

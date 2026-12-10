@@ -1,0 +1,44 @@
+slug: bone-and-rheumatology-blood-tests-vitamin-d-uric-acid-rf-anti-ccp-and-hla-b27
+title: Bone and Rheumatology Blood Tests: Vitamin D, Uric Acid, RF, Anti-CCP and HLA-B27
+area: Imaging & Reports
+level: Clinical
+best: Final year onwards
+minutes: 12
+hook: A swollen joint can be gout, rheumatoid arthritis, infection or wear. The blood tests help tell them apart, but only with the history and examination. || Sooja hua jor gout, rheumatoid arthritis, infection ya ghisaao ho sakta hai. Blood tests farq batane mein madad karte hain, magar sirf history aur examination ke saath.
+goal: By the end you will read vitamin D, calcium, uric acid, RF, anti-CCP, HLA-B27, ANA and ESR/CRP, and know what each can and cannot prove. || End tak aap vitamin D, calcium, uric acid, RF, anti-CCP, HLA-B27, ANA aur ESR/CRP parhenge aur jaanenge ke har ek kya sabit kar sakta hai aur kya nahi.
+say: **Vitamin D** below about **50 nmol/L (20 ng/mL)** is deficient and below 30 nmol/L is severe; low levels link to weak bones and muscle pain. **Calcium** (about 2.2 to 2.6 mmol/L) high or low can cause weakness and cramps. **Serum uric acid** above **360 micromol/L (6 mg/dL)** is the gout treatment target, but a normal level during an acute attack does not rule gout out. **RF** is positive in many people without arthritis; **anti-CCP** is more specific for rheumatoid arthritis and can appear years before symptoms. **HLA-B27** is present in most people with axial spondyloarthritis but also in about 8 percent of healthy people, so a positive test alone is not a diagnosis. **ANA** supports lupus and related diseases but is positive in many healthy people. **ESR and CRP** show inflammation but do not say where. || **Vitamin D** lagbhag **50 nmol/L (20 ng/mL)** se neeche kami hai aur 30 nmol/L se neeche severe; kam level kamzor haddiyon aur pathon ke dard se jura hai. **Calcium** (lagbhag 2.2 se 2.6 mmol/L) zyada ya kam hone se kamzori aur khinchaao ho sakte hain. **Serum uric acid** **360 micromol/L (6 mg/dL)** se upar gout ke ilaaj ka hadaf hai, magar acute attack mein normal level gout ko rule out nahi karta. **RF** bohat se bina arthritis wale logon mein bhi positive aata hai; **anti-CCP** rheumatoid arthritis ke liye zyada khaas hai aur symptoms se kai saal pehle aa sakta hai. **HLA-B27** axial spondyloarthritis ke zyada tar mareezon mein hota hai magar lagbhag 8 feesad sehatmand logon mein bhi, is liye akela positive test diagnosis nahi. **ANA** lupus aur related bimariyon ki support karta hai magar bohat se sehatmand logon mein bhi positive hai. **ESR aur CRP** inflammation dikhate hain magar ye nahi batate ke kahan.
+analogy: A blood test for arthritis is like **a witness who saw part of the scene**. Useful, but the case is only solved when the history, joint pattern and examination agree. || Arthritis ka blood test **aise gawah** jaisa hai jis ne manzar ka ek hissa dekha. Madadgar, magar maamla tab hal hota hai jab history, jor ka pattern aur examination mel khayen.
+compare: Which test supports which condition || Kaun sa test kis bimari ki support karta hai
+head: Test || Test ;; Supports || Support ;; Warning || Khabardari
+row: Uric acid || Uric acid ;; Gout (target below 360) || Gout (hadaf 360 se kam) ;; Can be normal in an attack || Attack mein normal ho sakta hai
+row: Anti-CCP || Anti-CCP ;; Rheumatoid arthritis || Rheumatoid arthritis ;; Not for screening a painless person || Bina dard wale ki screening ke liye nahi
+row: HLA-B27 || HLA-B27 ;; Axial spondyloarthritis || Axial spondyloarthritis ;; Positive in some healthy people || Kuch sehatmand logon mein bhi positive
+row: ESR and CRP || ESR aur CRP ;; General inflammation || Aam inflammation ;; Not specific to one disease || Kisi ek bimari ke liye khaas nahi
+check: A hot swollen first toe joint appears overnight and uric acid is normal. What should you remember? || Raat bhar mein pehle angoothay ka jor garam aur soja hai aur uric acid normal hai. Kya yaad rakhein?
+ok: "A normal uric acid does not rule out gout in an acute attack" || "Acute attack mein normal uric acid gout ko rule out nahi karta" || Yes: levels often fall during an attack. || Haan: attack mein level aksar gir jata hai.
+no: "It proves it is not gout" || "Ye sabit karta hai gout nahi" || Wrong. || Ghalat.
+no: "It means infection" || "Iska matlab infection" || Not shown by uric acid. || Uric acid se nahi dikhta.
+check: Which test is more specific for rheumatoid arthritis, RF or anti-CCP? || Rheumatoid arthritis ke liye RF ya anti-CCP mein se kaun zyada khaas hai?
+ok: "Anti-CCP" || "Anti-CCP" || Yes: it is more specific. || Haan: ye zyada khaas hai.
+no: "RF" || "RF" || Positive in many without arthritis. || Bohat se bina arthritis ke logon mein positive.
+no: "Both are equal" || "Dono barabar" || Not the same. || Aisa nahi.
+check: A young man with 8 months of inflammatory back pain has a positive HLA-B27 only. What does this show? || Jawan aadmi ko 8 mahine se sozishi kamar dard hai aur sirf HLA-B27 positive hai. Ye kya dikhata hai?
+ok: "It supports but does not prove axial spondyloarthritis; review with imaging" || "Ye axial spondyloarthritis ki support karta hai magar sabit nahi; imaging se review" || Yes. || Haan.
+no: "It proves ankylosing spondylitis" || "Ye ankylosing spondylitis sabit karta hai" || Not on its own. || Akela nahi.
+no: "It rules out disc disease" || "Ye disc ki bimari ko rule out karta hai" || Not true. || Sahi nahi.
+mistake: **Ordering many tests for a vague complaint.** In a person with a low chance of disease, a positive test is more likely a false alarm. Choose tests based on the history. || **Vague shikayat par bohat se tests ka kehna.** Jis mein bimari ka imkan kam ho, positive test aksar jhoota alarm hota hai. Tests history ke basis par chunein.
+clinic: **Ask about morning stiffness, family history and psoriasis or bowel disease.** These history items add more than any single blood test. || **Subah ki akrahat, khandani history aur psoriasis ya aant ki bimari ke baare mein poochein.** Ye history ki baatein kisi bhi ek blood test se zyada batati hain.
+safety: **A hot, red, swollen joint with fever needs same-day medical review for septic arthritis.** Do not wait for blood tests, and do not move the joint vigorously. || **Garam, surkh, soja hua jor bukhar ke saath usi din medical review chahta hai septic arthritis ke liye.** Blood tests ka intezar na karein aur jor ko zor se na hilayein.
+memory: **History first, test second, picture third.** || **Pehle history, phir test, phir tasveer.**
+summary: Uric acid, RF, anti-CCP, HLA-B27 and ANA support, but do not prove, a diagnosis. || Uric acid, RF, anti-CCP, HLA-B27 aur ANA support karte hain, sabit nahi.
+summary: A normal uric acid does not rule out gout in an attack. || Attack mein normal uric acid gout ko rule out nahi karta.
+summary: A hot swollen joint with fever is an emergency. || Bukhar ke saath garam soja jor emergency hai.
+card: Gout uric acid target? || Gout ke liye uric acid hadaf? || Below 360 micromol/L. || 360 micromol/L se kam.
+card: Which test is most specific for RA? || RA ke liye sab se khaas test? || Anti-CCP. || Anti-CCP.
+card: HLA-B27 is linked with? || HLA-B27 kis se jura? || Axial spondyloarthritis. || Axial spondyloarthritis.
+card: Vitamin D deficiency level? || Vitamin D ki kami ka level? || Below about 50 nmol/L. || Lagbhag 50 nmol/L se kam.
+deeper: Inflammatory markers and blood count || /learn/inflammatory-markers-and-blood-count || ESR and CRP. || ESR aur CRP.
+deeper: Ankylosing spondylitis imaging and classification || /learn/ankylosing-spondylitis-what-it-is-inflammatory-back-pain-classification-and-imaging || Detail. || Detail.
+source: Aletaha D, Neogi T, Silman AJ, et al. 2010 rheumatoid arthritis classification criteria. Arthritis Rheum 2010;62:2569-2581. || Aletaha Neogi Silman 2010 rheumatoid arthritis classification criteria ACR EULAR Arthritis Rheum
+source: FitzGerald JD, Dalbeth N, Mikuls T, et al. 2020 American College of Rheumatology guideline for the management of gout. Arthritis Care Res 2020;72:744-760. || FitzGerald Dalbeth Mikuls 2020 American College of Rheumatology guideline management of gout Arthritis Care Res
+source: Holick MF, Binkley NC, Bischoff-Ferrari HA, et al. Evaluation, treatment, and prevention of vitamin D deficiency: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab 2011;96:1911-1930. || Holick Binkley Bischoff-Ferrari vitamin D deficiency Endocrine Society clinical practice guideline J Clin Endocrinol Metab 2011
