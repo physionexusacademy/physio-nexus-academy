@@ -6,6 +6,14 @@ import { CourseExam } from "./CourseExam";
 import { CourseProgress } from "./CourseProgress";
 import "../courses.css";
 
+/** Cut at a word boundary (never mid-word, never after a joining word); keeps the "Title: subtitle" keywords. */
+function wordClip(t: string, n: number): string {
+  if (t.length <= n) return t;
+  let out = t.slice(0, n + 1);
+  out = out.slice(0, Math.max(out.lastIndexOf(" "), 24));
+  return out.replace(/(?:[\s,;:—–-]+(?:and|or|the|a|an|of|to|in|on|for|with|from|vs))+$/i, "").replace(/[\s,;:—–-]+$/, "");
+}
+
 export const dynamicParams = false;
 export const generateStaticParams = () => COURSES.map((c) => ({ slug: c.slug }));
 
