@@ -9,12 +9,12 @@ import { hasStudentSession, SESSION_EVENT } from "@/lib/student/outbox";
 import { useLang } from "@/lib/lang";
 
 /**
- * Soft gate: these sections need a free My PNA account. The page itself is still sent to the browser and to search engines
+ * Soft gate (PNA Teacher at /learn is open to everyone): these sections need a free My PNA account. The page itself is still sent to the browser and to search engines
  * (so it stays findable); a signed-out visitor sees a sign-in card over it. Not gated on purpose: Home, Appointment, Home Visit,
  * the account pages, certificate verification, contact, legal pages and the RehabVerse patient side (patients sign in there separately).
  */
 const GATED = [
-  "/learn", "/academia", "/virtual-patient", "/skills", "/anatomy-explorer", "/manual-therapy", "/conditions",
+  "/academia", "/virtual-patient", "/skills", "/anatomy-explorer", "/manual-therapy", "/conditions",
   "/daily-challenge", "/courses", "/clinical-visual-atlas", "/msk-special-tests", "/leagues", "/health-calculators/posture/scan",
 ];
 export const isGatedPath = (path: string) => GATED.some((p) => path === p || path.startsWith(`${p}/`));
