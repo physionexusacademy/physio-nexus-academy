@@ -1,0 +1,46 @@
+slug: acupuncture-points-locating-with-cun-and-commonly-used-points
+title: Acupuncture Points — Locating with Cun and the Commonly Used Points
+area: Manual Therapy · Acupuncture
+level: Clinical
+best: Second year onwards
+minutes: 13
+hook: A point is only useful if you can find it every time on every body. The body inch makes that possible. || Point tabhi mufeed hai jab aap use har jism par har baar dhoondh sakein. Body inch (cun) yeh mumkin banata hai.
+goal: By the end you will measure with cun, locate six commonly used points, and name the cautions for each. || End tak aap cun se naapenge, chhe aam points dhoondhenge, aur har ek ki caution batayenge.
+say: A **cun** is a proportional body inch measured with the patient's own fingers: the thumb width is 1 cun, the index and middle fingers together are 1.5 cun, and four fingers are 3 cun. Common points include **LI4** (Hegu, on the back of the hand between thumb and index, in the web), **LI11** (Quchi, at the elbow crease end), **ST36** (Zusanli, 3 cun below the knee, one finger lateral to the shin), **GB34** (Yanglingquan, below the fibular head), **SP6** (Sanyinjiao, 3 cun above the medial malleolus) and **GB20** (Fengchi, below the occiput). Always confirm by palpation: look for a tender or tight spot near the expected place. || **Cun** body ka proportional inch hai jo mareez ki apni ungliyon se naapa jata hai: angootha ki chaudai 1 cun, shahadat aur beech ki ungli milakar 1.5 cun, aur chaar ungliyan 3 cun. Aam points mein **LI4** (Hegu, haath ki pusht par angootha aur shahadat ki ungli ke beech jhilli mein), **LI11** (Quchi, kuhni ki sikkar ke sire par), **ST36** (Zusanli, ghutne se 3 cun neeche, shin se ek ungli bahar), **GB34** (Yanglingquan, fibula ke sir ke neeche), **SP6** (Sanyinjiao, medial malleolus se 3 cun upar) aur **GB20** (Fengchi, occiput ke neeche) hain. Hamesha palpation se confirm karein: expected jagah ke qareeb dardnak ya tight jagah dhoondhein.
+figure: /teacher-img/acu/cun-measure.webp :: 700x360 :: Measuring with cun using the patient's own fingers. || Mareez ki apni ungliyon se cun naapna.
+analogy: Think of **sizing a shirt by the wearer, not the shop label**. A child and an adult have different cun, but the same point sits at the same proportion of the limb. || **Kameez ko pehnne wale se naapna, dukaan ke label se nahi.** Bachay aur baligh ke cun alag hain, magar wohi point limb ke usi tanasub par hota hai.
+compare: Six commonly used points || Chhe aam points
+head: Point || Point ;; Location (short) || Jagah (mukhtasar) ;; Caution || Caution
+row: LI4 || LI4 ;; Web between thumb and index, back of the hand || Angootha aur shahadat ki ungli ke beech, haath ki pusht ;; Avoid in pregnancy || Pregnancy mein bachein
+row: LI11 || LI11 ;; Lateral end of the elbow crease || Kuhni ki sikkar ka bahari sira ;; Superficial radial nerve is close; go shallow || Radial nerve qareeb hai; shallow jayein
+row: ST36 || ST36 ;; 3 cun below the knee, a finger lateral to the shin || Ghutne se 3 cun neeche, shin se ek ungli bahar ;; Check the common peroneal path; avoid if tissue is infected || Common peroneal ka raasta dekhein; infected tissue mein bachein
+row: GB34 || GB34 ;; Anterior and inferior to the fibular head || Fibula ke sir ke aage aur neeche ;; Common peroneal nerve nearby || Qareeb common peroneal nerve
+row: SP6 || SP6 ;; 3 cun above the medial malleolus, behind the tibia edge || Medial malleolus se 3 cun upar, tibia ke kinare ke peeche ;; Avoid in pregnancy; avoid over oedema or varicose veins || Pregnancy mein bachein; oedema ya varicose veins par bachein
+row: GB20 || GB20 ;; In the hollow below the occiput, between the muscles || Occiput ke neeche gaddhe mein, muscles ke beech ;; Needle toward the opposite eye, shallow; the brainstem is deep || Doosri aankh ki taraf, shallow; brainstem gehra hai
+check: How many cun are four fingers held together? || Chaar ungliyan milakar kitne cun?
+ok: "3 cun" || "3 cun" || Yes: measured at the middle knuckle. || Haan: beech ke knuckle par naapa.
+no: "1 cun" || "1 cun" || That is the thumb width. || Yeh angootha ki chaudai hai.
+no: "10 cun" || "10 cun" || Too large. || Bohat zyada.
+check: Which two points are generally avoided in pregnancy? || Pregnancy mein aam taur par kaun se do points se bachna hai?
+ok: "LI4 and SP6" || "LI4 aur SP6" || Yes: traditional and clinical caution. || Haan: traditional aur clinical caution.
+no: "ST36 and GB34" || "ST36 aur GB34" || These have different cautions. || In ki caution alag hai.
+no: "GB20 and LI11" || "GB20 aur LI11" || These have different cautions. || In ki caution alag hai.
+check: What confirms a point on the body? || Jism par point ki confirmation kis se hoti hai?
+ok: "Measurement plus palpation of a tender or tight spot" || "Naap aur dardnak ya tight jagah ki palpation" || Yes: both together. || Haan: dono saath.
+no: "A chart only" || "Sirf chart" || Bodies differ from charts. || Jism charts se alag hote hain.
+no: "The patient's guess" || "Mareez ka andaza" || Not reliable. || Qabil-e-aitmaad nahi.
+mistake: **Needling by chart alone.** Charts show typical positions, not your patient. Measure, palpate, check the nearby nerve, vessel and organ, and choose the depth to match. || **Sirf chart se needle lagana.** Charts aam position dikhate hain, aap ka mareez nahi. Naapein, palpate karein, qareeb ki nerve, vessel aur organ dekhein, aur depth us ke hisaab se chunein.
+clinic: **Mark the point with a skin pen or a fingernail press before cleaning.** Then clean, re-confirm the landmark and insert. This avoids needling the wrong spot after the skin is wet. || **Safai se pehle skin pen ya nakhun ke dabao se point nishan karein.** Phir saaf karein, landmark dobara confirm karein aur needle lagayein. Is se geele skin par ghalat jagah needle lagne se bachat hoti hai.
+safety: **Stay shallow near the thorax, neck base and kidney area.** Pneumothorax is rare but serious: sudden chest pain or breathlessness after needling needs urgent medical care. || **Thorax, gardan ke neeche aur kidney ke ilaaqe ke qareeb shallow rahein.** Pneumothorax kam magar seriyas hai: needling ke baad achanak chest mein dard ya saans phoolna fori medical care mangta hai.
+memory: **Measure, Palpate, Check, Needle.** || **Naapo, Chhuo, Dekho, Lagao.**
+summary: Use cun measured with the patient's own fingers, then confirm by palpation. || Mareez ki apni ungliyon se cun naapein, phir palpation se confirm karein.
+summary: Learn the cautions for each point, such as LI4 and SP6 in pregnancy. || Har point ki caution seekhein, jaise pregnancy mein LI4 aur SP6.
+summary: Stay shallow near the thorax, neck and kidney areas. || Thorax, gardan aur kidney ke ilaaqon ke qareeb shallow rahein.
+card: How many cun is the thumb width? || Angootha ki chaudai kitne cun? || 1 cun. || 1 cun.
+card: Where is ST36? || ST36 kahan hai? || 3 cun below the knee, a finger lateral to the shin. || Ghutne se 3 cun neeche, shin se ek ungli bahar.
+card: Which two points are avoided in pregnancy? || Pregnancy mein kaun se do points? || LI4 and SP6. || LI4 aur SP6.
+card: What is the sign of pneumothorax after needling? || Needling ke baad pneumothorax ki nishani? || Sudden chest pain or breathlessness. || Achanak chest mein dard ya saans phoolna.
+deeper: What the evidence really says || /learn/what-the-evidence-says-myth-busting || Common claims, checked. || Aam daawe, jaanche hue.
+deeper: Why treatments seem to work || /learn/why-treatments-seem-to-work || Context effects. || Context ke effects.
+source: White A, Cummings M, Filshie J. An Introduction to Western Medical Acupuncture. 2nd ed. Elsevier, 2018. || White Cummings Filshie Introduction to Western Medical Acupuncture
+source: Kendall DE. Dao of Chinese Medicine / WHO Standard Acupuncture Point Locations in the Western Pacific Region. WHO Western Pacific Region, 2008. || WHO Standard Acupuncture Point Locations Western Pacific Region 2008

@@ -30,6 +30,7 @@ export const EXAMS: Record<string, string> = {
   "dry-needling": "dry-needling",
   "cupping-therapy": "cupping-therapy",
   "iastm": "iastm",
+  "acupuncture-western-medical": "acupuncture-western-medical",
   "taping-kinesiology-tape": "taping-kinesiology-tape",
   "myofascial-release": "myofascial-release",
   "exercise-therapy-prescription": "exercise-therapy-prescription",
