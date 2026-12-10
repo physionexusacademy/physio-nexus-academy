@@ -158,7 +158,7 @@ export const COURSES: Course[] = [
     title: "Cupping Therapy for Physiotherapists",
     tagline: "Methods, pressure and dose, skin marks and safety, and what the evidence honestly supports.",
     level: "Practical · clinicians and DPT students",
-    hours: "6 modules + a 20-question timed exam",
+    hours: "10 modules + a 32-question timed exam",
     secondsPerQuestion: SECONDS_PER_QUESTION,
     passPercent: PASS_PERCENT,
     modules: [
@@ -168,6 +168,10 @@ export const COURSES: Course[] = [
       { title: "Evidence and honest claims", blurb: "What to tell patients.", lesson: "cupping-evidence-honest-claims-and-clinical-fit" },
       { title: "Claims audit", blurb: "Cupping, IASTM and MFR under scrutiny.", lesson: "cupping-iastm-myofascial-release-claims-audit" },
       { title: "Screening before any physical agent", blurb: "Contraindications and precautions.", lesson: "electrotherapy-contraindications-precautions" },
+      { title: "Regions and protocols", blurb: "Neck, back, shoulder and calf.", lesson: "cupping-regions-and-protocols-neck-upper-back-lumbar-shoulder-and-calf" },
+      { title: "Cupping with movement", blurb: "Myofascial decompression and progression.", lesson: "myofascial-decompression-cupping-with-movement-and-progression" },
+      { title: "Evidence by condition", blurb: "Neck, back, shoulder and recovery.", lesson: "cupping-evidence-by-condition-neck-back-shoulder-and-sports" },
+      { title: "Practice, consent and wet cupping limits", blurb: "Hygiene, consent and cases.", lesson: "cupping-in-practice-consent-hygiene-wet-cupping-limits-and-cases" },
     ],
   },
   {
@@ -211,7 +215,7 @@ export const COURSES: Course[] = [
     title: "IASTM: Instrument-Assisted Soft Tissue Mobilisation",
     tagline: "Tools, strokes, angle and pressure, safety, and an honest look at the evidence.",
     level: "Practical · clinicians and DPT students",
-    hours: "7 modules + a 20-question timed exam",
+    hours: "11 modules + a 32-question timed exam",
     secondsPerQuestion: SECONDS_PER_QUESTION,
     passPercent: PASS_PERCENT,
     modules: [
@@ -222,6 +226,10 @@ export const COURSES: Course[] = [
       { title: "Cyriax deep transverse friction", blurb: "A classic hands-on technique to compare.", href: "/manual-therapy/cyriax-deep-transverse-friction" },
       { title: "Soft tissue mobilisation", blurb: "Core hands-on soft tissue skills.", href: "/manual-therapy/soft-tissue-mobilization" },
       { title: "Claims audit", blurb: "Cupping, IASTM and MFR under scrutiny.", lesson: "cupping-iastm-myofascial-release-claims-audit" },
+      { title: "Regions and protocols", blurb: "Forearm, Achilles, plantar fascia, ITB and thoracic.", lesson: "iastm-regions-forearm-achilles-plantar-fascia-it-band-and-thoracic-protocols" },
+      { title: "Dose and rehabilitation", blurb: "Dose, tissue response and loading.", lesson: "iastm-dose-tissue-response-and-integrating-with-rehabilitation" },
+      { title: "Evidence by condition", blurb: "Tendinopathy, heel, back and shoulder.", lesson: "iastm-evidence-by-condition-tendinopathy-plantar-heel-back-and-shoulder" },
+      { title: "Practice, hygiene and cases", blurb: "Consent, tool care and documentation.", lesson: "iastm-in-practice-consent-hygiene-documentation-and-cases" },
     ],
   },
   {
