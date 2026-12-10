@@ -1,0 +1,44 @@
+slug: cardiac-markers-d-dimer-and-clotting-tests-troponin-bnp-and-inr
+title: Cardiac Markers and Clotting Tests: Troponin, BNP, D-dimer and INR
+area: Imaging & Reports
+level: Clinical
+best: Final year onwards
+minutes: 12
+hook: A few blood tests tell you whether the heart is injured, whether it is failing and whether the blood clots too fast or too slowly. They decide whether it is safe to treat today. || Kuch blood tests batate hain ke dil ko chot hai, dil fail ho raha hai ya khoon bohat jaldi ya der se jamta hai. Ye tay karte hain ke aaj ilaaj mehfooz hai ya nahi.
+goal: By the end you will explain troponin, BNP, D-dimer and INR in plain words and say how each changes what you do in rehab. || End tak aap troponin, BNP, D-dimer aur INR saaf alfaaz mein samjhayenge aur batayenge ke har ek rehab mein kya change lata hai.
+say: **Troponin** is released when heart muscle is injured; a rise and fall pattern in the right setting supports a **heart attack**. **BNP or NT-proBNP** rises when the heart is stretched, as in **heart failure**; a normal value makes heart failure unlikely. **D-dimer** is a clot breakdown product; a **normal result with a low clinical probability helps rule out a deep vein thrombosis or pulmonary embolism**, but a high value is not specific because surgery, infection, pregnancy and age raise it. **INR** shows how long blood takes to clot in people on **warfarin**; the usual target is **2.0 to 3.0**, and higher values mean a higher bleeding risk. || **Troponin** tab nikalta hai jab dil ke muscle ko chot lagti hai; sahi halaat mein barhne aur girne ka pattern **heart attack** ki support karta hai. **BNP ya NT-proBNP** tab barhta hai jab dil khincha hota hai, jaise **heart failure** mein; normal value ho to heart failure kam mumkin hai. **D-dimer** clot toot'ne se bannay wali cheez hai; **kam clinical imkan ke saath normal nateeja deep vein thrombosis ya pulmonary embolism ko rule out karne mein madad deta hai**, magar zyada value khaas nahi kyunke surgery, infection, pregnancy aur umar bhi ise barhate hain. **INR** batata hai ke **warfarin** lene walon mein khoon jamne mein kitna waqt lagta hai; aam hadaf **2.0 se 3.0** hai, aur zyada value ka matlab khoon behne ka zyada khatra.
+analogy: Think of **a building with three alarms**: a fire alarm for injury (troponin), a pressure gauge for strain (BNP) and a gauge for how fast water sets (INR). D-dimer is like **a smoke sensor** that goes off for many harmless reasons. || **Teen alarm wali imaarat** sochein: chot ke liye fire alarm (troponin), dabao ke liye gauge (BNP) aur ye batane wala gauge ke paani kitni jaldi jamta hai (INR). D-dimer **aisa smoke sensor** hai jo kai be-zarar wajahon par bhi baj jata hai.
+compare: What each test tells you || Har test kya batata hai
+head: Test || Test ;; Suggests || Kya batata hai ;; Rehab action || Rehab mein kya karein
+row: Troponin || Troponin ;; Heart muscle injury || Dil ke muscle ki chot ;; Do not start exercise; urgent medical review || Exercise shuru na karein; foran medical review
+row: BNP or NT-proBNP || BNP ya NT-proBNP ;; Heart failure strain || Heart failure ka dabao ;; Monitor weight, swelling, breathlessness; follow the medical plan || Wazan, sujan, saans ki tangi dekhein; medical plan par chalein
+row: D-dimer || D-dimer ;; Clot breakdown, not specific || Clot ka tootna, khaas nahi ;; Use with a score, such as Wells; do not treat a high value alone || Wells jaise score ke saath istemal karein; sirf zyada value par ilaaj na karein
+row: INR || INR ;; Bleeding risk on warfarin || Warfarin par khoon behne ka khatra ;; Above range: avoid deep tissue work and falls risk; tell the team || Hadd se zyada: gehra tissue kaam aur girne ka khatra na lein; team ko batayein
+check: Which test helps rule out a pulmonary embolism when the clinical probability is low? || Clinical imkan kam ho to pulmonary embolism rule out karne mein kaun sa test madad karta hai?
+ok: "A normal D-dimer" || "Normal D-dimer" || Yes: it is sensitive, so a normal result makes a clot unlikely. || Haan: ye sensitive hai, normal nateeja clot kam mumkin banata hai.
+no: "A raised D-dimer" || "Barha hua D-dimer" || Not specific. || Khaas nahi.
+no: "A normal INR" || "Normal INR" || INR is for warfarin control. || INR warfarin control ke liye hai.
+check: A patient on warfarin has an INR of 4.5 and wants deep tissue massage. What do you do? || Warfarin par mareez ka INR 4.5 hai aur wo gehri tissue massage chahta hai. Aap kya karenge?
+ok: "Do not give it; tell the medical team about the high INR" || "Na dein; medical team ko zyada INR batayein" || Yes: the bleeding risk is high. || Haan: khoon behne ka khatra zyada hai.
+no: "Give it at lower pressure" || "Kam dabao se dein" || Still unsafe. || Phir bhi ghair mehfooz.
+no: "Ignore INR" || "INR ko nazar andaz" || Never ignore it. || Kabhi nazar andaz na karein.
+check: What does a rising troponin show? || Barhta hua troponin kya dikhata hai?
+ok: "Injury to heart muscle" || "Dil ke muscle ko chot" || Yes. || Haan.
+no: "A fractured rib" || "Pasli ka fracture" || Not what troponin shows. || Troponin ye nahi dikhata.
+no: "A high cholesterol level" || "Zyada cholesterol" || That is a lipid test. || Ye lipid test hai.
+mistake: **Treating a high D-dimer as a clot.** Many conditions raise it. Use a clinical score first, and refer if the score or the examination suggests a clot. || **Zyada D-dimer ko clot samajhna.** Kai halatain ise barhati hain. Pehle clinical score istemal karein, aur score ya examination clot ki taraf ishara kare to refer karein.
+clinic: **Write the date of each result.** INR and troponin change daily. A result from last week may not describe today. || **Har result ki tareekh likhein.** INR aur troponin roz badalte hain. Pichhle haftay ka result aaj ki tasveer nahi ho sakta.
+safety: **Chest pain, a sudden fall in oxygen or a swollen painful calf are emergencies.** Stop, sit the patient down and call the medical team. Do not wait for blood results. || **Seenay ka dard, oxygen ka achanak girna ya sooji hui dard bhari calf emergencies hain.** Ruk jayein, mareez ko baithayein aur medical team ko bulayein. Blood results ka intezar na karein.
+memory: **Troponin hurts, BNP stretches, D-dimer screens, INR bleeds.** || **Troponin chot, BNP khinchaao, D-dimer screening, INR khoon behna.**
+summary: Troponin shows heart injury, BNP heart strain, D-dimer helps rule out clots and INR shows bleeding risk on warfarin. || Troponin dil ki chot, BNP dil ka dabao, D-dimer clots rule out karne mein madad aur INR warfarin par khoon behne ka khatra dikhata hai.
+summary: A high D-dimer alone proves nothing. || Sirf zyada D-dimer kuch sabit nahi karta.
+summary: Date every result and stop for emergencies. || Har result par tareekh likhein aur emergency mein ruk jayein.
+card: What does troponin show? || Troponin kya dikhata? || Heart muscle injury. || Dil ke muscle ki chot.
+card: What is the usual INR target on warfarin? || Warfarin par INR ka aam hadaf? || 2.0 to 3.0. || 2.0 se 3.0.
+card: When is a normal D-dimer useful? || Normal D-dimer kab kaam ka? || When clinical probability is low. || Jab clinical imkan kam ho.
+card: What does BNP suggest? || BNP kya batata? || Heart failure strain. || Heart failure ka dabao.
+deeper: Lab reports for physiotherapists || /learn/lab-reports-for-physiotherapists || General values. || Aam values.
+deeper: Haemostasis and clotting || /learn/haemostasis-clotting || The physiology. || Physiology.
+source: Thygesen K, Alpert JS, Jaffe AS, et al. Fourth universal definition of myocardial infarction (2018). Circulation 2018;138:e618-e651. || Thygesen Alpert Jaffe fourth universal definition of myocardial infarction 2018 Circulation
+source: McDonagh TA, Metra M, Adamo M, et al. 2021 ESC guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J 2021;42:3599-3726. || McDonagh Metra Adamo 2021 ESC guidelines diagnosis treatment acute chronic heart failure Eur Heart J
+source: Wells PS, Anderson DR, Rodger M, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med 2003;349:1227-1235. || Wells Anderson Rodger evaluation of D-dimer diagnosis suspected deep-vein thrombosis NEJM 2003

@@ -1,0 +1,44 @@
+slug: putting-investigations-together-which-test-answers-which-question
+title: Putting Investigations Together: Which Test Answers Which Question
+area: Clinical Reasoning
+level: Clinical
+best: Final year onwards
+minutes: 13
+hook: Imaging, ECG and blood tests are tools for answering questions, not a checklist. This lesson teaches you to start with the question and pick the cheapest safe test that can answer it. || Imaging, ECG aur blood tests sawalon ke jawab dene ke aale hain, checklist nahi. Ye lesson sikhata hai ke sawal se shuru karein aur sab se sasta mehfooz test chunein jo jawab de sake.
+goal: By the end you will match a clinical question to a test, judge how much a result should change your plan, and explain results to patients in plain words. || End tak aap clinical sawal ko test se milayenge, tay karenge ke result se plan kitna badalna chahiye aur mareez ko saaf alfaaz mein samjhayenge.
+say: Start with the **question**: Is there a fracture? Is the heart or lung safe for exercise? Is there infection, inflammation or bleeding risk? Which tissue is injured? Match the question to the test. **X-ray** shows bone and alignment. **CT** shows detailed bone and the chest. **MRI** shows soft tissue, nerve and marrow. **Ultrasound** shows tendon, muscle, fluid and veins in real time, without radiation. **ECG** shows heart rhythm and ischaemia. **Blood tests** show inflammation, organ function, glucose and clotting. **Nerve conduction studies** show nerve and muscle function. A test is worth doing only when its result could change what you do. A result also has to be weighed against **how likely the disease was before the test**: a positive test in a low-risk person is often a false alarm, and a negative test in a high-risk person does not rule disease out. || **Sawal** se shuru karein: kya fracture hai? Kya dil ya lung exercise ke liye mehfooz hain? Kya infection, inflammation ya khoon behne ka khatra hai? Kaun sa tissue zakhmi hai? Sawal ko test se milayein. **X-ray** haddi aur alignment dikhata hai. **CT** detailed haddi aur chest dikhata hai. **MRI** soft tissue, nerve aur marrow dikhata hai. **Ultrasound** tendon, muscle, paani aur veins ko radiation ke baghair live dikhata hai. **ECG** dil ki rhythm aur ischaemia dikhata hai. **Blood tests** inflammation, organ ki kaarkardagi, glucose aur clotting dikhate hain. **Nerve conduction studies** nerve aur muscle ki kaarkardagi dikhate hain. Test tab karna chahiye jab uska nateeja aap ka kaam badal sake. Nateeje ko is baat se bhi tolna hai ke **test se pehle bimari ka imkan kitna tha**: kam khatre wale mein positive test aksar jhoota alarm hota hai, aur zyada khatre wale mein negative test bimari rule out nahi karta.
+analogy: Choosing a test is like **choosing a tool from a toolbox**. A hammer is excellent for a nail and useless for a screw. The best tool depends on the job, not on what is newest. || Test chunna **toolbox se aala chunne** jaisa hai. Hathora keel ke liye behtareen aur pench ke liye bekaar hai. Behtar aala kaam par depend karta hai, naye hone par nahi.
+compare: Match the question to the test || Sawal ko test se milayein
+head: Question || Sawal ;; First test || Pehla test ;; Why || Kyun
+row: Fracture after a fall || Girne ke baad fracture ;; X-ray (use decision rules) || X-ray (decision rules se) ;; Fast and cheap || Tez aur sasta
+row: Tendon tear or fluid || Tendon tear ya paani ;; Ultrasound || Ultrasound ;; No radiation, live || Radiation nahi, live
+row: Nerve root compression with weakness || Weakness ke saath nerve root dabao ;; MRI, nerve conduction if unclear || MRI, wazeh na ho to nerve conduction ;; Shows the nerve and the disc || Nerve aur disc dikhata hai
+row: Safe to exercise with heart disease || Dil ki bimari mein exercise mehfooz? ;; ECG, vitals, exercise test || ECG, vitals, exercise test ;; Shows rhythm and effort limits || Rhythm aur mehnat ki hadein dikhata hai
+row: Possible clot || Clot ka shak ;; Wells score, D-dimer, Doppler ultrasound || Wells score, D-dimer, Doppler ultrasound ;; Score first, then test || Pehle score, phir test
+check: A 45-year-old has shoulder pain for four weeks, normal strength and a clear pattern of rotator cuff-related pain. What is the best first step? || 45 saal ke mareez ko chaar haftay se kandhe ka dard hai, taqat normal aur rotator cuff dard ka saaf pattern. Behtar pehla qadam?
+ok: "Clinical examination and exercise; no scan yet" || "Clinical examination aur exercise; abhi scan nahi" || Yes: a scan would not change the plan. || Haan: scan plan nahi badlega.
+no: "Order an MRI at once" || "Foran MRI" || Would likely show an incidental finding. || Aksar ittifaqi finding dikhayega.
+no: "Order a bone scan" || "Bone scan" || Not indicated. || Zaroorat nahi.
+check: A test with low sensitivity comes back negative. What can you conclude? || Kam sensitivity wala test negative aaya. Kya nateeja nikal sakte hain?
+ok: "Disease is still possible; it does not rule it out" || "Bimari phir bhi mumkin hai; ye rule out nahi karta" || Yes: a sensitive test rules out better. || Haan: sensitive test behtar rule out karta hai.
+no: "Disease is impossible" || "Bimari na mumkin" || Not necessarily. || Zaroori nahi.
+no: "The test was wrong" || "Test ghalat tha" || Not necessarily. || Zaroori nahi.
+check: How should you explain an incidental finding to a patient without symptoms from it? || Ittifaqi finding jis se symptoms nahi, mareez ko kaise samjhayein?
+ok: "Say how common it is and that it does not need treatment" || "Batayein ke kitni aam hai aur ilaaj ki zaroorat nahi" || Yes: it prevents needless worry. || Haan: be-wajah fikr se bachata hai.
+no: "Say you will keep watching it closely forever" || "Kahein ke hamesha qareeb se monitoring karenge" || Raises fear. || Darr barhata hai.
+no: "Do not mention it" || "Zikr hi na karein" || The patient has the right to know. || Mareez ko jaanne ka haq hai.
+mistake: **Ordering a test to feel safe rather than to answer a question.** Extra tests create incidental findings, anxiety and cost. Ask: what will I do differently with each possible result? || **Sawal ka jawab dene ke bajaye apne satisfaction ke liye test mangna.** Aur tests ittifaqi findings, fikr aur kharcha banate hain. Poochein: har mumkin result par main kya alag karunga?
+clinic: **Write the question in the referral.** 'Rule out fracture of the lateral malleolus after inversion injury' gets a better report than 'ankle pain'. || **Referral mein sawal likhein.** 'Inversion chot ke baad lateral malleolus fracture rule out' 'ankle dard' se behtar report dilata hai.
+safety: **Never let a normal test override a worrying examination.** If the patient worsens or new red flags appear, re-assess and escalate, whatever the earlier result was. || **Normal test ko pareshan kun examination par haavi na hone dein.** Mareez bigre ya nayi red flags aayein to dobara dekhein aur escalate karein, pehle result se qata nazar.
+memory: **Question, test, change, explain.** || **Sawal, test, change, samjhana.**
+summary: Start with the clinical question and choose the simplest safe test. || Clinical sawal se shuru karein aur sab se aasan mehfooz test chunein.
+summary: A result must be weighed against the chance of disease before the test. || Result ko test se pehle bimari ke imkan ke saath tolein.
+summary: Do a test only if its result could change what you do, and explain it plainly. || Test tab karein jab uska nateeja aap ka kaam badal sake, aur saaf alfaaz mein samjhayein.
+card: What does ultrasound show best? || Ultrasound kya behtar dikhata? || Tendon, muscle, fluid and veins in real time. || Tendon, muscle, paani aur veins live.
+card: What does MRI show best? || MRI kya behtar dikhata? || Soft tissue, nerve and marrow. || Soft tissue, nerve aur marrow.
+card: When is a test worthwhile? || Test kab faidamand? || When the result could change management. || Jab nateeja ilaaj badal sake.
+card: What does a negative test of low sensitivity show? || Kam sensitivity ka negative test kya? || It does not rule disease out. || Bimari rule out nahi hoti.
+deeper: Likelihood ratios and Bayes in diagnosis || /learn/likelihood-ratios-and-bayes-in-diagnosis || The maths of probability. || Imkan ka hisaab.
+deeper: Diagnostic accuracy studies || /learn/diagnostic-accuracy-studies-stard || How tests are evaluated. || Tests kaise parkhe jate hain.
+source: Sackett DL, Haynes RB, Guyatt GH, Tugwell P. Clinical Epidemiology: A Basic Science for Clinical Medicine. 2nd ed. Boston: Little, Brown; 1991. || Sackett Haynes Guyatt Tugwell Clinical Epidemiology basic science for clinical medicine
+source: Deyo RA, Diehl AK. Cancer as a cause of back pain: frequency, clinical presentation, and diagnostic strategies. J Gen Intern Med 1988;3:230-238. || Deyo Diehl cancer as a cause of back pain frequency clinical presentation diagnostic strategies
