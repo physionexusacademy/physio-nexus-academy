@@ -594,6 +594,19 @@
          "lesson": "fed-and-fasting-metabolism"
         }
        ]
+      },
+      {
+       "title": "Genes and haem",
+       "topics": [
+        {
+         "t": "DNA, RNA and Protein Synthesis — From Gene to Muscle Protein",
+         "lesson": "dna-rna-and-protein-synthesis-from-gene-to-muscle-protein"
+        },
+        {
+         "t": "Haem, Bilirubin and Jaundice — How the Body Recycles Red Cells",
+         "lesson": "haem-bilirubin-and-jaundice-how-the-body-recycles-red-cells"
+        }
+       ]
       }
      ]
     },
@@ -1170,6 +1183,19 @@
          "lesson": "steroids-and-injections"
         }
        ]
+      },
+      {
+       "title": "Purines and acid-base",
+       "topics": [
+        {
+         "t": "Purine Metabolism, Uric Acid and the Biochemistry of Gout",
+         "lesson": "purine-metabolism-uric-acid-and-the-biochemistry-of-gout"
+        },
+        {
+         "t": "Acid-Base Balance — Buffers and the Lung and Kidney Compensation",
+         "lesson": "acid-base-balance-buffers-and-the-lung-and-kidney-compensation"
+        }
+       ]
       }
      ]
     }
@@ -1310,6 +1336,19 @@
          "lesson": "radiculopathy-myelopathy-neuropathy"
         }
        ]
+      },
+      {
+       "title": "Swallowing and eye movement",
+       "topics": [
+        {
+         "t": "Larynx, Pharynx and the Anatomy of Swallowing",
+         "lesson": "larynx-pharynx-and-the-anatomy-of-swallowing"
+        },
+        {
+         "t": "Orbit and Extra-Ocular Muscles — Eye Movements and Cranial Nerve Palsies",
+         "lesson": "orbit-and-extra-ocular-muscles-eye-movements-and-cranial-nerve-palsies"
+        }
+       ]
       }
      ]
     },
@@ -1434,6 +1473,23 @@
          "lesson": "thyroid-adrenal-hormones"
         }
        ]
+      },
+      {
+       "title": "Special senses and temperature",
+       "topics": [
+        {
+         "t": "Hearing and the Cochlea — How Sound Becomes a Nerve Signal",
+         "lesson": "hearing-and-the-cochlea-how-sound-becomes-a-nerve-signal"
+        },
+        {
+         "t": "Hypothalamus and Thermoregulation — Fever, Heat Illness and Hypothermia",
+         "lesson": "hypothalamus-and-thermoregulation-fever-heat-illness-and-hypothermia"
+        },
+        {
+         "t": "Taste, Smell and the Chemical Senses",
+         "lesson": "taste-smell-and-the-chemical-senses"
+        }
+       ]
       }
      ]
     },
@@ -1540,6 +1596,60 @@
         {
          "t": "Workplace Ergonomics — Posture Advice, Desk Setup and Movement Breaks",
          "lesson": "workplace-ergonomics-posture-advice-and-desk-setup"
+        }
+       ]
+      },
+      {
+       "title": "Muscle and joint mechanics",
+       "topics": [
+        {
+         "t": "Length-Tension and Force-Velocity — Why a Muscle Is Strong at Some Lengths and Speeds",
+         "lesson": "length-tension-and-force-velocity"
+        },
+        {
+         "t": "Stability and Equilibrium — Forces, Newton's Laws and How We Keep Our Balance",
+         "lesson": "stability-and-equilibrium"
+        },
+        {
+         "t": "Force Couples and Stabilisation — Muscles Working in Teams",
+         "lesson": "force-couples-and-stabilisation"
+        },
+        {
+         "t": "Force Vectors and Pulleys — Breaking a Muscle's Pull into Parts",
+         "lesson": "force-vectors-and-pulleys"
+        },
+        {
+         "t": "The Screw-Home Mechanism and ACL Loading — How the Knee Locks and What Strains It",
+         "lesson": "knee-screw-home-and-acl-loading"
+        }
+       ]
+      },
+      {
+       "title": "Movement biomechanics",
+       "topics": [
+        {
+         "t": "Gait Kinetics — Ground Reaction Forces and Joint Moments in Walking",
+         "lesson": "gait-kinetics-forces-and-moments"
+        },
+        {
+         "t": "Running Biomechanics — How Running Differs From Walking",
+         "lesson": "running-biomechanics"
+        },
+        {
+         "t": "Walking Aids and Biomechanics — Sticks, Crutches and Frames",
+         "lesson": "walking-aids-biomechanics"
+        },
+        {
+         "t": "Pronation and Supination in Gait — The Foot as Shock Absorber and Lever",
+         "lesson": "foot-pronation-supination-gait"
+        },
+        {
+         "t": "Common Gait Deviations — Seeing the Limp and Finding Its Cause",
+         "lesson": "common-gait-deviations"
+        },
+        {
+         "t": "Muscle Activity During Gait — Who Works, When, and Why Most of It Is Braking",
+         "lesson": "muscle-activity-during-gait"
         }
        ]
       }
@@ -1671,6 +1781,27 @@
          "lesson": "exercise-physiology-across-the-lifespan-children-women-and-older-adults"
         }
        ]
+      },
+      {
+       "title": "Muscle, load and injury",
+       "topics": [
+        {
+         "t": "Muscle Fibre Types — Slow-Twitch and Fast-Twitch",
+         "lesson": "muscle-fibre-types"
+        },
+        {
+         "t": "Motor Units and Grading of Force — How You Lift a Cup or a Car Tyre",
+         "lesson": "motor-units-grading-force"
+        },
+        {
+         "t": "Training Load and Injury Risk — Building Athletes, Not Breaking Them",
+         "lesson": "training-load-injury-risk"
+        },
+        {
+         "t": "Tissue Load Tolerance and Overuse Injury — Why \"Too Much, Too Soon\" Hurts",
+         "lesson": "load-tolerance-and-overuse-injury"
+        }
+       ]
       }
      ]
     },
@@ -1772,6 +1903,48 @@
         {
          "t": "Graded Exposure and Graded Activity for Fear and Avoidance",
          "lesson": "graded-exposure-and-graded-activity-for-fear-and-avoidance"
+        }
+       ]
+      },
+      {
+       "title": "Professional practice and safety",
+       "topics": [
+        {
+         "t": "Negligence, Complaints and Professional Liability — Protecting Patients and Yourself",
+         "lesson": "negligence-complaints-and-professional-liability"
+        },
+        {
+         "t": "Incidents and Complaints — Report, Learn and Protect Everyone",
+         "lesson": "incident-reporting-and-handling-complaints"
+        },
+        {
+         "t": "Working in a Team and Writing a Good Referral Letter",
+         "lesson": "working-in-a-team-and-writing-referral-letters"
+        },
+        {
+         "t": "Writing Down Your Reasoning — Notes That Show Why, Not Only What",
+         "lesson": "documenting-your-reasoning"
+        },
+        {
+         "t": "Writing Clear Clinical Notes — SOAP, Consent and Safe Records",
+         "lesson": "clinical-notes-soap-documentation"
+        }
+       ]
+      },
+      {
+       "title": "Consent, culture and supervision",
+       "topics": [
+        {
+         "t": "Informed Consent and Mental Capacity in Physiotherapy Practice",
+         "lesson": "informed-consent-and-mental-capacity-in-physiotherapy-practice"
+        },
+        {
+         "t": "Working With Interpreters and Family — Cross-Cultural Communication in Clinic",
+         "lesson": "working-with-interpreters-and-family-cross-cultural-communication-in-clinic"
+        },
+        {
+         "t": "Delegation and Supervision — Working Safely With Assistants and Students",
+         "lesson": "delegation-and-supervision-working-safely-with-assistants-and-students"
         }
        ]
       }
@@ -1881,6 +2054,31 @@
          "lesson": "bone-metastases-and-pathological-fracture"
         }
        ]
+      },
+      {
+       "title": "Immunity, infection and healing",
+       "topics": [
+        {
+         "t": "White Blood Cells and Immunity — The Body's Defence Force",
+         "lesson": "white-blood-cells-and-immunity"
+        },
+        {
+         "t": "Antibiotics and Antimicrobial Resistance — Using Them Wisely",
+         "lesson": "antibiotics-and-antimicrobial-resistance"
+        },
+        {
+         "t": "Immunisation and Vaccine-Preventable Disease — The Pakistan EPI and Rehabilitation Relevance",
+         "lesson": "immunisation-and-vaccine-preventable-disease"
+        },
+        {
+         "t": "Inflammatory Markers and the Blood Count — CRP, ESR, Haemoglobin and Platelets",
+         "lesson": "inflammatory-markers-and-blood-count"
+        },
+        {
+         "t": "Scars — Hypertrophic, Keloid and Contracture, and What Helps",
+         "lesson": "scar-types-keloid-and-hypertrophic"
+        }
+       ]
       }
      ]
     },
@@ -1924,6 +2122,10 @@
         {
          "t": "Low-level laser and photobiomodulation",
          "lesson": "low-level-laser-and-photobiomodulation"
+        },
+        {
+         "t": "Shockwave, Laser, TECAR and PEMF — The Electrophysical Agents, Honestly",
+         "lesson": "shockwave-laser-tecar-pemf-evidence"
         }
        ]
       },
@@ -1991,6 +2193,27 @@
         {
          "t": "Biofeedback — EMG and Pressure Training for Muscle Control",
          "lesson": "biofeedback-emg-and-pressure-training-for-muscle-control"
+        }
+       ]
+      },
+      {
+       "title": "Specialised currents and fields",
+       "topics": [
+        {
+         "t": "Microcurrent (MENS) — Low-Intensity Current for Healing and Pain",
+         "lesson": "microcurrent-mens-low-intensity-current-for-healing-and-pain"
+        },
+        {
+         "t": "High-Voltage Pulsed Current and Electrical Stimulation for Wound Healing",
+         "lesson": "high-voltage-pulsed-current-and-electrical-stimulation-for-wound-healing"
+        },
+        {
+         "t": "Iontophoresis — Driving Drugs Through the Skin with Current",
+         "lesson": "iontophoresis-driving-drugs-through-the-skin-with-current"
+        },
+        {
+         "t": "Pulsed Electromagnetic Field Therapy (PEMF) — Bone Healing and Pain",
+         "lesson": "pulsed-electromagnetic-field-therapy-pemf-bone-healing-and-pain"
         }
        ]
       }
@@ -2107,6 +2330,31 @@
         {
          "t": "Nutrition for Diabetes, Obesity and Bone Health in Rehabilitation",
          "lesson": "nutrition-for-diabetes-obesity-and-bone-health-in-rehabilitation"
+        }
+       ]
+      },
+      {
+       "title": "Health across the lifespan",
+       "topics": [
+        {
+         "t": "Exercise Physiology Across the Lifespan — Children, Women and Older Adults",
+         "lesson": "exercise-physiology-across-the-lifespan-children-women-and-older-adults"
+        },
+        {
+         "t": "Exercise in Heat, Cold and Altitude — Environmental Physiology",
+         "lesson": "exercise-in-heat-cold-and-altitude-environmental-physiology"
+        },
+        {
+         "t": "Overtraining, Detraining and Recovery — Planning the Training Load",
+         "lesson": "overtraining-detraining-and-recovery-planning-the-training-load"
+        },
+        {
+         "t": "Diabetes Mellitus — What Goes Wrong and How Exercise Helps",
+         "lesson": "diabetes-mellitus"
+        },
+        {
+         "t": "Hypertension — The Silent Risk in Almost Every Clinic",
+         "lesson": "hypertension"
         }
        ]
       }
@@ -2351,6 +2599,65 @@
          "lesson": "thyroid-disorders-and-rehabilitation"
         }
        ]
+      },
+      {
+       "title": "Rheumatology, blood and immune disease",
+       "topics": [
+        {
+         "t": "Rheumatoid Arthritis — Diagnosis, Joint Protection and Exercise",
+         "lesson": "rheumatoid-arthritis-diagnosis-joint-protection-and-exercise"
+        },
+        {
+         "t": "Gout, Pseudogout and Septic Arthritis — The Hot Swollen Joint",
+         "lesson": "gout-pseudogout-and-septic-arthritis-the-hot-swollen-joint"
+        },
+        {
+         "t": "Lupus, Scleroderma and Myositis — Connective Tissue Diseases for Physiotherapists",
+         "lesson": "lupus-scleroderma-and-myositis-connective-tissue-diseases-for-physiotherapists"
+        },
+        {
+         "t": "Thalassaemia, Sickle Cell and Haemophilia — Joint Care and Safe Exercise",
+         "lesson": "thalassaemia-sickle-cell-and-haemophilia-joint-care-and-safe-exercise"
+        }
+       ]
+      },
+      {
+       "title": "Gut, liver and infection",
+       "topics": [
+        {
+         "t": "Liver Disease — Cirrhosis, Hepatitis and What It Means for Rehabilitation",
+         "lesson": "liver-disease-cirrhosis-hepatitis-and-what-it-means-for-rehabilitation"
+        },
+        {
+         "t": "Gastrointestinal Disease — Reflux, Peptic Ulcer, IBD and IBS in the Physiotherapy Clinic",
+         "lesson": "gastrointestinal-disease-reflux-peptic-ulcer-ibd-and-ibs-in-the-physiotherapy-clinic"
+        },
+        {
+         "t": "Fever and Tropical Illness in Pakistan — Typhoid, Dengue and Malaria",
+         "lesson": "fever-and-tropical-illness-in-pakistan-typhoid-dengue-and-malaria"
+        }
+       ]
+      },
+      {
+       "title": "Heart, lung and brain",
+       "topics": [
+        {
+         "t": "Rheumatic Fever and Valvular Heart Disease in Rehabilitation",
+         "lesson": "rheumatic-fever-and-valvular-heart-disease-in-rehabilitation"
+        },
+        {
+         "t": "Stroke and TIA — Causes, Risk Factors and Secondary Prevention for Physiotherapists",
+         "lesson": "stroke-and-tia-causes-risk-factors-and-secondary-prevention-for-physiotherapists"
+        },
+        {
+         "t": "Chest Pain — Cardiac or Musculoskeletal? The Physiotherapist's Decision",
+         "lesson": "chest-pain-cardiac-or-musculoskeletal-the-physiotherapists-decision"
+        },
+        {
+         "t": "Lung Cancer, Pleural Effusion and Pneumothorax — Recognition and Rehab",
+         "lesson": "lung-cancer-pleural-effusion-and-pneumothorax-recognition-and-rehab"
+        }
+       ]
       }
      ]
     },
@@ -2448,6 +2755,35 @@
         {
          "t": "Rotator Cuff Repair Rehabilitation — Protection, Motion and Strength Phases",
          "lesson": "rotator-cuff-repair-rehabilitation-phases-protection-motion-and-strength"
+        }
+       ]
+      },
+      {
+       "title": "Specialist surgery and pain control",
+       "topics": [
+        {
+         "t": "Laparoscopic Versus Open Surgery — Incisions, Pain and Early Mobilisation",
+         "lesson": "laparoscopic-versus-open-surgery-incisions-pain-and-early-mobilisation"
+        },
+        {
+         "t": "Thoracic Surgery — Lobectomy, Thoracotomy, VATS and Chest Drains",
+         "lesson": "thoracic-surgery-lobectomy-thoracotomy-vats-and-chest-drains"
+        },
+        {
+         "t": "Vascular Surgery — Aneurysm Repair, Bypass and Carotid Surgery Rehabilitation",
+         "lesson": "vascular-surgery-aneurysm-repair-bypass-and-carotid-surgery-rehabilitation"
+        },
+        {
+         "t": "Plastic and Reconstructive Surgery — Skin Grafts, Flaps and Scar Care",
+         "lesson": "plastic-and-reconstructive-surgery-skin-grafts-flaps-and-hand-and-scar-care"
+        },
+        {
+         "t": "Neurosurgery — Craniotomy, Shunts and Spinal Decompression for Physiotherapists",
+         "lesson": "neurosurgery-craniotomy-shunts-and-spinal-decompression-for-physiotherapists"
+        },
+        {
+         "t": "Pain Control After Surgery — Analgesic Ladder, PCA, Nerve Blocks and Timing Physiotherapy",
+         "lesson": "pain-control-after-surgery-analgesic-ladder-pca-nerve-blocks-and-timing-physiotherapy"
         }
        ]
       }
@@ -2922,6 +3258,27 @@
          "lesson": "mobility-stretching-and-home-programme-adherence"
         }
        ]
+      },
+      {
+       "title": "Relaxation, coordination and mobility training",
+       "topics": [
+        {
+         "t": "Relaxation Techniques — Jacobson, Breathing and Guided Imagery for Physiotherapists",
+         "lesson": "relaxation-techniques-jacobson-breathing-and-guided-imagery-for-physiotherapists"
+        },
+        {
+         "t": "Frenkel Exercises and Coordination Training for Ataxia",
+         "lesson": "frenkel-exercises-and-coordination-training-for-ataxia"
+        },
+        {
+         "t": "Bed Mobility and Transfers — Rolling, Sit-to-Stand and Bed-to-Chair Skills",
+         "lesson": "bed-mobility-and-transfers-rolling-sit-to-stand-and-bed-to-chair-skills"
+        },
+        {
+         "t": "Gait Training With Aids — Walking Frames, Crutches and Sticks Step by Step",
+         "lesson": "gait-training-with-aids-walking-frames-crutches-and-sticks-step-by-step"
+        }
+       ]
       }
      ]
     },
@@ -3207,6 +3564,35 @@
          "lesson": "demography-and-vital-health-statistics"
         }
        ]
+      },
+      {
+       "title": "Nutrition and communicable disease in the community",
+       "topics": [
+        {
+         "t": "Nutrition Basics for Physiotherapists: Energy, Protein and Hydration",
+         "lesson": "nutrition-basics-for-physiotherapists-energy-protein-and-hydration"
+        },
+        {
+         "t": "Malnutrition Screening with MUST and Rehabilitation",
+         "lesson": "malnutrition-screening-with-must-and-rehabilitation"
+        },
+        {
+         "t": "Preventing Type 2 Diabetes — Lifestyle Change That Works",
+         "lesson": "type-2-diabetes-prevention-and-lifestyle"
+        },
+        {
+         "t": "Fever and Tropical Illness in Pakistan — Typhoid, Dengue and Malaria",
+         "lesson": "fever-and-tropical-illness-in-pakistan-typhoid-dengue-and-malaria"
+        },
+        {
+         "t": "Hypertension — The Silent Risk in Almost Every Clinic",
+         "lesson": "hypertension"
+        },
+        {
+         "t": "Falls Risk Assessment and a Prevention Programme for Older Adults",
+         "lesson": "falls-risk-assessment-and-prevention-programme-in-older-adults"
+        }
+       ]
       }
      ]
     },
@@ -3308,6 +3694,35 @@
         {
          "t": "Non-parametric tests and ANOVA",
          "lesson": "non-parametric-tests-and-anova"
+        }
+       ]
+      },
+      {
+       "title": "Sampling, agreement and appraisal",
+       "topics": [
+        {
+         "t": "Sampling Methods — Random, Stratified, Cluster and Convenience Samples",
+         "lesson": "sampling-methods-random-stratified-cluster-and-convenience-samples"
+        },
+        {
+         "t": "ICC and Kappa — Measuring Reliability in Physiotherapy Tests",
+         "lesson": "icc-and-kappa-measuring-reliability-in-physiotherapy-tests"
+        },
+        {
+         "t": "Bland-Altman Plots — Agreement Between Two Measurement Methods",
+         "lesson": "bland-altman-plots-agreement-between-two-measurement-methods"
+        },
+        {
+         "t": "Logistic Regression — Odds Ratios and Predicting Yes-or-No Outcomes",
+         "lesson": "logistic-regression-odds-ratios-and-predicting-yes-or-no-outcomes"
+        },
+        {
+         "t": "Sensitivity, Specificity and Likelihood Ratios — Using a Diagnostic Test",
+         "lesson": "sensitivity-specificity-and-likelihood-ratios-using-a-diagnostic-test"
+        },
+        {
+         "t": "Appraising a Randomised Trial — PEDro Scale and Risk of Bias",
+         "lesson": "appraising-a-randomised-trial-pedro-scale-and-risk-of-bias"
         }
        ]
       }

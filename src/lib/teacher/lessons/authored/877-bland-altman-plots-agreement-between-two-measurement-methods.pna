@@ -1,0 +1,39 @@
+slug: bland-altman-plots-agreement-between-two-measurement-methods
+title: Bland-Altman Plots — Agreement Between Two Measurement Methods
+area: Clinical Reasoning
+level: Foundation
+best: 4th year
+minutes: 8
+hook: A phone app and a goniometer both measure knee flexion. Correlation says they move together, but not that they agree. || Phone app aur goniometer dono knee flexion napte hain. Correlation batata hai ke saath chalte hain, ye nahi ke agree karte hain.
+goal: By the end, you'll read a Bland-Altman plot and decide if two methods can be swapped. || End tak aap Bland-Altman plot parh kar tay kar sakenge ke do methods badle ja sakte hain ya nahi.
+
+say: A **Bland-Altman plot** puts the **mean of the two methods** on the x-axis and the **difference between them** on the y-axis. The **bias** is the **average difference**; the **limits of agreement (LoA)** are **mean difference ± 1.96 SD**, containing about **95%** of differences. Look for **systematic bias** (line far from zero) and **proportional bias** (spread fans out). || **Bland-Altman plot** mein x-axis par **dono methods ka average** aur y-axis par **dono ka farq** hota hai. **Bias** **average farq** hai; **limits of agreement (LoA)** **mean farq ± 1.96 SD** hain, jin mein lagbhag **95%** farq aate hain. **Systematic bias** (line zero se door) aur **proportional bias** (expansion barhta hai) dekhein.
+say: The plot does not say if agreement is **good enough**; **you decide** using **clinical tolerance**. If the LoA is **±5° and the MDC is 8°**, the methods can be swapped; if the LoA is **±20°**, they cannot. **Correlation (r)** can be **0.95** even when one device reads **15° higher** every time. || Plot ye nahi batata ke agreement **kafi achchi** hai; **aap faisla karte hain** **clinical tolerance** se. Agar LoA **±5° aur MDC 8°** hai to methods badle ja sakte hain; agar LoA **±20°** hai to nahi. **Correlation (r)** **0.95** ho sakta hai chahe ek device har dafa **15° zyada** parhe.
+analogy: Two clocks can **tick together (high correlation)** yet **show different times**. Bland-Altman checks the time difference. || Do ghariyan **saath chal sakti hain (zyada correlation)** magar **alag waqt dikhayein**. Bland-Altman waqt ka farq check karta hai.
+check: What are the limits of agreement? || Limits of agreement kya hain?
+ok: Mean difference ± 1.96 SD || Mean farq ± 1.96 SD || Yes. || Haan.
+no: Mean ± SEM || Mean ± SEM || No. || Nahi.
+no: Range of the data || Data ki range || No. || Nahi.
+check: The plot's centre line is at +6° on a goniometer vs app. This is || Goniometer aur app ke plot ki beech wali line +6° par hai. Ye hai
+ok: Bias — the app reads 6° different || Bias — app 6° alag parhti hai || Yes. || Haan.
+no: Perfect agreement || Perfect agreement || No. || Nahi.
+no: Random error only || Sirf random ghalti || No. || Nahi.
+mistake: **Using correlation to show two methods agree.** Correlation measures association, not agreement. || **Correlation se agreement dikhana.** Correlation taluq napta hai, agreement nahi.
+check: Who decides if the LoA is acceptable? || LoA acceptable hai ya nahi, kaun tay karta hai?
+ok: The clinician, using clinical tolerance || Clinician, clinical tolerance se || Yes. || Haan.
+no: The software || Software || No. || Nahi.
+no: The p-value || p-value || No. || Nahi.
+memory: **"Mean on x, Difference on y, ±1.96 SD."** || **"x par Mean, y par Farq, ±1.96 SD."**
+clinic: **Use the same method for follow-up** unless the LoA is smaller than your MDC. || **Follow-up mein wohi method use karein** jab tak LoA aap ke MDC se chhota na ho.
+reveal: Why is r misleading for agreement? || Agreement ke liye r gumrah kyun? || r ignores constant offset and scale differences, so devices that never match can still have r near 1. || r constant offset aur scale ka farq ignore karta hai, is liye jo devices kabhi match nahi karte un ka bhi r 1 ke qareeb ho sakta hai.
+summary: Bland-Altman shows bias and limits of agreement. || Bland-Altman bias aur limits of agreement dikhata hai.
+summary: LoA is mean difference ± 1.96 SD. || LoA mean farq ± 1.96 SD hai.
+summary: Acceptability depends on clinical tolerance. || Acceptable hona clinical tolerance par hai.
+card: Bias? || Bias? || Average difference. || Average farq.
+card: LoA? || LoA? || ±1.96 SD of differences. || Farq ke ±1.96 SD.
+card: x-axis? || x-axis? || Mean of two methods. || Dono ka average.
+card: Proportional bias? || Proportional bias? || Spread grows with size. || Size ke saath expansion barhta hai.
+deeper: Reliability, validity and MDC || /learn/measurement-properties-reliability-validity-mdc || Measurement. || Measurement.
+deeper: Effect sizes and confidence intervals || /learn/effect-sizes-confidence-intervals-p-values || Interpreting numbers. || Numbers samajhna.
+source: Bland JM, Altman DG. Lancet. 1986;1:307-310. || Bland Altman limits of agreement
+source: Giavarina D. Biochem Med. 2015;25:141-151. || Bland-Altman analysis understanding

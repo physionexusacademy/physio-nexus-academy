@@ -1,0 +1,39 @@
+slug: thoracic-surgery-lobectomy-thoracotomy-vats-and-chest-drains
+title: Thoracic Surgery — Lobectomy, Thoracotomy, VATS and Chest Drains
+area: Post-operative Rehab
+level: Clinical
+best: 3rd year
+minutes: 9
+hook: After a lung operation every breath hurts, yet coughing is the only way to clear the lungs. A physio who knows the incision, the drain and the pain plan can turn a risky week into a safe one. || Lung ke operation ke baad har saans dard karti hai lekin khansi hi lung saaf karne ka raasta hai. Jo physio cheera, drain aur dard ka plan jaanta hai wo khatarnak hafta mehfooz bana sakta hai.
+goal: By the end, you'll describe thoracotomy and VATS, explain drains and plan early post-operative physio. || End tak aap thoracotomy aur VATS bayan, drains samjha aur ibtidai post-operative physio ka plan bana sakenge.
+
+say: **Lobectomy** removes a lung lobe (for cancer or disease); **pneumonectomy** removes a whole lung; **segmentectomy** removes a segment. **Open thoracotomy** cuts through ribs and muscle (latissimus dorsi, serratus anterior) giving **severe pain, shoulder stiffness and weak coughing**; **VATS (video-assisted thoracoscopic surgery)** uses **small ports** with **less pain and faster recovery**. After surgery **one or two chest drains** remove **air and fluid** and keep the lung expanded; air leaks show as **bubbling in the drain bottle**. Risks: **atelectasis, pneumonia, air leak, arrhythmia (AF), pain and frozen shoulder**. || **Lobectomy** lung ka lobe nikalti hai (cancer ya bimari ke liye); **pneumonectomy** poora lung; **segmentectomy** aik segment. **Open thoracotomy** pasliyon aur muscle (latissimus dorsi, serratus anterior) se cheerti hai jis se **severe dard, kandhe ki sakhti aur kamzor khansi**; **VATS (video-assisted thoracoscopic surgery)** **chhote ports** se hoti hai jis mein **kam dard aur tez recovery**. Surgery ke baad **aik ya do chest drains** **hawa aur paani** nikalte aur lung ko phoolaye rakhte hain; hawa ka leak **drain bottle mein bulbule** dikhata hai. Khatray: **atelectasis, pneumonia, air leak, arrhythmia (AF), dard aur frozen shoulder**.
+say: **Physio**: **before**: **teach breathing exercises, supported cough, shoulder exercises and stop smoking**; **after**: **sit up early, deep breathing and incentive spirometry, supported cough, early walking with the drain (bottle below chest level, never clamped)**, **active shoulder and neck range on the operated side** to prevent stiffness and **posture correction**; **analgesia** (epidural, paravertebral block or PCA) must be good before you work. **Pneumonectomy**: **lie on the operated side is avoided only if surgeon says** and **watch for fluid overload**. **Stop and call the team** for **sudden breathlessness, rising oxygen need, surgical emphysema, a drain that stops swinging or falls out, or heavy bleeding**. || **Physio**: **pehle**: **breathing exercises, sahare ki khansi, kandhe ki exercises aur cigarette chhodna sikhayein**; **baad mein**: **jaldi baithna, gehri saans aur incentive spirometry, sahare ki khansi, drain ke saath jaldi chalna (bottle chest se neeche, kabhi clamp nahi)**, **operated taraf ka kandha aur gardan ka active range** sakhti se bachne ke liye aur **posture ki accuracy**; **analgesia** (epidural, paravertebral block ya PCA) kaam se pehle achcha hona chahiye. **Pneumonectomy**: **operated taraf lait'na surgeon ki ijazat se** aur **paani ka bojh dekhein**. **Rukein aur team ko bulayein**: **achanak saans phoolna, oxygen ki zaroorat barhna, surgical emphysema, drain ka hilna band hona ya nikal jana, ya bhaari khoon behna**.
+analogy: A chest drain is **a one-way valve on a balloon**: it lets air and fluid out but stops them coming back, so the lung can stay inflated. || Chest drain **ghubaare par aik taraf wala vaalv** hai: hawa aur paani nikalne deta hai lekin wapas nahi aane deta, is liye lung phoola rehta hai.
+check: Which approach usually has less pain and faster recovery? || Kaunsa approach aam taur par kam dard aur tez recovery deta hai?
+ok: VATS || VATS || Yes. || Haan.
+no: Open thoracotomy || Open thoracotomy || More painful. || Zyada dardnak.
+no: Pneumonectomy || Pneumonectomy || Major surgery. || Bari surgery.
+mistake: **Clamping a chest drain to make walking easier.** A clamped drain can cause a tension pneumothorax. Keep the bottle below chest level and move it with the patient. || **Chalne ko aasan banane ke liye chest drain clamp karna.** Clamp shuda drain tension pneumothorax kar sakta hai. Bottle chest se neeche rakhein aur patient ke saath le jayein.
+check: Bubbling in the drain bottle suggests: || Drain bottle mein bulbule ka matlab:
+ok: An air leak || Hawa ka leak || Yes. || Haan.
+no: Normal fluid drainage || Aam paani ka nikalna || No bubbling. || Bulbule nahi.
+no: Drain is blocked || Drain band hai || A blocked drain stops swinging. || Band drain hilna band kar deta hai.
+check: Why do shoulder exercises matter after thoracotomy? || Thoracotomy ke baad kandhe ki exercises kyun ahem?
+ok: Muscle cutting and pain cause shoulder stiffness || Muscle kutne aur dard se kandha sakht ho jata hai || Yes. || Haan.
+no: To strengthen the lungs directly || Lung seedha mazboot karne ke liye || No. || Nahi.
+no: They are unimportant || Ghair ahem hain || No. || Nahi.
+memory: **"Drain: below, never clamp, watch swing and bubbles."** || **"Drain: neeche, kabhi clamp nahi, hilna aur bulbule dekhein."**
+clinic: **Give analgesia time to work.** Coordinate with the nurse so the pain medicine peaks when you start deep breathing and walking. || **Analgesia ko asar karne ka waqt dein.** Nurse ke saath coordinate karein taake dard ki dawa tab zyada asar kare jab aap saans aur chalna shuru karein.
+reveal: Why does thoracotomy lead to frozen shoulder? || Thoracotomy se frozen shoulder kyun? || The incision cuts shoulder girdle muscles and pain causes guarding, so the arm is moved less and the capsule tightens. || Cheera kandhe ke muscles kaat'ta hai aur dard se bachao hota hai, is liye bazu kam hilta hai aur capsule sakht hota hai.
+summary: VATS has less pain than thoracotomy; lobectomy removes a lobe. || VATS mein thoracotomy se kam dard hai; lobectomy aik lobe nikalti hai.
+summary: Drains need care: below chest level, no clamping. || Drains ki care: chest se neeche, clamp nahi.
+summary: Early mobilisation, breathing and shoulder exercises prevent complications. || Jaldi movement, saans aur kandhe ki exercises complications rokti hain.
+card: VATS? || VATS? || Video-assisted thoracoscopic surgery. || Video-assisted thoracoscopic surgery.
+card: Pneumonectomy? || Pneumonectomy? || Removal of a whole lung. || Poora lung nikalna.
+card: Drain purpose? || Drain ka goal? || Remove air and fluid. || Hawa aur paani nikalna.
+card: Surgical emphysema? || Surgical emphysema? || Air under the skin, report it. || Skin ke neeche hawa, report karein.
+deeper: Airway clearance techniques || /learn/airway-clearance-techniques-acbt-positioning-huffing-and-devices || Chest clearance. || Chest saaf karna.
+deeper: Cardiac surgery: sternotomy rehabilitation || /learn/cardiac-surgery-sternotomy-rehabilitation || Chest surgery. || Chest surgery.
+source: Agostini P, et al. Postoperative pulmonary complications following thoracic surgery. Thorax. 2010;65:815-818. || thoracic surgery physiotherapy
+source: Reeve J, et al. Physiotherapy after lung resection. Cochrane Database Syst Rev. 2018. || lung resection rehabilitation

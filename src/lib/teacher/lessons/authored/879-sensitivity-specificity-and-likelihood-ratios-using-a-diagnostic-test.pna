@@ -1,0 +1,39 @@
+slug: sensitivity-specificity-and-likelihood-ratios-using-a-diagnostic-test
+title: Sensitivity, Specificity and Likelihood Ratios — Using a Diagnostic Test
+area: Clinical Reasoning
+level: Foundation
+best: 4th year
+minutes: 8
+hook: A positive test does not mean disease. How much it should change your mind depends on the test and on how likely the disease was before. || Positive test ka matlab bimari nahi. Ye aap ki soch kitni badle, test aur bimari ke pehle ke chance par hai.
+goal: By the end, you'll calculate sensitivity, specificity and likelihood ratios from a 2×2 table. || End tak aap 2×2 table se sensitivity, specificity aur likelihood ratios nikal sakenge.
+
+say: From a **2×2 table**: **Sensitivity** = true positives ÷ all diseased (**catches disease**; **SnNout** — a sensitive test, when negative, rules **out**). **Specificity** = true negatives ÷ all healthy (**avoids false alarms**; **SpPin** — a specific test, when positive, rules **in**). **Predictive values** change with **prevalence**; sensitivity and specificity **do not**. || **2×2 table** se: **Sensitivity** = true positives ÷ tamam bimar (**bimari pakarti hai**; **SnNout** — sensitive test negative ho to bimari **rad**). **Specificity** = true negatives ÷ tamam sehatmand (**jhoote alarm se bachati hai**; **SpPin** — specific test positive ho to bimari **pakki**). **Predictive values** **prevalence** se badalte hain; sensitivity aur specificity **nahi**.
+say: **Likelihood ratios** combine both: **LR+ = sensitivity ÷ (1 − specificity)**, **LR− = (1 − sensitivity) ÷ specificity**. **LR+ >10** or **LR− <0.1** gives **large shifts** in probability; **2–5 / 0.2–0.5** gives small shifts; **~1** is useless. Use **pre-test probability** (your estimate) → apply LR → **post-test probability** (Fagan nomogram). || **Likelihood ratios** dono ko milate hain: **LR+ = sensitivity ÷ (1 − specificity)**, **LR− = (1 − sensitivity) ÷ specificity**. **LR+ >10** ya **LR− <0.1** **bari change** dete hain; **2–5 / 0.2–0.5** chhoti; **~1** bekaar. **Pre-test probability** (aap ka andaza) → LR lagayein → **post-test probability** (Fagan nomogram).
+analogy: A test is like **a smoke alarm**: high sensitivity rarely misses fire, high specificity rarely rings for toast. || Test **smoke alarm** jaisa hai: zyada sensitivity aag kam miss karti hai, zyada specificity toast par kam bajti hai.
+check: SnNout means || SnNout ka matlab?
+ok: A sensitive test, when negative, rules out || Sensitive test negative ho to bimari rad || Yes. || Haan.
+no: A specific test, when negative, rules out || Specific test negative ho to rad || No. || Nahi.
+no: Both rule in || Dono pakka karte hain || No. || Nahi.
+check: Which LR+ shifts probability most? || Kaunsa LR+ probability sab se zyada badalta hai?
+ok: 12 || 12 || Yes. || Haan.
+no: 1.5 || 1.5 || No. || Nahi.
+no: 1.0 || 1.0 || No. || Nahi.
+mistake: **Ignoring pre-test probability.** A positive test in a low-risk patient is often still a false alarm. || **Pre-test probability ignore karna.** Kam khatre wale patient mein positive test aksar phir bhi jhoota alarm hota hai.
+check: Which changes with prevalence? || Kya prevalence se badalta hai?
+ok: Positive predictive value || Positive predictive value || Yes. || Haan.
+no: Sensitivity || Sensitivity || No. || Nahi.
+no: Specificity || Specificity || No. || Nahi.
+memory: **"Sn-N-out, Sp-P-in; LR >10 or <0.1 moves you."** || **"Sn-N-out, Sp-P-in; LR >10 ya <0.1 farq dalta hai."**
+clinic: **Cluster tests**: three positive specific tests together beat one. || **Tests ko jama karein**: teen positive specific tests ek se behtar hain.
+reveal: Why can a good test mislead? || Achcha test gumrah kyun kar sakta hai? || If the disease is rare, most positives are false even with high specificity, since predictive value depends on prevalence. || Agar bimari rare ho to zyada specificity ke bawajood zyada tar positives jhoote hote hain, kyun ke predictive value prevalence par hai.
+summary: Sensitivity catches disease; specificity avoids false alarms. || Sensitivity bimari pakarti hai; specificity jhoote alarm se bachati hai.
+summary: LRs apply to any prevalence. || LR har prevalence par lagta hai.
+summary: Always start from pre-test probability. || Hamesha pre-test probability se shuru karein.
+card: SpPin? || SpPin? || Specific, positive rules in. || Specific, positive = pakki.
+card: LR+? || LR+? || Sens ÷ (1−Spec). || Sens ÷ (1−Spec).
+card: LR−? || LR−? || (1−Sens) ÷ Spec. || (1−Sens) ÷ Spec.
+card: Useless LR? || Bekaar LR? || About 1. || Around 1.
+deeper: Study design questions || /learn/which-design-answers-which-question || Design. || Design.
+deeper: Reliability and validity || /learn/measurement-properties-reliability-validity-mdc || Test quality. || Test ka standard.
+source: Sackett DL, et al. Evidence-Based Medicine. 2nd ed. 2000. || sensitivity specificity likelihood ratio
+source: Jaeschke R, et al. JAMA. 1994;271:703-707. || users guides diagnostic test likelihood ratios

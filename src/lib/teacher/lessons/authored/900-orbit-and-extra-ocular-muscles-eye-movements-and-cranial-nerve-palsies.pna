@@ -1,0 +1,39 @@
+slug: orbit-and-extra-ocular-muscles-eye-movements-and-cranial-nerve-palsies
+title: Orbit and Extra-Ocular Muscles — Eye Movements and Cranial Nerve Palsies
+area: Neurology
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: Double vision after a head injury or stroke points to a cranial nerve. Knowing six small muscles and three nerves gives quick answers at the bedside. || Sir ki chot ya stroke ke baad double nazar cranial nerve ki taraf ishara karti hai. Chhe chhote muscles aur teen nervon ko jaan kar bedside par jaldi jawab milte hain.
+goal: By the end, you'll name the six eye muscles, their nerves and a quick palsy test. || End tak aap aankh ke chhe muscles, un ki nervein aur palsy ka tez test bata sakenge.
+
+say: Each eye has **six muscles**: **lateral rectus (abducts; CN VI)**, **medial rectus (adducts; CN III)**, **superior rectus (up, mostly when abducted; CN III)**, **inferior rectus (down when abducted; CN III)**, **superior oblique (down when adducted; CN IV)** and **inferior oblique (up when adducted; CN III)**. **Memory: "LR6 SO4, rest are 3"**. The **levator palpebrae (CN III)** lifts the lid. || Har aankh mein **chhe muscles**: **lateral rectus (bahar; CN VI)**, **medial rectus (andar; CN III)**, **superior rectus (oopar, zyada tar bahar ghoomne par; CN III)**, **inferior rectus (neeche, bahar ghoomne par; CN III)**, **superior oblique (andar ghoom kar neeche; CN IV)** aur **inferior oblique (andar ghoom kar oopar; CN III)**. **Yaad: "LR6 SO4, baqi 3"**. **Levator palpebrae (CN III)** palak uthata hai.
+say: **Test the 'H' pattern**: ask the patient to **follow your finger in an H** while keeping the head still; note **limitation, double vision and nystagmus**. **CN III palsy**: **ptosis, eye 'down and out', dilated pupil** (if **compressive aneurysm**); **CN IV palsy**: **vertical double vision, head tilt away from the lesion**; **CN VI palsy**: **cannot abduct, horizontal double vision** (**raised intracranial pressure** may cause a **false-localising** CN VI palsy). **Sudden painful CN III palsy with dilated pupil is an emergency**. || **'H' pattern test**: patient ko sir **sakit** rakh kar **H mein ungli ka peecha** karwayein; **hadd, double nazar aur nystagmus** note karein. **CN III palsy**: **ptosis, aankh 'neeche aur bahar', phailti hui pupil** (**compressive aneurysm** mein); **CN IV palsy**: **vertical double nazar, sir lesion se door jhukta hai**; **CN VI palsy**: **bahar nahi ghoom sakti, horizontal double nazar** (**barhta intracranial pressure** **false-localising** CN VI palsy kar sakta hai). **Achanak dardnaak CN III palsy phailti pupil ke saath emergency hai**.
+analogy: The eye is **a ball in a socket pulled by six ropes**; paralyse one rope and the ball drifts toward the opposite pull, giving double vision. || Aankh **socket mein gend** hai jo chhe rassiyon se khinchti hai; ek rassi kamzor ho to gend ulti kheench ki taraf jhuk jati hai aur double nazar aati hai.
+check: Which muscle does CN VI supply? || CN VI kaunsa muscle chalati hai?
+ok: Lateral rectus || Lateral rectus || Yes. || Haan.
+no: Medial rectus || Medial rectus || No. || Nahi.
+no: Superior oblique || Superior oblique || No. || Nahi.
+check: 'Down and out' eye suggests || 'Neeche aur bahar' aankh batati hai
+ok: CN III palsy || CN III palsy || Yes. || Haan.
+no: CN VI palsy || CN VI palsy || No. || Nahi.
+no: CN IV palsy || CN IV palsy || No. || Nahi.
+mistake: **Missing a dilated pupil in a CN III palsy.** A painful palsy with a blown pupil may mean an aneurysm: send for emergency care. || **CN III palsy mein phailti pupil miss karna.** Dard aur phailti pupil ka matlab aneurysm ho sakta hai: emergency bhejein.
+check: Which nerve supplies superior oblique? || Superior oblique kaunsi nerve chalati hai?
+ok: CN IV || CN IV || Yes. || Haan.
+no: CN III || CN III || No. || Nahi.
+no: CN VI || CN VI || No. || Nahi.
+memory: **"LR6 SO4, rest 3."** || **"LR6 SO4, baqi 3."**
+clinic: **Do the H test** in every head injury and stroke, and record any double vision. || **Har sir ki chot aur stroke mein H test karein** aur double nazar likhein.
+reveal: Why does CN VI palsy often appear in raised ICP? || Barhte ICP mein CN VI palsy kyun aati hai? || The nerve has a long intracranial course and is stretched when the brainstem shifts down. || Nerve ka intracranial raasta lamba hai aur brainstem neeche khiskne par kheench jati hai.
+summary: Six muscles are supplied by CN III, IV and VI. || Chhe muscles CN III, IV aur VI chalate hain.
+summary: The H test finds the weak muscle. || H test kamzor muscle batata hai.
+summary: A painful CN III palsy with dilated pupil is urgent. || Dardnaak CN III palsy phailti pupil ke saath urgent hai.
+card: LR6? || LR6? || Lateral rectus, CN VI. || Lateral rectus, CN VI.
+card: SO4? || SO4? || Superior oblique, CN IV. || Superior oblique, CN IV.
+card: CN III sign? || CN III nishani? || Down, out, ptosis. || Neeche, bahar, ptosis.
+card: Test? || Test? || H pattern. || H pattern.
+deeper: Cranial nerves || /learn/cranial-nerves || All 12. || Tamam 12.
+deeper: Visual pathway and eye movements || /learn/visual-pathway-and-eye-movements || Pathway. || Raasta.
+source: Standring S. Gray's Anatomy. 42nd ed. 2020; Orbit. || extra-ocular muscles cranial nerves
+source: Brazis PW, et al. Localization in Clinical Neurology. 7th ed. 2017. || ocular motor palsy

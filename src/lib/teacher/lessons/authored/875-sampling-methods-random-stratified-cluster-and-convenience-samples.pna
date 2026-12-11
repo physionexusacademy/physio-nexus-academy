@@ -1,0 +1,39 @@
+slug: sampling-methods-random-stratified-cluster-and-convenience-samples
+title: Sampling Methods — Random, Stratified, Cluster and Convenience Samples
+area: Clinical Reasoning
+level: Foundation
+best: 4th year
+minutes: 8
+hook: A study of 40 patients from one private clinic cannot speak for a whole province. How you pick participants decides whether results travel. || Ek private clinic ke 40 patients par study poore sooba ki baat nahi kar sakti. Aap participants kaise chunte hain, ye tay karta hai ke nateeje door tak chalein ya nahi.
+goal: By the end, you'll name the main sampling methods and judge which one a study used. || End tak aap sampling ke bade tareeqay bata aur parakh sakenge ke study ne konsa use kiya.
+
+say: **Probability sampling** gives every member a **known chance** of selection: **simple random** (lottery), **systematic** (every 5th patient), **stratified** (random within groups such as age or sex) and **cluster** (randomly pick whole clinics or villages). **Non-probability sampling** is cheaper but biased: **convenience** (whoever is available), **purposive** (chosen on purpose), **snowball** (participants recruit others) and **quota**. || **Probability sampling** mein har fard ko **maloom chance** milta hai: **simple random** (qurra andazi), **systematic** (har 5wan patient), **stratified** (umar ya gender jaise groups ke andar random) aur **cluster** (poore clinics ya gaon random chunna). **Non-probability sampling** sasti magar biased hai: **convenience** (jo mil jaye), **purposive** (soch kar chunna), **snowball** (participants dusron ko laayein) aur **quota**.
+say: Good sampling needs a **sampling frame** (a list of the target population). **Stratified** sampling guarantees small groups are represented; **cluster** sampling saves travel but gives **less precise** results, so it needs a **larger sample**. Most physiotherapy trials use **convenience samples** and then **randomise** to groups, which protects **internal validity** but limits **generalisability**. Always read **who was excluded** and **response rate**. || Achchi sampling ke liye **sampling frame** (target population ki list) chahiye. **Stratified** sampling chhote groups ki numainda-gi pakki karti hai; **cluster** sampling safar bachati hai magar **kam durust** hai, is liye **bara sample** chahiye. Zyada tar physio trials **convenience sample** lete hain aur phir groups mein **randomise** karte hain, jo **internal validity** bachata hai lekin **generalisability** kam karta hai. Hamesha **kis ko exclude kiya** aur **response rate** parhein.
+analogy: Sampling is like **tasting soup**: stir the pot (random) before one spoon, or you taste only the salt at the top (convenience). || Sampling **soup chakhne** jaisi hai: ek chammach se pehle pateela hilayein (random), warna sirf oopar ka namak chakhenge (convenience).
+check: Which method gives every member a known chance? || Kaunsa tareeqa har fard ko maloom chance deta hai?
+ok: Simple random sampling || Simple random sampling || Yes. || Haan.
+no: Convenience sampling || Convenience sampling || No. || Nahi.
+no: Snowball sampling || Snowball sampling || No. || Nahi.
+check: A researcher picks 5 random hospitals and tests all their patients. This is || Researcher 5 random hospitals chunta hai aur un ke tamam patients test karta hai. Ye hai
+ok: Cluster sampling || Cluster sampling || Yes. || Haan.
+no: Quota sampling || Quota sampling || No. || Nahi.
+no: Systematic sampling || Systematic sampling || No. || Nahi.
+mistake: **Calling a convenience sample random.** Randomising to groups is not random sampling of the population. || **Convenience sample ko random kehna.** Groups mein randomise karna population ka random sample nahi hota.
+check: Main weakness of convenience sampling? || Convenience sampling ki bari kamzori?
+ok: Selection bias, poor generalisability || Selection bias, kamzor generalisability || Yes. || Haan.
+no: Too expensive || Bohat mehnga || No. || Nahi.
+no: Needs a sampling frame || Sampling frame chahiye || No. || Nahi.
+memory: **"Random = known chance. Convenient = biased."** || **"Random = maloom chance. Convenient = biased."**
+clinic: **Ask 'Would my patient have qualified?'** before applying a trial to your clinic. || **Poochein 'Kya mera patient is trial mein aata?'** apne clinic mein lagane se pehle.
+reveal: Why is cluster sampling less precise? || Cluster sampling kam durust kyun? || People in the same cluster are alike, so each adds less new information than an independent person; the design effect needs a bigger sample. || Ek cluster ke log milte-julte hote hain, is liye har ek naya kam maloomat deta hai; design effect ko bara sample chahiye.
+summary: Probability sampling gives known selection chances. || Probability sampling maloom chance deti hai.
+summary: Convenience samples are common but biased. || Convenience samples aam hain magar biased.
+summary: Random allocation is not random sampling. || Random allocation random sampling nahi.
+card: Stratified? || Stratified? || Random within groups. || Groups ke andar random.
+card: Snowball? || Snowball? || Participants recruit others. || Participants dusron ko laate hain.
+card: Sampling frame? || Sampling frame? || List of the target population. || Target population ki list.
+card: Cluster weakness? || Cluster ki kamzori? || Less precise. || Kam durust.
+deeper: Sampling bias and generalisability || /learn/sampling-bias-and-generalisability || External validity. || External validity.
+deeper: Sample size and power || /learn/sample-size-and-power-intuition || How many. || Kitne.
+source: Hulley SB, et al. Designing Clinical Research. 4th ed. 2013; Ch 3. || sampling methods
+source: Bhattacherjee A. Social Science Research. 2012. || probability nonprobability sampling

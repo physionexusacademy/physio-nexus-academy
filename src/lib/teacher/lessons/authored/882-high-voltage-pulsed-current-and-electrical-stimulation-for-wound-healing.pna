@@ -1,0 +1,39 @@
+slug: high-voltage-pulsed-current-and-electrical-stimulation-for-wound-healing
+title: High-Voltage Pulsed Current and Electrical Stimulation for Wound Healing
+area: Electrotherapy
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: Pressure ulcers cost weeks of care. Electrical stimulation is one of the few physical agents with some trial support for chronic wounds. || Pressure ulcers mein hafton ki dekh-bhaal lagti hai. Electrical stimulation un chand physical agents mein hai jin ki chronic wounds par kuch trial support hai.
+goal: By the end, you'll explain HVPC, how it is used on wounds and its limits. || End tak aap HVPC, zakhm par uska istemal aur limits bata sakenge.
+
+say: **HVPC (high-voltage pulsed current)** uses **twin-peak pulses of very short duration (about 100 µs)** with **high peak voltage (up to 500 V)** but **low average current**, which is **comfortable**. For wounds, electrodes are placed **in or around the wound**: the **active electrode** over the wound bed (moist gauze) and the **dispersive** electrode **15–30 cm away**. Typical use: **45 minutes**, **daily or 5 times a week**; **polarity may change** between healing stages. || **HVPC (high-voltage pulsed current)** **bohat chhote twin-peak pulses (around 100 µs)** deta hai, **zyada peak voltage (500 V tak)** magar **kam average current**, jo **araam deh** hai. Zakhm ke liye electrodes **zakhm ke andar ya aas-paas**: **active electrode** zakhm par (geeli gauze) aur **dispersive electrode** **15–30 cm door**. Aam istemal: **45 minute**, **roz ya hafte mein 5 din**; healing ke stages mein **polarity badli** ja sakti hai.
+say: A Cochrane review found **electrical stimulation may speed healing of pressure ulcers**, but the **evidence quality is low to moderate**. It should be an **adjunct** to **pressure relief, nutrition, moisture control and dressings**, not a **replacement**. **Never place over infected deep tissue, osteomyelitis, malignancy or near pacemakers**, and **clean skin and check** for **burns under electrodes**. || Cochrane review ke hisaab se **electrical stimulation pressure ulcers ki healing tez kar sakti hai**, magar **evidence ka standard kam se darmiyana** hai. Ye **pressure relief, diet, nami ka control aur dressings** ka **madadgar** hona chahiye, **badal** nahi. **Gehre infected tissue, osteomyelitis, tumour ya pacemaker ke qareeb kabhi nahi**, aur **electrodes ke neeche jalne** ki **jaanch** karein.
+analogy: HVPC is like **a sharp, quick tap rather than a long push**: a strong brief pulse that does not heat the tissue or tire the patient. || HVPC **lambe dhakke ke bajaye tez chhoti thapki** jaisa hai: taqatwar chhota pulse jo tissue ko garam nahi karta aur patient ko nahi thakata.
+check: HVPC average current is || HVPC ka average current hota hai
+ok: Low, so it is comfortable || Kam, is liye araam deh || Yes. || Haan.
+no: Very high || Bohat zyada || No. || Nahi.
+no: The same as TENS at 80 mA || 80 mA TENS ke barabar || No. || Nahi.
+check: Where does the dispersive electrode go? || Dispersive electrode kahan lagta hai?
+ok: 15–30 cm from the wound || Zakhm se 15–30 cm door || Yes. || Haan.
+no: Inside the wound || Zakhm ke andar || No. || Nahi.
+no: On the heart || Dil par || No. || Nahi.
+mistake: **Treating the wound with electricity alone.** Pressure, moisture and nutrition must be fixed first. || **Sirf bijli se zakhm ka ilaaj.** Pehle pressure, nami aur diet theek karein.
+check: Which is a contraindication? || Kaunsi contraindication hai?
+ok: Osteomyelitis under the electrode || Electrode ke neeche osteomyelitis || Yes. || Haan.
+no: Clean granulating wound || Saaf granulating zakhm || No. || Nahi.
+no: Intact skin nearby || Qareeb sahi skin || No. || Nahi.
+memory: **"HVPC = high voltage, low average current, adjunct only."** || **"HVPC = zyada voltage, kam average current, sirf madadgar."**
+clinic: **Check skin under electrodes** after every session for redness or burns. || **Har session ke baad electrodes ke neeche skin** surkh ya jalne ke liye dekhein.
+reveal: Why is HVPC comfortable at high voltage? || Zyada voltage par bhi HVPC araam deh kyun? || The pulse is very short, so little charge passes and average current is low. || Pulse bohat chhota hai, is liye charge kam guzarta hai aur average current kam.
+summary: HVPC uses very short high-voltage pulses. || HVPC bohat chhote high-voltage pulses use karta hai.
+summary: It may help pressure ulcer healing as an adjunct. || Ye pressure ulcer ki healing mein madadgar ho sakta hai.
+summary: Pressure relief and care come first. || Pressure relief aur dekh-bhaal pehle.
+card: HVPC pulse? || HVPC pulse? || About 100 µs twin peak. || Around 100 µs twin peak.
+card: Session time? || Session ka waqt? || About 45 min. || Around 45 min.
+card: Dispersive? || Dispersive? || 15–30 cm away. || 15–30 cm door.
+card: Priority? || Pehle kya? || Pressure relief. || Pressure relief.
+deeper: Wound healing and assessment || /learn/wound-healing-and-assessment || Healing. || Healing.
+deeper: Safety and documentation || /learn/electrical-safety-and-documentation || Safety. || Protection.
+source: Cochrane. Electrical stimulation for pressure ulcers. Aziz Z, et al. 2015. || electrical stimulation pressure ulcers
+source: Houghton PE. Phys Ther. 2013 electrical stimulation wound healing review. || HVPC wound healing

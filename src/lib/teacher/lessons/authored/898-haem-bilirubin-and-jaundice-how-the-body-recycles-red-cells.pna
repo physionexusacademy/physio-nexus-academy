@@ -1,0 +1,39 @@
+slug: haem-bilirubin-and-jaundice-how-the-body-recycles-red-cells
+title: Haem, Bilirubin and Jaundice — How the Body Recycles Red Cells
+area: Pathology
+level: Foundation
+best: 1st year
+minutes: 8
+hook: Yellow eyes in a patient with hepatitis or a newborn raise a quick question: where does bilirubin come from? The answer is old red blood cells. || Hepatitis ya naye paida hue bachay ki peeli aankhein ek sawal uthati hain: bilirubin kahan se aata hai? Jawab purane khoon ke surkh cells.
+goal: By the end, you'll trace haem to bilirubin and separate the three types of jaundice. || End tak aap haem se bilirubin tak raasta bata kar jaundice ki teen qismein alag kar sakenge.
+
+say: **Red cells live about 120 days**, then macrophages in the **spleen** break them down. **Globin** becomes amino acids; **iron** is recycled; **haem** becomes **biliverdin → unconjugated (indirect) bilirubin**, which is **fat-soluble** and carried by **albumin** to the **liver**. The liver **conjugates** it (to **conjugated or direct bilirubin**, water-soluble), which goes via **bile** to the gut, becomes **urobilinogen/stercobilin** (**brown stool**) and **some is excreted in urine** as **urobilin**. || **Surkh cells around 120 din** jeete hain, phir **tilli** ke macrophages unhein toorte hain. **Globin** amino acids banta hai; **iron** dobara istemal hota hai; **haem** **biliverdin → unconjugated (indirect) bilirubin** banta hai, jo **charbi mein ghulanshil** hai aur **albumin** se **jigar** tak jata hai. Jigar isay **conjugate** karta hai (**conjugated ya direct bilirubin**, paani mein ghulanshil), jo **bile** se aanton mein jata hai, **urobilinogen/stercobilin** (**bhoora stool**) banta hai aur **kuch urine mein urobilin** ke tor par nikalta hai.
+say: **Jaundice** (bilirubin **above about 2.5 mg/dL**) has three types: **pre-hepatic** (**haemolysis**: too much unconjugated bilirubin; **thalassaemia, sickle cell, malaria**), **hepatic** (**hepatitis, cirrhosis**: both types, dark urine), **post-hepatic or obstructive** (**gallstones, pancreatic cancer**: **conjugated** bilirubin backs up; **pale stool, dark urine, itching**). **Newborn jaundice** is common as **liver enzymes are immature**. For therapists: **jaundice with abdominal or back pain, weight loss or fever** needs **urgent medical referral**. || **Jaundice** (bilirubin **around 2.5 mg/dL se zyada**) ki teen qismein: **pre-hepatic** (**haemolysis**: zyada unconjugated bilirubin; **thalassaemia, sickle cell, malaria**), **hepatic** (**hepatitis, cirrhosis**: dono qisam, gehra urine), **post-hepatic ya obstructive** (**pittha ki pathri, pancreas ka cancer**: **conjugated** bilirubin ruk jata hai; **safaid stool, gehra urine, khujli**). **Naye bachon ki jaundice** aam hai kyun ke **jigar ke enzymes kache** hote hain. Therapists ke liye: **pet ya kamar dard, wazan kam hone ya bukhar ke saath jaundice** ko **fori refer** karein.
+analogy: Bilirubin is **a courier chain**: the spleen packs the parcel (unconjugated), albumin carries it, the liver gift-wraps it (conjugated) and the bile duct delivers it to the gut. A break anywhere gives a different yellow. || Bilirubin **courier ka silsila** hai: tilli parcel banati hai (unconjugated), albumin le jata hai, jigar usay lapait'ta hai (conjugated) aur bile duct aanton tak pahunchati hai. Kahin bhi barrier alag peelapan deti hai.
+check: Which bilirubin is fat-soluble? || Kaunsa bilirubin charbi mein ghulanshil hai?
+ok: Unconjugated (indirect) || Unconjugated (indirect) || Yes. || Haan.
+no: Conjugated (direct) || Conjugated (direct) || No. || Nahi.
+no: Urobilin || Urobilin || No. || Nahi.
+check: Pale stool and dark urine suggest || Safaid stool aur gehra urine batate hain
+ok: Obstructive jaundice || Obstructive jaundice || Yes. || Haan.
+no: Haemolysis only || Sirf haemolysis || No. || Nahi.
+no: Normal || Normal || No. || Nahi.
+mistake: **Ignoring jaundice with abdominal pain.** It may signal a blocked duct or cancer. Refer promptly. || **Pet dard ke saath jaundice ko ignore karna.** Ye duct ki barrier ya cancer ho sakti hai. Fori refer karein.
+check: Where are old red cells broken down? || Purane surkh cells kahan toote hain?
+ok: Spleen || Tilli || Yes. || Haan.
+no: Skin || Skin || No. || Nahi.
+no: Bone || Haddi || No. || Nahi.
+memory: **"Spleen → Albumin → Liver → Bile → Gut."** || **"Tilli → Albumin → Jigar → Bile → Aanten."**
+clinic: **Ask about stool and urine colour** in any yellow patient. || **Peelay patient se stool aur urine ka rang poochein.**
+reveal: Why is conjugated bilirubin in urine but unconjugated is not? || Conjugated bilirubin urine mein kyun, unconjugated kyun nahi? || Conjugated is water-soluble so the kidney filters it; unconjugated is bound to albumin and fat-soluble. || Conjugated paani mein ghulanshil hai is liye gurda chhan'ta hai; unconjugated albumin se bandha aur charbi mein ghulanshil hai.
+summary: Haem becomes bilirubin, processed by the liver. || Haem bilirubin banta hai, jigar usay process karta hai.
+summary: Jaundice has pre-hepatic, hepatic and post-hepatic causes. || Jaundice ki pre-hepatic, hepatic aur post-hepatic wajoohat hain.
+summary: Jaundice with pain or weight loss needs referral. || Dard ya wazan kam ke saath jaundice refer karein.
+card: RBC life? || RBC ki umar? || 120 days. || 120 din.
+card: Obstructive stool? || Obstructive stool? || Pale. || Safaid.
+card: Haemolysis? || Haemolysis? || Unconjugated rises. || Unconjugated barhta hai.
+card: Newborn? || Naya paida shuda? || Immature liver. || Kacha jigar.
+deeper: Erythropoiesis and anaemia || /learn/erythropoiesis-and-anaemia || Red cells. || Surkh cells.
+deeper: Liver and kidney function tests || /learn/liver-and-kidney-function-tests || Labs. || Labs.
+source: Lieberman M, Peet A. Marks' Basic Medical Biochemistry. 5th ed. 2018. || bilirubin metabolism
+source: Roche SP, Kobos R. Am Fam Physician. 2004;69:299-304. || jaundice adults

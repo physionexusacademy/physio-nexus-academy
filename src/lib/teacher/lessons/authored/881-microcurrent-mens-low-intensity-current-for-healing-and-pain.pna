@@ -1,0 +1,39 @@
+slug: microcurrent-mens-low-intensity-current-for-healing-and-pain
+title: Microcurrent (MENS) — Low-Intensity Current for Healing and Pain
+area: Electrotherapy
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: Some devices deliver current you cannot even feel. Microcurrent works below the sensory threshold, so the claim is about tissue, not sensation. || Kuch devices aisa current dete hain jo mehsoos hi nahi hota. Microcurrent sensory threshold se neeche kaam karta hai, is liye daawa tissue ka hai, ehsaas ka nahi.
+goal: By the end, you'll describe microcurrent, its proposed effects and the honest evidence. || End tak aap microcurrent, uske possible asar aur real evidence bata sakenge.
+
+say: **Microcurrent (MENS or MET)** uses **very low current, under 1000 µA (1 mA)**, **below the level you feel**. The proposed idea: the body has a natural **injury current** (the "current of injury") that helps **cell migration and ATP**, and an external microcurrent **mimics** it to speed **wound and tendon healing**. Waveforms are usually **monophasic or biphasic**, delivered by **probes or pads** for **20–60 minutes**. || **Microcurrent (MENS ya MET)** **bohat kam current, 1000 µA (1 mA) se kam** deta hai, jo **mehsoos nahi hota**. Khayal ye hai ke jism mein natural **injury current** hota hai jo **cell migration aur ATP** mein madad karta hai, aur bahar ka microcurrent isay **nakal** kar ke **zakhm aur tendon healing** tez karta hai. Waveform aam tor par **monophasic ya biphasic** hota hai, **probes ya pads** se **20–60 minute**.
+say: The **evidence is mixed**: some trials show faster **wound and ulcer healing**, others show **no benefit for pain**; **systematic reviews** call the quality **low**. **Contraindications** match other electrotherapy: **pacemaker**, **pregnancy over the uterus**, **over malignancy**, and **broken-skin infection** needs care. Since patients **feel nothing**, give a clear **explanation** and avoid **overpromising**. || **Evidence mila-jula** hai: kuch trials mein **zakhm aur ulcer healing** tez, doosron mein **dard mein koi fayda nahi**; **systematic reviews** quality **kam** kehte hain. **Contraindications** dusri electrotherapy jaise: **pacemaker**, **pregnancy mein uterus ke oopar**, **tumour ke oopar**, aur **infected broken skin** mein caution. Patient ko **kuch mehsoos nahi hota**, is liye saaf **wazahat** dein aur **zyada daawe** se bachein.
+analogy: Microcurrent is **a whisper to the cells**: too quiet to feel, but the claim is that cells can still hear it. Whether they act on it is the research question. || Microcurrent **cells ko sargoshi** hai: itni dheemi ke mehsoos na ho, magar daawa hai ke cells sun lete hain. Wo amal karte hain ya nahi, yehi research ka sawal hai.
+check: Microcurrent intensity is || Microcurrent ki intensity hoti hai
+ok: Below 1 mA, usually not felt || 1 mA se kam, aam tor par mehsoos nahi || Yes. || Haan.
+no: 20–50 mA strong tingling || 20–50 mA tez jhunjhunahat || No. || Nahi.
+no: Always painful || Hamesha dardnaak || No. || Nahi.
+check: Proposed mechanism of MENS? || MENS ka possible mechanism?
+ok: Mimics the current of injury || Injury current ki nakal || Yes. || Haan.
+no: Burns tissue || Tissue jalata hai || No. || Nahi.
+no: Stretches muscle || Muscle kheenchta hai || No. || Nahi.
+mistake: **Promising fast healing.** The evidence is low quality. Present it as a possible adjunct, not a cure. || **Tez healing ka wada karna.** Evidence kam standard ka hai. Isay possible madadgar kahein, ilaaj nahi.
+check: Which is a contraindication? || Kaunsi contraindication hai?
+ok: Pacemaker || Pacemaker || Yes. || Haan.
+no: Intact skin || Sahi salamat skin || No. || Nahi.
+no: Mild stiffness || Halki akaran || No. || Nahi.
+memory: **"Micro = under 1 mA, no feeling, mixed evidence."** || **"Micro = 1 mA se kam, ehsaas nahi, mila-jula evidence."**
+clinic: **Document baseline and re-measure** wound size or pain at each visit to see whether it works for this patient. || **Baseline likhein aur har visit par dobara napein** (zakhm ka size ya dard) taake dekha ja sake ke is patient ko fayda hai.
+reveal: Why is a no-sensation device hard to study? || Bagair ehsaas wali device ka study mushkil kyun? || Blinding is easier with sham, but placebo effects and weak outcome measures still blur results. || Sham se blinding aasan hai, lekin placebo asar aur kamzor outcome measures nateeje dhundhla dete hain.
+summary: Microcurrent is below 1 mA and not felt. || Microcurrent 1 mA se kam aur mehsoos nahi hota.
+summary: The theory is mimicking the injury current. || Nazariya injury current ki nakal hai.
+summary: Evidence is low quality and mixed. || Evidence kam standard aur mila-jula hai.
+card: MENS dose? || MENS ki dose? || Under 1000 µA. || 1000 µA se kam.
+card: Felt by patient? || Patient mehsoos karta hai? || No. || Nahi.
+card: Evidence? || Evidence? || Low, mixed. || Kam, mila-jula.
+card: Main use? || Mukhya istemal? || Wound healing. || Zakhm ki healing.
+deeper: Electrical principles || /learn/electrical-principles || Basics. || Buniyaad.
+deeper: Contraindications and precautions || /learn/electrotherapy-contraindications-precautions || Safety. || Protection.
+source: Poltawski L, Watson T. Physiotherapy. 2007;93:4-9. || microcurrent therapy evidence
+source: Cochrane. Electrical stimulation for pressure ulcers. 2015. || electrical stimulation wound healing

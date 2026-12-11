@@ -1,0 +1,39 @@
+slug: informed-consent-and-mental-capacity-in-physiotherapy-practice
+title: Informed Consent and Mental Capacity in Physiotherapy Practice
+area: Professional Practice
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: A patient nods but does not understand. A nod is not consent. Capacity and information decide whether treatment is lawful and ethical. || Patient sar hilata hai magar samajhta nahi. Sar hilana consent nahi. Capacity aur maloomat tay karti hain ke ilaaj qanooni aur ethical hai ya nahi.
+goal: By the end, you'll state the elements of valid consent and assess capacity simply. || End tak aap valid consent ke ansar bata aur capacity ka saada review le sakenge.
+
+say: **Valid consent** needs **capacity, adequate information and voluntariness**. **Information**: the **nature, purpose, benefits, material risks, alternatives and the option of no treatment**. Consent can be **verbal, written or implied** (a patient offering an arm), and **can be withdrawn at any time**. For **physical or intimate** treatments (manual therapy, pelvic floor, dry needling), **record explicit consent** and **offer a chaperone**. || **Valid consent** ke liye **capacity, kafi maloomat aur raza-mandi** chahiye. **Maloomat**: **nature, goal, fayde, ahem risks, alternative aur ilaaj na karwane ka option**. Consent **zubani, tehreeri ya implied** (bazu aage karna) ho sakti hai aur **kisi bhi waqt wapas** li ja sakti hai. **Physical ya zaati** ilaaj (manual therapy, pelvic floor, dry needling) mein **saaf consent likhein** aur **chaperone ki pesh-kash** karein.
+say: **Capacity** is **decision-specific** and **time-specific**: assume it, and test only when in doubt. The **four-part test**: can the patient **understand** the information, **retain** it long enough, **weigh** it, and **communicate** a decision? **Unwise decisions** do not mean **lack of capacity**. If **capacity is lacking**, act in the **best interests** of the patient after **consulting family and the team**, choosing the **least restrictive** option. In **children**, parent or guardian consent applies, but **seek assent** from the child. || **Capacity** **faisla-makhsoos** aur **waqt-makhsoos** hai: usay maan kar chalein aur sirf shak par test karein. **Chaar hissay ka test**: kya patient maloomat **samajh** sakta hai, kafi der **yaad rakh** sakta hai, **tol** sakta hai aur **faisla bata** sakta hai? **Nasamajhi ka faisla** **capacity ki kami** nahi. Capacity na ho to **family aur team se mashwara** kar ke patient ki **best interests** mein, **kam se kam pabandi wale** option se amal karein. **Bachon** mein walid ya guardian ki raza lagti hai magar bachay se **assent** bhi lein.
+analogy: Consent is **a signed cheque with the amount filled in**: the patient must know what is being written before they sign. A blank nod is like a blank cheque. || Consent **rakam bhara hua dastkhat shuda cheque** hai: patient ko dastkhat se pehle pata ho kya likha ja raha hai. Khali sar hilana khali cheque jaisa hai.
+check: Which is NOT part of the capacity test? || Capacity test ka hissa kaunsa nahi?
+ok: Agreeing with the clinician || Clinician se agreement || Yes. || Haan.
+no: Understanding || Samajhna || No. || Nahi.
+no: Weighing information || Maloomat ko tolna || No. || Nahi.
+check: A patient lacks capacity. You should || Patient mein capacity nahi. Aap ko chahiye
+ok: Act in best interests with the team and family || Team aur family ke saath best interests mein amal karein || Yes. || Haan.
+no: Treat without telling anyone || Kisi ko bataye bagair ilaaj || No. || Nahi.
+no: Refuse all care || Tamam dekh-bhaal se inkaar || No. || Nahi.
+mistake: **Assuming incapacity because a decision seems unwise.** Capacity concerns the process, not the outcome. || **Faisla nasamajh lagne par capacity ki kami maan lena.** Capacity amal ke tareeqay ki baat hai, nateeje ki nahi.
+check: Intimate treatment needs || Zaati ilaaj ke liye chahiye
+ok: Explicit consent and a chaperone offer || Saaf consent aur chaperone ki pesh-kash || Yes. || Haan.
+no: No discussion || Koi guftagu nahi || No. || Nahi.
+no: Only a nod || Sirf sar hilana || No. || Nahi.
+memory: **"Understand, Retain, Weigh, Communicate."** || **"Samjho, Yaad rakho, Tolo, Batao."**
+clinic: **Document** the information given, questions asked and the patient's decision. || **Likhein**: di gayi maloomat, poochhe gaye sawal aur patient ka faisla.
+reveal: Why is capacity decision-specific? || Capacity faisla-makhsoos kyun? || A person may handle simple choices but not complex ones, and capacity may change with illness, drugs or time. || Insan saade faislay kar sakta hai magar mushkil nahi, aur bimari, dawaon ya waqt se capacity badal sakti hai.
+summary: Valid consent needs capacity, information and voluntariness. || Valid consent ke liye capacity, maloomat aur raza-mandi chahiye.
+summary: Capacity is tested only when in doubt. || Capacity sirf shak par test hoti hai.
+summary: Without capacity, act in best interests. || Capacity na ho to best interests mein amal karein.
+card: Consent elements? || Consent ke ansar? || Capacity, information, voluntary. || Capacity, maloomat, raza-mandi.
+card: Capacity test? || Capacity test? || Understand, retain, weigh, communicate. || Samjho, yaad rakho, tolo, batao.
+card: Children? || Bachay? || Guardian consent plus assent. || Guardian ki raza aur assent.
+card: Intimate care? || Zaati ilaaj? || Explicit consent, chaperone. || Saaf consent, chaperone.
+deeper: Consent and confidentiality || /learn/consent-and-confidentiality || Basics. || Buniyaad.
+deeper: Professional boundaries || /learn/professional-boundaries || Ethics. || Akhlaqiyat.
+source: Beauchamp TL, Childress JF. Principles of Biomedical Ethics. 8th ed. 2019. || informed consent autonomy
+source: Mental Capacity Act 2005 (England) and Pakistan Medical and Dental Council ethical guidance. || mental capacity consent

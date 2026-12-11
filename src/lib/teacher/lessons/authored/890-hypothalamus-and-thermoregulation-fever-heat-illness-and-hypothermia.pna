@@ -1,0 +1,39 @@
+slug: hypothalamus-and-thermoregulation-fever-heat-illness-and-hypothermia
+title: Hypothalamus and Thermoregulation — Fever, Heat Illness and Hypothermia
+area: Physiology
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: In Pakistani summers heat stroke fills emergency rooms. A therapist must understand how the body holds 37 °C and how it fails. || Pakistani garmiyon mein heat stroke emergency bhar deta hai. Therapist ko samajhna chahiye ke jism 37 °C kaise rakhta hai aur kaise fail hota hai.
+goal: By the end, you'll explain thermoregulation and recognise fever, heat illness and hypothermia. || End tak aap thermoregulation samjha kar fever, heat illness aur hypothermia pehchan sakenge.
+
+say: The **hypothalamus** is the body's **thermostat** (set point **about 37 °C**). **Heat loss**: **vasodilation, sweating, radiation, convection, conduction and evaporation**. **Heat gain**: **vasoconstriction, shivering, brown fat and hormones (thyroid)**. In **fever**, **pyrogens (interleukin-1)** raise the **set point**, so the body **shivers** to reach a higher temperature; in **hyperthermia** the set point is **normal** but heat **overwhelms** the body (**heat stroke**). || **Hypothalamus** jism ka **thermostat** hai (set point **around 37 °C**). **Garmi ka kam hona**: **vasodilation, paseena, radiation, convection, conduction aur evaporation**. **Garmi hasil karna**: **vasoconstriction, kapkapi, brown fat aur hormones (thyroid)**. **Fever** mein **pyrogens (interleukin-1)** **set point** badhate hain, is liye jism **kampta** hai taake zyada temperature tak pahunche; **hyperthermia** mein set point **normal** hai lekin garmi jism par **ghalib** aa jati hai (**heat stroke**).
+say: **Heat exhaustion**: sweating, thirst, headache, **temperature under 40 °C**; **heat stroke** is an **emergency**: **temperature above 40 °C, confusion, hot dry or sweaty skin**, **cool immediately and call help**. **Hypothermia** (**below 35 °C**): shivering, then **slurred speech and slowed pulse**. Risks are **elderly, children, dehydration, drugs and exercise in heat**. For **exercise**, **acclimatise 7–14 days**, **drink early**, and **stop and cool** at the first sign. || **Heat exhaustion**: paseena, pyas, sar dard, **temperature 40 °C se kam**; **heat stroke** **emergency** hai: **temperature 40 °C se zyada, uljhan, garam khushk ya paseene wali skin**, **fori thanda karein aur madad bulayein**. **Hypothermia** (**35 °C se kam**): kapkapi, phir **lukknat aur sust nabz**. Khatre mein **buzurg, bachay, paani ki kami, dawaein aur garmi mein exercise** hain. **Exercise** ke liye **7–14 din acclimatise**, **pehle se paani piyein**, aur pehli sign par **ruk kar thanda** karein.
+analogy: The hypothalamus is **an air-conditioner thermostat**: fever is like turning the dial up, so the body shivers to match it; heat stroke is the AC failing in a heatwave. || Hypothalamus **AC ka thermostat** hai: fever dial oopar karna hai, is liye jism kampta hai; heat stroke garmi ki lehar mein AC ka fail hona.
+check: In fever, what has changed? || Fever mein kya badla?
+ok: The set point || Set point || Yes. || Haan.
+no: The weather || Mausam || No. || Nahi.
+no: Blood group || Blood group || No. || Nahi.
+check: Which temperature suggests heat stroke? || Kaunsa temperature heat stroke dikhata hai?
+ok: Above 40 °C with confusion || 40 °C se zyada aur uljhan || Yes. || Haan.
+no: 37.8 °C with thirst || 37.8 °C aur pyas || No. || Nahi.
+no: 36 °C || 36 °C || No. || Nahi.
+mistake: **Giving paracetamol for heat stroke.** Heat stroke needs rapid physical cooling, not antipyretics. || **Heat stroke mein paracetamol dena.** Heat stroke ko tez physical thanda karna chahiye, antipyretics nahi.
+check: First action in suspected heat stroke? || Heat stroke ka shak ho to pehla qadam?
+ok: Cool rapidly and call for help || Tezi se thanda karein aur madad bulayein || Yes. || Haan.
+no: Give coffee || Coffee dein || No. || Nahi.
+no: Exercise more || Aur exercise karein || No. || Nahi.
+memory: **"Fever = set point up. Heat stroke = system overwhelmed."** || **"Fever = set point oopar. Heat stroke = system ghalib."**
+clinic: **Plan outdoor and Ramadan-season sessions** for cooler hours, with water and shade. || **Bahar aur Ramadan ke mausam ke sessions** thande waqt par, paani aur saaye ke saath rakhein.
+reveal: Why do we shiver in fever? || Fever mein kapkapi kyun? || The set point rises, so the body feels cold relative to it and shivers to generate heat until it reaches the new temperature. || Set point oopar jata hai, is liye jism khud ko thanda samajhta hai aur nayi temperature tak pahunchne ke liye kampta hai.
+summary: The hypothalamus holds temperature near 37 °C. || Hypothalamus temperature 37 °C ke qareeb rakhta hai.
+summary: Fever raises the set point; heat stroke overwhelms it. || Fever set point barhata hai; heat stroke ghalib aata hai.
+summary: Heat stroke needs rapid cooling. || Heat stroke ko tez thanda karna.
+card: Set point? || Set point? || About 37 °C. || Around 37 °C.
+card: Heat stroke? || Heat stroke? || Over 40 °C and confused. || 40 °C se zyada aur uljhan.
+card: Hypothermia? || Hypothermia? || Under 35 °C. || 35 °C se kam.
+card: Acclimatise? || Acclimatise? || 7–14 days. || 7–14 din.
+deeper: Exercise in heat, cold and altitude || /learn/exercise-in-heat-cold-and-altitude-environmental-physiology || Environment. || Mahaul.
+deeper: Sepsis recognition || /learn/sepsis-recognition-and-deterioration || Fever red flags. || Fever ke red flags.
+source: Guyton AC, Hall JE. Textbook of Medical Physiology. 14th ed. 2021; Ch. 74. || body temperature regulation
+source: Casa DJ, et al. J Athl Train. 2015;50:986-1000. || exertional heat stroke

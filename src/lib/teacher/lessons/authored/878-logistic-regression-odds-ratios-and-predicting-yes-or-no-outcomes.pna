@@ -1,0 +1,39 @@
+slug: logistic-regression-odds-ratios-and-predicting-yes-or-no-outcomes
+title: Logistic Regression — Odds Ratios and Predicting Yes-or-No Outcomes
+area: Clinical Reasoning
+level: Foundation
+best: 4th year
+minutes: 8
+hook: Will this patient fall? Will this fracture heal? Yes-or-no outcomes need logistic regression, which reports odds ratios. || Kya ye patient girega? Kya fracture jurega? Yes-ya-no nateejon ke liye logistic regression chahiye, jo odds ratio batati hai.
+goal: By the end, you'll read an odds ratio and tell logistic from linear regression. || End tak aap odds ratio parh aur logistic aur linear regression mein farq bata sakenge.
+
+say: **Linear regression** predicts a **number** (pain score); **logistic regression** predicts the **chance of a yes/no outcome** (fall: yes/no). It reports an **odds ratio (OR)**: **OR = 1 no effect, >1 higher odds, <1 lower odds**. If **diabetes has OR 2.5** for foot ulcer, the **odds are 2.5 times higher**, adjusted for other variables in the model. || **Linear regression** **number** (pain score) predict karti hai; **logistic regression** **yes/no nateeje ka chance** (girna: haan/nahi). Ye **odds ratio (OR)** deti hai: **OR = 1 koi asar nahi, >1 odds zyada, <1 odds kam**. Agar **diabetes ka OR 2.5** hai to foot ulcer ke **odds 2.5 guna zyada** hain, model ke dusre variables ko adjust kar ke.
+say: **Odds** are **events ÷ non-events**, not the same as **risk** (events ÷ total). When the outcome is **rare** (<10%), **OR ≈ risk ratio**; when it is **common**, **OR exaggerates** the effect. Always read the **95% CI**: if it **crosses 1**, the effect is **not statistically significant**. Beware **too many predictors** for too few events (aim for **10 events per variable**). || **Odds** **events ÷ non-events** hain, **risk** (events ÷ total) nahi. Jab nateeja **kam aam** (<10%) ho to **OR ≈ risk ratio**; jab **aam** ho to **OR asar ko barha** deta hai. **95% CI** parhein: agar **1 ko cross** kare to **statistically significant nahi**. **Kam events par zyada predictors** se bachein (**har variable ke liye 10 events**).
+analogy: Odds are **betting language** (3 to 1), risk is **percentage language** (75%). Same chance, different words. || Odds **satte ki zubaan** (3 to 1) hain, risk **percentage ki zubaan** (75%). Chance wohi, alfaz alag.
+check: An OR of 0.6 means || OR 0.6 ka matlab?
+ok: Lower odds of the outcome || Nateeje ke odds kam || Yes. || Haan.
+no: Higher odds || Odds zyada || No. || Nahi.
+no: No effect || Koi asar nahi || No. || Nahi.
+check: A 95% CI for OR of 0.8–1.9 means || OR ki 95% CI 0.8–1.9 ka matlab?
+ok: Not significant — it includes 1 || Significant nahi — 1 shamil hai || Yes. || Haan.
+no: Significant || Significant || No. || Nahi.
+no: Impossible || Namumkin || No. || Nahi.
+mistake: **Reading an odds ratio as a risk ratio** when the outcome is common. This overstates the effect. || **Odds ratio ko risk ratio samajhna** jab nateeja aam ho. Ye asar ko barha deta hai.
+check: Logistic regression outcome is || Logistic regression ka nateeja hota hai
+ok: Binary (yes/no) || Binary (haan/nahi) || Yes. || Haan.
+no: Continuous || Continuous || No. || Nahi.
+no: Time only || Sirf waqt || No. || Nahi.
+memory: **"OR 1 = nothing. CI over 1 = nothing."** || **"OR 1 = kuch nahi. CI mein 1 = kuch nahi."**
+clinic: **Check how many events** the model had before trusting its fall-risk score. || **Dekhein model mein kitne events the** phir fall-risk score par bharosa karein.
+reveal: Why does adjusted OR differ from crude OR? || Adjusted OR crude OR se alag kyun? || Adjustment removes the effect of other variables (confounders), so the adjusted value shows the independent effect. || Adjustment dusre variables (confounders) ka asar hata deta hai, is liye adjusted value khud-mukhtar asar dikhati hai.
+summary: Logistic regression predicts yes/no outcomes. || Logistic regression yes/no nateeje predict karti hai.
+summary: OR above 1 means higher odds. || OR 1 se zyada = zyada odds.
+summary: A CI crossing 1 is not significant. || 1 ko cross karti CI significant nahi.
+card: OR = 1? || OR = 1? || No effect. || Koi asar nahi.
+card: Odds? || Odds? || Events ÷ non-events. || Events ÷ non-events.
+card: Rule of thumb? || Rule of thumb? || 10 events per variable. || Har variable par 10 events.
+card: Rare outcome? || Rare nateeja? || OR ≈ risk ratio. || OR ≈ risk ratio.
+deeper: Regression and confounders || /learn/regression-confounders-adjustment || Adjustment. || Adjustment.
+deeper: Survival analysis and hazard ratios || /learn/survival-analysis-and-hazard-ratios || Time to event. || Event tak ka waqt.
+source: Hosmer DW, Lemeshow S. Applied Logistic Regression. 3rd ed. 2013. || logistic regression odds ratio
+source: Sedgwick P. BMJ. 2014;348:g2124. || odds ratios and risk ratios

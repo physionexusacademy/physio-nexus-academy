@@ -1,0 +1,39 @@
+slug: hearing-and-the-cochlea-how-sound-becomes-a-nerve-signal
+title: Hearing and the Cochlea — How Sound Becomes a Nerve Signal
+area: Physiology
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: A patient with dizziness and hearing loss needs both ears and brain considered. First you need to know how the ear turns sound into signals. || Chakkar aur sunai kam hone wale patient mein kaan aur dimagh dono dekhne parte hain. Pehle ye jaanein ke kaan awaaz ko signal kaise banata hai.
+goal: By the end, you'll trace sound from the ear canal to the brain and name the two types of hearing loss. || End tak aap awaaz ko kaan ki tube se dimagh tak trace aur sunai ki kami ki do qismein bata sakenge.
+
+say: **Sound path**: **pinna → ear canal → tympanic membrane → three ossicles (malleus, incus, stapes)** → **oval window** → **fluid waves in the cochlea** → **basilar membrane** moves → **hair cells of the organ of Corti** bend → **auditory nerve (CN VIII)** → **brainstem → thalamus → temporal cortex**. The **ossicles amplify** pressure about **20×**, and the **stapedius and tensor tympani** reflex protects against loud noise. || **Awaaz ka raasta**: **pinna → kaan ki tube → tympanic membrane → teen ossicles (malleus, incus, stapes)** → **oval window** → **cochlea mein fluid ki lehrein** → **basilar membrane** hilti hai → **organ of Corti ke hair cells** mudte hain → **auditory nerve (CN VIII)** → **brainstem → thalamus → temporal cortex**. **Ossicles** dabao ko around **20 guna barhate** hain, aur **stapedius aur tensor tympani** reflex tez shor se bachata hai.
+say: The cochlea is **tonotopic**: **high pitch at the base**, **low pitch at the apex**. **Conductive hearing loss** (wax, middle-ear fluid, otosclerosis) is a **mechanical block**; **sensorineural loss** (ageing, noise, drugs, nerve lesion) is **hair cell or nerve damage**. **Rinne** (bone > air) and **Weber** (lateralises to the worse ear in conductive, to the better in sensorineural) separate them. **Hair cells do not regenerate** in humans, so **noise protection** matters. || Cochlea **tonotopic** hai: **oonchi pitch base par**, **neechi pitch apex par**. **Conductive loss** (mail, beech ke kaan mein paani, otosclerosis) **mechanical barrier** hai; **sensorineural loss** (budhapa, shor, dawaein, nerve lesion) **hair cell ya nerve ka nuqsan** hai. **Rinne** (bone > air) aur **Weber** (conductive mein kharab kaan ki taraf, sensorineural mein achche kaan ki taraf) inhein alag karte hain. Insani **hair cells dobara nahi ugte**, is liye **shor se bachao** zaroori hai.
+analogy: The cochlea is **a piano keyboard curled into a snail**: each key (position) responds to one pitch, and the hair cells are the strings that fire. || Cochlea **ghonghe mein lipta piano keyboard** hai: har key (jagah) ek pitch par jawab deti hai, aur hair cells wo taarein hain jo fire karti hain.
+check: Where does the cochlea respond to high pitch? || Cochlea oonchi pitch par kahan jawab deti hai?
+ok: Base || Base || Yes. || Haan.
+no: Apex || Apex || No. || Nahi.
+no: Middle only || Sirf beech || No. || Nahi.
+check: Weber lateralises to the better ear in which loss? || Weber achche kaan ki taraf kis kami mein jata hai?
+ok: Sensorineural || Sensorineural || Yes. || Haan.
+no: Conductive || Conductive || No. || Nahi.
+no: Normal hearing || Normal hearing || No. || Nahi.
+mistake: **Calling all hearing loss 'nerve deafness'.** Wax or fluid causes conductive loss, which is often treatable. || **Har sunai ki kami ko 'nerve deafness' kehna.** Mail ya paani conductive loss karta hai jo aksar ilaaj ke qabil hai.
+check: Which nerve carries hearing? || Sunai kaunsi nerve laati hai?
+ok: CN VIII || CN VIII || Yes. || Haan.
+no: CN VII || CN VII || No. || Nahi.
+no: CN X || CN X || No. || Nahi.
+memory: **"Pinna, Drum, Bones, Window, Fluid, Hair, Nerve."** || **"Pinna, Drum, Haddiyan, Window, Fluid, Hair, Nerve."**
+clinic: **Ask about hearing and ringing** in anyone dizzy, and **speak clearly facing** patients with hearing loss. || **Chakkar wale se sunai aur ghanti ki awaaz poochein**, aur sunai ki kami wale se **saamne mukh kar saaf bolein**.
+reveal: Why can't we regrow lost hair cells? || Khoye hue hair cells dobara kyun nahi ugte? || Human cochlear supporting cells do not convert into hair cells, so damage is permanent; this is why prevention matters. || Insani cochlea ke supporting cells hair cells mein nahi badalte, is liye nuqsan sthayi hai; isi liye bachao zaroori hai.
+summary: Sound passes through ossicles to the cochlea. || Awaaz ossicles se cochlea tak jati hai.
+summary: Hair cells convert vibration to nerve signals. || Hair cells vibration ko nerve signal banate hain.
+summary: Conductive and sensorineural loss differ in site and treatment. || Conductive aur sensorineural loss ki jagah aur ilaaj alag hain.
+card: Ossicles? || Ossicles? || Malleus, incus, stapes. || Malleus, incus, stapes.
+card: Cochlea high pitch? || Cochlea oonchi pitch? || At the base. || Base par.
+card: Hearing nerve? || Sunai ki nerve? || CN VIII. || CN VIII.
+card: Hair cells? || Hair cells? || Do not regenerate. || Dobara nahi ugte.
+deeper: Vestibular system || /learn/vestibular-system || Balance organ. || Balance ka organ.
+deeper: Cranial nerves || /learn/cranial-nerves || CN VIII. || CN VIII.
+source: Guyton AC, Hall JE. Textbook of Medical Physiology. 14th ed. 2021; Ch. 52. || cochlea hearing physiology
+source: Kandel ER, et al. Principles of Neural Science. 6th ed. 2021. || auditory system

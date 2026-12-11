@@ -1,0 +1,39 @@
+slug: appraising-a-randomised-trial-pedro-scale-and-risk-of-bias
+title: Appraising a Randomised Trial — PEDro Scale and Risk of Bias
+area: Clinical Reasoning
+level: Foundation
+best: 4th year
+minutes: 8
+hook: Not every published trial is good. Ten quick questions tell you whether to trust the result. || Har chhapi hui trial achchi nahi hoti. Das tez sawal batate hain ke nateeje par bharosa karein ya nahi.
+goal: By the end, you'll score a trial on the PEDro items and spot weak designs. || End tak aap PEDro items par trial ko score kar aur kamzor designs pehchan sakenge.
+
+say: The **PEDro scale** scores **10 items** (item 1, eligibility, is not counted): **random allocation, concealed allocation, similar baseline, blinding of subjects, therapists and assessors, >85% follow-up, intention-to-treat analysis, between-group statistics and point estimates with variability**. **6+/10** is generally **good quality**. Free **PEDro database** (pedro.org.au) lists scores for physiotherapy trials. || **PEDro scale** **10 items** score karta hai (item 1 eligibility count nahi hota): **random allocation, concealed allocation, ek jaisa baseline, subjects, therapists aur assessors ki blinding, >85% follow-up, intention-to-treat analysis, groups ke darmiyan statistics aur point estimates with variability**. **6+/10** aam tor par **achchi quality**. Muft **PEDro database** (pedro.org.au) physio trials ke scores deta hai.
+say: **Concealed allocation** (sealed opaque envelopes or central phone) stops recruiters guessing the next group. **Intention-to-treat** analyses people **in the group they were assigned**, even if they dropped out, protecting the randomisation. **Blinding therapists** is usually impossible in exercise trials, so a **high PEDro score is 8, not 10**. Weak trials **overestimate benefit**. || **Concealed allocation** (sealed opaque envelopes ya central phone) recruiters ko agla group guess karne se rokta hai. **Intention-to-treat** logon ko **us group mein** ginta hai jis mein assign hue, chahe chhod gaye hon, jo randomisation bachata hai. Exercise trials mein **therapists ko blind** karna aam tor par mumkin nahi, is liye **8 bhi bohat achcha score** hai. Kamzor trials **fayda barha kar** dikhate hain.
+analogy: Appraising a trial is like **inspecting a second-hand motorbike**: check the engine (allocation), the papers (reporting) and the test ride (follow-up) before paying. || Trial parakhna **purani motorbike dekhne** jaisa hai: paise dene se pehle engine (allocation), kaghzat (reporting) aur test ride (follow-up) dekhein.
+check: Which protects against recruiters guessing the next group? || Recruiters ko agla group guess karne se kaun rokta hai?
+ok: Concealed allocation || Concealed allocation || Yes. || Haan.
+no: Blinding assessors || Assessors ki blinding || No. || Nahi.
+no: Intention-to-treat || Intention-to-treat || No. || Nahi.
+check: Intention-to-treat analysis means || Intention-to-treat ka matlab?
+ok: Analyse as randomised, including dropouts || Randomise hone ke hisaab se, dropouts samet || Yes. || Haan.
+no: Drop the dropouts || Dropouts hata dein || No. || Nahi.
+no: Analyse only compliers || Sirf pabandi karne walon ka tajzia || No. || Nahi.
+mistake: **Trusting the abstract.** Many positive trials lose marks for no concealment, high dropout or no ITT. || **Abstract par bharosa karna.** Bohat se positive trials concealment, zyada dropout ya ITT na hone se number khote hain.
+check: Can therapists be blinded in an exercise trial? || Kya exercise trial mein therapists blind ho sakte hain?
+ok: Rarely, so PEDro 8/10 is a good ceiling || Kam hi, is liye PEDro 8/10 achcha hadd hai || Yes. || Haan.
+no: Always || Hamesha || No. || Nahi.
+no: Never matters || Kabhi farq nahi parta || No. || Nahi.
+memory: **"Random, Hidden, Same, Blind, Follow, ITT, Stats."** || **"Random, Chhupa, Ek jaisa, Blind, Follow, ITT, Stats."**
+clinic: **Search PEDro for the condition** and read only trials scoring 6 or more first. || **Condition PEDro mein dhundein** aur pehle 6 ya zyada score wale trials parhein.
+reveal: Why does ITT protect randomisation? || ITT randomisation ko kyun bachata hai? || Dropouts are often different from completers; removing them breaks the balance that randomisation created. || Dropouts aksar poora karne walon se different hote hain; unhein hatane se randomisation ka tawazun toot jata hai.
+summary: PEDro scores 10 methodological items. || PEDro 10 methodological items score karta hai.
+summary: Concealment and ITT protect against bias. || Concealment aur ITT bias se bachate hain.
+summary: Weak trials overestimate benefit. || Kamzor trials fayda barha dete hain.
+card: PEDro good? || PEDro achcha? || 6/10 or more. || 6/10 ya zyada.
+card: ITT? || ITT? || Analyse as randomised. || Randomise hone ke hisaab se tajzia.
+card: Follow-up target? || Follow-up ka target? || Over 85%. || 85% se zyada.
+card: Concealment? || Concealment? || Hidden next group. || Agla group chhupa hua.
+deeper: Systematic and scoping reviews || /learn/systematic-and-scoping-reviews-prisma-grade || Reviews. || Reviews.
+deeper: Missing data and dropouts || /learn/missing-data-dropouts-and-bias || Dropout bias. || Dropout bias.
+source: Maher CG, et al. Phys Ther. 2003;83:713-721. || PEDro scale reliability validity
+source: Higgins JPT, et al. Cochrane Handbook. Version 6.4. 2023. || risk of bias randomised trials
