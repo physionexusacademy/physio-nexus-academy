@@ -1668,6 +1668,72 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-multiple-sclerosis-foundations",
+    title: "MS Foundations: Cause, Courses, Signs and Diagnosis",
+    tagline: {
+      en: "Understand MS from myelin damage to McDonald criteria.",
+      ur: "MS ko myelin ke nuqsan se le kar McDonald criteria tak samjhein.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Explain demyelination and risk factors", ur: "Demyelination aur risk factors samjhayein" },
+      { en: "Name the four courses and Uthoff's phenomenon", ur: "Chaar courses aur Uthoff's phenomenon batayein" },
+      { en: "Recognise key MS signs", ur: "MS ki aham nishaniyan pehchanein" },
+      { en: "Apply DIS and DIT and read MRI, CSF and EP", ur: "DIS, DIT aur MRI, CSF, EP parhein" },
+    ],
+    steps: [
+      { id: "msf-1", kind: "lesson", lesson: "multiple-sclerosis-what-it-is-causes-and-how-myelin-is-attacked" },
+      { id: "msf-2", kind: "lesson", lesson: "ms-disease-courses-relapses-and-uthoffs-phenomenon" },
+      { id: "msf-3", kind: "lesson", lesson: "ms-symptoms-visual-pain-sensory-and-motor-signs" },
+      { id: "msf-4", kind: "lesson", lesson: "ms-diagnosis-mcdonald-criteria-mri-evoked-potentials-and-csf" },
+      {
+        id: "msf-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
+  {
+    slug: "mphil-multiple-sclerosis-rehabilitation",
+    title: "MS Rehabilitation: Symptoms, EDSS, Exercise and Telerehab",
+    tagline: {
+      en: "Plan stage-based MS physiotherapy with heat and fatigue in mind.",
+      ur: "Garmi aur thakan ka khayal rakh kar stage ke mutabiq MS physiotherapy plan karein.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Manage fatigue, spasticity, ataxia and bladder", ur: "Thakan, spasticity, ataxia aur bladder manage karein" },
+      { en: "Use EDSS to set priorities", ur: "EDSS se priorities tay karein" },
+      { en: "Choose approach by stage and dose exercise", ur: "Stage ke hisab se approach aur exercise ki dose chunein" },
+      { en: "Deliver hybrid telerehab safely", ur: "Hybrid telerehab mehfooz tareeqe se dein" },
+    ],
+    steps: [
+      { id: "msr-1", kind: "lesson", lesson: "ms-fatigue-spasticity-ataxia-tremor-and-bladder-problems" },
+      { id: "msr-2", kind: "lesson", lesson: "ms-prognosis-edss-and-medical-management" },
+      { id: "msr-3", kind: "lesson", lesson: "ms-physiotherapy-assessment-and-stage-based-approaches" },
+      { id: "msr-4", kind: "lesson", lesson: "ms-impairment-management-strength-aerobic-locomotor-and-cognitive-training" },
+      { id: "msr-5", kind: "lesson", lesson: "telerehabilitation-and-fatigue-apps-in-multiple-sclerosis" },
+      { id: "msr-6", kind: "lesson", lesson: "pbl-case-ms-fatigue-balance-and-heat-in-a-young-woman" },
+      {
+        id: "msr-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {
