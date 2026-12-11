@@ -1734,6 +1734,39 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-alzheimers-and-epilepsy",
+    title: "Alzheimer's and Epilepsy for Physiotherapists",
+    tagline: {
+      en: "From brain pathology to stage-based care and seizure safety.",
+      ur: "Dimaghi pathology se le kar stage ke hisab se care aur seizure safety tak.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Explain AD pathology and symptoms", ur: "AD pathology aur alamat samjhayein" },
+      { en: "Stage AD and plan PT", ur: "AD ka stage tay karein aur PT plan banayein" },
+      { en: "Classify seizures and read EEG waves", ur: "Seizures ki darja bandi aur EEG waves parhein" },
+      { en: "Respond safely to a seizure", ur: "Seizure par mehfooz jawab dein" },
+    ],
+    steps: [
+      { id: "mae-1", kind: "lesson", lesson: "alzheimers-disease-symptoms-and-pathology-plaques-tangles-and-synapse-loss" },
+      { id: "mae-2", kind: "lesson", lesson: "alzheimers-stages-and-diagnosis-mild-moderate-severe-mmse-and-biomarkers" },
+      { id: "mae-3", kind: "lesson", lesson: "physiotherapy-and-environment-for-alzheimers-by-stage-aerobic-balance-and-dual-task" },
+      { id: "mae-4", kind: "lesson", lesson: "epilepsy-seizure-types-eeg-waves-and-physiotherapy-safety" },
+      { id: "mae-5", kind: "lesson", lesson: "pbl-case-first-seizure-in-an-older-man-and-staring-spells-in-a-young-woman" },
+      {
+        id: "mae-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {
