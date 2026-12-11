@@ -2698,6 +2698,35 @@
          "lesson": "maternal-child-health-and-malnutrition-in-pakistan"
         }
        ]
+      },
+      {
+       "title": "Health systems and community health",
+       "topics": [
+        {
+         "t": "Primary health care and the Pakistan health system",
+         "lesson": "primary-health-care-alma-ata-and-the-pakistan-health-system"
+        },
+        {
+         "t": "Communicable disease control: polio, TB and hepatitis",
+         "lesson": "communicable-disease-control-polio-tb-hepatitis-and-outbreaks"
+        },
+        {
+         "t": "Non-communicable diseases and their risk factors",
+         "lesson": "non-communicable-diseases-risk-factors-and-the-physiotherapist"
+        },
+        {
+         "t": "Occupational health and work rehabilitation",
+         "lesson": "occupational-health-and-work-rehabilitation"
+        },
+        {
+         "t": "Environmental health: water, sanitation and hygiene",
+         "lesson": "environmental-health-water-sanitation-and-hygiene"
+        },
+        {
+         "t": "Demography and vital health statistics",
+         "lesson": "demography-and-vital-health-statistics"
+        }
+       ]
       }
      ]
     },
@@ -2770,6 +2799,35 @@
         {
          "t": "Likelihood ratios and Bayes in diagnosis",
          "lesson": "likelihood-ratios-and-bayes-in-diagnosis"
+        }
+       ]
+      },
+      {
+       "title": "The tests behind the p-value",
+       "topics": [
+        {
+         "t": "Probability and the normal distribution",
+         "lesson": "probability-and-the-normal-distribution"
+        },
+        {
+         "t": "Hypothesis testing: null, alternative and errors",
+         "lesson": "hypothesis-testing-null-alternative-type-i-and-ii-errors"
+        },
+        {
+         "t": "t-tests: comparing two means",
+         "lesson": "t-tests-comparing-two-means"
+        },
+        {
+         "t": "Chi-square test: comparing proportions",
+         "lesson": "chi-square-test-comparing-proportions"
+        },
+        {
+         "t": "Correlation and simple linear regression",
+         "lesson": "correlation-and-simple-linear-regression"
+        },
+        {
+         "t": "Non-parametric tests and ANOVA",
+         "lesson": "non-parametric-tests-and-anova"
         }
        ]
       }
