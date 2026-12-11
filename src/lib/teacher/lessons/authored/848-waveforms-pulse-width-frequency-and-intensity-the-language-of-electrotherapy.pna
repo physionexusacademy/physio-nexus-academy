@@ -1,0 +1,39 @@
+slug: waveforms-pulse-width-frequency-and-intensity-the-language-of-electrotherapy
+title: Waveforms, Pulse Width, Frequency and Intensity — The Language of Electrotherapy
+area: Electrotherapy
+level: Foundation
+best: 2nd year
+minutes: 10
+hook: Every stimulator screen shows the same four settings. If you cannot read them you are guessing. Waveform, pulse width, frequency and intensity decide which nerves fire and what the patient feels. || Har stimulator ki screen par wahi chaar settings hoti hain. Agar aap unhe parh nahi sakte to andaza laga rahe hain. Waveform, pulse width, frequency aur intensity tay karte hain kaunsay nerves fire honge aur patient kya mehsoos karega.
+goal: By the end, you'll define the four key parameters, link them to nerve fibre recruitment and choose settings for pain versus muscle contraction. || End tak aap chaar basic parameters define, unhein nerve fibre recruitment se jor aur dard ya muscle contraction ke liye settings chun sakenge.
+
+say: **Waveform** is the shape of one electrical pulse: **monophasic** (current flows one way), **biphasic** (flows both ways) or **polyphasic**, and **symmetrical or asymmetrical**. **Pulse width (duration)** is how long each pulse lasts, usually **50–400 microseconds** (µs) for TENS and longer for muscle work. **Frequency** is pulses per second in **hertz (Hz)**: **low (1–10 Hz)**, **medium (10–100 Hz)**, **high (over 100 Hz)**. **Intensity (amplitude)** is the current strength in milliamps (mA) and is raised until the patient feels the wanted effect. || **Waveform** aik electrical pulse ki shakal hai: **monophasic** (current aik taraf), **biphasic** (dono taraf) ya **polyphasic**, aur **symmetrical ya asymmetrical**. **Pulse width (duration)** har pulse kitni der chalta hai, aam taur par TENS ke liye **50–400 microseconds** (µs) aur muscle kaam ke liye zyada. **Frequency** har second mein pulses ki number **hertz (Hz)** mein: **low (1–10 Hz)**, **medium (10–100 Hz)**, **high (100 Hz se zyada)**. **Intensity (amplitude)** current ki intensity milliamps (mA) mein, jo tab tak barhayi jati hai jab tak patient ko matlooba asar mehsoos ho.
+say: Nerve fibres are recruited in order: **large A-beta sensory fibres first (tingling)**, then **motor fibres (twitch or contraction)**, then **small pain fibres (A-delta and C)**. **Short pulses** favour sensory fibres, **long pulses** reach motor and pain fibres. For **pain relief**, use **short pulse width and a sensory-level tingle with no contraction** (conventional TENS, about 80–100 Hz). For **muscle contraction**, use a **longer pulse (200–400 µs), 30–50 Hz and enough intensity to produce a visible, strong contraction**, with on-off ratios to avoid fatigue. **Always** set intensity gradually, never above patient tolerance, and check skin. || Nerve fibres order se recruit hoti hain: **pehle bari A-beta sensory fibres (jhunjhunahat)**, phir **motor fibres (jhatka ya contraction)**, phir **chhoti dard wali fibres (A-delta aur C)**. **Chhote pulses** sensory fibres ko pasand karte hain, **lambe pulses** motor aur dard wali fibres tak pohanchte hain. **Dard** ke liye **chhota pulse width aur sensory-level jhunjhunahat, contraction nahi** (conventional TENS, around 80–100 Hz). **Muscle contraction** ke liye **lamba pulse (200–400 µs), 30–50 Hz aur itni intensity ke nazar aane wali mazboot contraction ho**, thakan se bachne ke liye on-off ratio ke saath. **Hamesha** intensity aahista barhayein, patient ki bardasht se zyada nahi, aur skin check karein.
+analogy: Think of a radio: **frequency is the station, pulse width is the length of each beat, intensity is the volume**. Different nerve fibres "listen" to different stations. || Radio ki tarah sochein: **frequency station hai, pulse width har beat ki lambai aur intensity volume**. Different nerve fibres different stations "sunti" hain.
+check: Which nerve fibres are recruited first when current rises? || Current barhne par kaunsi nerve fibres pehle recruit hoti hain?
+ok: Large sensory A-beta fibres || Bari sensory A-beta fibres || Yes — tingling comes first. || Haan — jhunjhunahat pehle aati hai.
+no: Small C pain fibres || Chhoti C dard wali fibres || These need the highest intensity. || In ke liye sab se zyada intensity chahiye.
+no: Autonomic fibres || Autonomic fibres || Not the first target. || Pehla hadaf nahi.
+mistake: **Raising intensity until it hurts.** Pain relief works at a strong but comfortable tingle. Pain-level intensity adds nothing and can burn the skin. || **Intensity ko dard hone tak barhana.** Dard ka ilaaj mazboot lekin aram-deh jhunjhunahat par kaam karta hai. Dard wali intensity kuch nahi barhati aur skin jala sakti hai.
+check: Which settings suit conventional TENS for pain? || Pain ke liye conventional TENS ki kaunsi settings sahi hain?
+ok: Short pulse width, high frequency, sensory tingle || Chhota pulse width, high frequency, sensory jhunjhunahat || Yes. || Haan.
+no: Long pulse, 5 Hz, strong contraction || Lamba pulse, 5 Hz, mazboot contraction || That is closer to muscle or acupuncture-like settings. || Ye muscle ya acupuncture-like settings se qareeb hai.
+no: Direct current only || Sirf direct current || Not for TENS. || TENS ke liye nahi.
+check: What does a longer pulse width mostly do? || Lamba pulse width zyada tar kya karta hai?
+ok: Reaches motor and pain fibres more easily || Motor aur dard wali fibres tak aasani se pohanchta hai || Yes. || Haan.
+no: Reduces intensity needed to zero || Zaroori intensity zero kar deta hai || No. || Nahi.
+no: Stops all conduction || Saari conduction rok deta hai || No. || Nahi.
+memory: **"Wave shape, Width time, Frequency rate, Intensity strength — W-W-F-I."** || **"Wave shape, Width time, Frequency rate, Intensity strength — W-W-F-I."**
+clinic: **Write all four settings in the note.** Waveform, pulse width, frequency and intensity at the time of treatment, with patient response. This allows repeat or adjustment next visit. || **Note mein chaaron settings likhein.** Waveform, pulse width, frequency aur intensity ilaaj ke waqt, patient ke response ke saath. Isse agli visit mein dohrana ya change mumkin hoti hai.
+reveal: Why do short pulses favour sensory fibres? || Chhote pulses sensory fibres ko kyun pasand karte hain? || Large sensory fibres have low thresholds and a short chronaxie, so a brief pulse is enough to excite them while smaller fibres need longer pulses. || Bari sensory fibres ki threshold kam aur chronaxie chhoti hoti hai, is liye chhota pulse unhein excite karne ke liye kafi hai jabke chhoti fibres ko lambe pulses chahiye.
+summary: Waveform, pulse width, frequency and intensity are the four key settings. || Waveform, pulse width, frequency aur intensity chaar basic settings hain.
+summary: Fibres are recruited sensory first, then motor, then pain. || Fibres sensory pehle, phir motor, phir dard wali recruit hoti hain.
+summary: Pain relief uses short pulses and tingle; muscle work uses longer pulses and visible contraction. || Dard ke liye chhote pulses aur jhunjhunahat; muscle kaam ke liye lambe pulses aur nazar aane wali contraction.
+card: Pulse width range for TENS? || TENS ka pulse width? || 50–400 µs. || 50–400 µs.
+card: First fibres recruited? || Pehle kaunsi fibres? || A-beta sensory. || A-beta sensory.
+card: Frequency unit? || Frequency ki ikai? || Hertz (Hz). || Hertz (Hz).
+card: Intensity unit? || Intensity ki ikai? || Milliamps (mA). || Milliamps (mA).
+deeper: Electrical principles || /learn/electrical-principles || Basics. || Foundation.
+deeper: Muscle stimulation protocols || /learn/muscle-stimulation-protocols || Muscle work. || Muscle ka kaam.
+source: Watson T. Electrotherapy: Evidence-Based Practice. 12th ed. Churchill Livingstone; 2008. || electrotherapy waveform pulse width frequency
+source: Robertson V, Ward A, Low J, Reed A. Electrotherapy Explained. 4th ed. Butterworth-Heinemann; 2006. || electrotherapy parameters

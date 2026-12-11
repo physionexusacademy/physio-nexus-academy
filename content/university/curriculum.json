@@ -1646,6 +1646,31 @@
          "lesson": "exercise-testing-and-vo2max-estimation"
         }
        ]
+      },
+      {
+       "title": "Responses, recovery and the lifespan",
+       "topics": [
+        {
+         "t": "Delayed-Onset Muscle Soreness and Recovery — What Helps and What Does Not",
+         "lesson": "delayed-onset-muscle-soreness-and-recovery-what-helps-and-what-does-not"
+        },
+        {
+         "t": "Exercise in Heat, Cold and Altitude — Environmental Physiology",
+         "lesson": "exercise-in-heat-cold-and-altitude-environmental-physiology"
+        },
+        {
+         "t": "Acute Cardiovascular Responses to Exercise — Heart Rate, Stroke Volume and Blood Pressure",
+         "lesson": "acute-cardiovascular-responses-to-exercise-heart-rate-stroke-volume-and-blood-pressure"
+        },
+        {
+         "t": "Overtraining, Detraining and Recovery — Planning the Training Load",
+         "lesson": "overtraining-detraining-and-recovery-planning-the-training-load"
+        },
+        {
+         "t": "Exercise Physiology Across the Lifespan — Children, Women and Older Adults",
+         "lesson": "exercise-physiology-across-the-lifespan-children-women-and-older-adults"
+        }
+       ]
       }
      ]
     },
@@ -1941,6 +1966,31 @@
         {
          "t": "Electrical safety and documentation",
          "lesson": "electrical-safety-and-documentation"
+        }
+       ]
+      },
+      {
+       "title": "Electrical principles in practice",
+       "topics": [
+        {
+         "t": "Waveforms, Pulse Width, Frequency and Intensity — The Language of Electrotherapy",
+         "lesson": "waveforms-pulse-width-frequency-and-intensity-the-language-of-electrotherapy"
+        },
+        {
+         "t": "Strength-Duration Curve, Chronaxie and Electrodiagnosis",
+         "lesson": "strength-duration-curve-chronaxie-and-electrodiagnosis"
+        },
+        {
+         "t": "TENS in Practice — Conventional, Acupuncture-Like and Burst Modes",
+         "lesson": "tens-in-practice-conventional-acupuncture-like-and-burst-modes"
+        },
+        {
+         "t": "Ultraviolet Therapy — UVA, UVB and UVC in Skin and Wound Care",
+         "lesson": "ultraviolet-therapy-uva-uvb-and-uvc-in-skin-and-wound-care"
+        },
+        {
+         "t": "Biofeedback — EMG and Pressure Training for Muscle Control",
+         "lesson": "biofeedback-emg-and-pressure-training-for-muscle-control"
         }
        ]
       }
