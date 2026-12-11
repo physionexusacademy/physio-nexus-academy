@@ -1600,6 +1600,74 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-parkinsons-disease-foundations",
+    title: "MPhil Neuro: Parkinson's Disease \u2014 Causes, Signs and Diagnosis",
+    tagline: {
+      en: "From dopamine loss to cardinal signs, gait and freezing, hidden non-motor symptoms, staging and treatment. Built from the postgraduate lectures of Asst Prof Meeran Hasnain, PT.",
+      ur: "Dopamine ki kami se cardinal signs, gait aur freezing, chhupi non-motor alamat, staging aur ilaaj tak. Asst Prof Meeran Hasnain, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Explain the basal ganglia circuit and why dopamine loss slows movement", ur: "Basal ganglia circuit aur dopamine ki kami se susti samjhana" },
+      { en: "Recognise motor and non-motor features of PD", ur: "PD ki motor aur non-motor features pehchanna" },
+      { en: "Stage PD with Hoehn and Yahr and the UPDRS", ur: "Hoehn aur Yahr aur UPDRS se PD ka stage tay karna" },
+      { en: "Understand drugs, DBS and the on-off cycle", ur: "Dawaein, DBS aur on-off cycle samajhna" },
+    ],
+    steps: [
+      { id: "pd-1", kind: "lesson", lesson: "parkinsons-disease-cardinal-features-who-gets-it-and-what-causes-parkinsonism" },
+      { id: "pd-2", kind: "lesson", lesson: "parkinsons-pathophysiology-the-basal-ganglia-dopamine-and-the-indirect-pathway" },
+      { id: "pd-3", kind: "lesson", lesson: "parkinsons-motor-signs-rigidity-bradykinesia-tremor-and-postural-instability" },
+      { id: "pd-4", kind: "lesson", lesson: "parkinsons-gait-festination-freezing-and-fall-risk" },
+      { id: "pd-5", kind: "lesson", lesson: "parkinsons-non-motor-symptoms-swallowing-speech-mood-autonomic-and-sleep" },
+      { id: "pd-6", kind: "lesson", lesson: "parkinsons-diagnosis-hoehn-and-yahr-stages-updrs-and-prognosis" },
+      { id: "pd-7", kind: "lesson", lesson: "parkinsons-medical-and-surgical-treatment-levodopa-diet-dbs-and-pallidotomy" },
+      {
+        id: "pd-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
+  {
+    slug: "mphil-parkinsons-disease-rehabilitation",
+    title: "MPhil Neuro: Parkinson's Disease \u2014 Physiotherapy and a Case",
+    tagline: {
+      en: "Assessment, motor learning strategies, cueing, LSVT BIG, circuit and home exercises, then a full PBL case. Built from the postgraduate lectures of Asst Prof Meeran Hasnain, PT.",
+      ur: "Assessment, motor learning strategies, cueing, LSVT BIG, circuit aur ghar ki exercises, phir poora PBL case. Asst Prof Meeran Hasnain, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Plan PD assessment and goals", ur: "PD assessment aur goals ka plan" },
+      { en: "Use cues and motor learning strategies", ur: "Cues aur motor learning strategies use karna" },
+      { en: "Design an LSVT BIG, circuit and seated home programme", ur: "LSVT BIG, circuit aur baithi hui ghar ki programme banana" },
+      { en: "Reason through a freezing and falls case", ur: "Freezing aur girne ke case par soch" },
+    ],
+    steps: [
+      { id: "pr-1", kind: "lesson", lesson: "parkinsons-physiotherapy-assessment-motor-learning-strategies-and-cueing" },
+      { id: "pr-2", kind: "lesson", lesson: "parkinsons-exercise-programme-lsvt-big-pnf-rhythmic-initiation-circuit-and-seated-home-exercises" },
+      { id: "pr-3", kind: "lesson", lesson: "pbl-case-parkinsons-freezing-of-gait-and-falls-in-an-older-man" },
+      { id: "pr-4", kind: "lesson", lesson: "parkinsons-disease-rehabilitation" },
+      { id: "pr-5", kind: "lesson", lesson: "drugs-for-parkinsons-disease" },
+      {
+        id: "pr-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {
