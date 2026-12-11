@@ -1438,6 +1438,72 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-movement-neuroscience",
+    title: "MPhil Neuro: Movement Neuroscience and Brain Stimulation",
+    tagline: {
+      en: "The brain networks behind movement, how we measure them, and what rTMS and tDCS can and cannot do. Built from the postgraduate lectures of Asst Prof Meeran Hasnain, PT.",
+      ur: "Movement ke peeche dimagh ke networks, unhein napne ke tareeqe, aur rTMS aur tDCS kya kar sakti hain aur kya nahi. Asst Prof Meeran Hasnain, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Name the structures that run movement and link each to a disorder", ur: "Movement chalane wale structures ke naam aur har ek ko bimari se jorna" },
+      { en: "Choose between behavioural tests, EMG, fMRI, PET and EEG", ur: "Behavioural tests, EMG, fMRI, PET aur EEG mein se chunna" },
+      { en: "Explain rTMS and tDCS, their safety and the strength of evidence", ur: "rTMS aur tDCS, unki safety aur saboot ki taqat samjhana" },
+    ],
+    steps: [
+      { id: "mn-1", kind: "lesson", lesson: "movement-neuroscience-the-brain-networks-behind-every-movement" },
+      { id: "mn-2", kind: "lesson", lesson: "measuring-the-brain-behaviour-emg-neuroimaging-and-eeg" },
+      { id: "mn-3", kind: "lesson", lesson: "rtms-and-tdcs-non-invasive-brain-stimulation-explained" },
+      { id: "mn-4", kind: "lesson", lesson: "brain-stimulation-and-single-cell-recording-evidence-across-neurological-conditions" },
+      {
+        id: "mn-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
+  {
+    slug: "mphil-motor-learning-and-neuroplasticity",
+    title: "MPhil Neuro: Motor Learning and Neuroplasticity",
+    tagline: {
+      en: "How people learn movement, how to test that learning is real, and how the damaged brain rewires. Built from the postgraduate lectures of Asst Prof Meeran Hasnain, PT.",
+      ur: "Log movement kaise seekhte hain, learning asal hone ki jaanch kaise karein, aur zakhmi dimagh kaise rewire hota hai. Asst Prof Meeran Hasnain, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Define motor control and learning and the five requirements of movement", ur: "Motor control aur learning aur movement ki paanch zarooratein define karna" },
+      { en: "Apply Fitts and Posner stages and the four rules of practice", ur: "Fitts aur Posner stages aur practice ke char usool lagu karna" },
+      { en: "Test retention, transfer and adaptability", ur: "Retention, transfer aur adaptability test karna" },
+      { en: "Use the ten principles of neuroplasticity to dose rehabilitation", ur: "Rehabilitation ka dose tay karne ke liye neuroplasticity ke das usool use karna" },
+    ],
+    steps: [
+      { id: "ml-1", kind: "lesson", lesson: "motor-control-and-motor-learning-requirements-of-normal-movement" },
+      { id: "ml-2", kind: "lesson", lesson: "stages-of-motor-learning-fitts-and-posner-and-four-rules-of-practice" },
+      { id: "ml-3", kind: "lesson", lesson: "retention-transfer-and-adaptability-did-the-patient-really-learn" },
+      { id: "ml-4", kind: "lesson", lesson: "function-induced-recovery-and-learned-non-use-after-stroke" },
+      { id: "ml-5", kind: "lesson", lesson: "neuroplasticity-history-types-and-neurogenesis" },
+      { id: "ml-6", kind: "lesson", lesson: "ten-principles-of-neuroplasticity-kleim-and-jones-in-the-clinic" },
+      { id: "ml-7", kind: "lesson", lesson: "neuroplasticity-after-injury-and-across-the-lifespan" },
+      {
+        id: "ml-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {

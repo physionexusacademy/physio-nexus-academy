@@ -154,7 +154,15 @@ export type TeacherArea =
   | "MPhil MSK · Osteoporosis"
   | "MPhil MSK · Chronic Pain Conditions"
   | "MPhil MSK · Ankylosing Spondylitis"
-  | "MPhil MSK · McKenzie Concept";
+  | "MPhil MSK · McKenzie Concept"
+  | "MPhil Neuro · Movement Neuroscience"
+  | "MPhil Neuro · Motor Control & Plasticity"
+  | "MPhil Neuro · Examination & Outcomes"
+  | "MPhil Neuro · Stroke & TBI"
+  | "MPhil Neuro · Technology"
+  | "MPhil Neuro · Parkinson's Disease"
+  | "MPhil Neuro · Multiple Sclerosis"
+  | "MPhil Neuro · Dementia & Epilepsy";
 
 export type TeacherLesson = {
   slug: string;
