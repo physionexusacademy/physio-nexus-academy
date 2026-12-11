@@ -1,0 +1,35 @@
+import { Q } from "../exam-types";
+import type { ExamQuestion } from "../exam-types";
+
+/** Server-only answer key. Never import this from a client component. From the MPhil Neuro lecture series; clinical review recommended before promotion. */
+export const questions: ExamQuestion[] = [
+  Q("Carr and Shepherd's approach emphasises:", "Task-oriented, goal-directed practice", "Passive stretching only", "Rest", "Drug therapy", "Practice real tasks."),
+  Q("Which test measures 'reaching' in sitting balance training?", "Functional reach", "Romberg", "Babinski", "Tinel", "Reach training is a Carr and Shepherd element."),
+  Q("A Glasgow Coma Scale of 8 or below indicates:", "Severe TBI", "Mild TBI", "Normal", "Moderate TBI", "GCS 3-8 severe."),
+  Q("An epidural haemorrhage is typically:", "Lens-shaped from middle meningeal artery", "Crescent-shaped venous bleed", "Within the ventricles only", "In the subarachnoid space only", "Arterial, lens shape."),
+  Q("A subdural haemorrhage is:", "Crescent-shaped, bridging vein bleed", "Lens-shaped", "Always fatal", "Always arterial", "Venous bridging veins."),
+  Q("Post-traumatic amnesia is assessed with:", "Galveston Orientation and Amnesia Test", "Berg", "EDSS", "Hoehn and Yahr", "GOAT."),
+  Q("Diaschisis refers to:", "Remote functional depression from a lesion", "Direct tissue necrosis", "Spinal reflex", "Muscle fibre change", "Network effect of a lesion."),
+  Q("Interhemispheric inhibition imbalance after stroke means:", "The unaffected hemisphere over-inhibits the affected one", "Both hemispheres fail equally", "Cerebellum overactive only", "Spinal cord damage", "Basis for inhibitory rTMS or tDCS."),
+  Q("Mirror therapy relies on:", "Visual feedback from the unaffected limb", "Drug action", "Electrical stimulation only", "Passive stretching", "Mirror neuron network."),
+  Q("Closed-loop neurorehabilitation means:", "Feedback from the patient's activity adapts the device", "Open surgery", "Fixed settings only", "Drug dosing", "Sensors adjust training."),
+  Q("tDCS anodal stimulation generally:", "Increases cortical excitability", "Decreases excitability always", "Stops conduction", "Replaces neurons", "Anodal facilitates."),
+  Q("rTMS at high frequency (over 5 Hz) usually:", "Excites the cortex", "Inhibits the cortex", "Blocks spinal cord", "Is painless always", "High frequency excites; low inhibits."),
+  Q("Neurogenesis in adults occurs mainly in the:", "Hippocampal dentate gyrus", "Cerebellar cortex", "Basal ganglia", "Spinal cord", "Adult neurogenesis zone."),
+  Q("The Romberg test mainly tests:", "Proprioception and dorsal column function", "Cerebellar vermis only", "Vision only", "Motor strength", "Eyes-closed sway."),
+  Q("Timed Up and Go above 14 s in older adults suggests:", "Increased fall risk", "Normal", "Excellent", "No risk", "TUG cut-off."),
+  Q("ICF organises outcome measures by:", "Body function, activity and participation", "Drug class", "Age", "Diagnosis only", "ICF domains."),
+  Q("In stroke, learned non-use is best countered by:", "Constraint-induced movement therapy", "Bed rest", "Passive ROM", "Cooling", "CIMT."),
+  Q("The ten Kleim and Jones principles include:", "Intensity and repetition matter", "Plasticity ends in adulthood", "Only rest helps", "Transference never happens", "Intensity and repetition."),
+  Q("Mild TBI concussion physiotherapy often includes:", "Graded return to activity and vestibular work", "Complete rest for months", "Heavy lifting immediately", "Bed rest only", "Gradual return."),
+  Q("A Barthel Index measures:", "Activities of daily living", "Spasticity", "Reflexes", "Balance only", "ADL scale."),
+  Q("The Fugl-Meyer Assessment measures:", "Motor recovery after stroke", "Cognition", "Hearing", "Bone density", "Fugl-Meyer motor scale."),
+  Q("Robotic gait trainers like Lokomat mainly provide:", "Repetitive, high-dose, body-weight-supported stepping", "Drug delivery", "Surgery", "Pain relief", "Intensity and repetition."),
+  Q("A brain-computer interface works by:", "Decoding brain signals to control a device", "Cutting nerves", "Injecting drugs", "Heating tissue", "Signals to device."),
+  Q("Spasticity in UMN lesions is velocity-dependent, meaning:", "Resistance rises with faster stretch", "Resistance is constant", "Resistance falls with speed", "It only occurs in sleep", "UMN spasticity."),
+  Q("A positive Babinski sign indicates:", "Upper motor neuron lesion", "Lower motor neuron lesion", "Cerebellar lesion", "Normal adult", "Extensor plantar response."),
+  Q("Ataxia with intention tremor localises to the:", "Cerebellum", "Basal ganglia", "Frontal lobe", "Spinal cord", "Cerebellar signs."),
+  Q("Which test assesses cranial nerve eye convergence?", "Near Point of Convergence", "Rinne", "Weber", "Romberg", "NPC."),
+  Q("Single-cell recordings in neurorehabilitation research mainly show:", "Neuron-level firing responses to stimulation", "Whole-body strength", "Bone density", "Gait speed", "Neuron-level data."),
+  Q("The NPC test is part of:", "Cranial nerve and visual assessment", "Cardiac testing", "Bone scanning", "Pulmonary function", "Convergence."),
+];
