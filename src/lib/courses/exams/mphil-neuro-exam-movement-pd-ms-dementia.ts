@@ -1,0 +1,35 @@
+import { Q } from "../exam-types";
+import type { ExamQuestion } from "../exam-types";
+
+/** Server-only answer key. Never import this from a client component. From the MPhil Neuro lecture series; clinical review recommended before promotion. */
+export const questions: ExamQuestion[] = [
+  Q("Which brain structure primarily plans and selects voluntary movement?", "Premotor and supplementary motor areas", "Primary visual cortex", "Brainstem reticular formation only", "Cerebellar vermis only", "Planning sits in premotor and SMA; M1 executes."),
+  Q("Fitts and Posner's first stage of motor learning is:", "Cognitive", "Autonomous", "Associative", "Retention", "Cognitive, then associative, then autonomous."),
+  Q("Which practice condition best promotes retention and transfer?", "Variable, random practice", "Constant blocked practice only", "Immediate repetition only", "No feedback ever", "Variable and random practice give better retention and transfer."),
+  Q("Learned non-use after stroke is best reduced by:", "Forcing use of the affected limb (function-induced recovery)", "Resting the affected limb", "Using only the unaffected limb", "Passive range only", "Constraint-induced approaches overcome learned non-use."),
+  Q("Kleim and Jones's 'use it or lose it' principle means:", "Unused brain functions may degrade", "Rest is always best", "Only young brains change", "Plasticity is only structural", "Unused circuits weaken."),
+  Q("Specificity of training means:", "Training should match the task wanted", "Any exercise helps equally", "Only strength matters", "Practice must be passive", "Plasticity is specific to the trained task."),
+  Q("A resting tremor of 4-6 Hz with rigidity suggests:", "Parkinson's disease", "Cerebellar ataxia", "Multiple sclerosis", "Alzheimer's disease", "Parkinson's cardinal signs."),
+  Q("In Parkinson's disease, the main neurotransmitter deficit is:", "Dopamine from the substantia nigra", "Acetylcholine in hippocampus", "GABA in cortex", "Serotonin in spine", "Nigrostriatal dopamine loss."),
+  Q("Which scale stages Parkinson's disease by disability?", "Hoehn and Yahr", "EDSS", "MMSE", "Ashworth", "Hoehn and Yahr stages 1-5."),
+  Q("Cueing in Parkinson's gait mainly bypasses the:", "Impaired basal ganglia automatic pathway", "Spinal motor neurons", "Peripheral nerves", "Cochlea", "External cues use alternate cortical routes."),
+  Q("LSVT BIG trains:", "Large amplitude movement", "Fine tremor control", "Speech volume only", "Swallowing", "LSVT BIG = amplitude."),
+  Q("Festination is:", "Short, rapid steps with forward lean", "Wide-based staggering", "Foot drop", "Scissor gait", "A parkinsonian gait feature."),
+  Q("Optic neuritis in MS typically causes:", "Painful, blurred vision in one eye", "Hearing loss", "Facial weakness", "Dysphagia only", "Optic nerve demyelination."),
+  Q("Uthoff's phenomenon is worsening of MS symptoms with:", "Heat", "Cold", "Sleep", "Rest", "Heat reduces conduction in demyelinated axons."),
+  Q("The commonest MS course at diagnosis is:", "Relapsing-remitting", "Primary progressive", "Progressive-relapsing", "Secondary progressive", "About 85%."),
+  Q("McDonald criteria require dissemination in:", "Space and time", "Space only", "Age and sex", "Time only", "DIS and DIT."),
+  Q("EDSS 6.0 means:", "One walking aid for about 100 m", "Walks 500 m unaided", "Wheelchair bound", "Bedridden", "EDSS 6.0 = unilateral assistance."),
+  Q("Oligoclonal bands in CSF are positive in about:", "85-90% of MS", "10% of MS", "All Parkinson's", "Normal people only", "A supportive MS finding."),
+  Q("Aerobic exercise intensity for MS should mostly be:", "RPE 3-5 out of 10", "RPE 9-10", "RPE 0-1", "Maximal", "Moderate effort avoids heat and fatigue."),
+  Q("Frenkel's exercises are used for:", "Sensory ataxia", "Spasticity only", "Tremor at rest", "Osteoporosis", "Graded coordination with visual guidance."),
+  Q("Lhermitte's sign is triggered by:", "Neck flexion", "Hip extension", "Eye closure", "Cold water", "Posterior column demyelination."),
+  Q("The hallmark pathology of Alzheimer's disease is:", "Amyloid plaques and tau tangles", "Loss of dopamine neurons", "Demyelinating plaques", "Lewy bodies only", "AD pathology."),
+  Q("Which memory is lost first in Alzheimer's disease?", "Recent memory", "Remote childhood memory", "Procedural motor memory", "Emotional memory", "Hippocampus fails first."),
+  Q("In late Alzheimer's disease, the main physio focus is:", "Positioning, contracture prevention and chest care", "Advanced balance training", "Intensive cognitive drills", "Running", "Late stage = comfort and prevention."),
+  Q("A seizure with 10 seconds of staring and no postictal period is:", "Absence", "Tonic-clonic", "Atonic", "Myoclonic", "Classic absence."),
+  Q("EEG alpha waves are at:", "8-13 Hz", "0.5-4 Hz", "4-8 Hz", "13-30 Hz", "Alpha is relaxed wakefulness."),
+  Q("First aid for a seizure should NOT include:", "Restraining the person", "Timing the seizure", "Protecting the head", "Turning on side after", "Never restrain or put objects in the mouth."),
+  Q("Dual-task training combines:", "A motor task with a cognitive task", "Two strength moves", "Two rests", "Two drugs", "Walking and counting."),
+  Q("The Berg Balance Scale maximum score is:", "56", "30", "100", "40", "14 items x 4 points."),
+];

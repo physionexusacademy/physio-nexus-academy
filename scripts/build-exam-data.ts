@@ -58,6 +58,8 @@ export const EXAMS: Record<string, string> = {
   "mphil-msk-exam-ais-core-shoulder-spine": "mphil-exam-ais-core-shoulder-spine",
   "mphil-msk-exam-limbs-chronic-pain-osteoporosis": "mphil-exam-limbs-chronic-pain-osteoporosis",
   "mphil-msk-exam-fractures-as-mckenzie": "mphil-exam-fractures-as-mckenzie",
+  "mphil-neuro-exam-movement-pd-ms-dementia": "mphil-neuro-exam-movement-pd-ms-dementia",
+  "mphil-neuro-exam-stroke-tbi-technology": "mphil-neuro-exam-stroke-tbi-technology",
   "mphil-msk-exam-notebook-high-yield": "mphil-exam-notebook-high-yield",
 };
 
