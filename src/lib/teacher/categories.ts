@@ -22,7 +22,8 @@ export type TeacherCategoryId =
   | "career"
   | "safety"
   | "culture"
-  | "mphil-msk";
+  | "mphil-msk"
+  | "mphil-neuro";
 
 export type TeacherCategory = {
   id: TeacherCategoryId;
@@ -190,6 +191,15 @@ export const teacherCategories: TeacherCategory[] = [
     icon: "bandage",
     glow: ["#38bdf8", "#a78bfa"],
     areas: ["MPhil MSK · Spinal Fractures", "MPhil MSK · Scoliosis (AIS)", "MPhil MSK · Core Stability", "MPhil MSK · Regional Conditions", "MPhil MSK · Osteoporosis", "MPhil MSK · Chronic Pain Conditions", "MPhil MSK · Ankylosing Spondylitis", "MPhil MSK · McKenzie Concept"],
+  },
+  {
+    id: "mphil-neuro",
+    title: "MPhil Neurological PT",
+    tagline: "Postgraduate neurological physiotherapy: movement neuroscience, motor learning, stroke and brain injury, Parkinson's, MS and dementia.",
+    taglineUr: "Postgraduate neurological physiotherapy: movement neuroscience, motor learning, stroke aur brain injury, Parkinson, MS aur dementia.",
+    icon: "brain",
+    glow: ["#a78bfa", "#2ee6d6"],
+    areas: ["MPhil Neuro · Movement Neuroscience", "MPhil Neuro · Motor Control & Plasticity", "MPhil Neuro · Examination & Outcomes", "MPhil Neuro · Stroke & TBI", "MPhil Neuro · Technology", "MPhil Neuro · Parkinson's Disease", "MPhil Neuro · Multiple Sclerosis", "MPhil Neuro · Dementia & Epilepsy"],
   },
 ];
 

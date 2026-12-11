@@ -19,6 +19,7 @@ export type SubjectId =
   | "imaging"
   | "research"
   | "mphil-msk"
+  | "mphil-neuro"
   | "safety"
   | "career";
 
@@ -211,6 +212,22 @@ export const subjects: Subject[] = [
       { id: "chronic-mps", title: "Myofascial pain syndrome", titleUr: "Myofascial pain syndrome", slugs: ["myofascial-pain-syndrome-trigger-points-referral-patterns-and-how-to-find-them", "myofascial-pain-treatment-release-needling-exercise-ergonomics-and-preventing-recurrence"] },
       { id: "ankylosing-spondylitis", title: "Ankylosing spondylitis", titleUr: "Ankylosing spondylitis", slugs: ["ankylosing-spondylitis-what-it-is-inflammatory-back-pain-classification-and-imaging", "ankylosing-spondylitis-physical-examination-spinal-metrology-basmi-and-outcome-measures", "ankylosing-spondylitis-physiotherapy-phases-one-to-three-educate-control-the-flare-restore-mobility", "ankylosing-spondylitis-strength-aerobic-fitness-lifelong-self-management-advanced-disease-and-a-case"] },
       { id: "mckenzie", title: "McKenzie concept", titleUr: "McKenzie concept", slugs: ["mckenzie-lumbar-derangement-the-seven-presentations-dosage-and-progression", "mckenzie-examination-techniques-why-extension-fails-sciatica-and-anterior-derangement"] },
+    ],
+  },
+  {
+    id: "mphil-neuro", title: "MPhil Neurological PT", titleUr: "MPhil Neurological PT",
+    tagline: "Postgraduate neurological physiotherapy, taught step by step: movement neuroscience, motor learning, stroke, Parkinson's, MS and dementia.", taglineUr: "Postgraduate neurological physiotherapy, qadam ba qadam: movement neuroscience, motor learning, stroke, Parkinson, MS aur dementia.",
+    icon: "brain", glow: ["#a78bfa", "#2ee6d6"],
+    credit: "Based on postgraduate lecture material by Asst Prof Meeran Hasnain, PT (Ziauddin College of Physical Therapy), M Abid Khan, PT and Dr Maira, PT (used with permission), expanded and re-explained by PNA.",
+    units: [
+      { id: "mn-neuroscience", title: "Movement neuroscience", titleUr: "Movement neuroscience", areas: ["MPhil Neuro · Movement Neuroscience"] },
+      { id: "mn-motor", title: "Motor control, learning and plasticity", titleUr: "Motor control, learning aur plasticity", areas: ["MPhil Neuro · Motor Control & Plasticity"] },
+      { id: "mn-exam", title: "Examination and outcome tools", titleUr: "Examination aur outcome tools", areas: ["MPhil Neuro · Examination & Outcomes"] },
+      { id: "mn-stroke", title: "Stroke and brain injury", titleUr: "Stroke aur brain injury", areas: ["MPhil Neuro · Stroke & TBI"] },
+      { id: "mn-tech", title: "Technology in neurorehabilitation", titleUr: "Neurorehabilitation mein technology", areas: ["MPhil Neuro · Technology"] },
+      { id: "mn-pd", title: "Parkinson's disease", titleUr: "Parkinson's disease", areas: ["MPhil Neuro · Parkinson's Disease"] },
+      { id: "mn-ms", title: "Multiple sclerosis", titleUr: "Multiple sclerosis", areas: ["MPhil Neuro · Multiple Sclerosis"] },
+      { id: "mn-dementia", title: "Dementia and epilepsy", titleUr: "Dementia aur epilepsy", areas: ["MPhil Neuro · Dementia & Epilepsy"] },
     ],
   },
   {
