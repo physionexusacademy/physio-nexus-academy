@@ -1,0 +1,39 @@
+slug: tens-in-practice-conventional-acupuncture-like-and-burst-modes
+title: TENS in Practice — Conventional, Acupuncture-Like and Burst Modes
+area: Electrotherapy
+level: Clinical
+best: 3rd year
+minutes: 10
+hook: TENS is cheap and safe, yet many patients get the wrong mode. Matching mode to pain type, and teaching the patient to self-adjust, makes the difference. || TENS sasti aur mehfooz hai lekin kayi patients ko ghalat mode milta hai. Dard ki qisam se mode milana aur patient ko khud adjust karna sikhana farq dalta hai.
+goal: By the end, you'll choose between conventional, acupuncture-like and burst TENS, place electrodes and teach safe home use. || End tak aap conventional, acupuncture-like aur burst TENS mein se chun, electrodes lagaa aur ghar par mehfooz istemal sikha sakenge.
+
+say: **Conventional (high-frequency) TENS**: **80–100 Hz**, **short pulse (50–100 µs)**, **strong comfortable tingle, no contraction**; works through the **gate control mechanism**, fast onset and short-lasting relief; use for acute pain, during movement and for neuropathic pain. **Acupuncture-like (low-frequency) TENS**: **2–4 Hz**, **long pulse (200 µs or more)**, **strong intensity with visible muscle twitches**; works through **endogenous opioid release**, slow onset and longer relief; use for chronic pain. **Burst TENS**: **bursts of high-frequency pulses at 2–4 bursts per second**, a **comfortable "tapping" feel**, combines both mechanisms. || **Conventional (high-frequency) TENS**: **80–100 Hz**, **chhota pulse (50–100 µs)**, **mazboot aram-deh jhunjhunahat, contraction nahi**; **gate control mechanism** se kaam karta hai, jaldi asar aur chhote arsay ka aram; acute dard, movement ke dauran aur neuropathic dard ke liye. **Acupuncture-like (low-frequency) TENS**: **2–4 Hz**, **lamba pulse (200 µs ya zyada)**, **mazboot intensity aur nazar aane wale muscle jhatke**; **endogenous opioid release** se kaam karta hai, der se asar aur lamba aram; chronic dard ke liye. **Burst TENS**: **2–4 bursts per second mein high-frequency pulses**, **aram-deh "thapthapane" ka ehsas**, dono mechanisms milata hai.
+say: **Electrode placement**: put pads **on or around the painful area**, at **dermatome** or **nerve** level, or over **acupuncture or trigger points**; keep **at least 3 cm apart** and clean the skin. **Duration**: 20–30 minutes per session or **as needed (up to hours per day) for conventional**; **adaptation** to the sensation means intensity may need to be raised or the frequency varied. **Avoid** over the **carotid sinus, anterior neck, broken skin, eyes, pacemaker area, abdomen in pregnancy**, and in **epilepsy near the head**. **Teach** the patient to place pads, set the mode, switch off before removing pads and check the skin. || **Electrode placement**: pads **dard wale hisse par ya gird**, **dermatome** ya **nerve** level par, ya **acupuncture ya trigger points** par; **kam az kam 3 cm faasla** aur skin saaf. **Dauraniya**: har session 20–30 minute ya **conventional mein zaroorat par (din mein kai ghante)**; **adaptation** ka matlab intensity barhana ya frequency badalna pad sakta hai. **Bachein**: **carotid sinus, gardan ke samne, toote hue skin, aankhon, pacemaker ke hisse, pregnancy mein pet** par aur **epilepsy mein sar ke qareeb**. Patient ko **pads lagana, mode set karna, pads utarne se pehle band karna aur skin check karna** sikhayein.
+analogy: Conventional TENS is **a fast-acting local anaesthetic spray** (quick, short). Acupuncture-like TENS is **a slow-release tablet** (slow to start, long lasting). || Conventional TENS **tez asar wala local anaesthetic spray** hai (jaldi, chhota). Acupuncture-like TENS **aahista asar wali tablet** hai (der se shuru, der tak).
+check: A patient with chronic low back pain needing longer relief may try: || Chronic kamar dard wala patient lambe aram ke liye kaunsa mode azma sakta hai?
+ok: Acupuncture-like TENS at 2–4 Hz || Acupuncture-like TENS 2–4 Hz par || Yes — opioid mechanism. || Haan — opioid mechanism.
+no: Interferential at 4000 Hz only || Sirf 4000 Hz interferential || Not TENS. || TENS nahi.
+no: Direct current || Direct current || Not TENS. || TENS nahi.
+mistake: **Using the same settings for every patient.** Acute pain, chronic pain and neuropathic pain respond to different modes; check response in the session and change if needed. || **Har patient ke liye wahi settings.** Acute, chronic aur neuropathic dard different modes par jawab dete hain; session mein response check karein aur zaroorat par badlein.
+check: Conventional TENS works mainly through: || Conventional TENS zyada tar kis se kaam karta hai?
+ok: Gate control (spinal inhibition) || Gate control (spinal barrier) || Yes. || Haan.
+no: Opioid release only || Sirf opioid release || That is low-frequency TENS. || Ye low-frequency TENS hai.
+no: Direct muscle strengthening || Seedha muscle strengthening || No. || Nahi.
+check: Where is TENS contraindicated? || TENS kahan mana hai?
+ok: Over the anterior neck or carotid sinus || Gardan ke samne ya carotid sinus par || Yes. || Haan.
+no: Over the lumbar spine || Lumbar spine par || Common site. || Aam jagah.
+no: Over the knee || Ghutne par || Common site. || Aam jagah.
+memory: **"High = Gate, Low = Opioid, Burst = Both."** || **"High = Gate, Low = Opioid, Burst = Dono."**
+clinic: **Trial and teach in clinic.** Let the patient feel each mode for 5 minutes, record which gives most relief, then lend or recommend a device and re-check after two weeks. || **Clinic mein azmayein aur sikhayein.** Patient ko har mode 5 minute mehsoos karne dein, jis se sab se zyada aram mile likhein, phir device dein ya recommendation karein aur do hafte baad dobara check karein.
+reveal: Why can low-frequency TENS cause visible twitches? || Low-frequency TENS nazar aane wale jhatke kyun karta hai? || The long pulse and low frequency reach motor fibres, causing rhythmic contractions; this is the expected, comfortable effect of acupuncture-like TENS. || Lamba pulse aur kam frequency motor fibres tak pohanchte hain aur lehar-daar contractions paida karte hain; ye acupuncture-like TENS ka expected aur aram-deh asar hai.
+summary: Conventional TENS is high frequency with tingle, acupuncture-like TENS is low frequency with twitches. || Conventional TENS high frequency aur jhunjhunahat, acupuncture-like low frequency aur jhatke.
+summary: Burst mode blends both and feels like tapping. || Burst mode dono milata hai aur thapthapane jaisa lagta hai.
+summary: Teach pad placement, safety and skin checks. || Pad lagana, safety aur skin ki check sikhayein.
+card: Conventional TENS frequency? || Conventional TENS frequency? || 80–100 Hz. || 80–100 Hz.
+card: Acupuncture-like frequency? || Acupuncture-like frequency? || 2–4 Hz. || 2–4 Hz.
+card: Burst TENS rate? || Burst TENS rate? || 2–4 bursts per second. || 2–4 bursts per second.
+card: Avoid TENS over? || TENS kahan nahi? || Anterior neck, broken skin, eyes. || Gardan ke samne, toote skin, aankhein.
+deeper: Electrotherapy contraindications and precautions || /learn/electrotherapy-contraindications-precautions || Safety. || Safety.
+deeper: Electrical safety and documentation || /learn/electrical-safety-and-documentation || Documentation. || Documentation.
+source: Johnson MI. Transcutaneous electrical nerve stimulation. Clin Rheumatol. 2007. || TENS modes pain gate opioid
+source: Watson T. Electrotherapy: Evidence-Based Practice. 12th ed. Churchill Livingstone; 2008. || TENS parameters

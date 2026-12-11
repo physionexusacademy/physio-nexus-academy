@@ -1529,6 +1529,19 @@
          "lesson": "work-related-msk-disorders"
         }
        ]
+      },
+      {
+       "title": "Gait and workplace ergonomics",
+       "topics": [
+        {
+         "t": "Observational Gait Analysis — A Step-by-Step Method and Common Findings",
+         "lesson": "observational-gait-analysis-step-by-step-and-common-findings"
+        },
+        {
+         "t": "Workplace Ergonomics — Posture Advice, Desk Setup and Movement Breaks",
+         "lesson": "workplace-ergonomics-posture-advice-and-desk-setup"
+        }
+       ]
       }
      ]
     },
@@ -1633,6 +1646,31 @@
          "lesson": "exercise-testing-and-vo2max-estimation"
         }
        ]
+      },
+      {
+       "title": "Responses, recovery and the lifespan",
+       "topics": [
+        {
+         "t": "Delayed-Onset Muscle Soreness and Recovery — What Helps and What Does Not",
+         "lesson": "delayed-onset-muscle-soreness-and-recovery-what-helps-and-what-does-not"
+        },
+        {
+         "t": "Exercise in Heat, Cold and Altitude — Environmental Physiology",
+         "lesson": "exercise-in-heat-cold-and-altitude-environmental-physiology"
+        },
+        {
+         "t": "Acute Cardiovascular Responses to Exercise — Heart Rate, Stroke Volume and Blood Pressure",
+         "lesson": "acute-cardiovascular-responses-to-exercise-heart-rate-stroke-volume-and-blood-pressure"
+        },
+        {
+         "t": "Overtraining, Detraining and Recovery — Planning the Training Load",
+         "lesson": "overtraining-detraining-and-recovery-planning-the-training-load"
+        },
+        {
+         "t": "Exercise Physiology Across the Lifespan — Children, Women and Older Adults",
+         "lesson": "exercise-physiology-across-the-lifespan-children-women-and-older-adults"
+        }
+       ]
       }
      ]
     },
@@ -1717,6 +1755,23 @@
         {
          "t": "Clinician stress and burnout",
          "lesson": "clinician-stress-and-burnout"
+        }
+       ]
+      },
+      {
+       "title": "Mental health in practice",
+       "topics": [
+        {
+         "t": "Anxiety and Depression in Physiotherapy: Screening with the PHQ-9 and GAD-7",
+         "lesson": "anxiety-and-depression-in-physiotherapy-screening-with-phq-9-and-gad-7"
+        },
+        {
+         "t": "Cognitive Behavioural and Acceptance Approaches for Pain in Physiotherapy",
+         "lesson": "cognitive-behavioural-and-acceptance-approaches-for-pain-in-physiotherapy"
+        },
+        {
+         "t": "Graded Exposure and Graded Activity for Fear and Avoidance",
+         "lesson": "graded-exposure-and-graded-activity-for-fear-and-avoidance"
         }
        ]
       }
@@ -1913,6 +1968,31 @@
          "lesson": "electrical-safety-and-documentation"
         }
        ]
+      },
+      {
+       "title": "Electrical principles in practice",
+       "topics": [
+        {
+         "t": "Waveforms, Pulse Width, Frequency and Intensity — The Language of Electrotherapy",
+         "lesson": "waveforms-pulse-width-frequency-and-intensity-the-language-of-electrotherapy"
+        },
+        {
+         "t": "Strength-Duration Curve, Chronaxie and Electrodiagnosis",
+         "lesson": "strength-duration-curve-chronaxie-and-electrodiagnosis"
+        },
+        {
+         "t": "TENS in Practice — Conventional, Acupuncture-Like and Burst Modes",
+         "lesson": "tens-in-practice-conventional-acupuncture-like-and-burst-modes"
+        },
+        {
+         "t": "Ultraviolet Therapy — UVA, UVB and UVC in Skin and Wound Care",
+         "lesson": "ultraviolet-therapy-uva-uvb-and-uvc-in-skin-and-wound-care"
+        },
+        {
+         "t": "Biofeedback — EMG and Pressure Training for Muscle Control",
+         "lesson": "biofeedback-emg-and-pressure-training-for-muscle-control"
+        }
+       ]
       }
      ]
     },
@@ -1993,6 +2073,40 @@
         {
          "t": "Preventing type 2 diabetes",
          "lesson": "type-2-diabetes-prevention-and-lifestyle"
+        }
+       ]
+      },
+      {
+       "title": "Exercise and cancer",
+       "topics": [
+        {
+         "t": "Exercise During Cancer Treatment: Safety, Dose and Evidence",
+         "lesson": "exercise-during-cancer-treatment-safety-dose-and-evidence"
+        },
+        {
+         "t": "Cancer-Related Fatigue and Bone Metastases: Safe Exercise",
+         "lesson": "cancer-related-fatigue-and-bone-metastases-safe-exercise"
+        },
+        {
+         "t": "Metastatic Spinal Cord Compression: Red Flags and Rehabilitation",
+         "lesson": "metastatic-spinal-cord-compression-red-flags-and-rehabilitation"
+        }
+       ]
+      },
+      {
+       "title": "Nutrition",
+       "topics": [
+        {
+         "t": "Nutrition Basics for Physiotherapists: Energy, Protein and Hydration",
+         "lesson": "nutrition-basics-for-physiotherapists-energy-protein-and-hydration"
+        },
+        {
+         "t": "Malnutrition Screening with MUST and Rehabilitation",
+         "lesson": "malnutrition-screening-with-must-and-rehabilitation"
+        },
+        {
+         "t": "Nutrition for Diabetes, Obesity and Bone Health in Rehabilitation",
+         "lesson": "nutrition-for-diabetes-obesity-and-bone-health-in-rehabilitation"
         }
        ]
       }
@@ -2104,6 +2218,51 @@
         {
          "t": "Antidepressants and sedatives",
          "lesson": "antidepressants-and-sedatives"
+        }
+       ]
+      },
+      {
+       "title": "Medicines in everyday physiotherapy practice",
+       "topics": [
+        {
+         "t": "Topical Pain Relievers: NSAID Gels, Capsaicin, Menthol and Lidocaine",
+         "lesson": "topical-pain-relievers-nsaid-gels-capsaicin-menthol-and-lidocaine"
+        },
+        {
+         "t": "Muscle Relaxants, Benzodiazepines and Sleep Medicines in Rehabilitation",
+         "lesson": "muscle-relaxants-benzodiazepines-and-sleep-medicines-in-rehab"
+        },
+        {
+         "t": "Anticoagulants and Antiplatelets: Bleeding, Bruising and Safe Exercise",
+         "lesson": "anticoagulants-and-antiplatelets-bleeding-bruising-and-safe-exercise"
+        },
+        {
+         "t": "Respiratory Medicines: Inhalers, Bronchodilators, Steroids and Oxygen",
+         "lesson": "respiratory-medicines-inhalers-bronchodilators-steroids-and-oxygen"
+        },
+        {
+         "t": "Antidepressants, Antiepileptics and Antipsychotics: Falls, Dizziness and Rehabilitation",
+         "lesson": "antidepressants-antiepileptics-and-antipsychotics-falls-dizziness-and-rehab"
+        },
+        {
+         "t": "Gout and Inflammatory Arthritis Drugs: Colchicine, Methotrexate and Biologics",
+         "lesson": "gout-and-inflammatory-arthritis-drugs-colchicine-methotrexate-and-biologics"
+        },
+        {
+         "t": "Drug-Induced Muscle and Tendon Problems: Statins, Fluoroquinolones and Steroids",
+         "lesson": "drug-induced-muscle-and-tendon-problems-statins-fluoroquinolones-and-steroids"
+        },
+        {
+         "t": "Supplements for Rehabilitation: Vitamin D, Creatine, Protein, Glucosamine and Collagen",
+         "lesson": "supplements-for-rehabilitation-vitamin-d-creatine-protein-glucosamine-and-collagen"
+        },
+        {
+         "t": "Medicines for Common Physiotherapy Conditions: a Condition-by-Condition Map",
+         "lesson": "medicines-for-common-physiotherapy-conditions-a-condition-by-condition-map"
+        },
+        {
+         "t": "Reading Prescriptions and Drug Labels, and Working Within Your Scope",
+         "lesson": "reading-prescriptions-and-drug-labels-and-working-within-your-scope"
         }
        ]
       }
@@ -2234,6 +2393,10 @@
         {
          "t": "Prehabilitation and enhanced recovery (ERAS)",
          "lesson": "prehabilitation-and-enhanced-recovery"
+        },
+        {
+         "t": "Pressure Injury: Staging, Prevention and Offloading",
+         "lesson": "pressure-injury-staging-prevention-and-offloading"
         }
        ]
       },
@@ -2272,6 +2435,19 @@
         {
          "t": "Cardiac surgery and sternotomy rehabilitation",
          "lesson": "cardiac-surgery-sternotomy-rehabilitation"
+        }
+       ]
+      },
+      {
+       "title": "Joint and shoulder surgery rehabilitation",
+       "topics": [
+        {
+         "t": "Total Knee and Hip Replacement Rehabilitation — From the Ward to Return to Activity",
+         "lesson": "total-knee-and-hip-replacement-rehabilitation-from-ward-to-return-to-activity"
+        },
+        {
+         "t": "Rotator Cuff Repair Rehabilitation — Protection, Motion and Strength Phases",
+         "lesson": "rotator-cuff-repair-rehabilitation-phases-protection-motion-and-strength"
         }
        ]
       }
@@ -2360,6 +2536,52 @@
          "lesson": "incidental-imaging-findings-and-reassurance"
         }
        ]
+      },
+      {
+       "title": "Imaging decisions and reports",
+       "topics": [
+        {
+         "t": "Imaging Decision Rules: Ottawa Ankle and Knee Rules and the Canadian C-Spine Rule",
+         "lesson": "imaging-decision-rules-ottawa-ankle-knee-and-canadian-c-spine"
+        },
+        {
+         "t": "Reading Knee and Shoulder MRI Reports: Meniscus, ACL and Rotator Cuff",
+         "lesson": "reading-knee-and-shoulder-mri-reports-meniscus-acl-and-rotator-cuff"
+        },
+        {
+         "t": "Spine Imaging: Disc, Stenosis, Spondylolisthesis and When to Image",
+         "lesson": "spine-imaging-disc-stenosis-spondylolisthesis-and-when-to-image"
+        },
+        {
+         "t": "Putting Investigations Together: Which Test Answers Which Question",
+         "lesson": "putting-investigations-together-which-test-answers-which-question"
+        }
+       ]
+      },
+      {
+       "title": "Blood tests and investigations",
+       "topics": [
+        {
+         "t": "Exercise Testing: the Six-Minute Walk, Borg Scale and ECG Stopping Rules",
+         "lesson": "exercise-testing-6mwt-borg-scale-and-ecg-stopping-rules"
+        },
+        {
+         "t": "Cardiac Markers and Clotting Tests: Troponin, BNP, D-dimer and INR",
+         "lesson": "cardiac-markers-d-dimer-and-clotting-tests-troponin-bnp-and-inr"
+        },
+        {
+         "t": "Kidney, Liver and Electrolyte Tests: eGFR, ALT, Sodium and Potassium",
+         "lesson": "kidney-liver-and-electrolyte-tests-egfr-alt-sodium-and-potassium"
+        },
+        {
+         "t": "Glucose, HbA1c and Lipid Tests: Diabetes, Hypoglycaemia and Cholesterol",
+         "lesson": "glucose-hba1c-and-lipid-tests-diabetes-hypoglycaemia-and-cholesterol"
+        },
+        {
+         "t": "Bone and Rheumatology Blood Tests: Vitamin D, Uric Acid, RF, Anti-CCP and HLA-B27",
+         "lesson": "bone-and-rheumatology-blood-tests-vitamin-d-uric-acid-rf-anti-ccp-and-hla-b27"
+        }
+       ]
       }
      ]
     },
@@ -2428,6 +2650,156 @@
         {
          "t": "Cupping, IASTM and myofascial claims",
          "lesson": "cupping-iastm-myofascial-release-claims-audit"
+        }
+       ]
+      },
+      {
+       "title": "Taping and needling",
+       "topics": [
+        {
+         "t": "Trigger Points — What They Are, How to Find Them and Whether to Needle",
+         "lesson": "trigger-points-and-assessing-for-dry-needling"
+        },
+        {
+         "t": "Dry Needling Safety — Danger Zones, Pneumothorax and Nerve and Vessel Care",
+         "lesson": "dry-needling-safe-anatomy-and-avoiding-pneumothorax"
+        },
+        {
+         "t": "Dry Needling in Practice — Hygiene, Technique, Consent and Staying Within Your Licence",
+         "lesson": "dry-needling-technique-hygiene-consent-and-regulation"
+        },
+        {
+         "t": "After Dry Needling — Soreness, Adverse Events, Aftercare and Follow-Up",
+         "lesson": "after-dry-needling-soreness-adverse-events-and-follow-up"
+        },
+        {
+         "t": "Taping Foundations — Rigid, Elastic, Cohesive and Underwrap",
+         "lesson": "taping-foundations-tape-types-materials-and-what-each-is-for"
+        },
+        {
+         "t": "Taping Safely — Skin Check, Preparation, Removal and Who Should Not Be Taped",
+         "lesson": "taping-skin-assessment-preparation-removal-and-contraindications"
+        },
+        {
+         "t": "Kinesiology Tape Application — Anchor, Base, Stretch and the Common Cuts",
+         "lesson": "kinesiology-tape-application-anchor-base-stretch-and-cuts"
+        },
+        {
+         "t": "Kinesiology Tape Techniques — Muscle, Ligament, Space, Fascia and Oedema Fan",
+         "lesson": "kinesiology-tape-techniques-muscle-ligament-space-fascia-and-oedema"
+        },
+        {
+         "t": "Rigid Taping — Ankle, Patellar (McConnell) and Low-Dye",
+         "lesson": "rigid-taping-ankle-patellar-mcconnell-and-low-dye"
+        },
+        {
+         "t": "Taping in Practice — Clinical Reasoning, Consent, Documentation and Cases",
+         "lesson": "taping-clinical-reasoning-consent-documentation-and-cases"
+        },
+        {
+         "t": "Acupuncture Foundations — From Traditional Medicine to Western Medical Acupuncture",
+         "lesson": "acupuncture-foundations-history-tcm-and-western-medical-views"
+        },
+        {
+         "t": "Acupuncture Points — Locating with Cun and the Commonly Used Points",
+         "lesson": "acupuncture-points-locating-with-cun-and-commonly-used-points"
+        },
+        {
+         "t": "Acupuncture Mechanisms and the Evidence for Chronic Pain",
+         "lesson": "acupuncture-mechanisms-and-the-evidence-for-chronic-pain"
+        },
+        {
+         "t": "Acupuncture Technique — Insertion, Depth, De Qi, Electroacupuncture and Moxibustion",
+         "lesson": "acupuncture-technique-insertion-depth-de-qi-electroacupuncture-and-moxibustion"
+        },
+        {
+         "t": "Acupuncture Safety — Infection Control, Adverse Events and Contraindications",
+         "lesson": "acupuncture-safety-infection-control-adverse-events-and-contraindications"
+        },
+        {
+         "t": "Acupuncture in Practice — Conditions, Guidelines, Scope, Consent and Cases",
+         "lesson": "acupuncture-clinical-use-guidelines-scope-consent-and-cases"
+        },
+        {
+         "t": "Dry Needling the Upper Body — Neck, Shoulder and Thoracic Muscles Safely",
+         "lesson": "dry-needling-upper-body-neck-shoulder-and-thoracic-muscles-safely"
+        },
+        {
+         "t": "Dry Needling the Lower Body — Gluteal, Lumbar, Thigh and Calf Muscles Safely",
+         "lesson": "dry-needling-lower-body-gluteal-lumbar-thigh-and-calf-muscles-safely"
+        },
+        {
+         "t": "Dry Needling Technique and Dose — Local Twitch Response, Pistoning and Electrical Dry Needling",
+         "lesson": "dry-needling-technique-dose-local-twitch-response-and-electrical-dry-needling"
+        },
+        {
+         "t": "Dry Needling Evidence by Condition — Neck, Shoulder, Back, Heel and Knee",
+         "lesson": "dry-needling-evidence-by-condition-neck-shoulder-back-heel-and-knee"
+        },
+        {
+         "t": "Dry Needling in Practice — Pathway, Consent, Regulation, Emergencies and Cases",
+         "lesson": "dry-needling-in-practice-pathway-consent-regulation-emergencies-and-cases"
+        }
+       ]
+      },
+      {
+       "title": "Cupping and IASTM",
+       "topics": [
+        {
+         "t": "Cupping Therapy — Methods, Pressure and Dosing for Physiotherapists",
+         "lesson": "cupping-therapy-methods-pressure-and-dosing"
+        },
+        {
+         "t": "Cupping Safety — Skin Marks, Burns, Infection Control and Who Should Not Be Cupped",
+         "lesson": "cupping-safety-skin-marks-and-contraindications"
+        },
+        {
+         "t": "Cupping in Your Practice — What the Evidence Supports and How to Explain It",
+         "lesson": "cupping-evidence-honest-claims-and-clinical-fit"
+        },
+        {
+         "t": "IASTM — Tools, Strokes, Angle and Pressure",
+         "lesson": "iastm-tools-strokes-and-technique"
+        },
+        {
+         "t": "IASTM Safety — Bruising, Skin Care, Hygiene and When Not to Use It",
+         "lesson": "iastm-safety-bruising-and-contraindications"
+        },
+        {
+         "t": "IASTM — What the Evidence Says and When It Makes Sense Clinically",
+         "lesson": "iastm-evidence-mechanisms-and-clinical-reasoning"
+        },
+        {
+         "t": "Cupping by Region — Neck, Upper Back, Lumbar, Shoulder and Calf Protocols",
+         "lesson": "cupping-regions-and-protocols-neck-upper-back-lumbar-shoulder-and-calf"
+        },
+        {
+         "t": "Cupping with Movement — Myofascial Decompression, Active Cups and Progression",
+         "lesson": "myofascial-decompression-cupping-with-movement-and-progression"
+        },
+        {
+         "t": "Cupping Evidence by Condition — Neck, Back, Shoulder and Sports Recovery",
+         "lesson": "cupping-evidence-by-condition-neck-back-shoulder-and-sports"
+        },
+        {
+         "t": "Cupping in Practice — Consent, Hygiene, Wet Cupping Limits and Cases",
+         "lesson": "cupping-in-practice-consent-hygiene-wet-cupping-limits-and-cases"
+        },
+        {
+         "t": "IASTM by Region — Forearm, Achilles, Plantar Fascia, ITB and Thoracic Protocols",
+         "lesson": "iastm-regions-forearm-achilles-plantar-fascia-it-band-and-thoracic-protocols"
+        },
+        {
+         "t": "IASTM Dose, Tissue Response and Integrating It with Rehabilitation",
+         "lesson": "iastm-dose-tissue-response-and-integrating-with-rehabilitation"
+        },
+        {
+         "t": "IASTM Evidence by Condition — Tendinopathy, Plantar Heel, Back and Shoulder",
+         "lesson": "iastm-evidence-by-condition-tendinopathy-plantar-heel-back-and-shoulder"
+        },
+        {
+         "t": "IASTM in Practice — Consent, Hygiene, Documentation and Cases",
+         "lesson": "iastm-in-practice-consent-hygiene-documentation-and-cases"
         }
        ]
       }
@@ -2527,6 +2899,27 @@
         {
          "t": "Resisted exercise: isometric, isotonic, isokinetic, DeLorme",
          "lesson": "resisted-exercise-isometric-isotonic-isokinetic-and-progressive-resistance"
+        }
+       ]
+      },
+      {
+       "title": "Exercise prescription in practice",
+       "topics": [
+        {
+         "t": "Exercise Prescription — FITT-VP and the Rules of Progressive Overload",
+         "lesson": "exercise-prescription-fitt-vp-and-progressive-overload"
+        },
+        {
+         "t": "Strengthening Dosage — Reps, Sets, Load, Rest and Pain Monitoring",
+         "lesson": "strength-training-dosage-reps-sets-load-and-pain-monitoring"
+        },
+        {
+         "t": "Motor Control and Stability Exercises — From Awareness to Function",
+         "lesson": "motor-control-stability-and-functional-progression-exercises"
+        },
+        {
+         "t": "Mobility, Stretching and Home Programmes — Writing Exercises Patients Actually Do",
+         "lesson": "mobility-stretching-and-home-programme-adherence"
         }
        ]
       }
@@ -2635,6 +3028,80 @@
         {
          "t": "Trigger point compression",
          "lesson": "trigger-point-compression"
+        }
+       ]
+      },
+      {
+       "title": "McKenzie, Mulligan and positional release",
+       "topics": [
+        {
+         "t": "Mulligan Concept — The Glide, the Movement and the PILL Response",
+         "lesson": "mulligan-concept-pill-response-and-pain-free-rule"
+        },
+        {
+         "t": "SNAGs and NAGs — Applying the Mulligan Idea to Spinal Joints",
+         "lesson": "mulligan-snags-and-nags-for-the-spine"
+        },
+        {
+         "t": "Mulligan for the Limbs — Elbow, Shoulder, Ankle, Self-Treatment and the Evidence",
+         "lesson": "mulligan-limb-techniques-self-treatment-and-evidence"
+        },
+        {
+         "t": "Strain-Counterstrain — Finding the Tender Point and the Position of Comfort",
+         "lesson": "strain-counterstrain-tender-points-and-positions"
+        },
+        {
+         "t": "Counterstrain in Practice — Common Regions, Self-Treatment and Honest Evidence",
+         "lesson": "counterstrain-in-practice-neck-back-hip-and-evidence"
+        },
+        {
+         "t": "McKenzie MDT — Assess by Repeated Movements and Classify",
+         "lesson": "mckenzie-mdt-classification-and-repeated-movements"
+        },
+        {
+         "t": "Centralisation, Peripheralisation and Progressing Forces in McKenzie MDT",
+         "lesson": "mckenzie-centralisation-peripheralisation-and-progression"
+        },
+        {
+         "t": "McKenzie Exercises — Extension, Flexion Principle and Correcting a Lateral Shift",
+         "lesson": "mckenzie-extension-flexion-and-lateral-shift-exercises"
+        },
+        {
+         "t": "McKenzie Beyond the Back — Neck, Preventing Recurrence and What the Evidence Says",
+         "lesson": "mckenzie-recurrence-prevention-neck-and-honest-evidence"
+        }
+       ]
+      },
+      {
+       "title": "More joint and soft tissue techniques",
+       "topics": [
+        {
+         "t": "Maitland Grades I to V — Amplitude and Position in the Range",
+         "lesson": "maitland-grades-and-dosing"
+        },
+        {
+         "t": "Irritability — Deciding How Much Manual Therapy a Patient Can Take Today",
+         "lesson": "irritability-and-choosing-your-manual-technique"
+        },
+        {
+         "t": "Safe Joint Mobilisation — Screening, Consent and the Reassessment Habit",
+         "lesson": "safe-joint-mobilisation-consent-and-reassessment"
+        },
+        {
+         "t": "Fascia and Myofascial Release — What Fascia Is and What MFR Can Honestly Claim",
+         "lesson": "fascia-and-myofascial-release-what-it-is-and-is-not"
+        },
+        {
+         "t": "MFR Techniques — Direct, Indirect, Cross-Hand, Skin Rolling and Scar Work",
+         "lesson": "mfr-techniques-direct-indirect-skin-rolling-and-scar-work"
+        },
+        {
+         "t": "MFR in Practice — Evidence, Common Claims and Using It Wisely",
+         "lesson": "mfr-evidence-claims-and-using-it-wisely"
+        },
+        {
+         "t": "Therapeutic Massage — Techniques, Effects and Evidence",
+         "lesson": "therapeutic-massage-techniques-effects-and-evidence"
         }
        ]
       }
@@ -3061,6 +3528,23 @@
          "lesson": "carpal-tunnel-hand-nerve-examination"
         }
        ]
+      },
+      {
+       "title": "Hand therapy",
+       "topics": [
+        {
+         "t": "Flexor Tendon Injuries and Hand Surgery Rehabilitation",
+         "lesson": "flexor-tendon-injuries-and-hand-surgery-rehabilitation"
+        },
+        {
+         "t": "Splinting the Hand and Wrist: Principles and Common Splints",
+         "lesson": "splinting-the-hand-and-wrist-principles-and-common-splints"
+        },
+        {
+         "t": "Trigger Finger, Dupuytren Contracture and Hand Osteoarthritis",
+         "lesson": "trigger-finger-dupuytren-contracture-and-hand-osteoarthritis"
+        }
+       ]
       }
      ]
     },
@@ -3254,6 +3738,31 @@
          "lesson": "central-sensitisation-and-pain-modulation"
         }
        ]
+      },
+      {
+       "title": "Vestibular and neurological rehabilitation",
+       "topics": [
+        {
+         "t": "BPPV, the Epley Manoeuvre and Vestibular Rehabilitation",
+         "lesson": "bppv-diagnosis-the-epley-manoeuvre-and-vestibular-rehabilitation"
+        },
+        {
+         "t": "Neuroplasticity and Motor Learning Principles for Neurological Rehabilitation",
+         "lesson": "neuroplasticity-and-motor-learning-principles-for-neurological-rehabilitation"
+        },
+        {
+         "t": "Neurological Outcome Measures — Berg, 10-Metre Walk, 6-Minute Walk and Goal Setting",
+         "lesson": "neurological-outcome-measures-berg-10-metre-walk-6mwt-and-goal-setting"
+        },
+        {
+         "t": "Vestibular Rehabilitation: Gaze Stability, Habituation and Balance Exercises",
+         "lesson": "vestibular-rehabilitation-gaze-stability-habituation-and-balance-exercises"
+        },
+        {
+         "t": "Vestibular Neuritis, Meniere's Disease and Central Causes of Dizziness",
+         "lesson": "vestibular-neuritis-meniere-disease-and-central-causes-of-dizziness"
+        }
+       ]
       }
      ]
     },
@@ -3344,6 +3853,10 @@
         {
          "t": "Pulmonary embolism: recognition and rehabilitation",
          "lesson": "pulmonary-embolism-recognition-and-rehabilitation"
+        },
+        {
+         "t": "Airway Clearance Techniques — ACBT, Positioning, Huffing and Devices",
+         "lesson": "airway-clearance-techniques-acbt-positioning-huffing-and-devices"
         }
        ]
       },
@@ -3528,6 +4041,10 @@
         {
          "t": "Orthostatic Hypotension",
          "lesson": "orthostatic-hypotension-screen"
+        },
+        {
+         "t": "Prosthetic Gait Training: Transtibial and Transfemoral Walking and Common Deviations",
+         "lesson": "prosthetic-gait-training-transtibial-and-transfemoral-walking-and-common-deviations"
         }
        ]
       },
@@ -3729,6 +4246,19 @@
         {
          "t": "Lumbar Manipulation and Clinical Prediction Rules",
          "lesson": "lumbar-manipulation-and-clinical-prediction-rules"
+        }
+       ]
+      },
+      {
+       "title": "Reasoning and decision skills",
+       "topics": [
+        {
+         "t": "Suspected DVT and Pulmonary Embolism: the Wells Score and What to Do",
+         "lesson": "suspected-dvt-and-pulmonary-embolism-wells-score-and-what-to-do"
+        },
+        {
+         "t": "Putting Investigations Together: Which Test Answers Which Question",
+         "lesson": "putting-investigations-together-which-test-answers-which-question"
         }
        ]
       }
@@ -4134,6 +4664,10 @@
         {
          "t": "Bone Development and Ossification",
          "lesson": "bone-development-ossification"
+        },
+        {
+         "t": "Paediatric Physiotherapy — Assessment, Working with Families and Red Flags",
+         "lesson": "paediatric-assessment-working-with-children-and-families-and-red-flags"
         }
        ]
       },
@@ -4386,6 +4920,19 @@
          "lesson": "extracorporeal-shockwave-therapy"
         }
        ]
+      },
+      {
+       "title": "Return to sport and hamstring injury",
+       "topics": [
+        {
+         "t": "Return to Sport — Criteria, Testing and Decision-Making",
+         "lesson": "return-to-sport-criteria-testing-and-decision-making"
+        },
+        {
+         "t": "Hamstring Strain — Rehabilitation, Progressive Loading and Prevention",
+         "lesson": "hamstring-strain-rehabilitation-loading-and-prevention"
+        }
+       ]
       }
      ]
     },
@@ -4519,6 +5066,10 @@
         {
          "t": "Wheelchair Prescription, Seating and Pressure Care",
          "lesson": "wheelchair-prescription-seating-and-pressure-care"
+        },
+        {
+         "t": "Falls Risk Assessment and a Prevention Programme for Older Adults",
+         "lesson": "falls-risk-assessment-and-prevention-programme-in-older-adults"
         }
        ]
       },
@@ -4716,6 +5267,19 @@
         {
          "t": "Labour and Birth",
          "lesson": "labour-and-birth-positions-breathing-and-comfort"
+        }
+       ]
+      },
+      {
+       "title": "Pelvic health rehabilitation",
+       "topics": [
+        {
+         "t": "Diastasis Recti and Postnatal Rehabilitation — Abdominals, Back and Return to Exercise",
+         "lesson": "diastasis-recti-and-postnatal-abdominal-and-return-to-exercise-rehabilitation"
+        },
+        {
+         "t": "Urinary Incontinence and the Pelvic Floor Muscle Training Programme",
+         "lesson": "urinary-incontinence-and-pelvic-floor-muscle-training-programme"
         }
        ]
       }
@@ -5033,6 +5597,10 @@
         {
          "t": "Rules Every Physio Should Know",
          "lesson": "clinical-rules-canadian-c-spine-nexus-wells"
+        },
+        {
+         "t": "Basic Life Support: CPR, AED and Choking in the Physiotherapy Clinic",
+         "lesson": "basic-life-support-cpr-aed-and-choking-in-the-physiotherapy-clinic"
         }
        ]
       }

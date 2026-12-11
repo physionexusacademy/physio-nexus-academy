@@ -1,0 +1,39 @@
+slug: acute-cardiovascular-responses-to-exercise-heart-rate-stroke-volume-and-blood-pressure
+title: Acute Cardiovascular Responses to Exercise — Heart Rate, Stroke Volume and Blood Pressure
+area: Physiology
+level: Foundation
+best: 2nd year
+minutes: 10
+hook: In seconds, a resting heart beating 70 times a minute can double. Knowing what the heart, blood vessels and pressure do in exercise lets you spot an abnormal response. || Chand seconds mein 70 dhadkan fi minute wala dil dugna ho sakta hai. Exercise mein dil, rag aur pressure kya karte hain ye jaan kar aap unusual jawab pehchan sakte hain.
+goal: By the end, you'll explain cardiac output, the heart-rate and stroke-volume response, blood pressure changes in aerobic versus resistance work and abnormal responses. || End tak aap cardiac output, heart rate aur stroke volume ka jawab, aerobic aur resistance kaam mein blood pressure ki change aur unusual jawab samjha sakenge.
+
+say: **Cardiac output (Q) = heart rate (HR) × stroke volume (SV)**. At rest about **5 L/min** (70 × 70 mL). In maximal exercise it rises up to **20–25 L/min** in healthy adults and more in athletes. **Heart rate** rises **linearly with workload** to a maximum, estimated as **220 minus age** (with big individual error). **Stroke volume** rises in early exercise (more venous return, stronger contraction) and **plateaus at about 40–60% of VO2max**; later rises in cardiac output come mostly from heart rate. **Blood flow is redistributed**: working muscle receives up to 80–85% of output, while kidneys and gut receive less. || **Cardiac output (Q) = heart rate (HR) × stroke volume (SV)**. Araam mein around **5 L/min** (70 × 70 mL). Adhiktam exercise mein sehatmand bare logon mein **20–25 L/min** tak aur athletes mein zyada. **Heart rate** **kaam ke saath seedha** adhiktam tak barhti hai, jo **220 minus umar** se andaza hoti hai (bari individual ghalti ke saath). **Stroke volume** shuru ki exercise mein barhta hai (zyada venous return, mazboot contraction) aur **VO2max ke around 40–60%** par **thehar jata hai**; baad mein cardiac output ka increase zyada tar heart rate se aata hai. **Khoon ka bahao taqseem hota hai**: kaam karne wale muscle ko output ka 80–85% milta hai jabke gurday aur aanten kam.
+say: **Blood pressure**: in **aerobic exercise**, **systolic rises** (up to about 180–200 mmHg) while **diastolic stays the same or drops slightly** because muscle vessels dilate. In **resistance exercise**, **both systolic and diastolic can rise sharply**, especially with the **Valsalva manoeuvre** (breath-holding), so teach **exhale on effort**. **Abnormal responses** that mean **stop and refer**: **systolic falling with rising workload, a rise above 250 mmHg systolic or 115 mmHg diastolic, chest pain, dizziness, excessive breathlessness, irregular rhythm or heart rate failing to rise (chronotropic incompetence, or beta-blocker effect)**. Use **RPE** when HR is unreliable. || **Blood pressure**: **aerobic exercise** mein **systolic barhta hai** (around 180–200 mmHg tak) jabke **diastolic wohi ya halka kam** kyunke muscle ki rageen phail jati hain. **Resistance exercise** mein **systolic aur diastolic dono tez barh sakte hain**, khaas taur par **Valsalva manoeuvre** (saans rokna) se, is liye **zor lagate waqt saans chhodna** sikhayein. **Unusual jawab** jin par **rukein aur refer karein**: **kaam barhne par systolic girna, systolic 250 mmHg ya diastolic 115 mmHg se zyada, chest mein dard, chakkar, zyada saans phoolna, be-tarteeb dhadkan ya heart rate ka na barhna (chronotropic incompetence ya beta-blocker ka asar)**. HR par bharosa na ho to **RPE** istemal karein.
+analogy: The heart is **a pump with two dials**: speed (heart rate) and how much it pushes per stroke (stroke volume). In early exercise you turn both up; later only the speed dial keeps rising. || Dil **do dials wala pump** hai: speed (heart rate) aur har dhakke mein kitna dhakelna (stroke volume). Shuru mein dono barhte hain; baad mein sirf speed barhti hai.
+check: Cardiac output equals: || Cardiac output barabar hai:
+ok: Heart rate × stroke volume || Heart rate × stroke volume || Yes. || Haan.
+no: Heart rate + stroke volume || Heart rate + stroke volume || Not a sum. || Jama nahi.
+no: Blood pressure × resistance || Blood pressure × resistance || Not the formula. || Formula nahi.
+mistake: **Ignoring a falling systolic pressure during exercise.** In a healthy person systolic rises with workload; a fall suggests serious cardiac problems and the test must stop. || **Exercise mein systolic pressure girne ko ignore karna.** Sehatmand shakhs mein systolic kaam ke saath barhta hai; girna dil ki sanjeeda mushkil ka ishara hai aur test rokna chahiye.
+check: In aerobic exercise diastolic pressure usually: || Aerobic exercise mein diastolic pressure aam taur par:
+ok: Stays about the same or falls slightly || Wohi ya halka kam || Yes — vasodilation in muscle. || Haan — muscle mein vasodilation.
+no: Rises above 115 mmHg || 115 mmHg se zyada || An abnormal response. || Unusual.
+no: Rises sharply every time || Har baar tez barhta hai || Not typical. || Aam nahi.
+check: Which advice reduces blood-pressure spikes in resistance training? || Resistance training mein blood-pressure spikes kam karne ki salah?
+ok: Breathe out on effort and avoid Valsalva || Zor par saans chhodein, Valsalva se bachein || Yes. || Haan.
+no: Hold your breath for power || Taqat ke liye saans rokein || Raises pressure. || Pressure barhta hai.
+no: Train to failure always || Hamesha failure tak || Not related. || Mutalliq nahi.
+memory: **"Q = HR × SV; SV plateaus, HR climbs; aerobic systolic up, diastolic flat."** || **"Q = HR × SV; SV thehar jata hai, HR barhti hai; aerobic mein systolic upar, diastolic samatal."**
+clinic: **Take BP and HR before, during and after exercise in at-risk patients.** Record the response and note any symptoms; this builds the safe-dose picture. || **Khatray wale patients mein exercise se pehle, dauran aur baad BP aur HR lein.** Jawab aur sign likhein; isse mehfooz dose ki tasveer banti hai.
+reveal: Why does stroke volume plateau at moderate intensity? || Stroke volume moderate intensity par kyun thehar jata hai? || At higher heart rates the filling time shortens, so the extra filling and contractility benefit is offset; further rises in output depend on faster rate. || Zyada dil ki speed par bharne ka waqt kam ho jata hai, is liye zyada bharne aur contractility ka faida barabar ho jata hai; output ka aur increase tez speed par hota hai.
+summary: Cardiac output equals heart rate times stroke volume. || Cardiac output = heart rate × stroke volume.
+summary: Systolic rises with aerobic work while diastolic stays flat. || Aerobic kaam mein systolic barhta hai aur diastolic samatal.
+summary: Falling systolic pressure, chest pain or arrhythmia mean stop and refer. || Systolic ka girna, chest ka dard ya arrhythmia ka matlab rukein aur refer karein.
+card: Resting cardiac output? || Araam mein cardiac output? || About 5 L/min. || Around 5 L/min.
+card: Max HR estimate? || Adhiktam HR ka andaza? || 220 − age. || 220 − umar.
+card: Stop BP signs? || Rukne ki BP nishaniyan? || Falling systolic; over 250/115. || Systolic girna; 250/115 se zyada.
+card: Avoid in resistance? || Resistance mein bachein? || Valsalva. || Valsalva.
+deeper: Exercise testing: 6MWT, Borg scale and ECG stopping rules || /learn/exercise-testing-6mwt-borg-scale-and-ecg-stopping-rules || Stop rules. || Rukne ke principle.
+deeper: Energy systems during exercise || /learn/energy-systems-during-exercise || Energy. || Energy.
+source: ACSM. ACSM's Guidelines for Exercise Testing and Prescription. 11th ed. Wolters Kluwer; 2021. || cardiovascular response exercise
+source: McArdle WD, Katch FI, Katch VL. Exercise Physiology. 8th ed. Wolters Kluwer; 2015. || cardiac output exercise

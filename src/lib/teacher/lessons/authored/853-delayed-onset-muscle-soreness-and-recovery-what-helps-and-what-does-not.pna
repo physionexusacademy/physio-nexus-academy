@@ -1,0 +1,39 @@
+slug: delayed-onset-muscle-soreness-and-recovery-what-helps-and-what-does-not
+title: Delayed-Onset Muscle Soreness and Recovery — What Helps and What Does Not
+area: Physiology
+level: Foundation
+best: 2nd year
+minutes: 9
+hook: After a new gym session, stairs hurt two days later. That is DOMS. It is harmless, it is not lactic acid, and most "recovery tricks" help only a little. || Naye gym session ke do din baad seedhiyan dard karti hain. Ye DOMS hai. Ye nuqsan-deh nahi, lactic acid nahi aur zyada tar "recovery tricks" thora hi madad karti hain.
+goal: By the end, you'll explain why DOMS happens, tell it from injury and rank recovery strategies by evidence. || End tak aap DOMS ki wajah samjha, use chot se alag pehchan aur recovery strategies ko evidence ke hisab se order de sakenge.
+
+say: **DOMS** is muscle soreness that begins **12–24 hours after unaccustomed exercise**, peaks at **24–72 hours** and resolves in **5–7 days**. It is caused mainly by **eccentric contractions** that create **microscopic damage to muscle fibres and connective tissue**, followed by inflammation and **swelling that stimulates pain nerve endings**. It is **not caused by lactic acid**, which clears within an hour. DOMS gives **stiffness, tenderness and reduced strength and range**, but not sharp joint pain or swelling. || **DOMS** muscle ka dard hai jo **na-ashna exercise ke 12–24 ghante baad** shuru, **24–72 ghante** mein extreme aur **5–7 din** mein theek hota hai. Ye zyada tar **eccentric contractions** se hota hai jo **muscle fibres aur connective tissue mein baareek nuqsan** karte hain, phir inflammation aur **inflammation jo dard ke nerve sirey ubharti hai**. Ye **lactic acid se nahi hota** jo ek ghante mein saaf ho jata hai. DOMS **sakhti, nazuki aur taqat aur range mein kami** deta hai, lekin tez joint dard ya inflammation nahi.
+say: **Repeated bout effect**: after one session the muscle adapts, so the **next similar session causes much less soreness**. Strategies with **some evidence**: **gradual progression**, **light activity (active recovery)**, **massage**, **foam rolling**, **sleep and adequate protein**. Strategies with **weak or no evidence**: **stretching, ice baths for strength gains (may blunt adaptation), supplements and compression for performance**. **Red flags**: severe pain, **dark urine**, large swelling and weakness may suggest **rhabdomyolysis**: refer urgently. For patients, explain that **soreness is not a signal to stop**; it is a signal to **progress more slowly**. || **Repeated bout effect**: aik session ke baad muscle adapt ho jata hai, is liye **agli milti julti session mein dard bohat kam** hota hai. **Kuch evidence wali strategies**: **aahista progression**, **halki activity (active recovery)**, **massage**, **foam rolling**, **neend aur sahi protein**. **Kamzor ya be-saboot strategies**: **stretching, taqat ke faide ke liye ice baths (adaptation kam kar sakte hain), supplements aur performance ke liye compression**. **Red flags**: severe dard, **gehra peshab**, bari inflammation aur kamzori **rhabdomyolysis** ka ishara ho sakti hain: fori refer karein. Patients ko batayein ke **dard rukne ki nishani nahi**; ye **aahista progress karne** ki nishani hai.
+analogy: DOMS is like **new shoes rubbing**: the first wear leaves blisters, the second wear much less. The skin (muscle) adapts. || DOMS **naye joote ke ragadne** jaisa hai: pehli baar chhalay, doosri baar bohat kam. Skin (muscle) adapt ho jati hai.
+check: DOMS is mainly caused by: || DOMS zyada tar kis se hota hai?
+ok: Eccentric contractions causing micro-damage || Eccentric contractions se micro-damage || Yes. || Haan.
+no: Lactic acid build-up || Lactic acid jama hona || It clears within about an hour. || Ye around ek ghante mein saaf ho jata hai.
+no: Dehydration only || Sirf paani ki kami || Not the main cause. || Mukhya wajah nahi.
+mistake: **Telling patients "no pain no gain".** DOMS is not the goal. Increase load by about 10% per week, and treat sharp or joint pain as a stop signal. || **Patients ko "no pain no gain" kehna.** DOMS goal nahi. Load haftay mein around 10% barhayein aur tez ya joint dard ko rukne ki nishani samjhein.
+check: The repeated bout effect means: || Repeated bout effect ka matlab:
+ok: The next similar session causes less soreness || Agli milti julti session mein kam dard || Yes. || Haan.
+no: Soreness always gets worse || Dard hamesha barhta hai || No. || Nahi.
+no: Muscle never adapts || Muscle kabhi adapt nahi hota || No. || Nahi.
+check: Which sign needs urgent referral? || Kaunsi nishani fori refer chahti hai?
+ok: Dark urine with severe swelling and weakness || Gehra peshab aur sakht inflammation aur kamzori || Yes — possible rhabdomyolysis. || Haan — rhabdomyolysis ka chance.
+no: Mild stiffness at 48 hours || 48 ghante par halki sakhti || Normal DOMS. || Normal DOMS.
+no: Tenderness on pressure || Dabane par nazuki || Normal DOMS. || Normal DOMS.
+memory: **"DOMS: Eccentric, 24–72 h, Not lactate."** || **"DOMS: Eccentric, 24–72 ghante, Lactate nahi."**
+clinic: **Plan the first week of a new programme at about half the intended volume.** This avoids severe DOMS that makes patients quit. || **Naye programme ka pehla haftay iraday ki around aadhi miqdaar se shuru karein.** Isse severe DOMS se bachat hoti hai jo patients ko chhorne par majboor karta hai.
+reveal: Why does the repeated bout effect occur? || Repeated bout effect kyun hota hai? || The muscle adapts neurally and structurally after the first bout: better recruitment, stronger connective tissue and a dampened inflammatory response. || Pehli bout ke baad muscle neurally aur structurally adapt hota hai: behtar recruitment, mazboot connective tissue aur kam inflammatory response.
+summary: DOMS peaks at 24–72 hours after unaccustomed eccentric work and is not caused by lactic acid. || DOMS na-ashna eccentric kaam ke 24–72 ghante baad extreme par hota hai aur lactic acid se nahi.
+summary: The repeated bout effect makes later sessions easier. || Repeated bout effect baad ke sessions asaan kar deta hai.
+summary: Gradual progression, sleep and light activity help; red flags need referral. || Aahista progression, neend aur halki activity madad karte hain; red flags refer chahte hain.
+card: DOMS peak? || DOMS ki extreme? || 24–72 hours. || 24–72 ghante.
+card: Main cause? || Mukhya wajah? || Eccentric micro-damage. || Eccentric micro-damage.
+card: Lactic acid link? || Lactic acid se talluq? || None. || Koi nahi.
+card: Urgent sign? || Fori nishani? || Dark urine and weakness. || Gehra peshab aur kamzori.
+deeper: Exercise fatigue || /learn/exercise-fatigue || Fatigue. || Thakan.
+deeper: Muscle fibre types || /learn/muscle-fibre-types || Muscle basics. || Muscle ki foundation.
+source: Cheung K, Hume P, Maxwell L. Delayed onset muscle soreness: treatment strategies. Sports Med. 2003;33:145-164. || DOMS recovery
+source: McArdle WD, Katch FI, Katch VL. Exercise Physiology. 8th ed. Wolters Kluwer; 2015. || exercise physiology muscle soreness

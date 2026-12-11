@@ -1,0 +1,39 @@
+slug: biofeedback-emg-and-pressure-training-for-muscle-control
+title: Biofeedback — EMG and Pressure Training for Muscle Control
+area: Electrotherapy
+level: Clinical
+best: 3rd year
+minutes: 10
+hook: Patients often cannot feel whether a muscle is working. Biofeedback turns the invisible into a line on a screen or a sound they can chase. || Patients aksar mehsoos nahi kar paate ke muscle kaam kar raha hai ya nahi. Biofeedback ghair-nazar-aane wali cheez ko screen par line ya awaaz bana deta hai jisay wo pakar sakein.
+goal: By the end, you'll explain how EMG and pressure biofeedback work, choose them for the right problems and set a training progression. || End tak aap EMG aur pressure biofeedback ka tareeqa samjha, durust masail ke liye chun aur training progression tay kar sakenge.
+
+say: **Biofeedback** gives the patient **real-time information about a body signal** so they can learn to control it. **EMG biofeedback** uses **surface electrodes** to detect muscle activity and shows it as **a line, bar or tone**; uses include **re-education after surgery or stroke, relaxing overactive muscles (neck, jaw, pelvic floor), strengthening weak muscles and teaching correct recruitment**. **Pressure biofeedback** uses an **inflatable cuff** (for example under the lumbar spine or neck) to show **tiny changes in pressure**; classic use: **transversus abdominis and deep neck flexor training**. || **Biofeedback** patient ko **jism ke signal ki real-time maloomat** deta hai taake wo us par control seekh sake. **EMG biofeedback** **surface electrodes** se muscle activity pakadta hai aur **line, bar ya awaaz** mein dikhata hai; istemal: **surgery ya stroke ke baad re-education, zyada kaam karne wale muscles (gardan, jabra, pelvic floor) ko aram dena, kamzor muscles ko mazboot karna aur durust recruitment sikhana**. **Pressure biofeedback** **phulne wala cuff** (example lumbar spine ya gardan ke neeche) use karta hai jo **pressure ki bohat chhoti changes** dikhata hai; classic istemal: **transversus abdominis aur deep neck flexor training**.
+say: **How to run a session**: explain the screen, show **what "good" looks like**, set a **target** (for example hold 40 mmHg or 30% of maximum EMG), practise **short holds with rest**, then **progress by reducing feedback** (cover the screen, add movement, move to standing) so the skill transfers to daily life. **Limits**: skin preparation, electrode placement, **crosstalk** from nearby muscles, and **dependency** on the screen. Evidence is best for **pelvic floor, neck and stroke re-education**. Always **combine with functional practice**. || **Session chalane ka tareeqa**: screen samjhayein, **"achcha" kaisa lagta hai** dikhayein, **hadaf** tay karein (example 40 mmHg ya adhiktam EMG ka 30% rokna), **chhoti holds araam ke saath** mashq karein, phir **feedback kam kar ke progress** karein (screen dhaank dein, movement shamil karein, khare ho kar) taake skill roz marra zindagi tak jaaye. **Hadein**: skin ki tayyari, electrode ki jagah, qareebi muscles se **crosstalk** aur screen par **nirbharta**. Evidence **pelvic floor, gardan aur stroke re-education** mein sab se behtar hai. Hamesha **functional mashq ke saath milayein**.
+analogy: Biofeedback is like **learning to parallel park with a camera**: the screen helps at first, but the goal is to park without it. || Biofeedback **camera ki madad se parallel parking seekhne** jaisa hai: shuru mein screen madad deti hai lekin goal uske bagair park karna hai.
+check: Which tool is classically used to train the transversus abdominis? || Transversus abdominis ki training mein roayati taur par kaunsa tool istemal hota hai?
+ok: Pressure biofeedback unit || Pressure biofeedback unit || Yes. || Haan.
+no: Ultrasound || Ultrasound || Not the usual tool. || Aam tool nahi.
+no: Diathermy || Diathermy || Not used for this. || Is ke liye nahi.
+mistake: **Leaving the patient dependent on the screen.** Plan the weaning from the first session: shorter feedback, then none. || **Patient ko screen par nirbhar chhor dena.** Pehle session se wean ka plan banayein: chhota feedback, phir bilkul nahi.
+check: EMG biofeedback is good for: || EMG biofeedback kis ke liye achcha hai?
+ok: Learning to relax or recruit a specific muscle || Kisi muscle ko aram dena ya recruit karna seekhna || Yes. || Haan.
+no: Heating deep tissue || Gehre tissue ko garam karna || No. || Nahi.
+no: Reducing bone density || Haddi ki density kam karna || No. || Nahi.
+check: Crosstalk in EMG biofeedback means: || EMG biofeedback mein crosstalk ka matlab:
+ok: Signal from nearby muscles contaminates the reading || Qareebi muscles ka signal reading mein shamil ho jata hai || Yes. || Haan.
+no: Patient talking too much || Patient ka zyada bolna || No. || Nahi.
+no: Skin infection || Skin ka infection || No. || Nahi.
+memory: **"Show, Target, Practise, Wean."** || **"Dikhao, Hadaf, Mashq, Wean."**
+clinic: **Pair the cuff with a cue.** Say "draw your belly button gently towards your spine" while the dial stays at 40 mmHg, then ask the patient to repeat without the dial. || **Cuff ko cue ke saath milayein.** "Nabhi ko halka reeh ki taraf kheenchein" kahein jab dial 40 mmHg par rahe, phir dial ke bagair dohrane ko kahein.
+reveal: Why does biofeedback help motor learning? || Biofeedback motor learning mein kyun madad deta hai? || It gives immediate knowledge of results, which makes errors visible and accelerates correction; fading it later avoids dependency. || Ye natijay ka foran ilm deta hai, jis se ghaltiyan nazar aati hain aur accuracy tez hoti hai; baad mein kam karne se nirbharta nahi banti.
+summary: Biofeedback gives real-time information about a body signal. || Biofeedback jism ke signal ki real-time maloomat deta hai.
+summary: EMG shows muscle activity; pressure units show tiny movements. || EMG muscle activity aur pressure units chhoti movement dikhate hain.
+summary: Progress by fading feedback and adding function. || Feedback kam kar ke aur function shamil kar ke progress karein.
+card: Pressure unit target? || Pressure unit ka hadaf? || About 40 mmHg for TrA. || TrA ke liye around 40 mmHg.
+card: EMG uses? || EMG ke istemal? || Relax or recruit muscles. || Muscle aram dena ya recruit karna.
+card: Crosstalk? || Crosstalk? || Nearby muscle signal contaminates. || Qareebi muscle ka signal mil jata hai.
+card: Fade feedback? || Feedback kam karna? || To transfer the skill. || Skill muntaqil karne ke liye.
+deeper: Assessing core control: pressure biofeedback and endurance tests || /learn/assessing-core-control-pressure-biofeedback-and-endurance-tests || Pressure unit. || Pressure unit.
+deeper: Motor units and grading force || /learn/motor-units-grading-force || Muscle control. || Muscle control.
+source: Basmajian JV. Biofeedback: Principles and Practice for Clinicians. Williams & Wilkins; 1989. || biofeedback EMG physiotherapy
+source: Richardson C, Jull G, Hodges P, Hides J. Therapeutic Exercise for Spinal Segmental Stabilization. Churchill Livingstone; 1999. || pressure biofeedback transversus abdominis
