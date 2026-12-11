@@ -2509,6 +2509,35 @@
          "lesson": "rotator-cuff-repair-rehabilitation-phases-protection-motion-and-strength"
         }
        ]
+      },
+      {
+       "title": "Specialist surgery and pain control",
+       "topics": [
+        {
+         "t": "Laparoscopic Versus Open Surgery — Incisions, Pain and Early Mobilisation",
+         "lesson": "laparoscopic-versus-open-surgery-incisions-pain-and-early-mobilisation"
+        },
+        {
+         "t": "Thoracic Surgery — Lobectomy, Thoracotomy, VATS and Chest Drains",
+         "lesson": "thoracic-surgery-lobectomy-thoracotomy-vats-and-chest-drains"
+        },
+        {
+         "t": "Vascular Surgery — Aneurysm Repair, Bypass and Carotid Surgery Rehabilitation",
+         "lesson": "vascular-surgery-aneurysm-repair-bypass-and-carotid-surgery-rehabilitation"
+        },
+        {
+         "t": "Plastic and Reconstructive Surgery — Skin Grafts, Flaps and Scar Care",
+         "lesson": "plastic-and-reconstructive-surgery-skin-grafts-flaps-and-hand-and-scar-care"
+        },
+        {
+         "t": "Neurosurgery — Craniotomy, Shunts and Spinal Decompression for Physiotherapists",
+         "lesson": "neurosurgery-craniotomy-shunts-and-spinal-decompression-for-physiotherapists"
+        },
+        {
+         "t": "Pain Control After Surgery — Analgesic Ladder, PCA, Nerve Blocks and Timing Physiotherapy",
+         "lesson": "pain-control-after-surgery-analgesic-ladder-pca-nerve-blocks-and-timing-physiotherapy"
+        }
+       ]
       }
      ]
     },
