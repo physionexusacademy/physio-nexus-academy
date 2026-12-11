@@ -1,0 +1,39 @@
+slug: icc-and-kappa-measuring-reliability-in-physiotherapy-tests
+title: ICC and Kappa — Measuring Reliability in Physiotherapy Tests
+area: Clinical Reasoning
+level: Foundation
+best: 4th year
+minutes: 8
+hook: Two therapists measure the same knee and get different angles. Reliability statistics tell you how much to trust a number. || Do therapist ek hi ghutne ko napte hain aur alag angle aate hain. Reliability statistics batate hain ke number par kitna bharosa karein.
+goal: By the end, you'll choose ICC or kappa and read their values. || End tak aap ICC ya kappa chun kar unki values parh sakenge.
+
+say: **Reliability** is **consistency**: **intra-rater** (same person twice), **inter-rater** (different people) and **test-retest** (different days). For **continuous** data (degrees, kg, seconds) use the **intraclass correlation coefficient (ICC)**; for **categorical** data (positive or negative test) use **kappa (κ)**, which **corrects for chance agreement**. || **Reliability** matlab **ek jaisa pan**: **intra-rater** (wohi shakhs dobara), **inter-rater** (alag log) aur **test-retest** (alag din). **Continuous** data (degree, kg, second) ke liye **ICC**; **categorical** data (test positive ya negative) ke liye **kappa (κ)** jo **ittefaqi agreement ko minus** karta hai.
+say: Rough guide for **ICC**: **<0.5 poor, 0.5–0.75 moderate, 0.75–0.9 good, >0.9 excellent**. For **kappa**: **<0.2 slight, 0.21–0.4 fair, 0.41–0.6 moderate, 0.61–0.8 substantial, >0.8 almost perfect**. Report the **95% confidence interval** and the **ICC form** (model and type). High reliability does **not** mean **valid**; also report the **SEM and MDC** to show the smallest real change. || **ICC** ki rough rehnumai: **<0.5 kamzor, 0.5–0.75 darmiyana, 0.75–0.9 achcha, >0.9 behtareen**. **Kappa**: **<0.2 bohat kam, 0.21–0.4 saaf kam, 0.41–0.6 darmiyana, 0.61–0.8 achcha, >0.8 lagbhag perfect**. **95% confidence interval** aur **ICC ka form** likhein. Zyada reliability ka matlab **valid** nahi; sab se chhoti real change ke liye **SEM aur MDC** bhi dein.
+analogy: Reliability is **a bathroom scale**: if it says 70, 75, 68 on the same morning, you can't trust a small weight change. || Reliability **ghar ki weighing scale** jaisi hai: ek subah 70, 75, 68 dikhaye to chhoti change par bharosa nahi.
+check: Which statistic suits 'positive / negative' test results? || 'Positive / negative' nateejon ke liye kaunsa statistic?
+ok: Kappa || Kappa || Yes. || Haan.
+no: ICC || ICC || No. || Nahi.
+no: Pearson r || Pearson r || No. || Nahi.
+check: An ICC of 0.62 is usually called || ICC 0.62 ko aam tor par kya kehte hain?
+ok: Moderate || Darmiyana || Yes. || Haan.
+no: Excellent || Behtareen || No. || Nahi.
+no: Poor || Kamzor || No. || Nahi.
+mistake: **Using percentage agreement alone.** Two raters can agree 90% by chance when most patients are negative. Kappa corrects this. || **Sirf percentage agreement use karna.** Agar zyada tar patients negative hon to 90% agreement agreement se bhi ho sakti hai. Kappa isay theek karta hai.
+check: Which is NOT reliability? || Kaunsa reliability nahi?
+ok: Does the test measure what it claims || Test wohi napta hai jo kehta hai || Yes. || Haan.
+no: Same rater twice || Wohi rater do dafa || No. || Nahi.
+no: Different days || Alag din || No. || Nahi.
+memory: **"ICC for numbers, Kappa for categories."** || **"Numbers ke liye ICC, categories ke liye Kappa."**
+clinic: **Check the ICC lower confidence limit**, not only the point value, before trusting a test. || **ICC ki neechi confidence hadd dekhein**, sirf point value nahi, test par bharosa se pehle.
+reveal: Why is kappa preferred over % agreement? || % agreement ke bajaye kappa kyun? || It removes agreement expected by chance alone. || Ye sirf agreement se hone wali agreement hata deta hai.
+summary: Reliability means consistency across raters and days. || Reliability yaani raters aur dinon mein ek jaisa pan.
+summary: ICC is for continuous data and kappa for categories. || ICC continuous aur kappa categories ke liye.
+summary: Reliability is not validity. || Reliability validity nahi.
+card: Kappa 0.7? || Kappa 0.7? || Substantial. || Achcha.
+card: ICC >0.9? || ICC >0.9? || Excellent. || Behtareen.
+card: Test-retest? || Test-retest? || Different days. || Alag din.
+card: MDC? || MDC? || Smallest real change. || Sab se chhoti real change.
+deeper: Reliability, validity and MDC || /learn/measurement-properties-reliability-validity-mdc || Measurement properties. || Measurement properties.
+deeper: Probability and the normal distribution || /learn/probability-and-the-normal-distribution || Basics. || Buniyaad.
+source: Koo TK, Li MY. A guideline for ICC. J Chiropr Med. 2016;15:155-163. || intraclass correlation coefficient guideline
+source: Landis JR, Koch GG. Biometrics. 1977;33:159-174. || kappa agreement

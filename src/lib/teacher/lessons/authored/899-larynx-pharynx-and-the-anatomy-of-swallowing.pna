@@ -1,0 +1,39 @@
+slug: larynx-pharynx-and-the-anatomy-of-swallowing
+title: Larynx, Pharynx and the Anatomy of Swallowing
+area: Movement Science
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: Food in the lungs causes pneumonia. Understanding the larynx and pharynx explains how swallowing protects the airway and how it fails after stroke. || Lungs mein khana jane se pneumonia hota hai. Larynx aur pharynx samajhne se pata chalta hai ke nigalna saans ki tube ko kaise bachata hai aur stroke ke baad kaise fail hota hai.
+goal: By the end, you'll name the phases of swallowing and key protective structures. || End tak aap nigalne ke stages aur protective structures bata sakenge.
+
+say: The **pharynx** has **three parts** (**nasopharynx, oropharynx, laryngopharynx**) and **three constrictor muscles** that squeeze food down. The **larynx** (voice box) sits **in front of C3–C6** with **cartilages**: **thyroid, cricoid and epiglottis**, **vocal folds** and **intrinsic muscles** (**recurrent laryngeal nerve** except cricothyroid). **Swallowing phases**: **oral** (voluntary, tongue pushes bolus), **pharyngeal** (reflex, **about 1 second**: **soft palate lifts**, **larynx rises** under the **epiglottis** and **vocal folds close**), **oesophageal** (peristalsis, **8–10 seconds**). || **Pharynx** ke **teen hissay** (**nasopharynx, oropharynx, laryngopharynx**) aur **teen constrictor muscles** hain jo khana neeche dabate hain. **Larynx** (awaaz ka dabba) **C3–C6 ke saamne** hai, **cartilages** (**thyroid, cricoid aur epiglottis**), **vocal folds** aur **andar ke muscles** (**recurrent laryngeal nerve**, siwaye cricothyroid) ke saath. **Nigalne ke stages**: **oral** (voluntary, zubaan loqma dhakelti hai), **pharyngeal** (reflex, **around 1 second**: **soft palate uthta hai**, **larynx epiglottis ke neeche uthta hai** aur **vocal folds band** hote hain), **oesophageal** (peristalsis, **8–10 second**).
+say: **Dysphagia** after stroke, Parkinson's and head-neck cancer risks **aspiration**: **coughing or wet voice during meals, recurrent chest infections, weight loss and long meals**. **Silent aspiration** has **no cough**, so a **water swallow test or video-fluoroscopy** helps. **Physio's role**: **upright posture (90°) for meals**, **chin tuck** when advised, **chest physiotherapy for aspirated secretions**, **refer to a speech and language therapist**. **Texture-modified food and thickened fluids** are for the SLT to set. || **Stroke, Parkinson aur head-neck cancer** ke baad **dysphagia** **aspiration** ka khatra hai: **khane mein khansi ya geeli awaaz, baar baar chest ke infections, wazan kam hona aur lambe khane**. **Silent aspiration** mein **khansi nahi** hoti, is liye **water swallow test ya video-fluoroscopy** madad karte hain. **Physio ka kirdar**: **khane ke liye seedha (90°) baithna**, mashwara ho to **chin tuck**, **aspirated secretions ke liye chest physiotherapy**, **speech and language therapist ko refer karna**. **Texture-modified khana aur gaarha paani** SLT tay karta hai.
+analogy: The epiglottis is **a trapdoor over the airway**: when you swallow, the larynx lifts to meet it. In stroke, the timing fails and the trapdoor does not close in time. || Epiglottis **saans ki tube par trapdoor** hai: nigalte waqt larynx us se milne oopar uthta hai. Stroke mein timing fail hoti hai aur trapdoor waqt par band nahi hoti.
+check: Which phase of swallowing is reflex? || Nigalne ka kaunsa stage reflex hai?
+ok: Pharyngeal || Pharyngeal || Yes. || Haan.
+no: Oral || Oral || No. || Nahi.
+no: Voluntary only || Sirf voluntary || No. || Nahi.
+check: Silent aspiration means || Silent aspiration ka matlab
+ok: Food enters the airway without cough || Khana bagair khansi ke saans ki tube mein jata hai || Yes. || Haan.
+no: A loud cough || Zor ki khansi || No. || Nahi.
+no: Normal swallowing || Normal nigalna || No. || Nahi.
+mistake: **Giving water to test a patient with suspected dysphagia without screening.** Screen first or ask for SLT assessment. || **Dysphagia ke shak mein bagair screening patient ko paani pilana.** Pehle screen karein ya SLT assessment lein.
+check: Best meal position? || Khane ke liye behtareen position?
+ok: Upright sitting || Seedha baithna || Yes. || Haan.
+no: Lying flat || Seedha lete rehna || No. || Nahi.
+no: Lying on one side || Ek karwat par lete || No. || Nahi.
+memory: **"Oral voluntary, Pharyngeal reflex, Oesophageal peristalsis."** || **"Oral voluntary, Pharyngeal reflex, Oesophageal peristalsis."**
+clinic: **Watch the first meal**: cough, wet voice and fatigue are warnings. || **Pehla khana dekhein**: khansi, geeli awaaz aur thakan khatre ki nishaniyan hain.
+reveal: Why is aspiration silent in some patients? || Kuch patients mein aspiration khamosh kyun? || Sensation in the larynx is reduced after neurological damage, so no cough reflex fires. || Neurological nuqsan ke baad larynx ki sensation kam hoti hai, is liye khansi ka reflex nahi chalta.
+summary: Swallowing has oral, pharyngeal and oesophageal phases. || Nigalne ke oral, pharyngeal aur oesophageal stages hain.
+summary: The larynx rises to protect the airway. || Larynx saans ki tube bachane oopar uthta hai.
+summary: Dysphagia needs screening and SLT referral. || Dysphagia ko screening aur SLT referral chahiye.
+card: Pharyngeal phase? || Pharyngeal stage? || Reflex, ~1 s. || Reflex, ~1 s.
+card: Airway guard? || Saans ki protection? || Epiglottis. || Epiglottis.
+card: Nerve to larynx? || Larynx ki nerve? || Recurrent laryngeal. || Recurrent laryngeal.
+card: Meal position? || Khane ki position? || Upright 90°. || Seedha 90°.
+deeper: Parkinson's non-motor symptoms || /learn/parkinsons-non-motor-symptoms-swallowing-speech-mood-autonomic-and-sleep || Swallowing. || Nigalna.
+deeper: Pneumonia || /learn/pneumonia || Aspiration. || Aspiration.
+source: Logemann JA. Evaluation and Treatment of Swallowing Disorders. 2nd ed. 1998. || swallowing dysphagia anatomy
+source: Standring S. Gray's Anatomy. 42nd ed. 2020; Pharynx and larynx. || pharynx larynx anatomy

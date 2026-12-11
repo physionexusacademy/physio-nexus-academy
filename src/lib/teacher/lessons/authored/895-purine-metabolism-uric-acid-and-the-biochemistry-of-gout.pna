@@ -1,0 +1,39 @@
+slug: purine-metabolism-uric-acid-and-the-biochemistry-of-gout
+title: Purine Metabolism, Uric Acid and the Biochemistry of Gout
+area: Pathology
+level: Foundation
+best: 1st year
+minutes: 8
+hook: A swollen big toe at night after a heavy meal is gout. The cause is biochemistry: too much uric acid crystallising in a joint. || Raat ko bhaari khane ke baad angothay ki sujan gout hai. Wajah biochemistry hai: zyada uric acid joint mein crystal ban jata hai.
+goal: By the end, you'll trace purines to uric acid and explain why crystals cause gout. || End tak aap purines se uric acid tak raasta bata kar samjha sakenge ke crystals gout kyun karte hain.
+
+say: **Purines** (adenine, guanine) come from **DNA/RNA breakdown, diet (red meat, organ meat, shellfish, fructose, alcohol) and body synthesis**. They are broken down to **hypoxanthine → xanthine → uric acid** by **xanthine oxidase**. Uric acid is **excreted mostly by the kidney (about two-thirds)** and **gut**. **Hyperuricaemia** (**above about 6.8 mg/dL or 400 µmol/L**) happens from **over-production** or, more often, **under-excretion** (kidney disease, diuretics, dehydration). || **Purines** (adenine, guanine) **DNA/RNA ke toot-phoot, diet (laal gosht, kaleji, jheenga, fructose, sharab) aur jism ki synthesis** se aate hain. Ye **xanthine oxidase** se **hypoxanthine → xanthine → uric acid** mein toot'te hain. Uric acid **zyada tar gurde (around two-thirds)** aur **aanton** se nikalta hai. **Hyperuricaemia** (**around 6.8 mg/dL ya 400 µmol/L se zyada**) **zyada banne** ya, aksar, **kam nikalne** (gurde ki bimari, diuretics, paani ki kami) se hoti hai.
+say: **Gout** occurs when **monosodium urate crystals** deposit in joints; **neutrophils** attack them, causing **hot, red, extremely painful swelling**, typically the **first MTP joint**. **Triggers**: **alcohol, big meals, dehydration, diuretics, surgery and starting uric-acid-lowering drugs**. **Treatment**: **NSAIDs, colchicine or steroids for attacks**; **allopurinol or febuxostat (xanthine oxidase inhibitors)** for **prevention** once **stable**. **Physio**: **rest and elevate the acute joint**, **no heavy loading in attacks**, **encourage fluids, weight loss and exercise** when settled. || **Gout** tab hoti hai jab **monosodium urate crystals** joints mein jam jate hain; **neutrophils** un par hamla karte hain, jis se **garam, surkh, bohat dardnaak sujan**, aam tor par **pehla MTP joint**. **Triggers**: **sharab, bhaari khana, paani ki kami, diuretics, surgery aur uric acid kam karne wali dawa shuru karna**. **Ilaaj**: **hamlay mein NSAIDs, colchicine ya steroids**; **bachao** ke liye **allopurinol ya febuxostat (xanthine oxidase inhibitors)** jab **halat stable** ho. **Physio**: **hamlay wale joint ko aram aur oonchaa**, **hamlay mein bhaari load nahi**, **settle hone par paani, wazan kam karna aur exercise** ki hausla-afzai.
+analogy: Uric acid is **sugar in tea**: a little dissolves, but too much in cold tea forms crystals at the bottom. The cold, far-away toe is the cold tea. || Uric acid **chai mein cheeni** hai: thori ghul jati hai, lekin zyada thandi chai mein neeche crystals ban jate hain. Thanda, door ka angootha thandi chai hai.
+check: Which enzyme makes uric acid? || Uric acid kaunsa enzyme banata hai?
+ok: Xanthine oxidase || Xanthine oxidase || Yes. || Haan.
+no: Lipase || Lipase || No. || Nahi.
+no: Amylase || Amylase || No. || Nahi.
+check: Most hyperuricaemia is due to || Zyada tar hyperuricaemia ki wajah
+ok: Under-excretion by the kidney || Gurde se kam nikalna || Yes. || Haan.
+no: Excess vitamin C || Zyada vitamin C || No. || Nahi.
+no: Bone loss || Haddi ka nuqsan || No. || Nahi.
+mistake: **Stretching or loading a joint in an acute gout attack.** It is inflamed; rest it and treat the attack first. || **Gout ke hamlay mein joint ko stretch ya load karna.** Wo soozish mein hai; pehle aram aur hamlay ka ilaaj.
+check: Allopurinol works by || Allopurinol kaise kaam karta hai
+ok: Blocking xanthine oxidase || Xanthine oxidase rokna || Yes. || Haan.
+no: Dissolving cartilage || Cartilage ghulana || No. || Nahi.
+no: Relaxing muscle || Muscle dheela karna || No. || Nahi.
+memory: **"Purine → Xanthine oxidase → Uric acid → Urate crystals → Toe."** || **"Purine → Xanthine oxidase → Uric acid → Urate crystals → Angootha."**
+clinic: **Ask about alcohol, diuretics and kidney disease** in recurrent gout. || **Baar baar gout mein sharab, diuretics aur gurde ki bimari** ke baare mein poochein.
+reveal: Why does gout often strike the big toe? || Gout aksar angoothay ko kyun? || It is cool and far from the heart, so urate crystallises more easily, and it bears high load. || Wo thanda aur dil se door hai, is liye urate asaani se crystal banta hai, aur us par load bhi zyada hota hai.
+summary: Purines are broken down to uric acid by xanthine oxidase. || Purines xanthine oxidase se uric acid mein toot'te hain.
+summary: Too much urate forms crystals in joints. || Zyada urate joints mein crystals banata hai.
+summary: Allopurinol prevents, colchicine and NSAIDs treat attacks. || Allopurinol bachata hai, colchicine aur NSAIDs hamlay ka ilaaj karte hain.
+card: Uric acid enzyme? || Uric acid ka enzyme? || Xanthine oxidase. || Xanthine oxidase.
+card: Gout joint? || Gout ka joint? || First MTP. || Pehla MTP.
+card: Prevention drug? || Bachao ki dawa? || Allopurinol. || Allopurinol.
+card: Attack drug? || Hamlay ki dawa? || Colchicine, NSAIDs. || Colchicine, NSAIDs.
+deeper: Gout and pseudogout || /learn/gout-pseudogout-and-septic-arthritis-the-hot-swollen-joint || Clinic. || Clinic.
+deeper: Gout drugs || /learn/gout-and-inflammatory-arthritis-drugs-colchicine-methotrexate-and-biologics || Drugs. || Dawaein.
+source: Dalbeth N, et al. Lancet. 2016;388:2039-2052. || gout uric acid
+source: Lieberman M, Peet A. Marks' Basic Medical Biochemistry. 5th ed. 2018. || purine metabolism

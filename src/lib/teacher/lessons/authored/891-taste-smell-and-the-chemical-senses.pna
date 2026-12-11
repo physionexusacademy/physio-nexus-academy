@@ -1,0 +1,39 @@
+slug: taste-smell-and-the-chemical-senses
+title: Taste, Smell and the Chemical Senses
+area: Physiology
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: After a head injury or COVID, some patients lose smell and say food tastes of nothing. These senses affect appetite, safety and mood. || Sir ki chot ya COVID ke baad kuch patients ki smell chali jati hai aur khana be-maza lagta hai. Ye hawaas bhook, protection aur mizaaj ko mutassir karte hain.
+goal: By the end, you'll describe how taste and smell work and what causes loss. || End tak aap taste aur smell ka kaam aur unke khatam hone ki wajoohat bata sakenge.
+
+say: **Smell**: odour molecules bind **receptors on olfactory neurons** in the **olfactory epithelium (roof of nose)**; axons pass through the **cribriform plate** to the **olfactory bulb (CN I)**, then to the **limbic system**, which explains **memory and emotion links**. **Taste**: **taste buds** on the tongue detect **sweet, salty, sour, bitter and umami**; signals travel via **CN VII (front 2/3 of the tongue), CN IX (back 1/3) and CN X**, to the **nucleus of the solitary tract, thalamus and insula**. **Flavour** is **taste plus smell plus texture**. || **Smell**: khushbu ke molecules **naak ki chhat ki olfactory epithelium** mein **olfactory neurons ke receptors** se jurte hain; axons **cribriform plate** se **olfactory bulb (CN I)** tak jate hain, phir **limbic system** tak, jo **yaadasht aur jazbaat ke taluq** ki wajah hai. **Taste**: zubaan ke **taste buds** **meetha, namkeen, khatta, kadwa aur umami** pehchante hain; signals **CN VII (agle 2/3), CN IX (peeche ka 1/3) aur CN X** se **nucleus of the solitary tract, thalamus aur insula** tak. **Flavour** **taste + smell + texture** hai.
+say: **Anosmia (loss of smell)** follows **viral infection (including COVID), head injury** (shearing at the **cribriform plate**), **nasal polyps, ageing and Parkinson's disease** (often **early**). **Safety** matters: patients **may not smell gas or smoke or spoiled food**. **Taste loss** comes with **drugs, chemotherapy, zinc deficiency, diabetes and CN VII lesions**. Advise **smoke and gas detectors, food date labels, strong seasoning and appetite support**; **olfactory training (4 odours twice daily for months)** can help recovery. || **Anosmia (smell ka khatam hona)** **viral infection (COVID samet), sir ki chot** (**cribriform plate** par shearing), **nasal polyps, budhape aur Parkinson** (aksar **shuru mein**) ke baad hoti hai. **Protection** ahem hai: patients **gas, dhuan ya kharab khana** na soongh saken. **Taste ka khatam hona** **dawaon, chemotherapy, zinc ki kami, diabetes aur CN VII lesions** se hota hai. **Dhuan aur gas detectors, khane par tareekh, tez masalay aur bhook ki madad** ka mashwara dein; **olfactory training (4 khushbuein din mein 2 dafa, mahinon tak)** recovery mein madad kar sakti hai.
+analogy: Smell is **a direct phone line to memory**: it skips the thalamus relay, which is why a scent can bring a whole childhood scene back. || Smell **yaadasht ki seedhi phone line** hai: ye thalamus relay chhor deti hai, is liye ek khushbu poora bachpan wapas la sakti hai.
+check: Which cranial nerve carries smell? || Smell kaunsi cranial nerve laati hai?
+ok: CN I || CN I || Yes. || Haan.
+no: CN II || CN II || No. || Nahi.
+no: CN V || CN V || No. || Nahi.
+check: Which makes up 'flavour'? || 'Flavour' kya banata hai?
+ok: Taste, smell and texture || Taste, smell aur texture || Yes. || Haan.
+no: Taste only || Sirf taste || No. || Nahi.
+no: Vision only || Sirf nazar || No. || Nahi.
+mistake: **Ignoring smell loss in older patients.** It may signal early Parkinson's or leave them unsafe near gas or smoke. || **Buzurgon mein smell ke khatam hone ko ignore karna.** Ye shuruati Parkinson ya gas aur dhuan ke paas khatre ki nishani ho sakti hai.
+check: A key safety advice for anosmia is || Anosmia mein protective mashwara hai
+ok: Install smoke and gas detectors || Smoke aur gas detectors lagayein || Yes. || Haan.
+no: Eat only hot food || Sirf garam khana || No. || Nahi.
+no: Avoid all spices || Tamam masalay chhor dein || No. || Nahi.
+memory: **"Smell = CN I, straight to limbic. Flavour = taste + smell."** || **"Smell = CN I, seedha limbic. Flavour = taste + smell."**
+clinic: **Ask about smell and taste** in head-injury, Parkinson's and post-viral patients. || **Sir ki chot, Parkinson aur post-viral patients se smell aur taste poochein.**
+reveal: Why is smell tied to memory? || Smell yaadasht se kyun juri hai? || Olfactory pathways project to the amygdala and hippocampus without passing the thalamus first. || Olfactory raaste thalamus se guzre bagair amygdala aur hippocampus tak jate hain.
+summary: Smell travels via CN I to the limbic system. || Smell CN I se limbic system tak jati hai.
+summary: Flavour needs taste and smell together. || Flavour ke liye taste aur smell dono chahiye.
+summary: Smell loss has safety and diagnostic importance. || Smell ke khatam hone ki protective aur tashkheesi importance hai.
+card: Smell nerve? || Smell ki nerve? || CN I. || CN I.
+card: Tastes? || Tastes? || Sweet, salty, sour, bitter, umami. || Meetha, namkeen, khatta, kadwa, umami.
+card: Early PD sign? || Shuruati PD nishani? || Anosmia. || Anosmia.
+card: Head injury cause? || Sir ki chot ki wajah? || Cribriform plate shearing. || Cribriform plate shearing.
+deeper: Cranial nerves || /learn/cranial-nerves || CN I, VII, IX. || CN I, VII, IX.
+deeper: Synapses and neurotransmitters || /learn/synapses-and-neurotransmitters || Signalling. || Signalling.
+source: Doty RL. Lancet Neurol. 2012;11:1010-1021. || olfactory dysfunction
+source: Guyton AC, Hall JE. Textbook of Medical Physiology. 14th ed. 2021; Ch. 53. || taste smell physiology

@@ -1,0 +1,39 @@
+slug: pulsed-electromagnetic-field-therapy-pemf-bone-healing-and-pain
+title: Pulsed Electromagnetic Field Therapy (PEMF) — Bone Healing and Pain
+area: Electrotherapy
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: PEMF is used for non-union fractures in orthopaedics and sold for pain in shops. Knowing the difference protects your patients and your credibility. || PEMF orthopaedics mein non-union fractures ke liye use hota hai aur dukanon mein dard ke liye bikta hai. Farq jannay se patients aur aap ki saakh bachti hai.
+goal: By the end, you'll state where PEMF has evidence and where it does not. || End tak aap bata sakenge ke PEMF ka evidence kahan hai aur kahan nahi.
+
+say: **PEMF** delivers **pulsed magnetic fields** through a **coil**; the field **induces tiny currents in tissue**, even through **clothes and casts**. Frequencies are **low (1–100 Hz)** at **low intensity (0.1–20 mT)**. It differs from **static magnets**, which have **no good evidence**. Best-supported use is **non-union and delayed union fractures** (FDA-approved devices) and **osteoarthritis of the knee** (small benefit for pain and function). || **PEMF** **coil** se **pulsed magnetic fields** deta hai; field **tissue mein bohat chhote currents paida** karti hai, **kapron aur cast ke aar-paar** bhi. Frequency **kam (1–100 Hz)** aur intensity **kam (0.1–20 mT)** hoti hai. Ye **static magnets** se alag hai jin ka **koi achcha evidence nahi**. Sab se behtar support **non-union aur delayed union fractures** (FDA-approved devices) aur **ghutne ke osteoarthritis** (dard aur function mein chhota fayda) mein hai.
+say: **Safety**: avoid in **pregnancy, over active bleeding, with pacemakers or implanted devices** and **over malignancy**. **Dose** depends on the device and the manufacturer; follow the **protocol** (often **30 minutes to several hours daily for 8–12 weeks** for fractures). Many **consumer products** are **uncontrolled**; use **evidence-based devices** only. PEMF is an **adjunct**, not a **replacement** for **fixation, rest and load management**. || **Protection**: **pregnancy, active bleeding ke oopar, pacemaker ya implanted devices ke saath** aur **tumour ke oopar** na karein. **Dose** device aur manufacturer par hai; **protocol** follow karein (aksar fractures ke liye **roz 30 minute se kuch ghante, 8–12 hafte**). Bohat se **consumer products** **be-qaboo** hain; sirf **evidence-based devices** use karein. PEMF **madadgar** hai, **fixation, aram aur load management ka badal nahi**.
+analogy: PEMF is **a radio signal for cells**: the coil sends a pattern, and the question is whether the tissue tunes in. For bone, some do; for most pain, it is weak. || PEMF **cells ke liye radio signal** hai: coil ek pattern bhejti hai, sawal ye ke tissue sunta hai ya nahi. Haddi mein kuch sunte hain; zyada tar dard mein kamzor.
+check: Best-supported PEMF indication? || PEMF ka sab se behtar supported istemal?
+ok: Non-union or delayed union fractures || Non-union ya delayed union fractures || Yes. || Haan.
+no: Common cold || Aam zukaam || No. || Nahi.
+no: Static magnet pain relief || Static magnet se dard ka aram || No. || Nahi.
+check: PEMF can pass through || PEMF guzar sakta hai
+ok: Clothes and casts || Kapron aur cast se || Yes. || Haan.
+no: Only bare skin || Sirf nangi skin se || No. || Nahi.
+no: Nothing || Kisi cheez se nahi || No. || Nahi.
+mistake: **Mixing PEMF with static magnets.** Magnets in bracelets and mattresses have no proven benefit. || **PEMF ko static magnets se mila dena.** Kangan aur gaddon mein magnets ka koi sabit fayda nahi.
+check: PEMF is a || PEMF hai
+ok: Supportive adjunct || Madadgar || Yes. || Haan.
+no: Replacement for surgery || Surgery ka badal || No. || Nahi.
+no: Cure for all pain || Har dard ka ilaaj || No. || Nahi.
+memory: **"PEMF: bone yes, magnets no, adjunct only."** || **"PEMF: haddi mein haan, magnets mein nahi, sirf madadgar."**
+clinic: **Ask what device and what protocol** a patient is using before advising. || **Poochein kaunsi device aur kaunsa protocol** ho raha hai phir mashwara dein.
+reveal: Why are static magnets different? || Static magnets alag kyun? || A static field induces no current in tissue, so the proposed mechanism is missing. || Static field tissue mein current paida nahi karti, is liye possible mechanism hi nahi.
+summary: PEMF induces small currents in tissue. || PEMF tissue mein chhote currents paida karta hai.
+summary: Best evidence is fracture non-union and knee OA. || Behtar evidence fracture non-union aur knee OA mein.
+summary: Static magnets are not supported. || Static magnets ka support nahi.
+card: PEMF frequency? || PEMF frequency? || 1–100 Hz. || 1–100 Hz.
+card: Best use? || Behtar istemal? || Non-union fracture. || Non-union fracture.
+card: Static magnet? || Static magnet? || No evidence. || Koi evidence nahi.
+card: Contraindication? || Contraindication? || Pacemaker. || Pacemaker.
+deeper: Shockwave, laser, TECAR and PEMF evidence || /learn/shockwave-laser-tecar-pemf-evidence || Evidence map. || Evidence map.
+deeper: Contraindications and precautions || /learn/electrotherapy-contraindications-precautions || Safety. || Protection.
+source: Cochrane. Pulsed electromagnetic fields for osteoarthritis. Li S, et al. 2013. || PEMF knee osteoarthritis
+source: Hannemann PFW, et al. Bone Joint J. 2014. PEMF fracture healing review. || PEMF fracture healing

@@ -1,0 +1,39 @@
+slug: dna-rna-and-protein-synthesis-from-gene-to-muscle-protein
+title: DNA, RNA and Protein Synthesis — From Gene to Muscle Protein
+area: Physiology
+level: Foundation
+best: 1st year
+minutes: 8
+hook: Exercise builds muscle because genes switch on and muscle protein is made. Knowing the pathway explains why protein, rest and age matter. || Exercise muscle isliye banati hai ke genes on hote hain aur muscle protein bante hain. Is raaste ko jaan kar samajh aata hai ke protein, aram aur umar kyun ahem hain.
+goal: By the end, you'll follow DNA to RNA to protein and link it to muscle adaptation. || End tak aap DNA se RNA se protein tak chal kar usay muscle adaptation se jor sakenge.
+
+say: **DNA** (double helix, bases **A-T, G-C**) stores genes in the **nucleus**. **Transcription**: **RNA polymerase** copies a gene into **mRNA (A-U, G-C)**. **Translation**: **ribosomes** read mRNA in **codons (3 bases)**; **tRNA** brings the matching **amino acid**; amino acids join with **peptide bonds** to form a **protein**. **Start codon AUG**; **stop codons UAA, UAG, UGA**. A **mutation** may change an amino acid (e.g., **sickle cell: one base change**). || **DNA** (double helix, bases **A-T, G-C**) **nucleus** mein genes rakhta hai. **Transcription**: **RNA polymerase** gene ko **mRNA (A-U, G-C)** mein copy karta hai. **Translation**: **ribosomes** mRNA ko **codons (3 bases)** mein parhte hain; **tRNA** hisaab se **amino acid** laata hai; amino acids **peptide bonds** se jur kar **protein** banate hain. **Start codon AUG**; **stop codons UAA, UAG, UGA**. **Mutation** amino acid badal sakti hai (jaise **sickle cell: ek base ki change**).
+say: **Resistance exercise** activates **mTOR** and **satellite cells**, raising **muscle protein synthesis for 24–48 hours** if **amino acids** (especially **leucine**) and **energy** are present. **Ageing** causes **anabolic resistance**, so **older adults need more protein (1.0–1.2 g/kg/day) and heavier loading**. **Genes** (like **ACTN3**) affect response, but **training is still the main driver**. **Collagen** and tendon proteins are made the same way, but **more slowly**. || **Resistance exercise** **mTOR** aur **satellite cells** ko active karti hai, aur **amino acids** (khaas kar **leucine**) aur **energy** ho to **muscle protein synthesis 24–48 ghante** barhti hai. **Budhape** mein **anabolic resistance** hoti hai, is liye **buzurgon ko zyada protein (1.0–1.2 g/kg/din) aur bhaari loading** chahiye. **Genes** (jaise **ACTN3**) response par asar dalte hain, lekin **training ab bhi mukhya wajah** hai. **Collagen** aur tendon proteins isi tarah bante hain magar **zyada aahista**.
+analogy: DNA is **a recipe book in the library (nucleus)**; mRNA is **a photocopy of one recipe** taken to the kitchen (ribosome), where tRNA fetches the ingredients (amino acids). || DNA **library (nucleus) ki recipe book** hai; mRNA **ek recipe ki photocopy** hai jo kitchen (ribosome) mein jati hai, jahan tRNA components (amino acids) laata hai.
+check: Which molecule carries the gene copy to the ribosome? || Gene ki copy ribosome tak kaun laata hai?
+ok: mRNA || mRNA || Yes. || Haan.
+no: DNA polymerase || DNA polymerase || No. || Nahi.
+no: Glucose || Glucose || No. || Nahi.
+check: How many bases make one codon? || Ek codon kitne bases se banta hai?
+ok: Three || Teen || Yes. || Haan.
+no: Two || Do || No. || Nahi.
+no: Four || Chaar || No. || Nahi.
+mistake: **Thinking protein shakes build muscle without exercise.** The training signal turns the genes on; protein supplies the raw material. || **Ye samajhna ke protein shake exercise ke bagair muscle banata hai.** Training ka signal genes on karta hai; protein khaam maal deta hai.
+check: Muscle protein synthesis after resistance exercise lasts about || Resistance exercise ke baad muscle protein synthesis kitni der rehti hai
+ok: 24–48 hours || 24–48 ghante || Yes. || Haan.
+no: 5 minutes || 5 minute || No. || Nahi.
+no: 2 weeks || 2 hafte || No. || Nahi.
+memory: **"DNA → mRNA (transcription) → protein (translation)."** || **"DNA → mRNA (transcription) → protein (translation)."**
+clinic: **Advise older patients** to pair strength training with enough protein across the day. || **Buzurg patients ko** strength training ke saath poore din mein kafi protein ka mashwara dein.
+reveal: Why does ageing blunt muscle growth? || Budhapa muscle ki growth kyun kam karta hai? || Muscle becomes less responsive to amino acids and exercise (anabolic resistance), so it needs a stronger stimulus. || Muscle amino acids aur exercise par kam jawab deta hai (anabolic resistance), is liye zyada taqatwar signal chahiye.
+summary: Transcription copies DNA into mRNA. || Transcription DNA ko mRNA mein copy karta hai.
+summary: Translation builds a protein from mRNA codons. || Translation mRNA codons se protein banata hai.
+summary: Exercise plus protein drives muscle synthesis. || Exercise aur protein muscle synthesis chalate hain.
+card: Transcription? || Transcription? || DNA to mRNA. || DNA se mRNA.
+card: Translation? || Translation? || mRNA to protein. || mRNA se protein.
+card: Codon? || Codon? || 3 bases. || 3 bases.
+card: Start codon? || Start codon? || AUG. || AUG.
+deeper: Muscle fibre types || /learn/muscle-fibre-types || Muscle. || Muscle.
+deeper: Motor units || /learn/motor-units-grading-force || Force. || Taqat.
+source: Alberts B, et al. Molecular Biology of the Cell. 6th ed. 2014. || central dogma protein synthesis
+source: Bodine SC. J Appl Physiol. 2006;101:1051-1057. || muscle protein synthesis mTOR
