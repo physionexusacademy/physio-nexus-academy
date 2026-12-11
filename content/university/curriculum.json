@@ -2516,6 +2516,19 @@
          "lesson": "sit-to-stand-tests"
         }
        ]
+      },
+      {
+       "title": "Movement types and resisted exercise",
+       "topics": [
+        {
+         "t": "Starting positions and types of movement",
+         "lesson": "starting-positions-and-types-of-movement"
+        },
+        {
+         "t": "Resisted exercise: isometric, isotonic, isokinetic, DeLorme",
+         "lesson": "resisted-exercise-isometric-isotonic-isokinetic-and-progressive-resistance"
+        }
+       ]
       }
      ]
     },
