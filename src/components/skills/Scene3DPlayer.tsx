@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import * as THREE from "three";
 import { Hand, Pause, Play, Rotate3d, RotateCcw, Snail } from "lucide-react";
 import type { ExamRoom, Side } from "@/lib/virtual-patient/engine";
-import { SCENES } from "@/lib/skills/scenes";
+import { sceneFor } from "@/lib/skills/scenes";
 import type { Ctx, Overlay, Scene, Tone, When } from "@/lib/skills/scene-types";
 import { clearPointCache, patientDir, resolvePoint, setZoneAnchor } from "@/lib/skills/points3d";
 import { useRoomClaim } from "./useRoomClaim";
@@ -345,7 +345,7 @@ export function drawOverlay(o: Overlay, i: number, env: Env): ReactNode {
 type FrameState = { ctx: Ctx; svg: ReactNode; beat: number };
 
 export default function Scene3DPlayer({ demoKey, title, onFail }: { demoKey: string; title: string; say?: string; onFail: () => void }) {
-  const scene = SCENES[demoKey] as Scene | undefined;
+  const scene = sceneFor(demoKey);
   const { hostRef, roomRef, status, progress, poster, visible, posed, activate, mine } = useRoomClaim(Boolean(scene), onFail);
   const [side, setSide] = useState<Side>("right");
   const [lang, setLang] = useLang();
