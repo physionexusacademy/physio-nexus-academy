@@ -1519,7 +1519,7 @@ export const teacherPaths: TeacherPath[] = [
     ],
     steps: [
       { id: "ne-1", kind: "lesson", lesson: "neurological-history-and-the-examination-framework" },
-      { id: "ne-2", kind: "lesson", lesson: "assessing-balance-in-neurological-patients-romberg-berg-tug-and-poma" },
+      { id: "ne-2", kind: "lesson", lesson: "balance-testing-in-neurological-patients-romberg-tug-and-poma" },
       { id: "ne-3", kind: "lesson", lesson: "neurological-outcome-tools-by-condition-and-the-icf" },
       {
         id: "ne-m",
@@ -1580,7 +1580,7 @@ export const teacherPaths: TeacherPath[] = [
       { en: "Choose robots, exoskeletons and tele-rehabilitation sensibly", ur: "Robots, exoskeletons aur tele-rehabilitation samajhdari se chunna" },
     ],
     steps: [
-      { id: "nt-1", kind: "lesson", lesson: "technology-in-stroke-rehabilitation-limits-of-usual-care-and-what-tech-adds" },
+      { id: "nt-1", kind: "lesson", lesson: "technology-after-stroke-limits-of-usual-care-and-what-tech-adds" },
       { id: "nt-2", kind: "lesson", lesson: "interhemispheric-inhibition-mirror-neurons-and-brain-computer-interfaces" },
       { id: "nt-3", kind: "lesson", lesson: "robotics-exoskeletons-and-closed-loop-neurorehabilitation" },
       {
