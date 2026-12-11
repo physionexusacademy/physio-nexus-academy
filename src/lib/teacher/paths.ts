@@ -1521,6 +1521,8 @@ export const teacherPaths: TeacherPath[] = [
       { id: "ne-1", kind: "lesson", lesson: "neurological-history-and-the-examination-framework" },
       { id: "ne-2", kind: "lesson", lesson: "balance-testing-in-neurological-patients-romberg-tug-and-poma" },
       { id: "ne-3", kind: "lesson", lesson: "neurological-outcome-tools-by-condition-and-the-icf" },
+      { id: "ne-4", kind: "lesson", lesson: "upper-motor-neuron-signs-bedside" },
+      { id: "ne-5", kind: "lesson", lesson: "cerebellar-exam-coordination" },
       {
         id: "ne-m",
         kind: "mission",
@@ -1583,6 +1585,8 @@ export const teacherPaths: TeacherPath[] = [
       { id: "nt-1", kind: "lesson", lesson: "technology-after-stroke-limits-of-usual-care-and-what-tech-adds" },
       { id: "nt-2", kind: "lesson", lesson: "interhemispheric-inhibition-mirror-neurons-and-brain-computer-interfaces" },
       { id: "nt-3", kind: "lesson", lesson: "robotics-exoskeletons-and-closed-loop-neurorehabilitation" },
+      { id: "nt-4", kind: "lesson", lesson: "upper-limb-recovery-after-stroke" },
+      { id: "nt-5", kind: "lesson", lesson: "gait-and-balance-training-after-stroke" },
       {
         id: "nt-m",
         kind: "mission",
