@@ -1504,6 +1504,102 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "mphil-neuro-examination-and-outcomes",
+    title: "MPhil Neuro: Examination and Outcome Tools",
+    tagline: {
+      en: "A fixed-order neurological examination, balance testing and the right outcome scale for each condition. Built from the postgraduate lectures of Asst Prof Meeran Hasnain, PT.",
+      ur: "Tay-shuda tarteeb ka neurological examination, balance testing aur har bimari ke liye sahi outcome scale. Asst Prof Meeran Hasnain, PT ke postgraduate lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Take a neurological history and run the eight-part examination", ur: "Neurological history lena aur aath hisson ka examination karna" },
+      { en: "Grade balance with Romberg, Berg, TUG and POMA", ur: "Romberg, Berg, TUG aur POMA se balance grade karna" },
+      { en: "Choose ICF-based outcome tools for each condition", ur: "Har bimari ke liye ICF par mabni outcome tools chunna" },
+    ],
+    steps: [
+      { id: "ne-1", kind: "lesson", lesson: "neurological-history-and-the-examination-framework" },
+      { id: "ne-2", kind: "lesson", lesson: "balance-testing-in-neurological-patients-romberg-tug-and-poma" },
+      { id: "ne-3", kind: "lesson", lesson: "neurological-outcome-tools-by-condition-and-the-icf" },
+      { id: "ne-4", kind: "lesson", lesson: "upper-motor-neuron-signs-bedside" },
+      { id: "ne-5", kind: "lesson", lesson: "cerebellar-exam-coordination" },
+      {
+        id: "ne-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
+  {
+    slug: "mphil-stroke-and-tbi",
+    title: "MPhil Neuro: Stroke Training and Traumatic Brain Injury",
+    tagline: {
+      en: "Carr and Shepherd task-oriented training for stroke, then brain-injury imaging and physiotherapy by severity. Built from the lectures of Asst Prof Meeran Hasnain, PT and M Abid Khan, PT.",
+      ur: "Stroke ke liye Carr aur Shepherd task-oriented training, phir brain injury ki imaging aur severity ke mutabiq physiotherapy. Asst Prof Meeran Hasnain, PT aur M Abid Khan, PT ke lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "Apply Carr and Shepherd task-oriented training and circuit classes", ur: "Carr aur Shepherd task-oriented training aur circuit classes lagu karna" },
+      { en: "Train reaching and sitting balance after stroke", ur: "Stroke ke baad reaching aur sitting balance train karna" },
+      { en: "Read basic head CT findings and the four intracranial haemorrhages", ur: "Sar ke CT ke basic findings aur char intracranial haemorrhages parhna" },
+      { en: "Plan TBI physiotherapy by severity", ur: "Severity ke mutabiq TBI physiotherapy plan karna" },
+    ],
+    steps: [
+      { id: "st-1", kind: "lesson", lesson: "carr-and-shepherd-task-oriented-training-after-stroke" },
+      { id: "st-2", kind: "lesson", lesson: "carr-and-shepherd-reaching-and-sitting-balance-training" },
+      { id: "st-3", kind: "lesson", lesson: "tbi-imaging-ct-mri-and-the-four-intracranial-haemorrhages" },
+      { id: "st-4", kind: "lesson", lesson: "tbi-rehabilitation-continuum-assessment-and-physiotherapy-by-severity" },
+      {
+        id: "st-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
+  {
+    slug: "mphil-neurorehabilitation-technology",
+    title: "MPhil Neuro: Technology in Neurorehabilitation",
+    tagline: {
+      en: "What technology adds to stroke and spinal cord care: brain stimulation theory, mirror neurons, BCI, robots and tele-rehabilitation. Built from the lectures of Dr Maira, PT and Asst Prof Meeran Hasnain, PT.",
+      ur: "Stroke aur spinal cord care mein technology kya izafa karti hai: brain stimulation ka nazariya, mirror neurons, BCI, robots aur tele-rehabilitation. Dr Maira, PT aur Asst Prof Meeran Hasnain, PT ke lectures par mabni.",
+    },
+    audience: "MPhil and postgraduate students",
+    outcomes: [
+      { en: "State the limits of usual care and what technology adds", ur: "Usual care ki hadein aur technology ka izafa bayan karna" },
+      { en: "Explain IHI, mirror neurons and the BCI loop", ur: "IHI, mirror neurons aur BCI loop samjhana" },
+      { en: "Choose robots, exoskeletons and tele-rehabilitation sensibly", ur: "Robots, exoskeletons aur tele-rehabilitation samajhdari se chunna" },
+    ],
+    steps: [
+      { id: "nt-1", kind: "lesson", lesson: "technology-after-stroke-limits-of-usual-care-and-what-tech-adds" },
+      { id: "nt-2", kind: "lesson", lesson: "interhemispheric-inhibition-mirror-neurons-and-brain-computer-interfaces" },
+      { id: "nt-3", kind: "lesson", lesson: "robotics-exoskeletons-and-closed-loop-neurorehabilitation" },
+      { id: "nt-4", kind: "lesson", lesson: "upper-limb-recovery-after-stroke" },
+      { id: "nt-5", kind: "lesson", lesson: "gait-and-balance-training-after-stroke" },
+      {
+        id: "nt-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
 
 export function getTeacherPath(slug: string): TeacherPath | undefined {
