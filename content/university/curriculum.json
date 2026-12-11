@@ -2351,6 +2351,65 @@
          "lesson": "thyroid-disorders-and-rehabilitation"
         }
        ]
+      },
+      {
+       "title": "Rheumatology, blood and immune disease",
+       "topics": [
+        {
+         "t": "Rheumatoid Arthritis — Diagnosis, Joint Protection and Exercise",
+         "lesson": "rheumatoid-arthritis-diagnosis-joint-protection-and-exercise"
+        },
+        {
+         "t": "Gout, Pseudogout and Septic Arthritis — The Hot Swollen Joint",
+         "lesson": "gout-pseudogout-and-septic-arthritis-the-hot-swollen-joint"
+        },
+        {
+         "t": "Lupus, Scleroderma and Myositis — Connective Tissue Diseases for Physiotherapists",
+         "lesson": "lupus-scleroderma-and-myositis-connective-tissue-diseases-for-physiotherapists"
+        },
+        {
+         "t": "Thalassaemia, Sickle Cell and Haemophilia — Joint Care and Safe Exercise",
+         "lesson": "thalassaemia-sickle-cell-and-haemophilia-joint-care-and-safe-exercise"
+        }
+       ]
+      },
+      {
+       "title": "Gut, liver and infection",
+       "topics": [
+        {
+         "t": "Liver Disease — Cirrhosis, Hepatitis and What It Means for Rehabilitation",
+         "lesson": "liver-disease-cirrhosis-hepatitis-and-what-it-means-for-rehabilitation"
+        },
+        {
+         "t": "Gastrointestinal Disease — Reflux, Peptic Ulcer, IBD and IBS in the Physiotherapy Clinic",
+         "lesson": "gastrointestinal-disease-reflux-peptic-ulcer-ibd-and-ibs-in-the-physiotherapy-clinic"
+        },
+        {
+         "t": "Fever and Tropical Illness in Pakistan — Typhoid, Dengue and Malaria",
+         "lesson": "fever-and-tropical-illness-in-pakistan-typhoid-dengue-and-malaria"
+        }
+       ]
+      },
+      {
+       "title": "Heart, lung and brain",
+       "topics": [
+        {
+         "t": "Rheumatic Fever and Valvular Heart Disease in Rehabilitation",
+         "lesson": "rheumatic-fever-and-valvular-heart-disease-in-rehabilitation"
+        },
+        {
+         "t": "Stroke and TIA — Causes, Risk Factors and Secondary Prevention for Physiotherapists",
+         "lesson": "stroke-and-tia-causes-risk-factors-and-secondary-prevention-for-physiotherapists"
+        },
+        {
+         "t": "Chest Pain — Cardiac or Musculoskeletal? The Physiotherapist's Decision",
+         "lesson": "chest-pain-cardiac-or-musculoskeletal-the-physiotherapists-decision"
+        },
+        {
+         "t": "Lung Cancer, Pleural Effusion and Pneumothorax — Recognition and Rehab",
+         "lesson": "lung-cancer-pleural-effusion-and-pneumothorax-recognition-and-rehab"
+        }
+       ]
       }
      ]
     },
