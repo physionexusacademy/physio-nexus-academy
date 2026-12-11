@@ -112,9 +112,24 @@ for (const lesson of allTeacherLessons) {
         break;
       case "figure":
         bi(beat.caption, where);
-        check(/^\/teacher-img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(beat.src), `${where}: figure src must be /teacher-img/<folder>/<name>.webp`);
-        check(fs.existsSync(path.join(process.cwd(), "public", beat.src)), `${where}: figure file is missing: ${beat.src}`);
-        check(fs.existsSync(path.join(process.cwd(), "public", beat.src)) && fs.statSync(path.join(process.cwd(), "public", beat.src)).size <= 110 * 1024, `${where}: figure must be 110 KB or smaller (keep pages light)`);
+        if (beat.src.startsWith("/teacher-anim/")) {
+          check(/^\/teacher-anim\/[a-z0-9-]+\/[a-z0-9-]+\.svg$/.test(beat.src), `${where}: animation src must be /teacher-anim/<folder>/<name>.svg`);
+          const animPath = path.join(process.cwd(), "public", beat.src);
+          check(fs.existsSync(animPath), `${where}: animation file is missing: ${beat.src}`);
+          if (fs.existsSync(animPath)) {
+            const svg = fs.readFileSync(animPath, "utf8");
+            check(svg.length <= 40 * 1024, `${where}: animation must be 40 KB or smaller`);
+            check(svg.includes("@keyframes"), `${where}: animation must contain CSS @keyframes`);
+            check(svg.includes("prefers-reduced-motion"), `${where}: animation must stop under prefers-reduced-motion`);
+            check(!/<script|foreignObject|onload=|javascript:|<image|xlink:href|href="http/i.test(svg), `${where}: animation must be self-contained (no scripts, images or links)`);
+            check(/<title[ >]/.test(svg) && /<desc[ >]/.test(svg), `${where}: animation needs a title and a desc`);
+            check(svg.includes(`viewBox="0 0 ${beat.w} ${beat.h}"`), `${where}: animation size must match ${beat.w}x${beat.h}`);
+          }
+        } else {
+          check(/^\/teacher-img\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(beat.src), `${where}: figure src must be /teacher-img/<folder>/<name>.webp`);
+          check(fs.existsSync(path.join(process.cwd(), "public", beat.src)), `${where}: figure file is missing: ${beat.src}`);
+          check(fs.existsSync(path.join(process.cwd(), "public", beat.src)) && fs.statSync(path.join(process.cwd(), "public", beat.src)).size <= 110 * 1024, `${where}: figure must be 110 KB or smaller (keep pages light)`);
+        }
         break;
       case "steps":
         bi(beat.title, where);
