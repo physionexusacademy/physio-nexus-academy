@@ -1,0 +1,39 @@
+slug: common-skin-diseases-for-physiotherapists-eczema-psoriasis-infections-and-scabies
+title: Common Skin Diseases for Physiotherapists — Eczema, Psoriasis, Infections and Scabies
+area: Pathology
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: You see skin all day: before you tape, massage or use electrodes. Recognising common skin disease keeps patients safe and keeps you from spreading it. || Aap din bhar skin dekhte hain: tape, massage ya electrodes se pehle. Aam skin ki bimariyan pehchan kar mareez mehfooz rehte hain aur aap bimari phailate nahi.
+goal: By the end, you'll recognise common skin conditions and decide when to treat, adapt or refer. || End tak aap aam skin ki conditions pehchan kar tay kar sakenge ke kab ilaaj, change ya refer karna hai.
+
+say: **Eczema (dermatitis)**: **dry, itchy, red, scaly patches** that may **weep and crust**; **avoid tape, adhesives, strong gels and sweat build-up**. **Psoriasis**: **well-defined red plaques with silvery scale** on **elbows, knees and scalp**, **linked to psoriatic arthritis** (**joint pain and swelling, dactylitis**). **Fungal infections (tinea)**: **ring-like itchy patches**, common in **warm, damp areas (groin, feet)**. **Bacterial infection**: **impetigo** (honey-coloured crusts) and **cellulitis** (**hot, red, swollen, painful skin with fever**). || **Eczema (dermatitis)**: **khushk, khujli wale, surkh, parat dar dhabbe** jo **ras kar paprhi** bana sakte hain; **tape, adhesives, tez gels aur pasine ka jama hona na hon**. **Psoriasis**: **wazeh surkh plaques jin par chandi jaisi parat** **kohni, ghutne aur sar** par, **psoriatic arthritis se juri** (**joint ka dard aur sujan, dactylitis**). **Fungal infections (tinea)**: **chhalle jaise khujli wale dhabbe**, **garam, geeli jagahon (rran, paon)** mein aam. **Bacterial infection**: **impetigo** (shahad rang ki paprhi) aur **cellulitis** (**garam, surkh, soji, dardnaak skin bukhar ke saath**).
+say: **Scabies** (a mite) causes **intense night itching with burrows between fingers, wrists and waist**, spreads by **prolonged skin contact and shared bedding**, and **needs medical treatment of patient and contacts**. **Treat on the unaffected skin only; do not apply modalities, tape or manual contact over active infection or open skin**; **clean hands, equipment and linen** between patients; **gloves** for contact with any rash. **Refer urgently** for **spreading redness with fever (cellulitis)**, **a changing or bleeding mole (possible melanoma)** and **a non-healing ulcer**. || **Scabies** (ek keera) **raat ko severe khujli** aur **ungliyon ke beech, kalai aur kamar par surangon** ka sabab hai, **lambay skin ke rabta aur ek hi bistar** se phailti hai, aur **mareez aur us ke qareebi logon ka medical ilaaj** chahiye. **Sirf sehatmand skin par ilaaj karein; fa'al infection ya khuli skin par modalities, tape ya manual rabta na karein**; **mareezon ke beech haath, aalaat aur kapre saaf karein**; **kisi bhi rash ko chhoone par gloves** pehnein. **Fori refer karein** agar **bukhar ke saath phailti surkhi (cellulitis)**, **badalta ya khoon bahata til (melanoma ka imkan)** ya **na bharne wala zakhm** ho.
+analogy: Skin is your **patient's front door**: you check the door and the handle before you go in. || Skin **mareez ka samne ka darwaza** hai: andar jane se pehle darwaza aur kundi dekhte hain.
+check: Silvery scaled plaques on elbows and knees suggest: || Kohni aur ghutne par chandi jaisi parat wale plaques kis ki taraf ishara hain?
+ok: Psoriasis || Psoriasis || Yes. || Haan.
+no: Scabies || Scabies || No. || Nahi.
+no: Cellulitis || Cellulitis || No. || Nahi.
+check: Hot, red, swollen skin with fever and spreading redness is: || Garam, surkh, soji skin bukhar aur phailti surkhi ke saath kya hai?
+ok: Possible cellulitis, refer urgently || Mumkin cellulitis, fori refer || Yes. || Haan.
+no: A normal sunburn || Aam dhoop ka jalna || No. || Nahi.
+no: Dry skin || Khushk skin || No. || Nahi.
+mistake: Taping or massaging over a weeping rash because the patient says it is "nothing". || Ras te hue rash par tape ya massage karna kyunke mareez kehta hai "kuch nahi".
+check: What should you do over open or infected skin? || Khuli ya infected skin par kya karna chahiye?
+ok: Avoid tape, modalities and manual contact || Tape, modalities aur manual rabta na karein || Yes. || Haan.
+no: Apply ultrasound gel and treat || Ultrasound gel laga kar ilaaj karein || No. || Nahi.
+no: Use heat packs || Heat pack istemal karein || No. || Nahi.
+memory: **"Look, then touch."** || **"Pehle dekho, phir chhuo."**
+clinic: Add a **30-second skin check** to every assessment: **colour, warmth, swelling, rash, breaks** and **record it**. || Har assessment mein **30 second ki skin ki jaanch** shamil karein: **rang, garmi, sujan, rash, kate** aur **likh lein**.
+reveal: Why is psoriasis relevant to a physiotherapist who treats joint pain? || Psoriasis joint dard ka ilaaj karne wale physiotherapist ke liye kyun ahem hai? || Psoriasis can come with psoriatic arthritis, so skin plaques plus joint pain or swollen fingers may need rheumatology review. || Psoriasis ke saath psoriatic arthritis ho sakti hai, is liye skin plaques aur joint dard ya soji ungliyan rheumatology review mangti hain.
+summary: Eczema, psoriasis, fungal and bacterial infections and scabies have recognisable patterns. || Eczema, psoriasis, fungal, bacterial infections aur scabies ke pehchan ke patterns hain.
+summary: Never treat over active infection or open skin; clean hands and equipment. || Fa'al infection ya khuli skin par ilaaj nahi; haath aur aalaat saaf.
+summary: Refer cellulitis, changing moles and non-healing ulcers promptly. || Cellulitis, badalte til aur na bharne wale zakhm fori refer.
+card: Psoriasis? || Psoriasis? || Silvery plaques; may link to arthritis. || Chandi parat plaques; arthritis se juri.
+card: Scabies? || Scabies? || Night itch, burrows. || Raat ki khujli, surangen.
+card: Cellulitis? || Cellulitis? || Hot red skin plus fever: refer. || Garam surkh skin aur bukhar: refer.
+card: Rule? || Principle? || Look before you touch. || Chhone se pehle dekhein.
+deeper: Infection Control in the Clinic || /learn/infection-control-in-the-clinic || Clinic hygiene. || Clinic ki safai.
+deeper: Wound Healing and Assessment || /learn/wound-healing-and-assessment || Skin breaks. || Skin ke zakhm.
+source: Goodman CC, Fuller KS. Pathology: Implications for the Physical Therapist. 5th ed. Elsevier 2021; Ch 12. || skin pathology
+source: Bolognia JL, Schaffer JV, Cerroni L. Dermatology. 4th ed. Elsevier 2018. || dermatology

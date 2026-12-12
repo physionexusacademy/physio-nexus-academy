@@ -1,0 +1,39 @@
+slug: embryology-of-the-limbs-spine-and-nervous-system-what-goes-wrong
+title: Embryology of the Limbs, Spine and Nervous System — What Goes Wrong
+area: Anatomy
+level: Foundation
+best: 1st year
+minutes: 8
+hook: Clubfoot, spina bifida and hip dysplasia are not random: each is a stage of development that did not finish. || Clubfoot, spina bifida aur hip dysplasia agreement nahi: har ek growth ka wo stage hai jo mukammal nahi hua.
+goal: By the end, you'll link the timing of limb, spine and nervous-system development to common paediatric conditions. || End tak aap limb, spine aur nervous system ki growth ke waqt ko aam bachon ki conditions se jor sakenge.
+
+say: **Limb buds** appear in **week 4** (upper before lower) and the **limbs form by weeks 4 to 8**; **hands and feet** go from **paddles to separate digits** by **week 8**. **Bones form** by **endochondral ossification** (cartilage model, then bone) and the **flat skull bones** by **intramembranous ossification**. The **neural tube** closes in **weeks 3 to 4**; a **failed closure** causes **neural tube defects** such as **spina bifida**. || **Limb buds** **hafte 4** mein aati hain (upar wali pehle) aur **limbs hafte 4 se 8 mein bante hain**; **haath aur paon** **hafte 8 tak paddle se alag ungliyon** mein badalte hain. **Haddiyan** **endochondral ossification** (pehle cartilage ka model, phir haddi) se aur **khopri ki chapti haddiyan** **intramembranous ossification** se bantī hain. **Neural tube** **hafte 3 se 4** mein band hoti hai; **band na ho** to **neural tube defect** jaise **spina bifida** hota hai.
+say: Common conditions: **clubfoot (talipes)**, a foot held **turned in and down**; **developmental dysplasia of the hip** where the **socket is shallow**; **spina bifida** with **leg weakness and bladder problems**; and **congenital limb deficiencies**. **Folic acid before and in early pregnancy** lowers neural tube defect risk. **Growth plates** stay open into the teens, so **children's fractures can affect growth**. || Aam conditions: **clubfoot (talipes)** jis mein paon **andar aur neeche mura** hota hai; **developmental dysplasia of the hip** jis mein **socket gehra nahi** hota; **spina bifida** jis mein **taangon ki kamzori aur mesane ka masla** hota hai; aur **paidaishi limb deficiencies**. **Pregnancy se pehle aur shuru mein folic acid** neural tube defect ka khatra kam karta hai. **Growth plates** jawani tak khuli rehti hain, is liye **bachon ke fractures growth par asar daal sakte hain**.
+analogy: Development is like **a building schedule**: if the plumbers miss their week, the whole wall is built around the missing pipe. || Growth **imarat ke schedule** jaisi hai: agar plumber apna hafta chhor de to wall kami waali pipe ke gird bann jati hai.
+check: Which vitamin before conception lowers neural tube defect risk? || Pregnancy se pehle kaun si vitamin neural tube defect ka khatra kam karti hai?
+ok: Folic acid || Folic acid || Yes. || Haan.
+no: Vitamin C || Vitamin C || No. || Nahi.
+no: Vitamin K || Vitamin K || No. || Nahi.
+check: When is the neural tube normally closed? || Neural tube aam taur par kab band hoti hai?
+ok: Weeks 3 to 4 || Hafte 3 se 4 || Yes. || Haan.
+no: Week 12 || Hafta 12 || No. || Nahi.
+no: Birth || Birth || No. || Nahi.
+mistake: Telling parents that spina bifida was "caused by something they did after the baby was born". || Walidain ko kehna ke spina bifida "bachay ke paida hone ke baad ki kisi cheez" se hua.
+check: Long bones mostly form by: || Lambi haddiyan zyada tar kaise bantī hain?
+ok: Endochondral ossification || Endochondral ossification || Yes. || Haan.
+no: Intramembranous ossification only || Sirf intramembranous ossification || No. || Nahi.
+no: Muscle turning to bone || Muscle ka haddi banna || No. || Nahi.
+memory: **"Three-four closes the door; four-eight shapes the limb."** || **"Teen-chaar band kare darwaza; chaar-aath banaye limb."**
+clinic: In clubfoot, **early gentle casting (Ponseti method)** works best in the **first weeks of life**, so **refer early**. || Clubfoot mein **shuru ki naram casting (Ponseti method)** **zindagi ke pehle hafton** mein behtar kaam karti hai, is liye **jaldi refer karein**.
+reveal: Why can a childhood fracture through a growth plate cause a short limb later? || Bachpan mein growth plate ka fracture baad mein limb chhota kyun kar sakta hai? || The growth plate makes new bone length; damage can stop or tilt growth. || Growth plate nayi lambai banati hai; nuqsan growth rok ya tirchi kar sakta hai.
+summary: Limbs form in weeks 4 to 8; the neural tube closes in weeks 3 to 4. || Limbs hafte 4 se 8 mein bante hain; neural tube hafte 3 se 4 mein band hoti hai.
+summary: Long bones form by endochondral and skull bones by intramembranous ossification. || Lambi haddiyan endochondral, khopri intramembranous ossification se.
+summary: Clubfoot, hip dysplasia and spina bifida are timing problems; folic acid and early referral help. || Clubfoot, hip dysplasia aur spina bifida growth ke waqt ke masle hain; folic acid aur jaldi refer madadgar hai.
+card: Limb buds appear? || Limb buds kab? || Week 4. || Hafta 4.
+card: Neural tube defect? || Neural tube defect? || Failed closure, e.g. spina bifida. || Band na hona, jaise spina bifida.
+card: Endochondral? || Endochondral? || Cartilage model becomes bone. || Cartilage model haddi banta hai.
+card: Prevention? || Bachao? || Folic acid. || Folic acid.
+deeper: Spina Bifida || /learn/spina-bifida || Paediatric assessment. || Bachon ka assessment.
+deeper: Bone Healing and Fracture Rehabilitation || /learn/bone-healing-fracture-rehab || Bone formation. || Haddi ki banawat.
+source: Sadler TW. Langman's Medical Embryology. 15th ed. Wolters Kluwer 2023; Ch 8-9, 17. || limb development
+source: Staheli LT. Fundamentals of Pediatric Orthopedics. 5th ed. Wolters Kluwer 2016. || clubfoot hip dysplasia

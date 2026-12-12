@@ -1,0 +1,39 @@
+slug: the-clinical-logbook-writing-a-case-entry-and-presenting-it-to-your-supervisor
+title: The Clinical Logbook — Writing a Case Entry and Presenting It to Your Supervisor
+area: Professional Practice
+level: Foundation
+best: 3rd year onwards
+minutes: 8
+hook: Sixteen cases a semester, signed weekly: your logbook is your evidence of competence. A strong entry takes five minutes and shows how you think. || Har semester 16 cases, har hafte dastkhat: aap ka logbook qabiliyat ka evidence hai. Achi entry paanch minute leti hai aur aap ki soch dikhati hai.
+goal: By the end, you'll write a concise logbook entry for a case, present it in two minutes and use supervisor feedback to improve. || End tak aap ek case ke liye mukhtasar logbook entry likh kar do minute mein pesh kar sakenge aur supervisor ke feedback se behtar ho sakenge.
+
+say: A good **entry** has: **date and setting (IPD/OPD)**; **age, sex, occupation** (no names, **protect privacy**); **diagnosis or referral reason**; **key history**; **key findings** (**numbers: ROM, strength grade, pain score, outcome measure**); **clinical impression using the ICF**; **goals**; **treatment given and response**; **plan and follow-up**; and **what I learned**. Aim for **under one page**. Use **only approved abbreviations**, **write legibly or type**, and **record the clinical instructor's comments and signature**. || Achi **entry** mein hota hai: **tareekh aur jagah (IPD/OPD)**; **umar, gender, pesha** (naam nahi, **raaz ki protection**); **diagnosis ya refer ki wajah**; **ahem history**; **ahem findings** (**number: ROM, taqat ka grade, dard score, outcome measure**); **ICF se clinical impression**; **goals**; **diya gaya ilaaj aur response**; **plan aur follow-up**; aur **maine kya seekha**. **Ek page se kam** rakhein. **Sirf manzoor shuda mukhtasar alfaz** istemal karein, **saaf likhein ya type karein** aur **clinical instructor ke comments aur dastkhat** likhwayein.
+say: **Two-minute case presentation (SBAR-style)**: **Situation** (who and why), **Background** (history), **Assessment** (findings and impression), **Recommendation** (plan and what you need advice on). **Speak in order, use numbers, then ask one specific question**, such as **"is my progression of loading appropriate?"**. After feedback, **write one action** (for example **"re-test balance in 2 weeks"**) and **review at the next entry**. **Honest reflection** earns more trust than **perfect-looking notes**. || **Do minute ki case presentation (SBAR-style)**: **Situation** (kaun aur kyun), **Background** (history), **Assessment** (findings aur impression), **Recommendation** (plan aur kis cheez mein mashwara chahiye). **Order se bolein, number istemal karein, phir ek specific sawal** poochhein jaise **"kya mera load barhana sahi hai?"**. Feedback ke baad **ek action likhein** (jaise **"2 hafton mein balance dobara test"**) aur **agli entry mein review** karein. **Imandar reflection** **mukammal nazar aane wale notes** se zyada bharosa dilata hai.
+analogy: A logbook entry is a **photograph of your thinking** on one day; a hundred of them become a film of your growth. || Logbook entry **ek din ki soch ki tasveer** hai; sau tasveeron se aap ki taraqqi ki film ban jati hai.
+check: Which detail must be left out of a logbook entry? || Logbook entry se kaun si detail nikalni chahiye?
+ok: The patient's name || Mareez ka naam || Yes. || Haan.
+no: The diagnosis || Diagnosis || No. || Nahi.
+no: The treatment || Ilaaj || No. || Nahi.
+check: What does SBAR stand for? || SBAR ka matlab?
+ok: Situation, Background, Assessment, Recommendation || Situation, Background, Assessment, Recommendation || Yes. || Haan.
+no: Symptoms, Biopsy, Analysis, Report || Symptoms, Biopsy, Analysis, Report || No. || Nahi.
+no: Skill, Basics, Aim, Review || Skill, Basics, Aim, Review || No. || Nahi.
+mistake: Copying a template note word for word so entries look identical. || Template note ko lafz ba lafz copy karna taake sab entries ek jaisi lagein.
+check: How often must the clinical instructor review the logbook? || Clinical instructor logbook kitni baar dekhta hai?
+ok: Weekly || Har hafte || Yes. || Haan.
+no: Once a year || Saal mein ek baar || No. || Nahi.
+no: Never || Kabhi nahi || No. || Nahi.
+memory: **"Who, what, numbers, plan, learn."** || **"Kaun, kya, number, plan, seekha."**
+clinic: End each case with **one sentence: "Next time I would..."** to show reflection. || Har case ko **ek jumle se khatam karein: "Agli baar main ..."** taake reflection nazar aaye.
+reveal: Why record numbers rather than "improved"? || "Behtar hua" ke bajaye number kyun likhein? || Numbers let you and others see change and judge progress objectively. || Number se aap aur doosre change dekh kar taraqqi ko objective tareeqe se parakh sakte hain.
+summary: A logbook entry covers who, findings, impression, goals, treatment, plan and learning, in under a page. || Logbook entry mein kaun, findings, impression, goals, ilaaj, plan aur seekha ek page se kam mein.
+summary: Never include patient names; get weekly supervisor sign-off. || Mareez ka naam kabhi nahi; weekly supervisor ka dastkhat.
+summary: Present in two minutes with SBAR and end with one action. || SBAR se do minute mein pesh karein aur ek action par khatam karein.
+card: Cases per semester? || Har semester cases? || At least 16. || Kam az kam 16.
+card: Names? || Naam? || Never include. || Kabhi shamil nahi.
+card: SBAR? || SBAR? || Situation, Background, Assessment, Recommendation. || Situation, Background, Assessment, Recommendation.
+card: End line? || Aakhri jumla? || Next time I would... || Agli baar main ...
+deeper: Clinical Notes and SOAP Documentation || /learn/clinical-notes-soap-documentation || Documentation style. || Likhne ka andaz.
+deeper: Why Evidence-Based Practice? || /learn/why-evidence-based-practice || Reasoning with evidence. || Evidence ke saath soch.
+source: Higher Education Commission Pakistan. Curriculum for Doctor of Physical Therapy 2025; Supervised Clinical Practice I-VI. || HEC clinical practice
+source: Haig A, Dozier M. BEME Guide 3: Systematic searching for evidence in medical education. Med Teach 2003;25:352-363. || logbook reflection

@@ -1,0 +1,39 @@
+slug: simple-physiology-practicals-reaction-time-grip-strength-and-heart-rate-recovery
+title: Simple Physiology Practicals — Reaction Time, Grip Strength and Heart-Rate Recovery
+area: Physiology
+level: Foundation
+best: 1st year
+minutes: 8
+hook: Three ten-minute practicals need only a ruler, a dynamometer and a watch, and teach nerve speed, muscle power and fitness. || Teen das-minute ke practicals ko sirf ruler, dynamometer aur ghari chahiye aur ye nerve ki speed, muscle ki taqat aur fitness sikhate hain.
+goal: By the end, you'll run three basic physiology practicals, record results correctly and say what they show. || End tak aap teen buniyadi physiology practicals chala kar nateeje durust likh sakenge aur bata sakenge ke wo kya dikhate hain.
+
+say: **Reaction time (ruler drop test)**: partner **holds a ruler vertical, you pinch at the zero mark**, they **drop it without warning**, and you **catch it**; **distance caught converts to time**: about **20 cm ≈ 0.20 s**, using **t = √(2d/g)**. It measures the **reflex arc plus central processing and motor response**; **average 3 to 5 trials**. **Grip strength (hand dynamometer)**: **sit, elbow at 90°, forearm neutral**, squeeze **3 times each hand** with **1 minute rest** and **record the best or mean**; **normal adult men average about 40 to 45 kg, women about 25 to 30 kg**, and the **dominant hand is about 10% stronger**. || **Reaction time (ruler drop test)**: sathi **ruler seedha pakadta hai, aap zero ke nishan par pinch** karte hain, wo **bina bataye chhor deta hai** aur aap **pakad lete hain**; **pakri hui doori waqt mein badalti hai**: around **20 cm ≈ 0.20 s**, **t = √(2d/g)** se. Ye **reflex arc, central processing aur motor response** naapta hai; **3 se 5 koshishon ka ausat** lein. **Grip strength (hand dynamometer)**: **baith kar, kohni 90°, forearm neutral**, **har haath se 3 baar** dabayein, **1 minute aaram** ke saath aur **behtareen ya ausat** likhein; **aam baligh mardon ka ausat around 40 se 45 kg, aurton ka 25 se 30 kg** aur **dominant haath around 10% mazboot** hota hai.
+say: **Heart-rate recovery**: **step for 3 minutes (for example Harvard step at 30 steps per minute) or walk briskly**, then **measure pulse at 1 minute after stopping**; **a fall of more than 12 beats per minute in the first minute suggests good recovery**, while **a slow fall may reflect low fitness or autonomic problems**. **Method**: **same time of day, rested, no caffeine**, **write units**, **repeat for reliability**, and **note anything unusual**. **Ethics**: **volunteers consent**, **stop if dizzy or in pain**, and **keep names private**. || **Heart-rate recovery**: **3 minute step (jaise Harvard step, 30 step per minute) ya tez sair** karein, phir **rukne ke 1 minute baad nabz** naapein; **pehle minute mein 12 dhadkan se zyada girna achi recovery** dikhata hai, jabke **dheema girna kam fitness ya autonomic masle** ka ishara ho sakta hai. **Tareeqa**: **din ka ek hi waqt, aaram ki halat, caffeine nahi**, **units likhein**, **bharosay ke liye dohrayein** aur **kuch unusual ho to likhein**. **Akhlaqiyat**: **volunteers ki consent**, **chakkar ya dard ho to ruk jayein** aur **naam raaz mein rakhein**.
+analogy: These practicals are **three quick dashboard checks**: reaction time is the **signal speed**, grip is the **engine strength**, recovery is the **cooling system**. || Ye practicals **teen tez dashboard checks** hain: reaction time **signal ki speed**, grip **engine ki taqat**, recovery **cooling system**.
+check: Which practical estimates the speed of the reflex pathway? || Kaun sa practical reflex raaste ki speed ka andaza deta hai?
+ok: Ruler drop test || Ruler drop test || Yes. || Haan.
+no: Grip dynamometry || Grip dynamometry || No. || Nahi.
+no: Step test || Step test || No. || Nahi.
+check: What should you do with grip strength trials? || Grip strength ki koshishon ke saath kya karna chahiye?
+ok: Repeat 3 times with rest and record best or mean || 3 baar aaram ke saath dohrayein aur behtareen ya ausat likhein || Yes. || Haan.
+no: Do one trial only || Sirf ek koshish || No. || Nahi.
+no: Squeeze for 5 minutes || 5 minute dabayein || No. || Nahi.
+mistake: Doing one trial and calling it the person's true reaction time. || Ek koshish kar ke use shakhs ki asli reaction time kehna.
+check: A fall of more than 12 bpm in the first minute after exercise suggests: || Warzish ke baad pehle minute mein 12 bpm se zyada girna kya batata hai?
+ok: Good recovery || Achi recovery || Yes. || Haan.
+no: Dangerous heart disease || Khatarnak dil ki bimari || No. || Nahi.
+no: No information || Koi maloomat nahi || No. || Nahi.
+memory: **"Rest, repeat, record, respect."** || **"Aaram, dohrao, likho, ehtiram."**
+clinic: Use the **grip test** in clinic as a **quick marker of overall strength and frailty**: **low grip predicts poorer outcomes in older adults**. || **Grip test** clinic mein **kul taqat aur kamzori ka tez nishan** ke taur par istemal karein: **kam grip bade logon mein kamzor nateejon ki prediction** karti hai.
+reveal: Why average several trials rather than use one? || Ek ke bajaye kai koshishon ka ausat kyun? || Single trials vary from attention, fatigue and chance, so averages are more reliable. || Aik koshish tawajjo, thakawat aur agreement se badalti hai, is liye ausat zyada qabil-e-aitmad hai.
+summary: Ruler drop estimates reaction time; grip dynamometer measures hand strength. || Ruler drop reaction time; grip dynamometer haath ki taqat naapta hai.
+summary: Heart-rate recovery after exercise reflects fitness and autonomic function. || Warzish ke baad heart-rate recovery fitness aur autonomic function dikhati hai.
+summary: Good method: rest, repeat, record units, consent and stop if unwell. || Achi order: aaram, dohrana, units likhna, consent aur bimar hone par rukna.
+card: Ruler 20 cm? || Ruler 20 cm? || About 0.20 seconds. || Around 0.20 second.
+card: Grip mean? || Grip ka ausat? || Men about 40-45 kg. || Mard around 40-45 kg.
+card: Good HRR? || Achi HRR? || More than 12 bpm fall in minute 1. || Pehle minute mein 12 bpm se zyada.
+card: Method? || Tareeqa? || Repeat and average. || Dohrayein aur ausat.
+deeper: Pulse, Blood Pressure, Respiration || /learn/pulse-blood-pressure-respiration || Measuring vitals. || Vitals naapna.
+deeper: Spirometry and Lung Function Tests || /learn/spirometry-lung-function-tests || Another practical. || Aik aur practical.
+source: Barrett KE et al. Ganong's Review of Medical Physiology. 26th ed. McGraw-Hill 2019. || physiology practicals
+source: Cole CR et al. Heart-rate recovery immediately after exercise as a predictor of mortality. N Engl J Med 1999;341:1351-1357. || heart rate recovery

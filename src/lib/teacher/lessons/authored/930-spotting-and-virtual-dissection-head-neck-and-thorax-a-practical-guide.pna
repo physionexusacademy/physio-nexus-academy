@@ -1,0 +1,39 @@
+slug: spotting-and-virtual-dissection-head-neck-and-thorax-a-practical-guide
+title: Spotting and Virtual Dissection of the Head, Neck and Thorax — A Practical Guide
+area: Anatomy
+level: Foundation
+best: 1st year
+minutes: 8
+hook: Cadaver time is short and spotting exams are quick. A fixed routine for looking at a specimen or a 3D model turns panic into marks. || Cadaver ka waqt kam aur spotting exam tez hote hain. Specimen ya 3D model dekhne ka fixed tareeqa ghabrahat ko marks mein badal deta hai.
+goal: By the end, you'll use a five-step routine to identify structures in the head, neck and thorax on a specimen or 3D model. || End tak aap paanch qadam ke tareeqe se specimen ya 3D model par sar, gardan aur thorax ke structures pehchan sakenge.
+
+say: Use the **five-step spot**: **1) Orient** (front or back, left or right, top or bottom); **2) Layer** (skin, muscle, vessel, nerve, organ); **3) Landmark** (a bone or muscle you know for certain, such as the **clavicle, sternocleidomastoid or sternal angle**); **4) Relations** (what lies **in front of, behind, above and below**); **5) Name and function** in one line. For the neck use **sternocleidomastoid as the divider** into **anterior and posterior triangles**. || **Paanch qadam wali spot** istemal karein: **1) Orient** (samna ya peeche, daya ya baya, oopar ya neeche); **2) Layer** (skin, muscle, vessel, nerve, organ); **3) Landmark** (koi haddi ya muscle jis ka yaqeen ho, jaise **clavicle, sternocleidomastoid ya sternal angle**); **4) Relations** (**samne, peeche, oopar aur neeche** kya hai); **5) Naam aur function** ek line mein. Gardan mein **sternocleidomastoid ko taqseem karne wala** maan kar **anterior aur posterior triangles** banayein.
+say: Key landmarks: the **sternal angle** is at **T4/T5 and rib 2**, where the **trachea divides and the aortic arch begins**; **C6** is the level of the **cricoid cartilage**, where the **larynx becomes trachea and pharynx becomes oesophagus**; the **external jugular vein** crosses **sternocleidomastoid**. For **virtual dissection** (3D model or app): **peel layers one at a time, rotate to see depth, and name each layer aloud**. || Aham landmarks: **sternal angle** **T4/T5 aur rib 2** par hai jahan **trachea batti hai aur aortic arch shuru hota hai**; **C6** **cricoid cartilage** ka level hai jahan **larynx trachea aur pharynx oesophagus** ban jata hai; **external jugular vein** **sternocleidomastoid** ko paar karti hai. **Virtual dissection** (3D model ya app) mein: **ek waqt mein ek layer hatayein, gehrai dekhne ke liye ghumayein aur har layer ka naam zor se lein**.
+analogy: Spotting is like **finding an address**: first the city (orient), then the street (layer), then a known shop on the corner (landmark). || Spotting **pata dhoondne** jaisa hai: pehle shehar (orient), phir gali (layer), phir mor par jaani pehchani dukaan (landmark).
+check: The sternal angle marks the level of: || Sternal angle kis surface ko batata hai?
+ok: Rib 2 and T4/T5 || Rib 2 aur T4/T5 || Yes. || Haan.
+no: Rib 12 and L1 || Rib 12 aur L1 || No. || Nahi.
+no: C6 cricoid || C6 cricoid || No. || Nahi.
+check: Which muscle divides the neck into anterior and posterior triangles? || Kaun sa muscle gardan ko anterior aur posterior triangles mein batta hai?
+ok: Sternocleidomastoid || Sternocleidomastoid || Yes. || Haan.
+no: Trapezius || Trapezius || No. || Nahi.
+no: Platysma || Platysma || No. || Nahi.
+mistake: Naming a structure at once without checking orientation, and so confusing left and right. || Orientation dekhe baghair foran naam dena aur is tarah daya baya ghalat karna.
+check: What is the first step of the five-step spot? || Paanch qadam wali spot ka pehla qadam kya hai?
+ok: Orient the specimen || Specimen ko orient karna || Yes. || Haan.
+no: Name its function || Function ka naam || No. || Nahi.
+no: Count the nerves || Nerves ginna || No. || Nahi.
+memory: **"Orient, layer, landmark, relate, name."** || **"Orient, layer, landmark, relation, naam."**
+clinic: Practise by **palpating the same landmarks on yourself**: sternal angle, cricoid, SCM; **your fingers remember what your eyes forget**. || **Wohi landmarks apne aap par chhoo kar practise karein**: sternal angle, cricoid, SCM; **aap ki ungliyan wo yaad rakhti hain jo aankhen bhool jati hain**.
+reveal: Why name the layer before the structure? || Structure se pehle layer ka naam kyun lein? || Knowing the layer narrows the possibilities and prevents confusing a vein, nerve or muscle that look similar. || Layer jaanne se imkanat kam hote hain aur milti julti vein, nerve ya muscle mein ghalti nahi hoti.
+summary: Use five steps: orient, layer, landmark, relations, name and function. || Paanch qadam: orient, layer, landmark, relations, naam aur function.
+summary: Key landmarks: sternal angle (T4/T5, rib 2), cricoid (C6), SCM dividing neck triangles. || Aham landmarks: sternal angle (T4/T5, rib 2), cricoid (C6), SCM jo triangles banata hai.
+summary: In virtual dissection peel one layer at a time and say each name aloud. || Virtual dissection mein ek ek layer hatayein aur har naam zor se lein.
+card: Sternal angle? || Sternal angle? || T4/T5, rib 2. || T4/T5, rib 2.
+card: Cricoid level? || Cricoid ka level? || C6. || C6.
+card: Neck divider? || Gardan ka taqseem karne wala? || Sternocleidomastoid. || Sternocleidomastoid.
+card: Step one? || Pehla qadam? || Orient. || Orient.
+deeper: Muscles of the Neck || /learn/muscles-of-the-neck || Neck layers. || Gardan ki tahen.
+deeper: Thoracic Wall, Ribs and Intercostals || /learn/thoracic-wall-ribs-intercostals || Chest wall. || Chest ki wall.
+source: Snell RS. Clinical Anatomy by Regions. 9th ed. Lippincott 2012; Ch 1, 11. || surface anatomy landmarks
+source: Moore KL, Dalley AF, Agur AMR. Clinically Oriented Anatomy. 9th ed. Wolters Kluwer 2022. || dissection routine

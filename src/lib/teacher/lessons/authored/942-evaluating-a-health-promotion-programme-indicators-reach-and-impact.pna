@@ -1,0 +1,39 @@
+slug: evaluating-a-health-promotion-programme-indicators-reach-and-impact
+title: Evaluating a Health Promotion Programme — Indicators, Reach and Impact
+area: Professional Practice
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: "We ran a back-school for 200 people" tells you nothing about whether it worked. Evaluation turns activity into evidence. || "Hum ne 200 logon ka back-school chalaya" ye nahi batata ke kaam kiya ya nahi. Evaluation activity ko evidence banati hai.
+goal: By the end, you'll plan an evaluation using process, outcome and impact indicators and use RE-AIM to judge a programme. || End tak aap process, outcome aur impact indicators se evaluation plan kar ke RE-AIM se programme ko parakh sakenge.
+
+say: Evaluate at three levels: **process** (**was it delivered as planned?** sessions held, attendance), **outcome** (**did participants change in the short term?** knowledge, activity minutes, pain scores) and **impact** (**did health change in the longer term?** injuries, absenteeism, hospital visits). Choose **SMART indicators** with **baseline and target**, e.g. **"increase adults meeting 150 min/week from 20% to 40% in 12 months"**. Collect **data simply**: **attendance sheets, short questionnaires, objective measures**. || **Teen satahon par** evaluate karein: **process** (**plan ke hisaab se hua?** sessions, hazri), **outcome** (**participants mein qareeb ki change?** maloomat, activity ke minute, dard ke score) aur **impact** (**lambi mudat mein sehat badli?** chotein, ghair-hazri, aspatal ke dore). **SMART indicators** **baseline aur target** ke saath chunein, jaise **"12 mahine mein 150 min/haftay wale bado ko 20% se 40% karna"**. **Data aasan** tareeqe se jama karein: **hazri sheets, chhote sawalnamay, objective measures**.
+say: **RE-AIM** judges real-world value: **Reach** (**who took part, and who was missed?**), **Effectiveness** (**did it work?**), **Adoption** (**did settings or staff take it up?**), **Implementation** (**was it delivered consistently and at what cost?**) and **Maintenance** (**did benefits last and the programme continue?**). Always **check equity**: **who did not benefit** (**women, rural, disabled**). **Report honestly**, including what did not work, and use findings to **improve the next cycle**. || **RE-AIM** real duniya mein qeemat parakhta hai: **Reach** (**kis ne hissa liya aur kaun reh gaya?**), **Effectiveness** (**kaam kiya?**), **Adoption** (**jagahon ya staff ne apnaya?**), **Implementation** (**yaksaniyat aur kitni cost se hua?**) aur **Maintenance** (**faida qaim raha aur programme chalta raha?**). Hamesha **insaf dekhein**: **kis ko faida nahi hua** (**khawateen, dehaat, maazur**). **Imandari se report** karein, jo kaam nahi kiya wo bhi, aur nateeje **agle daur ko behtar** karne ke liye istemal karein.
+analogy: Evaluation is the **speedometer and fuel gauge of a programme**: without it you only know you are driving, not whether you are going the right way. || Evaluation **programme ka speedometer aur fuel gauge** hai: iske baghair sirf pata hota hai ke chal rahe hain, ye nahi ke sahi taraf.
+check: Counting how many sessions were held is which level? || Kitne sessions hue ye ginna kaun si surface hai?
+ok: Process || Process || Yes. || Haan.
+no: Outcome || Outcome || No. || Nahi.
+no: Impact || Impact || No. || Nahi.
+check: The "R" in RE-AIM stands for: || RE-AIM mein "R" ka matlab:
+ok: Reach || Reach || Yes. || Haan.
+no: Risk || Risk || No. || Nahi.
+no: Response || Response || No. || Nahi.
+mistake: Reporting only attendance and calling the programme a success. || Sirf hazri report karna aur programme ko kamyab keh dena.
+check: A good indicator should include: || Achay indicator mein kya hona chahiye?
+ok: Baseline and target || Baseline aur target || Yes. || Haan.
+no: Only a description || Sirf wazahat || No. || Nahi.
+no: No time frame || Koi duration nahi || No. || Nahi.
+memory: **"Process, outcome, impact; Reach to Maintenance."** || **"Process, outcome, impact; Reach se Maintenance."**
+clinic: Before starting a **community back-school**, **write three indicators and a baseline** and **plan when you will re-measure**. || **Community back-school** shuru karne se pehle **teen indicators aur baseline likhein** aur **dobara naapne ka waqt tay karein**.
+reveal: Why check who did not attend a programme? || Ye kyun dekhein ke programme mein kaun nahi aaya? || Programmes can widen inequality if the hardest-to-reach people are missed. || Agar sab se mushkil se milne wale log reh jayen to programme na-barabari barha sakta hai.
+summary: Evaluate process, outcome and impact with SMART indicators. || SMART indicators se process, outcome aur impact evaluate karein.
+summary: RE-AIM covers Reach, Effectiveness, Adoption, Implementation, Maintenance. || RE-AIM mein Reach, Effectiveness, Adoption, Implementation, Maintenance.
+summary: Check equity, report honestly and improve the next cycle. || Insaf dekhein, imandari se report karein aur agla daur behtar karein.
+card: Process? || Process? || Was it delivered? || Kya hua?
+card: Outcome? || Outcome? || Short-term change. || Qareeb ki change.
+card: Impact? || Impact? || Long-term health effect. || Lambi mudat ka asar.
+card: RE-AIM? || RE-AIM? || Reach, Effectiveness, Adoption, Implementation, Maintenance. || Reach, Effectiveness, Adoption, Implementation, Maintenance.
+deeper: Demography and Vital Health Statistics || /learn/demography-and-vital-health-statistics || Using numbers. || Ginti ka istemal.
+deeper: Why Evidence-Based Practice? || /learn/why-evidence-based-practice || Evidence thinking. || Evidence ki soch.
+source: Glasgow RE, Vogt TM, Boles SM. Evaluating the public health impact of health promotion interventions: the RE-AIM framework. Am J Public Health 1999;89:1322-1327. || RE-AIM
+source: Nutbeam D, Muscat DM. Health promotion glossary 2021. Health Promot Int 2021;36:1578-1598. || health promotion evaluation

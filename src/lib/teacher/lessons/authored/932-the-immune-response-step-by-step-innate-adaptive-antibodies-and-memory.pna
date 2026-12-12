@@ -1,0 +1,39 @@
+slug: the-immune-response-step-by-step-innate-adaptive-antibodies-and-memory
+title: The Immune Response Step by Step — Innate, Adaptive, Antibodies and Memory
+area: Pathology
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: An infected cut is red, hot and swollen within hours, yet protection against the same germ next year takes days to build. The reason is two systems working in sequence. || Infected kata hua hissa ghanton mein lal, garam aur sooja hua hota hai, magar agle saal usi germs ke khilaf protection banne mein din lagte hain. Wajah do system hain jo ek ke baad ek kaam karte hain.
+goal: By the end, you'll describe the innate and adaptive responses, the roles of B and T cells and how immune memory works. || End tak aap innate aur adaptive responses, B aur T cells ka kirdar aur immune memory ka tareeqa bata sakenge.
+
+say: **Innate immunity** is **fast and non-specific**: **skin and mucus barriers**, **neutrophils and macrophages** that **engulf germs (phagocytosis)**, **complement proteins**, **fever** and **inflammation** (**redness, heat, swelling, pain**). **Adaptive immunity** is **slower but specific**: **B cells** make **antibodies** and **T cells** either **help (CD4)** or **kill infected cells (CD8)**. || **Innate immunity** **tez aur ghair-makhsoos** hai: **skin aur balgham ki barrier**, **neutrophils aur macrophages** jo **germs ko nigalte hain (phagocytosis)**, **complement proteins**, **bukhar** aur **inflammation** (**surkhi, garmi, sujan, dard**). **Adaptive immunity** **dheemi magar specific** hai: **B cells** **antibodies** banati hain aur **T cells** ya to **madad karti hain (CD4)** ya **affected cells ko maar deti hain (CD8)**.
+say: The first exposure causes a **primary response** that **peaks in 1 to 2 weeks**; **memory B and T cells** stay, so a **second exposure triggers a faster, bigger secondary response**: this is how **vaccines** work. **Antibody classes**: **IgM** (first, early), **IgG** (main long-lasting, crosses the placenta), **IgA** (mucosal surfaces and breast milk), **IgE** (allergy and parasites). **Immunodeficiency** (for example **HIV, steroids, chemotherapy**) increases **infection risk** and changes **exercise and infection-control precautions**. || Pehli baar ka samna **primary response** deta hai jo **1 se 2 hafton mein peak** karta hai; **memory B aur T cells** rehti hain, is liye **doosri baar samna** **tez aur bara secondary response** deta hai: **vaccines** isi tarah kaam karti hain. **Antibody classes**: **IgM** (pehli, shuru ki), **IgG** (mukhya, lambi mudat ki, placenta paar karti hai), **IgA** (mucosal sath aur maa ka doodh), **IgE** (allergy aur parasites). **Immunodeficiency** (jaise **HIV, steroids, chemotherapy**) **infection ka khatra** barhati hai aur **warzish aur infection-control ahtiyat** badal deti hai.
+analogy: Innate immunity is the **security guard** who reacts to anyone suspicious; adaptive immunity is the **detective** who studies one criminal and keeps a **file** for next time. || Innate immunity wo **chowkidar** hai jo har shak wale par fori react karta hai; adaptive immunity wo **jasoos** hai jo ek mujrim ka mutalea kar ke agli baar ke liye **file** rakhta hai.
+check: Which cells make antibodies? || Antibodies kaun si cells banati hain?
+ok: B cells || B cells || Yes. || Haan.
+no: Neutrophils || Neutrophils || No. || Nahi.
+no: Red cells || Red cells || No. || Nahi.
+check: Why is the second exposure to a germ usually milder? || Germs ka doosra samna aam taur par halka kyun hota hai?
+ok: Memory cells respond faster || Memory cells tez react karti hain || Yes. || Haan.
+no: Innate immunity gets stronger every time || Innate immunity har baar mazboot hoti hai || No. || Nahi.
+no: The germ is weaker the second time || Germs doosri baar kamzor hota hai || No. || Nahi.
+mistake: Assuming inflammation is always harmful and should be suppressed at once. || Ye samajhna ke inflammation hamesha nuqsan deh hai aur foran dabani chahiye.
+check: Which antibody crosses the placenta and gives lasting protection? || Kaun si antibody placenta paar kar ke lambi protection deti hai?
+ok: IgG || IgG || Yes. || Haan.
+no: IgE || IgE || No. || Nahi.
+no: IgA || IgA || No. || Nahi.
+memory: **"Innate is quick and blunt; adaptive is slow and sharp."** || **"Innate tez aur mota; adaptive dheema aur tez-bin."**
+clinic: Before **hands-on work or pool therapy** in a patient on **chemotherapy or high-dose steroids**, **check their latest blood counts** and **practise strict hand hygiene**. || **Chemotherapy ya high-dose steroids** wale mareez ke saath **hands-on kaam ya pool therapy** se pehle **taaza blood counts dekhein** aur **haath ki safai ka sakht khayal** rakhein.
+reveal: Why do vaccines work even though they contain no live disease? || Vaccines mein zinda bimari na hone ke bawajood kaam kyun karti hain? || They show the immune system a harmless piece of the germ so memory cells form without the illness. || Ye immune system ko germs ka bezarar hissa dikha kar memory cells bana deti hain, bimari ke baghair.
+summary: Innate immunity is fast and general; adaptive is slower and specific. || Innate tez aur aam; adaptive dheema aur specific.
+summary: B cells make antibodies; CD4 T cells help; CD8 T cells kill infected cells. || B cells antibodies, CD4 madad, CD8 affected cells ko maarti hain.
+summary: Memory cells make the second response faster; this is the basis of vaccines. || Memory cells doosra response tez karti hain; vaccines ki foundation yehi hai.
+card: Innate? || Innate? || Fast, general defence. || Tez, aam difa.
+card: B cell? || B cell? || Makes antibodies. || Antibodies banati hai.
+card: IgG? || IgG? || Main long-lasting antibody. || Mukhya lambi mudat ki antibody.
+card: Memory cells? || Memory cells? || Faster second response. || Doosra response tez.
+deeper: White Blood Cells and Immunity || /learn/white-blood-cells-and-immunity || Cell types. || Cells ki qisamen.
+deeper: Hypersensitivity and Autoimmune Disease || /learn/hypersensitivity-and-autoimmune-disease || When immunity misfires. || Jab immunity ghalat chale.
+source: Abbas AK, Lichtman AH, Pillai S. Basic Immunology. 6th ed. Elsevier 2019; Ch 1-2, 5-6. || immune response
+source: Murphy K, Weaver C. Janeway's Immunobiology. 10th ed. W.W. Norton 2022. || adaptive immunity
