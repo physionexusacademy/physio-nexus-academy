@@ -117,6 +117,8 @@ export function BodyHero() {
         <li><a href="/learn">{<Ur en="Lessons" ur="Lessons" />}</a></li>
         <li><a href="/academia">PNA Academia</a></li>
         <li><a href="/daily-challenge"><HeartPulse className="h-3.5 w-3.5" aria-hidden="true" /> <Ur en="Daily challenge" ur="Rozana challenge" /></a></li>
+        <li><a href="/mock-exam"><Ur en="Mock exam" ur="Mock exam" /></a></li>
+        <li><a href="/study-plan"><Ur en="Study plan" ur="Study plan" /></a></li>
         <li><a href="/rehabverse">RehabVerse</a></li>
         <li><a href="/virtual-patient">Virtual Patient</a></li>
       </ul>

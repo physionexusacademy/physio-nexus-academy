@@ -1,7 +1,7 @@
 /* Homepage hero: "the body is the menu" (BodyHero). A glass card: the 3D skeleton (or its flat picture) with glowing points, and the links of the chosen area. */
 .bh { position: relative; border-radius: 26px; padding: 14px 14px 16px; border: 1px solid rgba(150, 225, 255, .26); background: linear-gradient(180deg, rgba(11, 25, 56, .86), rgba(7, 18, 42, .9)); box-shadow: 0 30px 80px -40px rgba(60, 200, 255, .45), inset 0 0 80px rgba(143, 124, 255, .1); min-width: 0; }
 .bh-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.bh-live { display: inline-flex; align-items: center; gap: 8px; font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #2ee6d6; }
+.bh-live { display: inline-flex; align-items: center; gap: 8px; font-size:.75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #2ee6d6; }
 .bh-check { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; color: #bcd3ff; text-decoration: none; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(150, 185, 255, .25); }
 .bh-check:hover { color: #fff; border-color: rgba(46, 230, 214, .6); }
 .bh-title { margin: 6px 0 4px; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; color: #fff; }
