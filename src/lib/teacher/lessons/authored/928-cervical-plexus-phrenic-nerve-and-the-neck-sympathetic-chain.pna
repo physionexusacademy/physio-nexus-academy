@@ -1,0 +1,39 @@
+slug: cervical-plexus-phrenic-nerve-and-the-neck-sympathetic-chain
+title: Cervical Plexus, Phrenic Nerve and the Neck Sympathetic Chain
+area: Anatomy
+level: Foundation
+best: 1st year
+minutes: 8
+hook: "C3, 4, 5 keeps the diaphragm alive" is the first rule of neck-nerve anatomy. A neck injury above this level can stop breathing. || "C3, 4, 5 diaphragm ko zinda rakhta hai" gardan ki nerve anatomy ka pehla principle hai. Is surface se oopar gardan ki chot saans rok sakti hai.
+goal: By the end, you'll describe the cervical plexus, the phrenic nerve and the neck sympathetic chain and link each to clinical findings. || End tak aap cervical plexus, phrenic nerve aur gardan ki sympathetic chain bata kar har ek ko clinical findings se jor sakenge.
+
+say: The **cervical plexus** is formed by the **ventral rami of C1 to C4**, lying deep to **sternocleidomastoid**. Its **sensory branches** (**lesser occipital, great auricular, transverse cervical, supraclavicular**) supply **skin of the neck, ear region and shoulder tip**; its **motor branches** supply **neck muscles** and, through **C1 to C2 fibres travelling with the hypoglossal nerve**, the **infrahyoid muscles** (ansa cervicalis). || **Cervical plexus** **C1 se C4 ke ventral rami** se banta hai aur **sternocleidomastoid ke neeche** hota hai. Iski **sensory shakhen** (**lesser occipital, great auricular, transverse cervical, supraclavicular**) **gardan, kaan ke ird gird aur kandhe ki nok ki skin** ko, aur **motor shakhen** **gardan ke muscles** ko aur **hypoglossal ke saath chalne wale C1 se C2 reshon** ke through **infrahyoid muscles** (ansa cervicalis) ko supply karti hain.
+say: The **phrenic nerve** comes from **C3, C4 and C5**, runs **down the front of scalenus anterior**, through the **thorax beside the heart**, and is the **only motor supply of the diaphragm** (it also carries **sensation from the central diaphragm**, so **diaphragm irritation refers to the shoulder tip**). The **sympathetic chain** lies **beside the vertebral column**; the **superior cervical ganglion** supplies the **eye and head**, and damage causes **Horner's syndrome**: **ptosis, miosis, anhidrosis**. || **Phrenic nerve** **C3, C4 aur C5** se nikalti hai, **scalenus anterior ke samne** se neeche ja kar **dil ke saath thorax** se guzarti hai, aur **diaphragm ki wahid motor supply** hai (ye **diaphragm ke central hisse ki hissiyat** bhi laati hai, is liye **diaphragm ki jalan kandhe ki nok mein mehsoos** hoti hai). **Sympathetic chain** **spine ke saath** hoti hai; **superior cervical ganglion** **aankh aur sar** ko supply karta hai aur nuqsan se **Horner's syndrome** hota hai: **ptosis, miosis, anhidrosis**.
+analogy: The phrenic nerve is a **long extension cord** from the neck to the diaphragm: an unplugged or damaged cord at its neck end switches the whole muscle off. || Phrenic nerve **gardan se diaphragm tak lambi extension cord** hai: gardan ki taraf se cord kharab ho to poora muscle band ho jata hai.
+check: The phrenic nerve arises from: || Phrenic nerve kahan se nikalti hai?
+ok: C3, C4, C5 || C3, C4, C5 || Yes. || Haan.
+no: C6, C7, C8 || C6, C7, C8 || No. || Nahi.
+no: T1 to T3 || T1 se T3 || No. || Nahi.
+check: Diaphragm irritation commonly refers pain to the: || Diaphragm ki jalan ka dard aam taur par kahan mehsoos hota hai?
+ok: Shoulder tip || Kandhe ki nok || Yes. || Haan.
+no: Knee || Ghutna || No. || Nahi.
+no: Big toe || Angootha || No. || Nahi.
+mistake: Assuming a patient with high cervical cord injury can wean off a ventilator the same way as a lower-level injury. || Ye samajhna ke uper cervical cord injury wale mareez ventilator se wahi tarah hat sakte hain jaise neeche ka level ke mareez.
+check: Ptosis, miosis and anhidrosis describe: || Ptosis, miosis aur anhidrosis kis ki alamaten hain?
+ok: Horner's syndrome || Horner's syndrome || Yes. || Haan.
+no: Bell's palsy || Bell's palsy || No. || Nahi.
+no: Carpal tunnel syndrome || Carpal tunnel syndrome || No. || Nahi.
+memory: **"C3, 4, 5 keeps the diaphragm alive."** || **"C3, 4, 5 diaphragm ko zinda rakhta hai."**
+clinic: **Shoulder-tip pain after laparoscopy** is often **referred from diaphragm irritation by gas**; reassure and use **gentle movement and positioning**. || **Laparoscopy ke baad kandhe ki nok ka dard** aksar **gas se diaphragm ki jalan ka referred dard** hota hai; tasalli dein aur **naram movement aur positioning** karein.
+reveal: Why does a cord injury at C2 need a ventilator while one at C6 may not? || C2 par cord injury ko ventilator kyun chahiye jabke C6 par shayad nahi? || The phrenic nerve arises at C3 to C5, so an injury above it removes diaphragm control, while one below leaves the diaphragm working. || Phrenic C3 se C5 se nikalti hai, is liye uper ki chot diaphragm ka control chheen leti hai aur neeche ki nahi.
+summary: Cervical plexus is C1-C4; it supplies neck skin and muscles. || Cervical plexus C1-C4 hai; ye gardan ki skin aur muscles ko supply karta hai.
+summary: Phrenic nerve C3-C5 supplies the diaphragm and refers pain to the shoulder tip. || Phrenic C3-C5 diaphragm ko supply karti hai aur dard kandhe ki nok par bhejti hai.
+summary: Sympathetic damage in the neck causes Horner's syndrome. || Gardan mein sympathetic nuqsan Horner's syndrome karta hai.
+card: Phrenic roots? || Phrenic ki jarain? || C3, C4, C5. || C3, C4, C5.
+card: Cervical plexus? || Cervical plexus? || C1 to C4. || C1 se C4.
+card: Horner's triad? || Horner's teen alamaten? || Ptosis, miosis, anhidrosis. || Ptosis, miosis, anhidrosis.
+card: Referred site? || Referred jagah? || Shoulder tip. || Kandhe ki nok.
+deeper: Respiratory Muscles and the Diaphragm || /learn/respiratory-muscles-diaphragm || The diaphragm itself. || Diaphragm khud.
+deeper: Plexuses and Peripheral Nerves || /learn/plexuses-and-peripheral-nerves || Nerve plexuses. || Nerve plexuses.
+source: Standring S (ed). Gray's Anatomy. 42nd ed. Elsevier 2020; Ch 27 (neck nerves). || cervical plexus phrenic nerve
+source: Snell RS. Clinical Anatomy by Regions. 9th ed. Lippincott 2012; Ch 11. || Horner syndrome anatomy

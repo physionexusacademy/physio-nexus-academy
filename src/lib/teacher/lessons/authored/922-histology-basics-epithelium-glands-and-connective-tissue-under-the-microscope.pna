@@ -1,0 +1,39 @@
+slug: histology-basics-epithelium-glands-and-connective-tissue-under-the-microscope
+title: Histology Basics — Epithelium, Glands and Connective Tissue Under the Microscope
+area: Anatomy
+level: Foundation
+best: 1st year
+minutes: 8
+hook: A slide stained pink and purple looks like abstract art until you know the clues. Five minutes of rules lets you name most tissues. || Gulabi aur jamni rang ki slide tab tak art lagti hai jab tak clues na aayein. Paanch minute ke principle se aap zyada tar tissues pehchan sakte hain.
+goal: By the end, you'll tell the main epithelia and connective tissues apart on a slide and say where each is found. || End tak aap slide par different epithelia aur connective tissues alag pehchan kar bata sakenge ke wo kahan milte hain.
+
+say: **Epithelium** covers surfaces and lines cavities. Name it by **cell layers** (**simple** = one, **stratified** = many) and **cell shape** (**squamous** flat, **cuboidal**, **columnar**). Examples: **simple squamous** in **alveoli and blood vessels**; **simple columnar** in the **gut**; **stratified squamous** in **skin and mouth**; **transitional** in the **bladder**. Epithelium has **no blood vessels** and sits on a **basement membrane**. || **Epithelium** sathhon ko dhakta aur cavities ka astar banata hai. Naam **cell ki tahon** (**simple** = ek, **stratified** = kai) aur **cell ki shakal** (**squamous** chapti, **cuboidal**, **columnar**) se rakhein. Misalen: **simple squamous** **alveoli aur khoon ki naliyon** mein; **simple columnar** **aant** mein; **stratified squamous** **skin aur munh** mein; **transitional** **mesane** mein. Epithelium mein **khoon ki tubes nahi** hoti aur ye **basement membrane** par hota hai.
+say: **Connective tissue** has **few cells in a lot of matrix**. **Loose** connective tissue **packs organs**; **dense regular** tissue (**tendon, ligament**) has **parallel collagen** to resist **pull in one direction**; **dense irregular** (**dermis, joint capsule**) resists pull in **many directions**; **adipose** stores fat; **cartilage and bone** are **specialised** types. **Glands** are epithelium that secrete: **exocrine** (through a **duct**, e.g. **sweat**) or **endocrine** (**into blood**, e.g. **thyroid**). || **Connective tissue** mein **cells kam aur matrix bohat** hota hai. **Loose** connective tissue **organs ko bharta** hai; **dense regular** (**tendon, ligament**) mein **parallel collagen** **ek rukh ke khinchao** ko rokta hai; **dense irregular** (**dermis, joint capsule**) **kai rukh ke khinchao** ko rokta hai; **adipose** charbi jama karta hai; **cartilage aur haddi** **khaas** qisamen hain. **Glands** wo epithelium hain jo secrete karte hain: **exocrine** (**duct** ke through, jaise **pasina**) ya **endocrine** (**seedha khoon mein**, jaise **thyroid**).
+analogy: Epithelium is the **tiles on a floor**; connective tissue is the **concrete and steel beams beneath** it. || Epithelium **farsh ki tiles** hai; connective tissue **neeche ka concrete aur steel ke beams** hain.
+check: Which epithelium lines skin and gets constant friction? || Kaun sa epithelium skin ka astar hai aur rugar sehta hai?
+ok: Stratified squamous || Stratified squamous || Yes. || Haan.
+no: Simple columnar || Simple columnar || No. || Nahi.
+no: Simple squamous || Simple squamous || No. || Nahi.
+check: Tendon is mainly which tissue? || Tendon zyada tar kaun sa tissue hai?
+ok: Dense regular connective tissue || Dense regular connective tissue || Yes. || Haan.
+no: Loose connective tissue || Loose connective tissue || No. || Nahi.
+no: Adipose tissue || Adipose tissue || No. || Nahi.
+mistake: Reading a slide only for colour instead of cell layers, shape and matrix. || Slide ko sirf rang se parhna, cell ki tahon, shakal aur matrix ko dekhe baghair.
+check: An endocrine gland releases its product: || Endocrine gland apni product kahan chhorti hai?
+ok: Directly into blood || Seedha khoon mein || Yes. || Haan.
+no: Through a duct onto a surface || Duct ke through sath par || No. || Nahi.
+no: Into the gut only || Sirf aant mein || No. || Nahi.
+memory: **"Layers, shape, then matrix."** || **"Tahen, shakal, phir matrix."**
+clinic: **Tendon heals slowly** because dense regular tissue has **few cells and little blood supply**: explain this to a patient who wants to rush. || **Tendon dheere theek hota hai** kyunke dense regular tissue mein **cells kam aur khoon ki supply kam** hoti hai: jaldi karne wale mareez ko ye samjhayein.
+reveal: Why does a skin graft from stratified squamous epithelium resist rubbing better than a thin gut lining would? || Stratified squamous epithelium ki skin graft rugar ke khilaf aant ki patli tah se behtar kyun hai? || Many cell layers form a tough barrier; a single columnar layer is thin and made for absorption. || Kai cell tahen mazboot barrier banati hain; aik columnar tah patli aur absorb karne ke liye hoti hai.
+summary: Name epithelium by layers and shape; it has no blood vessels. || Epithelium ka naam tahon aur shakal se; is mein khoon ki tubes nahi.
+summary: Connective tissue is cells in matrix: loose, dense regular, dense irregular, fat. || Connective tissue matrix mein cells hai: loose, dense regular, dense irregular, charbi.
+summary: Glands are exocrine (duct) or endocrine (blood). || Glands exocrine (duct) ya endocrine (khoon) hain.
+card: Skin epithelium? || Skin ka epithelium? || Stratified squamous. || Stratified squamous.
+card: Tendon tissue? || Tendon ka tissue? || Dense regular connective. || Dense regular connective.
+card: Endocrine? || Endocrine? || Secretes into blood. || Khoon mein secrete.
+card: Basement membrane? || Basement membrane? || Epithelium sits on it. || Epithelium is par hota hai.
+deeper: Skin and Fascia || /learn/skin-and-fascia || Layers of skin. || Skin ki tahen.
+deeper: Collagen and Connective Tissue Proteins || /learn/collagen-and-connective-tissue-proteins || Connective matrix. || Connective matrix.
+source: Ross MH, Pawlina W. Histology: A Text and Atlas. 8th ed. Wolters Kluwer 2020; Ch 4-6. || histology epithelium connective
+source: Junqueira LC, Carneiro J. Basic Histology. 16th ed. McGraw-Hill 2021. || basic histology

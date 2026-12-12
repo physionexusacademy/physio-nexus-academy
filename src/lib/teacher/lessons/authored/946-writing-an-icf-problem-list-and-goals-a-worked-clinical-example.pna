@@ -1,0 +1,39 @@
+slug: writing-an-icf-problem-list-and-goals-a-worked-clinical-example
+title: Writing an ICF Problem List and Goals — A Worked Clinical Example
+area: Clinical Reasoning
+level: Foundation
+best: 4th year
+minutes: 8
+hook: HEC clinical practice asks you to place every finding in the ICF. Done well, it turns a messy history into a clean problem list. || HEC clinical practice mein har finding ICF mein rakhni hoti hai. Theek ho to ye uljhi hui history ko saaf problem list banati hai.
+goal: By the end, you'll build an ICF-based problem list from a case, write participation goals and choose outcome measures. || End tak aap ek case se ICF par based problem list bana kar participation goals likh sakenge aur outcome measures chun sakenge.
+
+say: The **ICF** has **body functions and structures** (**impairments**), **activities** (**what the person does**), **participation** (**life roles**) and **contextual factors**: **environmental** (**stairs, family, transport**) and **personal** (**age, beliefs, job**). Worked case: **58-year-old shopkeeper, 6 weeks after right total knee replacement**. **Body structure**: **surgical knee swollen**. **Body function**: **knee flexion 85°, quadriceps lag 10°, pain 5/10**. **Activity**: **cannot manage stairs, walks with a stick**. **Participation**: **cannot stand through a shift at the shop**. **Context**: **shop up one flight of stairs; supportive family; keen to return**. || **ICF** mein **physical functions aur structures** (**impairments**), **activities** (**insaan kya karta hai**), **participation** (**zindagi ke kirdar**) aur **contextual factors** hain: **environmental** (**seerhiyan, khandan, sawari**) aur **personal** (**umar, aqaid, kaam**). Example: **58 saal ka dukandar, right total knee replacement ke 6 hafte baad**. **Body structure**: **surgical ghutna soja hua**. **Body function**: **knee flexion 85°, quadriceps lag 10°, dard 5/10**. **Activity**: **seerhiyan nahi chadh sakta, chhari se chalta hai**. **Participation**: **dukan par poori shift khara nahi reh sakta**. **Context**: **dukan ek manzil oopar; sahara dene wala khandan; wapis jane ka shauq**.
+say: **Link each impairment to an activity limit**, then **write goals at the participation level**: **long-term (12 weeks)**: **"stand for a six-hour shift and climb 15 stairs without a stick"**; **short-term (3 weeks)**: **"knee flexion 110° and no quadriceps lag"**. Choose **outcome measures**: **goniometry, Timed Up and Go, 30-second sit-to-stand, stair test, numeric pain scale and a PSFS or KOOS patient-reported measure**. **Re-measure every 2 to 3 weeks**, **adjust** and **record changes in function, not only in degrees**. || **Har impairment ko activity ki had se jorein**, phir **participation level par goals likhein**: **lambi mudat (12 hafte)**: **"chhe ghante ki shift khara rehna aur bina chhari ke 15 seerhiyan chadhna"**; **chhoti mudat (3 hafte)**: **"knee flexion 110° aur quadriceps lag nahi"**. **Outcome measures** chunein: **goniometry, Timed Up and Go, 30-second sit-to-stand, stair test, numeric pain scale aur PSFS ya KOOS mareez ki report wala measure**. **Har 2 se 3 hafte dobara naapein**, **adjust** karein aur **sirf degrees nahi balki function ki change** likhein.
+analogy: The ICF is a **tree**: impairments are the roots, activities the trunk, participation the fruit; you treat the roots to help the fruit grow. || ICF **darakht** hai: impairments jarain, activities tana, participation phal; aap jaron ka ilaaj phal ugane ke liye karte hain.
+check: Which ICF level covers "cannot stand through a shift at work"? || ICF ki kaun si surface "kaam ki shift mein khara nahi reh sakta" ko dikhati hai?
+ok: Participation || Participation || Yes. || Haan.
+no: Body structure || Body structure || No. || Nahi.
+no: Impairment of function || Function ki impairment || No. || Nahi.
+check: Which is a contextual (environmental) factor? || Kaun sa contextual (environmental) factor hai?
+ok: Shop up a flight of stairs || Dukan ek manzil oopar || Yes. || Haan.
+no: Knee flexion 85° || Knee flexion 85° || No. || Nahi.
+no: Quadriceps lag || Quadriceps lag || No. || Nahi.
+mistake: Writing goals only at impairment level, such as "increase flexion to 120°", with no link to life. || Sirf impairment level par goals likhna jaise "flexion 120° karna", zindagi se rabta baghair.
+check: Why record function as well as degrees? || Degrees ke saath function kyun likhein?
+ok: Patients care about what they can do || Mareez ko wo ahem hai jo wo kar sakta hai || Yes. || Haan.
+no: Degrees are never useful || Degrees kabhi kaam ke nahi || No. || Nahi.
+no: Function is easier to fake || Function ko jhoota dikhana aasan || No. || Nahi.
+memory: **"Structure, function, activity, participation, context."** || **"Structure, function, activity, participation, context."**
+clinic: Ask early, **"What is the one thing you want to get back to?"** and **write your main goal around it**. || Shuru mein poochhein, **"Wo ek cheez kya hai jis par aap wapis jana chahte hain?"** aur **apna mukhya goal us ke gird likhein**.
+reveal: Why does the context column change the plan? || Context ka column plan kyun badalta hai? || A shop up a flight of stairs means stair training becomes a priority for return to work. || Seerhiyon ke oopar dukan ka matlab hai ke kaam par wapsi ke liye seerhi training pehli tarjih ban jati hai.
+summary: ICF levels: structure, function, activity, participation, plus context. || ICF satahen: structure, function, activity, participation, aur context.
+summary: Link impairments to activity limits and write participation-level goals. || Impairments ko activity ki hadon se jorein aur participation-satah ke goals likhein.
+summary: Choose outcome measures and re-measure every 2 to 3 weeks. || Outcome measures chunein aur har 2 se 3 hafte dobara naapein.
+card: ICF participation? || ICF participation? || Life roles. || Zindagi ke kirdar.
+card: Contextual? || Contextual? || Environmental and personal. || Environmental aur personal.
+card: Goal level? || Goal ka level? || Participation. || Participation.
+card: Re-measure? || Dobara naapna? || Every 2 to 3 weeks. || Har 2 se 3 hafte.
+deeper: The ICF Model || /learn/icf-model || The framework. || Framework.
+deeper: Clinical Notes and SOAP Documentation || /learn/clinical-notes-soap-documentation || Documenting plans. || Plan likhna.
+source: World Health Organization. International Classification of Functioning, Disability and Health (ICF). WHO 2001. || ICF framework
+source: Rauch A et al. Using the ICF in clinical practice: ICF Core Sets. J Rehabil Med 2008;40:S1. || ICF core sets

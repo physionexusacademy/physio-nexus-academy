@@ -1,0 +1,39 @@
+slug: gene-environment-interaction-in-musculoskeletal-and-neurological-disorders
+title: Gene–Environment Interaction in Musculoskeletal and Neurological Disorders
+area: Pathology
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: "It runs in my family" is true, but so is "I never exercise and I smoke". Most conditions you treat come from both. || "Ye khandan mein chalta hai" sach hai, magar "main warzish nahi karta aur smoking karta hoon" bhi. Zyada tar conditions dono se banti hain.
+goal: By the end, you'll explain gene–environment interaction and apply it to common bone, joint, muscle and nerve conditions. || End tak aap gene–environment interaction samjha kar usay haddi, joint, muscle aur nerve ki aam conditions par laagu kar sakenge.
+
+say: **Genetic susceptibility** is the **inherited tendency**, and the **environment** (**diet, activity, smoking, infections, injury, stress**) **decides whether it shows up**. **Single-gene (Mendelian) conditions** (**Duchenne muscular dystrophy, osteogenesis imperfecta, Huntington's**) are **mostly genetic**; **complex conditions** (**osteoarthritis, osteoporosis, rheumatoid arthritis, ankylosing spondylitis, type 2 diabetes, multiple sclerosis**) come from **many genes plus environment**. **Heritability** of **hip osteoarthritis is about 50 to 60%**, of **peak bone mass about 60 to 80%**. || **Genetic susceptibility** **wirasati trend** hai aur **mahaul** (**khorak, activity, smoking, infections, chot, tension**) **tay karta hai ke ye zahir hoga ya nahi**. **Single-gene (Mendelian) conditions** (**Duchenne muscular dystrophy, osteogenesis imperfecta, Huntington's**) **zyada tar genetic** hain; **complex conditions** (**osteoarthritis, osteoporosis, rheumatoid arthritis, ankylosing spondylitis, type 2 diabetes, multiple sclerosis**) **kai genes aur mahaul** se banti hain. **Hip osteoarthritis ki heritability around 50 se 60%**, **peak bone mass ki around 60 se 80%** hai.
+say: Examples: **HLA-B27 raises risk of ankylosing spondylitis** (about **90% carry it**, but **most carriers never get the disease**); **vitamin D, calcium and weight-bearing activity modify bone health** in people with **genetic low bone mass**; **smoking raises rheumatoid arthritis risk especially in those with certain HLA-DR genes**; **low vitamin D and Epstein–Barr virus exposure interact with genes in multiple sclerosis**. **Epigenetics** (**methylation, histone changes**) lets **environment change gene activity without changing DNA**. **Practical message**: **family history raises risk but exercise, a healthy weight, no smoking and good nutrition lower it**. || Misalen: **HLA-B27 ankylosing spondylitis ka khatra barhata hai** (around **90% mareezon mein hota hai**, magar **zyada tar carriers ko bimari nahi hoti**); **genetic kam bone mass** wale logon mein **vitamin D, calcium aur weight-bearing activity haddi ki sehat** badalte hain; **smoking khaas HLA-DR genes walon mein rheumatoid arthritis ka khatra** barhati hai; **multiple sclerosis mein kam vitamin D aur Epstein–Barr virus ka samna genes se mil kar asar** karta hai. **Epigenetics** (**methylation, histone changes**) **DNA badle baghair mahaul ko gene ki activity badalne** deti hai. **Practical paigham**: **khandani tareekh khatra barhati hai magar warzish, sehatmand wazan, smoking na karna aur achi khorak khatra kam** karte hain.
+analogy: Genes load the gun; the environment pulls the trigger, or leaves the safety on. || Genes bandook bharte hain; mahaul trigger dabata hai ya safety on rakhta hai.
+check: Which condition is mostly single-gene? || Kaun si condition zyada tar single-gene hai?
+ok: Duchenne muscular dystrophy || Duchenne muscular dystrophy || Yes. || Haan.
+no: Osteoarthritis || Osteoarthritis || No. || Nahi.
+no: Type 2 diabetes || Type 2 diabetes || No. || Nahi.
+check: What does HLA-B27 carriage mean? || HLA-B27 hona kya batata hai?
+ok: Higher risk, but most carriers never get disease || Zyada khatra, magar zyada tar carriers ko bimari nahi hoti || Yes. || Haan.
+no: Certain disease || Pakki bimari || No. || Nahi.
+no: Immunity to arthritis || Arthritis se protection || No. || Nahi.
+mistake: Telling a patient "your genes decide everything, so exercise won't help". || Mareez ko kehna "tumhare genes sab tay karte hain, warzish faida nahi degi".
+check: What does epigenetics describe? || Epigenetics kya batati hai?
+ok: Environment changing gene activity without altering DNA || Mahaul DNA badle baghair gene ki activity badalta hai || Yes. || Haan.
+no: Mutations in DNA sequence || DNA sequence mein mutation || No. || Nahi.
+no: Cell division speed || Cell division ki speed || No. || Nahi.
+memory: **"Genes load, environment fires."** || **"Genes bharte hain, mahaul chalata hai."**
+clinic: With a **strong family history** of osteoporosis or OA, **start prevention earlier**: **weight-bearing and strength exercise, healthy weight, vitamin D, no smoking**. || **Osteoporosis ya OA ki mazboot khandani tareekh** mein **bachao jaldi shuru karein**: **weight-bearing aur taqwiyat warzish, sehatmand wazan, vitamin D, smoking na karna**.
+reveal: Why do identical twins with the same genes sometimes differ in disease? || Ek jaise genes wale jurwan bhai kabhi bimari mein farq kyun rakhte hain? || Different environments, lifestyles and epigenetic changes alter whether and how the genes act. || Different mahaul, tarz-e-zindagi aur epigenetic changes genes ke asar ko badalti hain.
+summary: Single-gene conditions are mostly genetic; complex conditions need genes plus environment. || Single-gene conditions zyada tar genetic; complex conditions mein genes aur mahaul.
+summary: Examples: HLA-B27, smoking and RA, vitamin D and MS, genes and bone density. || Misalen: HLA-B27, smoking aur RA, vitamin D aur MS, genes aur bone density.
+summary: Epigenetics lets environment tune genes; lifestyle can lower risk. || Epigenetics mahaul ko genes tune karne deti hai; lifestyle khatra kam kar sakta hai.
+card: Complex disease? || Complex bimari? || Many genes plus environment. || Kai genes aur mahaul.
+card: HLA-B27? || HLA-B27? || Risk gene for AS. || AS ka khatra gene.
+card: Epigenetics? || Epigenetics? || Environment tunes gene activity. || Mahaul gene activity tune karta hai.
+card: Message? || Paigham? || Lifestyle lowers risk. || Lifestyle khatra kam karta hai.
+deeper: Genetic Conditions of Muscle, Bone and Nerve || /learn/genetic-conditions-of-muscle-bone-and-nerve-duchenne-oi-marfan-sma-and-cmt || Single-gene diseases. || Single-gene bimariyan.
+deeper: Gene Expression and Epigenetics || /learn/gene-expression-epigenetics-and-how-exercise-changes-the-genes-we-use || Gene regulation. || Gene ka system.
+source: Hunter DJ, Bierma-Zeinstra S. Osteoarthritis. Lancet 2019;393:1745-1759. || osteoarthritis heritability
+source: Thompson MW, McInnes RR, Willard HF. Thompson and Thompson Genetics in Medicine. 8th ed. Elsevier 2016. || complex inheritance

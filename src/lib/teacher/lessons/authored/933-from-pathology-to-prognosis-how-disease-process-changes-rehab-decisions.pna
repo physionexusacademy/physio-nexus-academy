@@ -1,0 +1,39 @@
+slug: from-pathology-to-prognosis-how-disease-process-changes-rehab-decisions
+title: From Pathology to Prognosis — How the Disease Process Changes Rehab Decisions
+area: Pathology
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: Two patients with the same stiff knee need different rehab if one has an acute infection and the other has old osteoarthritis. Pathology tells you which. || Ek hi akri hui ghutne wale do mareezon ko alag rehab chahiye agar ek ko acute infection ho aur doosre ko purani osteoarthritis. Pathology batati hai kaun sa.
+goal: By the end, you'll classify disease processes by type and tempo and use them to set rehab intensity, precautions and expectations. || End tak aap bimari ke amal ko qism aur speed se bata kar rehab ki intensity, ahtiyat aur umeedon ko tay kar sakenge.
+
+say: Classify a disease by **process**: **inflammatory/infective** (heat, pain, systemic signs: **rest the site, treat the cause**), **degenerative** (wear: **load management and exercise**), **neoplastic** (abnormal growth: **safe loading, coordinate with oncology**), **vascular** (poor blood flow: **graded activity, protect the skin**), **metabolic/endocrine** (**diabetes, thyroid, bone disease**), **autoimmune** (**flares and remissions**) and **traumatic** (**tissue-healing time frames**). Then add **tempo**: **acute, subacute or chronic**; and **trajectory**: **improving, stable or worsening**. || Bimari ko **amal** se batayein: **inflammatory/infective** (garmi, dard, physical alamaten: **hissa aaram, wajah ka ilaaj**), **degenerative** (ghis jana: **load management aur warzish**), **neoplastic** (ghair-normal barhna: **mehfooz load, oncology se rabta**), **vascular** (khoon ka behao kam: **darja-ba-darja activity, skin ki protection**), **metabolic/endocrine** (**diabetes, thyroid, haddi ki bimari**), **autoimmune** (**bhrakna aur sakoon**) aur **traumatic** (**tissue healing ke waqt**). Phir **speed** shamil karein: **acute, subacute ya chronic**; aur **rukh**: **behtar, permanent ya bigarta hua**.
+say: Use this **to predict**: **acute inflammation** needs **relative rest and protection**, **chronic degenerative** disease needs **progressive loading**, a **worsening trajectory with systemic signs** needs **medical review**. **Prognosis** depends on **tissue type** (tendon slow, muscle fast), **age, comorbidities (diabetes, smoking)** and **adherence**. Always **set realistic goals and explain time frames**, because **patients drop out when results come slower than promised**. || Isse **andaza** lagayein: **acute inflammation** ko **relative aaram aur protection**, **chronic degenerative** ko **barhta hua load**, **physical alamaton ke saath bigarta rukh** ko **medical review** chahiye. **Prognosis** **tissue ki qism** (tendon dheema, muscle tez), **umar, saath ki bimariyan (diabetes, smoking)** aur **amal karne** par hai. Hamesha **real goals aur waqt batayein**, kyunke **mareez tab chhor dete hain jab nateeje wade se dheemay aayen**.
+analogy: Pathology is the **weather report** for a rehab plan: it tells you whether to plan a **picnic or pack an umbrella**. || Pathology rehab plan ke liye **mausam ki khabar** hai: batati hai **picnic rakhna hai ya chhatri**.
+check: Acute inflammation usually needs: || Acute inflammation ko aam taur par kya chahiye?
+ok: Relative rest and protection || Relative aaram aur protection || Yes. || Haan.
+no: Maximum loading at once || Fori zyada se zyada load || No. || Nahi.
+no: Ignoring it || Nazar andaz karna || No. || Nahi.
+check: Which tissue typically heals slowest? || Kaun sa tissue aam taur par sab se dheere theek hota hai?
+ok: Tendon || Tendon || Yes. || Haan.
+no: Skeletal muscle || Skeletal muscle || No. || Nahi.
+no: Skin || Skin || No. || Nahi.
+mistake: Using the same exercise dose for every stiff knee regardless of the underlying disease process. || Har akri hui ghutne ke liye basic bimari dekhe baghair ek hi warzish dose.
+check: A worsening trajectory with fever and night pain should prompt: || Bukhar aur raat ke dard ke saath bigarta rukh kis ki taraf le jata hai?
+ok: Medical review || Medical review || Yes. || Haan.
+no: More strengthening || Aur taqwiyat || No. || Nahi.
+no: Stopping all contact with the patient || Mareez se rabta band || No. || Nahi.
+memory: **"Type, tempo, trajectory."** || **"Qism, speed, rukh."**
+clinic: Write **process, tempo and trajectory** at the top of the **assessment note** and **review them every week**. || **Assessment note ke shuru mein amal, speed aur rukh likhein** aur **har hafta dobara dekhein**.
+reveal: Why can the same exercise be right for one stiff joint and wrong for another? || Ek hi warzish ek akri hui joint ke liye sahi aur doosri ke liye ghalat kyun ho sakti hai? || The underlying process differs: infection needs protection, degeneration needs progressive loading. || Basic amal alag hai: infection ko protection, degeneration ko barhta load chahiye.
+summary: Classify by process: inflammatory, degenerative, neoplastic, vascular, metabolic, autoimmune, traumatic. || Amal se batayein: inflammatory, degenerative, neoplastic, vascular, metabolic, autoimmune, traumatic.
+summary: Add tempo and trajectory to choose rest or loading. || Speed aur rukh se aaram ya load chunein.
+summary: Prognosis depends on tissue, age, comorbidities and adherence; set realistic time frames. || Prognosis tissue, umar, saath ki bimariyon aur amal par; real waqt rakhein.
+card: Process? || Amal? || The type of disease. || Bimari ki qism.
+card: Tempo? || Speed? || Acute, subacute, chronic. || Acute, subacute, chronic.
+card: Trajectory? || Rukh? || Improving, stable, worsening. || Behtar, permanent, bigarta.
+card: Worsening plus fever? || Bigarna aur bukhar? || Medical review. || Medical review.
+deeper: Tissue Healing Phases || /learn/tissue-healing-phases || Healing time frames. || Healing ke waqt.
+deeper: Red Flags Screening || /learn/red-flags-screening || When to refer. || Kab refer karna.
+source: Goodman CC, Snyder TE. Differential Diagnosis for Physical Therapists. 6th ed. Elsevier 2018; Ch 1. || pathology and screening
+source: Kumar V, Abbas AK, Aster JC. Robbins and Cotran Pathologic Basis of Disease. 10th ed. Elsevier 2020; Ch 1-3. || disease processes

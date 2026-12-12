@@ -1,0 +1,39 @@
+slug: anatomical-variations-and-applied-anatomy-when-the-textbook-body-differs
+title: Anatomical Variations and Applied Anatomy — When the Textbook Body Differs
+area: Anatomy
+level: Foundation
+best: 1st year
+minutes: 8
+hook: The textbook shows one body, but no patient matches it exactly. Knowing common variations stops you blaming a normal difference for a patient's pain. || Kitab ek jism dikhati hai, magar koi mareez us se bilkul nahi milta. Aam variations jaan kar aap mareez ke dard ka ilzam normal farq par nahi lagate.
+goal: By the end, you'll name common anatomical variations and explain why they matter in examination and treatment. || End tak aap aam anatomical variations bata kar ye samjha sakenge ke wo examination aur ilaaj mein kyun ahem hain.
+
+say: **Normal variation** is a **difference within the healthy range**. Common examples: **palmaris longus absent in about 15%** of people; **an extra cervical rib** (about **1%**) that can **press the brachial plexus**; **a sixth lumbar-like vertebra (lumbarisation)** or **sacralisation**; **variable branching of arteries**; **accessory muscles** such as **accessory soleus**; and **bipartite patella**. || **Normal variation** **sehatmand hadd ke andar farq** hai. Aam misalen: **palmaris longus around 15% logon mein nahi** hota; **zyada cervical rib** (around **1%**) jo **brachial plexus ko daba** sakti hai; **lumbarisation** ya **sacralisation**; **khoon ki naliyon ki shakhon ka farq**; **accessory soleus** jaise **zyada muscles**; aur **bipartite patella**.
+say: **Applied anatomy** links structure to clinical practice: a **superficial radial nerve** runs **under the skin at the wrist** so a tight **watch strap** can cause **tingling**; the **common peroneal nerve** wraps the **fibular neck**, so **a plaster or leg crossing** can cause **foot drop**. **Compare sides**, ask if a finding is **painful and new**, and remember that **imaging can show harmless variants**. || **Applied anatomy** structure ko clinical practice se jorti hai: **superficial radial nerve** **kalai par skin ke neeche** hoti hai is liye tang **ghari ka patta** **jhunjhunahat** de sakta hai; **common peroneal nerve** **fibula ki gardan** ke gird lipti hoti hai, is liye **plaster ya taang par taang rakhna** **foot drop** kar sakta hai. **Dono taraf compare karein**, poochhein ke ye **dardnaak aur naya** hai, aur yaad rakhein ke **imaging mein harmless variants** nazar aa sakte hain.
+analogy: Variations are like **handwriting**: all letters are recognisable, but no two people write them exactly the same. || Variations **likhai** jaisi hain: har harf pehchana jata hai, magar do log bilkul ek jaisa nahi likhte.
+check: What does a cervical rib risk compressing? || Cervical rib kis ko dabane ka khatra rakhti hai?
+ok: Brachial plexus or subclavian vessels || Brachial plexus ya subclavian vessels || Yes. || Haan.
+no: The sciatic nerve || Sciatic nerve || No. || Nahi.
+no: The femoral artery || Femoral artery || No. || Nahi.
+check: Absent palmaris longus is usually: || Palmaris longus ka na hona aam taur par:
+ok: A harmless variation || Harmless variation || Yes. || Haan.
+no: A sign of nerve injury || Nerve injury ki sign || No. || Nahi.
+no: A fracture || Fracture || No. || Nahi.
+mistake: Blaming a patient's pain on an X-ray variant such as a bipartite patella without examining them. || Mareez ka dard X-ray ke variant (jaise bipartite patella) par daal dena bina examine kiye.
+check: Foot drop after prolonged leg crossing suggests the: || Der tak taang par taang rakhne ke baad foot drop kis ki taraf ishara hai?
+ok: Common peroneal nerve at the fibular neck || Fibula ki gardan par common peroneal nerve || Yes. || Haan.
+no: Tibial nerve at the ankle || Takhne par tibial nerve || No. || Nahi.
+no: Femoral nerve || Femoral nerve || No. || Nahi.
+memory: **"Normal is a range, not a point."** || **"Normal ek scope hai, ek nuqta nahi."**
+clinic: Before testing grip with a **palmaris longus test**, remember it is **absent in some healthy people**, so **compare the other arm**. || **Palmaris longus test** se pehle yaad rakhein ke ye **kuch sehatmand logon mein nahi** hota, is liye **doosra haath compare karein**.
+reveal: Why should you compare both sides before calling something abnormal? || Kisi cheez ko ghair-normal kehne se pehle dono taraf kyun compare karein? || Many variations are common and symmetrical, so a difference between sides or a new symptom matters more than the finding alone. || Kai variations aam aur symmetrical hoti hain, is liye dono taraf ka farq ya naya symptom sirf finding se zyada ahem hai.
+summary: Variations are normal differences, e.g. absent palmaris longus or cervical rib. || Variations normal farq hain, jaise palmaris longus ka na hona ya cervical rib.
+summary: Applied anatomy explains pressure sites: superficial radial and common peroneal nerves. || Applied anatomy dabao ki jagahen batati hai: superficial radial aur common peroneal nerve.
+summary: Compare sides and treat the patient, not the image. || Dono taraf compare karein aur mareez ka ilaaj karein, image ka nahi.
+card: Cervical rib? || Cervical rib? || Extra rib; may press plexus. || Zyada rib; plexus daba sakti hai.
+card: Foot drop site? || Foot drop ki jagah? || Common peroneal at fibular neck. || Fibula ki gardan par common peroneal.
+card: Bipartite patella? || Bipartite patella? || Usually harmless variant. || Aam taur par harmless variant.
+card: Rule? || Principle? || Compare both sides. || Dono taraf compare karein.
+deeper: Dermatomes, Myotomes and Reflexes || /learn/dermatomes-myotomes-reflexes || Nerve pattern checks. || Nerve pattern ki jaanch.
+deeper: Cranial Nerves || /learn/cranial-nerves || Nerve anatomy. || Nerve anatomy.
+source: Standring S (ed). Gray's Anatomy. 42nd ed. Elsevier 2020; variations chapters. || anatomical variations
+source: Bergman RA et al. Compendium of Human Anatomic Variation. Urban and Schwarzenberg 1988. || anatomic variation
