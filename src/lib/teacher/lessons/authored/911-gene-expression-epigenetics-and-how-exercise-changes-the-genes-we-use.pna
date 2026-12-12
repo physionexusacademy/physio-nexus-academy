@@ -1,0 +1,39 @@
+slug: gene-expression-epigenetics-and-how-exercise-changes-the-genes-we-use
+title: Gene Expression, Epigenetics and How Exercise Changes the Genes We Use
+area: Biochemistry
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: Every cell in your body has the same DNA, yet a muscle cell is nothing like a neuron. The difference is which genes are switched on. || Aap ke jism ke har cell mein wohi DNA hai, phir bhi muscle cell neuron jaisa nahi. Farq ye hai ke kaunse genes on hain.
+goal: By the end, you'll explain gene expression and epigenetics and how training changes muscle at the gene level. || End tak aap gene expression aur epigenetics samjha kar bata sakenge ke training muscle ko gene level par kaise badalti hai.
+
+say: **Gene expression** is the **switching on of a gene to make RNA and then protein**. Cells differ because **different genes are expressed**. **Transcription factors** bind DNA to **turn genes up or down**. **Epigenetics** means **chemical tags that change how readable DNA is without changing the DNA sequence**: **DNA methylation** usually **silences** a gene, and **histone acetylation** usually **opens** it. These tags **respond to environment, diet, stress and activity**. || **Gene expression** matlab **gene ko on karna taake RNA aur phir protein bane**. Cells is liye different hain ke **different genes express hote hain**. **Transcription factors** DNA se chipak kar **genes ko tez ya dheema** karte hain. **Epigenetics** matlab **aise kimiyai nishan jo DNA ki sequence badle baghair us ke parhe jane ko badalte hain**: **DNA methylation** aam tor par gene ko **khamosh** karti hai aur **histone acetylation** aam tor par use **kholti** hai. Ye nishan **mahaul, diet, dabao aur sargarmi** par radd-e-amal dete hain.
+say: **Exercise turns genes on and off.** A single session raises **PGC-1α**, which drives **mitochondrial growth and fat use**; **resistance training** activates **mTOR signalling and genes for muscle protein**; **endurance training** increases **capillaries and oxidative enzymes**. **Inactivity and ageing reverse some of these effects.** People **respond differently** (some are **high responders**), partly because of **genes**, but **almost everyone improves with regular training**. **Epigenetic changes may partly persist**, which supports **"muscle memory"** after a break. || **Exercise genes ko on aur off karti hai.** Ek session **PGC-1α** barhata hai jo **mitochondria ki growth aur charbi ka istemal** chalata hai; **resistance training** **mTOR signalling aur muscle protein ke genes** ko chalati hai; **endurance training** **capillaries aur oxidative enzymes** barhati hai. **Immobility aur budhapa in asaraat ka kuch hissa ulat dete hain.** Log **different radd-e-amal** dete hain (kuch **high responders**), kuch hadd tak **genes** ki wajah se, magar **lagataar training se lagbhag sab behtar hote hain**. **Epigenetic changes kuch had tak baqi reh sakti hain**, jo break ke baad **"muscle memory"** ki wajah ho sakti hain.
+analogy: DNA is **a huge recipe book** shared by every cell; epigenetics is **the bookmarks and sticky notes** that tell each cell which recipes to cook today. || DNA **ek bari recipe book** hai jo har cell ke paas hai; epigenetics **bookmarks aur sticky notes** hain jo har cell ko batate hain aaj kaunsi recipes pakani hain.
+check: Epigenetic changes alter: || Epigenetic changes badalti hain:
+ok: How readable the DNA is, not its sequence || DNA kitna parha ja sakta hai, us ki sequence nahi || Yes. || Haan.
+no: The DNA sequence itself || Khud DNA ki sequence || No. || Nahi.
+no: The number of chromosomes || Chromosomes ki number || No. || Nahi.
+check: Which pathway is switched on by resistance training to build muscle protein? || Resistance training se muscle protein banane ke liye kaunsa raasta on hota hai?
+ok: mTOR signalling || mTOR signalling || Yes. || Haan.
+no: Insulin removal || Insulin ka hatna || No. || Nahi.
+no: Bone resorption only || Sirf haddi ka ghulna || No. || Nahi.
+mistake: Telling a slow responder that training "does not work for them". || Dheeme radd-e-amal wale ko kehna ke training "un par kaam nahi karti".
+check: Why do some people respond more to the same programme? || Kuch log ek hi programme par zyada radd-e-amal kyun dete hain?
+ok: Genes, age, sleep and nutrition all contribute || Genes, umar, neend aur diet sab hissa dalte hain || Yes. || Haan.
+no: Only luck || Sirf qismat || No. || Nahi.
+no: Only motivation || Sirf motivation || No. || Nahi.
+memory: **"Same DNA, different switches; exercise flips them."** || **"Wohi DNA, alag switches; exercise unhein palatti hai."**
+clinic: **Reassure slow responders**: adjust dose, sleep and protein, and give it more weeks before changing the plan. || **Dheeme radd-e-amal walon ko tasalli dein**: dose, neend aur protein theek karein aur plan badalne se pehle zyada hafte dein.
+reveal: Why can a muscle regain size faster after a break than it first took to build? || Break ke baad muscle pehle se tez wapas kyun barh sakta hai? || Retained myonuclei and epigenetic marks from earlier training make the muscle ready to respond again quickly. || Pehle ki training ke myonuclei aur epigenetic nishanat muscle ko dobara jaldi radd-e-amal ke liye tayyar rakhte hain.
+summary: Cells differ because they express different genes. || Cells is liye different hain ke wo different genes express karte hain.
+summary: Epigenetic tags change gene readability, not the sequence. || Epigenetic nishanat gene ki readability badalte hain, sequence nahi.
+summary: Exercise changes gene expression in muscle; responses vary but almost everyone benefits. || Exercise muscle mein gene expression badalti hai; radd-e-amal different magar lagbhag sab ko faida.
+card: Gene expression? || Gene expression? || Gene on, protein made. || Gene on, protein bana.
+card: DNA methylation? || DNA methylation? || Usually silences a gene. || Aam tor par gene khamosh karti hai.
+card: PGC-1α? || PGC-1α? || Drives mitochondrial growth. || Mitochondria ki growth chalata hai.
+card: Muscle memory? || Muscle memory? || Faster regain after a break. || Break ke baad tez wapsi.
+deeper: DNA, RNA and Protein Synthesis || /learn/dna-rna-and-protein-synthesis-from-gene-to-muscle-protein || The basics. || Buniyadein.
+deeper: Strength Training Adaptations || /learn/strength-training-adaptations || Training in practice. || Practical training.
+source: Egan B, Zierath JR. Exercise metabolism and the molecular regulation of skeletal muscle adaptation. Cell Metab 2013;17:162-84. || exercise molecular adaptation muscle
+source: Seaborne RA, et al. Human skeletal muscle possesses an epigenetic memory of hypertrophy. Sci Rep 2018;8:1898. || epigenetic memory muscle

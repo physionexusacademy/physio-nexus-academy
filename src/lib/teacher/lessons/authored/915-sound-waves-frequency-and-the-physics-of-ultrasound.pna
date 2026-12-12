@@ -1,0 +1,39 @@
+slug: sound-waves-frequency-and-the-physics-of-ultrasound
+title: Sound Waves, Frequency and the Physics of Ultrasound
+area: Electrotherapy
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: The same sound waves that let a doctor see a baby can warm a tendon. The physics is identical; only the settings change. || Wohi sound waves jo doctor ko bachcha dikhati hain, tendon ko garam bhi kar sakti hain. Physics ek hai; sirf settings badalti hain.
+goal: By the end, you'll define frequency, wavelength and attenuation and explain how ultrasound is produced and behaves in tissue. || End tak aap frequency, wavelength aur attenuation bata kar ultrasound ke banne aur tissue mein behaviour ko samjha sakenge.
+
+say: **Sound is a mechanical wave**: it needs a medium and carries **pressure changes**. **Frequency (f)** is **cycles per second (Hz)**, **wavelength (λ)** is the **distance of one cycle** and **speed (v) = f × λ**; in soft tissue sound travels at about **1540 metres per second**. **Ultrasound** is sound **above 20 kHz**, beyond human hearing. It is made by a **piezoelectric crystal** that **vibrates when an alternating voltage is applied** (and creates a voltage when it is struck). || **Sound ek mechanical lehar** hai: use medium chahiye aur wo **dabao ki changes** le jati hai. **Frequency (f)** **har second ke cycles (Hz)** hai, **wavelength (λ)** **ek cycle ka faasla** hai aur **speed (v) = f × λ**; naram tissue mein awaaz around **1540 meter fi second** chalti hai. **Ultrasound** wo awaaz hai jo **20 kHz se oopar** ho, insani sama'at se bahar. Ye **piezoelectric crystal** banata hai jo **badalti voltage par larazta** hai (aur chot lagne par voltage banata hai).
+say: **Diagnostic ultrasound** uses **short pulses, 2 to 15 MHz** and **listens to echoes**; **therapeutic ultrasound** uses **1 MHz (deeper, about 3 to 5 cm) or 3 MHz (shallower, about 1 to 2 cm)** to **deliver energy**. **Higher frequency is absorbed faster (more attenuation)**. At the boundary between materials with different **acoustic impedance** (**air, bone, metal**) most sound is **reflected**, which is why you use **gel** (no air gap) and why **bone surfaces can heat or hurt**. Always keep the **head moving** to avoid **standing-wave hot spots**. || **Diagnostic ultrasound** **chhoti pulses, 2 se 15 MHz** istemal karti aur **gunj sunti** hai; **therapeutic ultrasound** **1 MHz (zyada gehri, around 3 se 5 cm) ya 3 MHz (sathhi, around 1 se 2 cm)** par **tawanai pohnchati** hai. **Zyada frequency tezi se absorb hoti hai (zyada attenuation)**. **Alag acoustic impedance** wali cheezon (**hawa, haddi, dhaat**) ki sarhad par zyada awaaz **wapis laut** jati hai, is liye **gel** (hawa ka khala nahi) lagate hain aur **haddi ki sathh garam ya dardnaak** ho sakti hai. **Head ko hamesha movement mein** rakhein taake **standing-wave hot spots** na banein.
+analogy: Frequency and wavelength are like **a rope shaken fast or slow**: fast shaking makes many short waves, slow shaking makes few long ones, and the wave speed is set by the rope. || Frequency aur wavelength **rassi ko tez ya aahista hilane** jaisi hain: tez hilane se kayi chhoti lehrein, aahista se kam lambi, aur lehar ki speed rassi tay karti hai.
+check: Ultrasound is sound above: || Ultrasound wo awaaz hai jo kitni se oopar ho?
+ok: 20 kHz || 20 kHz || Yes. || Haan.
+no: 2 Hz || 2 Hz || No. || Nahi.
+no: 200 Hz || 200 Hz || No. || Nahi.
+check: Which therapeutic frequency reaches deeper tissue? || Kaunsi ilaaji frequency gehre tissue tak pohnchti hai?
+ok: 1 MHz || 1 MHz || Yes. || Haan.
+no: 3 MHz || 3 MHz || No. || Nahi.
+no: Both reach the same depth || Dono ek jitni gehrai tak || No. || Nahi.
+mistake: Holding the ultrasound head still on one spot. || Ultrasound head ko ek jagah rok kar rakhna.
+check: Why do we use gel with an ultrasound head? || Ultrasound head ke saath gel kyun lagate hain?
+ok: Air reflects the sound, so gel removes the air gap || Hawa awaaz wapis phenk deti hai, gel hawa ka khala khatam karta hai || Yes. || Haan.
+no: To cool the patient || Mareez ko thanda karne ke liye || No. || Nahi.
+no: To make the head heavier || Head ko bhaari karne ke liye || No. || Nahi.
+memory: **"Hertz up, depth down."** || **"Hertz oopar, gehrai neeche."**
+clinic: **Use 1 MHz for deep tissue and 3 MHz for superficial**, keep the head moving and check the patient's feedback. || **Gehre tissue ke liye 1 MHz aur sathhi ke liye 3 MHz** lein, head ko movement mein rakhein aur mareez ka feedback dekhein.
+reveal: Why does bone get hot with ultrasound? || Ultrasound se haddi garam kyun hoti hai? || Bone reflects and absorbs much of the beam, so energy builds up at the periosteum, which has many pain nerve endings. || Haddi beam ka bohat hissa wapis phenkti aur absorb karti hai, is liye periosteum par tawanai jama hoti hai jahan dard ke nerve ending bohat hote hain.
+summary: Speed equals frequency times wavelength. || Speed barabar frequency zarb wavelength.
+summary: Ultrasound uses a piezoelectric crystal; therapeutic 1 MHz is deeper than 3 MHz. || Ultrasound piezoelectric crystal se banta hai; ilaaji 1 MHz 3 MHz se gehra hai.
+summary: Gel removes air; moving the head avoids hot spots. || Gel hawa hatata hai; head hilane se hot spots nahi bante.
+card: Ultrasound range? || Ultrasound ki range? || Above 20 kHz. || 20 kHz se oopar.
+card: 1 MHz? || 1 MHz? || Deeper, 3 to 5 cm. || Gehra, 3 se 5 cm.
+card: 3 MHz? || 3 MHz? || Shallower, 1 to 2 cm. || Sathhi, 1 se 2 cm.
+card: Crystal effect? || Crystal ka asar? || Piezoelectric. || Piezoelectric.
+deeper: Therapeutic Ultrasound — Physics, Parameters and Dosage || /learn/therapeutic-ultrasound-physics-and-dosage || Clinical use. || Clinical istemal.
+deeper: Diagnostic Ultrasound — Tendons, Muscles, Fluid and Veins || /learn/ultrasound-imaging-muscles-tendons-veins || Seeing with sound. || Awaaz se dekhna.
+source: Watson T. Therapeutic ultrasound. In: Electrotherapy: Evidence-Based Practice. 12th ed. 2008; Ch 14. || therapeutic ultrasound physics
+source: Cameron MH. Physical Agents in Rehabilitation. 5th ed. Elsevier 2018; Ch 11 (ultrasound). || ultrasound acoustic impedance

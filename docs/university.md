@@ -32,3 +32,7 @@ exists, and that no page imports the curriculum.
 - `scripts/roman-urdu-plain.mjs` lists the heavy words with their plain form. `node scripts/roman-urdu-plain.mjs` rewrites lesson sources;
   `--check` (part of `validate:teacher`) fails on any of them. Add new heavy words to its list when you meet them.
 - The lesson chat ("Mission Console") stays dark in both looks; light-mode surface rules skip `.pna-console` so its light text keeps a dark background.
+
+## Semester order (December 2026)
+
+The courses now follow the HEC DPT scheme (the 2025 batch sheet): Year 1 = semesters I-II, Year 2 = III-IV, Year 3 = V-VI, Year 4 = VII-VIII, Year 5 = IX-X. Course codes are DPT-<year><nn> in semester order (DPT-101 Anatomy I ... DPT-511 Geriatric). The 2025 sheet also lists general-education courses (English, Quran, Pakistan Studies and so on) and Supervised Clinical Practice I-VI; those are not taught as PNA lectures, so they are not in the curriculum. Old codes (DPT-104 Biochemistry I and so on) were retired; the lessons were all kept and re-homed.

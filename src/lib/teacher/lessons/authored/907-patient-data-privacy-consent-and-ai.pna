@@ -1,0 +1,39 @@
+slug: patient-data-privacy-consent-and-ai
+title: Patient Data, Privacy and Consent When You Use AI
+area: Professional Practice
+level: Foundation
+best: 4th year
+minutes: 8
+hook: A colleague pastes a patient's full history into a free chatbot to "get a quick summary". Where did that data just go? || Ek colleague mareez ki poori history free chatbot mein "jaldi summary" ke liye paste kar deta hai. Wo data ab kahan gaya?
+goal: By the end, you'll protect patient data when using AI and know what consent covers. || End tak aap AI istemal karte hue mareez ka data mehfooz rakh sakenge aur jaan sakenge ke raza mandi kya cover karti hai.
+
+say: **Personal health data is sensitive.** Anything that can **identify a patient** (name, phone, CNIC, address, photo, date of birth, rare details) needs protection. When you type into a **public AI tool**, the text is **sent to a company's servers** and may be **stored or used for training**, so it can leave your control. **De-identify first**: remove identifiers and use **age range and condition**, not the story that points to one person. || **Sehat ka zaati data nazuk hota hai.** Jo bhi **mareez ki shanakht** kara sake (naam, phone, CNIC, pata, tasveer, tareekh-e-paidaish, rare details) use protection chahiye. **Public AI tool** mein likhne par text **kisi company ke servers** par jata hai aur **mehfooz ya training mein istemal** ho sakta hai, yani aap ke qaboo se bahar ho sakta hai. **Pehle shanakht hatayein**: naam wagaira nikal kar **umar ka scope aur bimari** likhein, wo kahani nahi jo ek shakhs ki taraf ishara kare.
+say: **Consent** must say what is collected, why, who sees it and for how long; **permission for care is not permission to use data for AI or to post a photo or video**. Follow your **institution's policy** and the **law** (for example data-protection and medical-ethics rules), **use approved tools with a data agreement** for anything identifiable, **limit access**, **keep a record** of what you shared and **report a breach** quickly. **Dignity matters**: patients in photos and videos must be able to **say no** without losing care. || **Raza mandi** mein likha ho ke kya jama hota hai, kyun, kaun dekhega aur kitni duration; **ilaaj ki ijazat AI mein data istemal karne ya photo ya video post karne ki ijazat nahi**. Apne **idare ki policy** aur **qanoon** (maslan data-protection aur medical-ethics ke principle) par chalein, kisi bhi shanakht wali cheez ke liye **manzoor shuda tools jin ke saath data agreement ho** istemal karein, **rasai mehdood rakhein**, **record rakhein** ke kya share kiya aur **khilaaf-warzi ki fori ittela** dein. **Izzat-e-nafs ahem hai**: photos aur videos mein mareez **inkaar** kar sakein aur ilaaj na khoyein.
+analogy: Pasting identifiable notes into a public chatbot is like **reading a patient's file aloud in a crowded bus**: you cannot control who hears it or who remembers it. || Pehchan wale notes public chatbot mein paste karna **bheed wali bus mein mareez ki file buland awaaz mein parhna** jaisa hai: aap qaboo nahi rakh sakte ke kaun sunta ya yaad rakhta hai.
+check: Which detail could identify a patient? || Kaunsi detail mareez ki shanakht kara sakti hai?
+ok: Phone number, photo or a rare detail of the story || Phone number, photo ya kahani ki rare detail || Yes. || Haan.
+no: Only the full name || Sirf poora naam || No. || Nahi.
+no: Only the diagnosis name || Sirf bimari ka naam || No. || Nahi.
+check: Before using a public chatbot with a case you should: || Kisi case ke saath public chatbot istemal karne se pehle:
+ok: Remove identifiers or use an approved tool || Shanakht hatayein ya manzoor shuda tool lein || Yes. || Haan.
+no: Paste everything to save time || Waqt bachane ko sab paste karein || No. || Nahi.
+no: Ask the patient to type it for you || Mareez se kahein ke wo type kar de || No. || Nahi.
+mistake: Uploading patient photos or notes to a public AI service because it is quick. || Jaldi ki wajah se mareez ki photos ya notes public AI service par upload karna.
+check: Consent to treatment also covers using the data for AI training: || Ilaaj ki raza mandi AI training ke liye data ke istemal ko bhi cover karti hai:
+ok: False, it needs separate permission || Ghalat, alag ijazat chahiye || Yes. || Haan.
+no: True, always || Sahi, hamesha || No. || Nahi.
+no: True if the patient is a student || Sahi agar mareez student ho || No. || Nahi.
+memory: **"De-identify, approve, record, report."** || **"Shanakht hatayein, manzoori, record, ittela."**
+clinic: **Keep a short list of approved tools** at the front desk and tell new staff on day one. || **Manzoor shuda tools ki chhoti list** reception par rakhein aur naye staff ko pehle din bataein.
+reveal: Why is "I removed the name" sometimes not enough? || "Maine naam hata diya" kabhi kabhi kaafi kyun nahi? || A rare diagnosis, small town, date and job together can still point to one person, which is called re-identification. || Rare bimari, chhota shehar, tareekh aur peshah mil kar bhi ek shakhs ki taraf ishara kar sakte hain, jise re-identification kehte hain.
+summary: Treat anything that could identify a patient as protected. || Jo bhi mareez ki shanakht kara sake use mehfooz samjhein.
+summary: Consent for care is not consent for AI or social media use. || Ilaaj ki raza mandi AI ya social media ki raza mandi nahi.
+summary: Use approved tools, limit access and report breaches. || Manzoor shuda tools, rasai mehdood aur khilaaf-warzi ki ittela.
+card: Identifier? || Shanakht? || Anything that points to one person. || Jo ek shakhs ki taraf ishara kare.
+card: Re-identification? || Re-identification? || Combining details to find the person. || Details mila kar shakhs dhoondna.
+card: Care consent covers AI? || Ilaaj ki raza AI ko cover karti hai? || No, ask separately. || Nahi, alag poochein.
+card: If data leaks? || Data leak ho to? || Report quickly. || Fori ittela dein.
+deeper: Informed Consent and Mental Capacity || /learn/informed-consent-and-mental-capacity-in-physiotherapy-practice || Consent basics. || Raza mandi ki foundation.
+deeper: Writing Clear Clinical Notes || /learn/clinical-notes-soap-documentation || What goes in the record. || Record mein kya jata hai.
+source: World Health Organization. Ethics and governance of artificial intelligence for health: guidance on large multi-modal models. 2024. || ai privacy consent
+source: World Medical Association. Declaration of Taipei on ethical considerations regarding health databases and biobanks. 2016. || health data ethics

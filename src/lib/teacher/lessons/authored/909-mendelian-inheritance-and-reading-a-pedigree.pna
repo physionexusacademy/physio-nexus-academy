@@ -1,0 +1,39 @@
+slug: mendelian-inheritance-and-reading-a-pedigree
+title: Mendelian Inheritance and Reading a Pedigree
+area: Biochemistry
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: A boy with Duchenne muscular dystrophy has a healthy mother and a healthy father. The answer to how lies in how genes are inherited. || Duchenne muscular dystrophy wale larke ke walid aur walida dono sehatmand hain. Ye kaise hua, is ka jawab ye hai ke genes kaise virse mein milte hain.
+goal: By the end, you'll tell dominant, recessive and X-linked inheritance apart and read a simple family tree. || End tak aap dominant, recessive aur X-linked virse mein farq bata kar saada khandani shajra parh sakenge.
+
+say: We carry **two copies (alleles) of each gene**, one from each parent. In **autosomal dominant** conditions **one changed copy is enough** (each child of an affected parent has a **50% chance**), for example **Marfan syndrome** and **achondroplasia**. In **autosomal recessive** conditions **both copies must be changed**; two healthy **carriers** have a **25% chance** of an affected child, for example **cystic fibrosis** and **spinal muscular atrophy**. || Hum **har gene ki do copies (alleles)** rakhte hain, ek ek walid se. **Autosomal dominant** halat mein **ek badli hui copy kaafi hai** (mutassira walid ke har bachche ko **50% chance**), maslan **Marfan syndrome** aur **achondroplasia**. **Autosomal recessive** mein **dono copies badli hui chahiye**; do sehatmand **carriers** ke mutassira bachche ka **25% chance** hota hai, maslan **cystic fibrosis** aur **spinal muscular atrophy**.
+say: **X-linked recessive** conditions such as **Duchenne muscular dystrophy** and **haemophilia** mostly affect **boys**, because they have **one X chromosome**; **carrier mothers** pass the changed X to **half of their sons (affected)** and **half of their daughters (carriers)**. A **pedigree** uses **squares for males, circles for females, filled shapes for affected people** and lines for **marriages and children**. **Consanguineous marriage** raises the chance that **both parents carry the same rare recessive gene**, which is relevant in **Pakistan**. || **X-linked recessive** halat jaise **Duchenne muscular dystrophy** aur **haemophilia** zyada tar **larkon** ko hoti hain kyunke un ka **ek hi X chromosome** hota hai; **carrier maaen** badla hua X **aadhay beton (mutassira)** aur **aadhi betiyon (carrier)** ko deti hain. **Pedigree** mein **mard ke liye choras, aurat ke liye gol, mutassira ke liye bhare huay nishan** aur **shadi aur bachchon ke liye lakeerein** hoti hain. **Qareebi rishtay mein shadi** is chance ko barhati hai ke **dono walid ek hi rare recessive gene ke carrier** hon, jo **Pakistan** mein ahem hai.
+analogy: Two gene copies are like **two keys to the same lock**: if one key works, the lock opens (recessive condition hidden); only if both keys are faulty does the problem appear. || Gene ki do copies **ek hi tale ki do chabiyon** jaisi hain: ek chabi chal jaye to tala khul jata hai (recessive bimari chhupi rehti hai); jab dono kharab hon tab masla zahir hota hai.
+check: Two healthy carriers of a recessive condition have a child. Chance the child is affected? || Recessive bimari ke do sehatmand carriers ke bachche ka mutassira hone ka chance?
+ok: 25% || 25% || Yes. || Haan.
+no: 50% || 50% || No. || Nahi.
+no: 100% || 100% || No. || Nahi.
+check: Why does Duchenne muscular dystrophy mostly affect boys? || Duchenne muscular dystrophy zyada tar larkon ko kyun hoti hai?
+ok: It is X-linked and boys have one X || Ye X-linked hai aur larkon ka ek X hota hai || Yes. || Haan.
+no: It is caused by the Y chromosome || Ye Y chromosome se hoti hai || No. || Nahi.
+no: Girls are immune || Larkian mehfooz hoti hain || No. || Nahi.
+mistake: Assuming a recessive condition must appear in every generation of a family. || Ye samajhna ke recessive bimari khandan ki har nasal mein zaroor nazar aaye gi.
+check: In a pedigree, a filled square is: || Pedigree mein bhara hua choras hai:
+ok: An affected male || Mutassira mard || Yes. || Haan.
+no: A carrier female || Carrier aurat || No. || Nahi.
+no: A deceased female || Faut shuda aurat || No. || Nahi.
+memory: **"Dominant: one copy. Recessive: two copies. X-linked: sons suffer."** || **"Dominant: ek copy. Recessive: do copies. X-linked: bete mutassira."**
+clinic: **Ask about family history** of muscle weakness, early heart disease and joint hypermobility, and note it in the record. || **Khandani history poochein**: muscle kamzori, jaldi dil ki bimari aur joints ki laachakdari, aur record mein likhein.
+reveal: Why can a carrier mother of Duchenne have an affected son but a healthy daughter? || Duchenne ki carrier maan ka beta mutassira aur beti sehatmand kyun ho sakti hai? || Sons get one X from the mother: if it carries the change they are affected. Daughters also get a normal X from the father, which usually protects them. || Betay ko maan se ek X milta hai: agar us mein change ho to wo mutassira hota hai. Betiyon ko baap se bhi normal X milta hai jo aam tor par un ki protection karta hai.
+summary: Dominant needs one changed copy; recessive needs two. || Dominant ko ek badli hui copy chahiye; recessive ko do.
+summary: X-linked recessive conditions mostly affect boys. || X-linked recessive halat zyada tar larkon ko hoti hain.
+summary: A pedigree shows who is affected and how the gene travels. || Pedigree dikhata hai ke kaun mutassira hai aur gene kaise safar karta hai.
+card: Allele? || Allele? || One copy of a gene. || Gene ki ek copy.
+card: Carrier? || Carrier? || Has one changed copy, healthy. || Ek badli copy, sehatmand.
+card: AR carrier parents? || AR carrier walidain? || 25% affected child. || 25% mutassira bachcha.
+card: X-linked recessive? || X-linked recessive? || Mostly boys. || Zyada tar larke.
+deeper: DNA, RNA and Protein Synthesis || /learn/dna-rna-and-protein-synthesis-from-gene-to-muscle-protein || What a gene makes. || Gene kya banata hai.
+deeper: Nucleic Acids || /learn/nucleic-acids || The chemistry of DNA. || DNA ki chemistry.
+source: Nussbaum RL, McInnes RR, Willard HF. Thompson and Thompson Genetics in Medicine. 8th ed. Elsevier 2016; Ch 7. || mendelian inheritance pedigree
+source: Hamamy H. Consanguineous marriages: preconception consultation in primary health care settings. J Community Genet 2012;3:185-92. || consanguinity genetics

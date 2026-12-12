@@ -1,0 +1,39 @@
+slug: using-chatbots-and-large-language-models-safely-in-clinical-work
+title: Using Chatbots and Large Language Models Safely in Clinical Work
+area: Professional Practice
+level: Foundation
+best: 4th year
+minutes: 8
+hook: A chatbot writes a beautiful exercise plan in seconds, with a drug dose that is wrong. Learn where chatbots help and where they can hurt. || Chatbot seconds mein khoobsurat exercise plan likh deta hai, jis mein dawa ki dose ghalat hoti hai. Seekhein ke chatbots kahan madad karte aur kahan nuqsan.
+goal: By the end, you'll use chatbots for safe tasks, spot hallucinations and verify what matters. || End tak aap chatbots ko mehfooz kaamon ke liye istemal kar ke hallucinations pehchan sakenge aur zaroori cheezein verify kar sakenge.
+
+say: A **large language model** writes **fluent, likely-sounding text**, not **checked facts**. It can **hallucinate**: invent **references, doses, tests or statistics** and state them **confidently**. It also **reflects bias in its training text** and may be **out of date**. Good uses: **drafting patient handouts in plain language, summarising a paper you then read, brainstorming exercises, rewriting in Roman Urdu or English, practising viva questions**. || **Large language model** **ravaan, mumkin lagne wala text** likhta hai, **jaanchay huay facts nahi**. Wo **hallucinate** kar sakta hai: **hawale, doses, tests ya aadad o shumar** ijaad kar ke **poore yaqeen se** likh dega. Wo **training text ki bias** bhi dikhata aur **purana** ho sakta hai. Achche istemal: **mareez ke liye saada zubaan mein handouts ka draft, wo paper ka summary jise phir aap khud parhein, exercises par soch, Roman Urdu ya English mein dobara likhna, viva sawalon ki mashq**.
+say: **Never** use a chatbot alone for **diagnosis, drug doses, red-flag decisions or emergency advice**. **Verify** every **number, reference and safety claim** in a **trusted source** (guideline, textbook, the paper itself); **ask it to show sources and then open them**. Give it **context without identifiers**, ask for **uncertainty and alternatives**, and **keep the clinician in charge**. Tell patients when you used AI to prepare materials and **read everything before it reaches them**. || **Sirf chatbot par** **diagnosis, dawa ki dose, red-flag faisle ya emergency mashware** ke liye **kabhi** na chalein. Har **number, hawala aur safety daawa** kisi **valid source** (guideline, kitab, asal paper) mein **verify** karein; **us se sources dikhane ko kahein aur phir khol kar dekhein**. **Shanakht ke baghair context** dein, **ghair yaqeeni aur alternative** poochein aur **clinician ko zimmedar rakhein**. Mareezon ko batayein jab AI se material tayyar kiya ho aur **un tak pohanchne se pehle sab khud parh lein**.
+analogy: A chatbot is like **a confident new graduate who has read everything but never examined a patient**: useful for drafts, dangerous without supervision. || Chatbot **us poore yaqeen wale naye graduate** jaisa hai jis ne sab parha magar mareez ka examination nahi kiya: draft ke liye mufeed, monitoring ke baghair khatarnak.
+check: What is a hallucination in an LLM? || LLM mein hallucination kya hai?
+ok: Confident but invented or wrong content || Yaqeen se likha magar ijaad shuda ya ghalat mawad || Yes. || Haan.
+no: A slow response || Dheema jawab || No. || Nahi.
+no: A spelling mistake only || Sirf spelling ki ghalti || No. || Nahi.
+check: Which task is safest for a chatbot? || Chatbot ke liye sab se mehfooz kaam kaunsa?
+ok: Drafting a plain-language handout you will review || Saada zubaan ka handout draft karna jise aap review karein || Yes. || Haan.
+no: Choosing a drug dose || Dawa ki dose chunna || No. || Nahi.
+no: Deciding if chest pain is an emergency || Chest ke dard ko emergency tay karna || No. || Nahi.
+mistake: Copying a chatbot's exercise dose or reference into a patient plan without checking it. || Chatbot ki exercise dose ya hawala check kiye baghair mareez ke plan mein copy kar dena.
+check: A chatbot gives a reference. You should: || Chatbot hawala deta hai. Aap ko chahiye:
+ok: Open it and confirm it exists and says that || Khol kar confirmation karein ke wo maujood hai aur yahi kehta hai || Yes. || Haan.
+no: Trust it because it looks formal || Rasmi lagta hai is liye maan lein || No. || Nahi.
+no: Cite it without checking || Check kiye baghair hawala dein || No. || Nahi.
+memory: **"Draft with AI, decide with evidence."** || **"AI se draft, evidence se faisla."**
+clinic: **Always read the AI draft aloud** as if you were the patient, and fix anything unclear or unsafe. || **AI ka draft hamesha buland awaaz mein parhein** goya aap mareez hon, aur jo saaf ya mehfooz na ho theek karein.
+reveal: Why can a chatbot invent a real-looking reference? || Chatbot asli lagne wala hawala kyun ijaad kar sakta hai? || It generates text that fits the pattern of a citation rather than looking the paper up, so the authors, journal and year can all be made up. || Wo hawale ke pattern jaisa text banata hai, paper dhoondta nahi, is liye authors, journal aur saal sab ijaad ho sakte hain.
+summary: Chatbots write fluent text, not verified facts. || Chatbots ravaan text likhte hain, confirmed facts nahi.
+summary: Use them for drafts and practice; verify every number and reference. || Draft aur mashq ke liye istemal karein; har number aur hawala verify karein.
+summary: Never use a chatbot alone for diagnosis, doses or emergencies. || Diagnosis, doses ya emergencies ke liye sirf chatbot par kabhi nahi.
+card: Hallucination? || Hallucination? || Confident invented content. || Yaqeen se ijaad shuda mawad.
+card: Safe use? || Mehfooz istemal? || Drafts you will check. || Aise draft jo aap check karein.
+card: Unsafe use? || Ghair mehfooz istemal? || Diagnosis and doses. || Diagnosis aur doses.
+card: Reference check? || Hawale ki jaanch? || Open the source. || Source khol kar dekhein.
+deeper: AI in Research — Useful Helper, Dangerous Authority || /learn/ai-in-research-verify-every-claim || Same rules for research. || Research mein wohi principle.
+deeper: Motivation and Adherence || /learn/motivation-and-adherence || Handouts that patients use. || Aise handouts jo mareez istemal karein.
+source: Singhal K, et al. Large language models encode clinical knowledge. Nature 2023;620:172-80. || large language models clinical knowledge
+source: Ji Z, et al. Survey of hallucination in natural language generation. ACM Comput Surv 2023;55:248. || hallucination language models

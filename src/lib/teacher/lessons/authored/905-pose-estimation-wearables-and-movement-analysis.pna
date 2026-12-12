@@ -1,0 +1,39 @@
+slug: pose-estimation-wearables-and-movement-analysis
+title: Pose Estimation, Wearables and Movement Analysis
+area: Professional Practice
+level: Foundation
+best: 4th year
+minutes: 8
+hook: A phone camera can now draw a stick figure on your patient and report knee angles. Useful, if you know what it can and cannot measure. || Phone camera ab mareez par stick figure bana kar ghutne ke angles bata deta hai. Fayda mand, agar aap jaanein ke wo kya napta hai aur kya nahi.
+goal: By the end, you'll explain how pose estimation and wearable sensors work and where their errors come from. || End tak aap bata sakenge ke pose estimation aur wearable sensors kaise kaam karte hain aur un ki ghaltiyan kahan se aati hain.
+
+say: **Pose estimation** uses a model trained on many images to **locate body landmarks (shoulders, hips, knees, ankles)** in a photo or video and compute **joint angles**. **Wearables** use **accelerometers, gyroscopes and heart-rate sensors** to measure **steps, speed, orientation and effort**. Both turn movement into **numbers you can track over time**, so they suit **home exercise, posture screening and gait or balance monitoring**. || **Pose estimation** aisa model hai jo bohat si tasveeron par train hua aur photo ya video mein **jism ke nishanat (kandhe, hip, ghutne, takhne)** dhoondh kar **joint angles** nikalta hai. **Wearables** mein **accelerometer, gyroscope aur dil ki dharkan ke sensors** **qadam, speed, rukh aur mehnat** napte hain. Dono movement ko **aise numbers** mein badalte hain jo **waqt ke saath track** ho sakte hain, is liye **ghar ke exercise, posture screening aur chaal ya balance ki monitoring** ke liye sahi hain.
+say: Errors come from **camera angle and distance, poor light, loose clothing, hidden joints and depth**: a single phone camera sees **2D**, so rotation and forward lean are **under-measured**. Compare with **goniometer or lab motion capture** before trusting a value for diagnosis; use **the same set-up every time** so **changes** are trustworthy even when **absolute angles** are not. Report **margin of error**, and remember the **patient's privacy** when video is stored. || Ghaltiyan **camera ke angle aur doori, kam roshni, dhile kapde, chhupay joints aur gehrai** se aati hain: ek phone camera **2D** dekhta hai, is liye rotation aur aage jhukao **kam napa** jata hai. Diagnosis ke liye koi value maanne se pehle **goniometer ya lab motion capture** se muqabla karein; **har dafa wohi set-up** rakhein taake **absolute angles** gair yaqeeni hon tab bhi **changes** qabil-e-bharosa hon. **Margin of error** batayein aur video store ho to **mareez ki privacy** yaad rakhein.
+analogy: A phone-camera angle is like **estimating a person's height from a photo**: fine for comparing before and after from the same spot, not for a legal measurement. || Phone camera ka angle **tasveer se kad ka andaza** jaisa hai: ek hi jagah se pehle aur baad ka muqabla theek, qanooni measurement ke liye nahi.
+check: Why is a single phone camera weaker for rotation? || Ek phone camera rotation ke liye kamzor kyun?
+ok: It sees 2D and loses depth || Wo 2D dekhta hai aur gehrai kho deta hai || Yes. || Haan.
+no: It cannot see colours || Wo rang nahi dekh sakta || No. || Nahi.
+no: It only works outdoors || Wo sirf bahar chalta hai || No. || Nahi.
+check: To track change over time with pose estimation you should: || Pose estimation se waqt ke saath change track karne ke liye:
+ok: Use the same set-up every time || Har dafa wohi set-up rakhein || Yes. || Haan.
+no: Change the camera position each visit || Har visit camera ki jagah badlein || No. || Nahi.
+no: Rely on one reading || Ek reading par bharosa karein || No. || Nahi.
+mistake: Using a phone-camera angle as a diagnostic measurement without checking it against a goniometer. || Phone camera ke angle ko goniometer se check kiye baghair tashkheesi measurement ke tor par istemal karna.
+check: Which sensor measures acceleration and orientation? || Kaunsa sensor acceleration aur rukh napta hai?
+ok: Accelerometer and gyroscope || Accelerometer aur gyroscope || Yes. || Haan.
+no: Thermometer || Thermometer || No. || Nahi.
+no: Barometer only || Sirf barometer || No. || Nahi.
+memory: **"Same set-up, same angle, trust the change."** || **"Wohi set-up, wohi angle, change par bharosa."**
+clinic: **Mark the floor and phone position** so home recordings are comparable week to week. || **Farsh aur phone ki jagah nishan zad karein** taake ghar ki recordings haftay ba haftay muqabil ho sakein.
+reveal: Why are changes more trustworthy than absolute angles? || Changes absolute angles se zyada qabil-e-bharosa kyun? || A constant error cancels when the same set-up is used each time, so the difference between two readings is still real. || Jab har dafa wohi set-up ho to lagataar ghalti ek doosre ko khatam kar deti hai, is liye do readings ka farq phir bhi asal rehta hai.
+summary: Pose estimation finds body landmarks; wearables sense motion. || Pose estimation jism ke nishanat dhoondti hai; wearables movement mehsoos karte hain.
+summary: Single-camera angles are approximate, especially for rotation and depth. || Ek camera ke angles taqreebi hain, khaas kar rotation aur gehrai mein.
+summary: Standardise the set-up and protect the patient's video. || Set-up ek jaisa rakhein aur mareez ki video mehfooz rakhein.
+card: Pose estimation? || Pose estimation? || Finds joints in images. || Tasveer mein joints dhoondti hai.
+card: IMU? || IMU? || Accelerometer plus gyroscope. || Accelerometer aur gyroscope.
+card: Main camera limit? || Camera ki bari had? || No depth, so rotation is missed. || Gehrai nahi, is liye rotation chhut jata hai.
+card: Best use? || Behtareen istemal? || Tracking change with same set-up. || Wohi set-up rakh kar change track karna.
+deeper: Gait Training with Aids || /learn/gait-training-with-aids-walking-frames-crutches-and-sticks-step-by-step || Measuring walking. || Chaal napna.
+deeper: Types of Data || /learn/types-of-data || What sensors give you. || Sensors kya dete hain.
+source: Cao Z, et al. OpenPose: realtime multi-person 2D pose estimation using part affinity fields. IEEE TPAMI 2021;43:172-86. || pose estimation
+source: Washabaugh EP, et al. Comparing the accuracy of open-source pose estimation methods for measuring gait kinematics. Gait Posture 2022;97:188-95. || pose estimation accuracy gait

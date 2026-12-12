@@ -1,0 +1,39 @@
+slug: ai-in-medical-imaging-and-clinical-decision-support
+title: AI in Medical Imaging and Clinical Decision Support
+area: Professional Practice
+level: Foundation
+best: 4th year
+minutes: 8
+hook: A radiologist's report arrives with an AI note: "possible fracture, 87% confidence". How should a physiotherapist use that number? || Radiologist ki report AI ke note ke saath aati hai: "mumkin fracture, 87% confidence". Physiotherapist ko ye number kaise istemal karna chahiye?
+goal: By the end, you'll explain what AI does in imaging and decision support and its limits. || End tak aap bata sakenge ke imaging aur decision support mein AI kya karti hai aur us ki hadein kya hain.
+
+say: **Imaging AI** is the most mature area: tools **flag fractures on X-ray, nodules on chest films, bleeds on head CT and diabetic eye disease**, often as a **second reader** that **prioritises urgent scans**. **Clinical decision-support** tools combine records and rules or models to **suggest a risk score** (fall risk, stroke risk, deterioration) or a **reminder** (screen for red flags). They are **aids, not diagnoses**. || **Imaging AI** sab se pakki shobay hai: tools **X-ray par fracture, chest film par nodules, head CT par khoon aur diabetic aankh ki bimari** nishan zad karte hain, aksar **doosre reader** ki tarah jo **zaroori scans ko pehle** rakhte hain. **Clinical decision-support** tools records aur rules ya models mila kar **risk score** (girne ka, stroke ka, haalat bigadne ka khatra) ya **yaad dahani** (red flags ki screening) dete hain. Ye **madadgar** hain, **diagnosis nahi**.
+say: Limits: a **confidence percentage is not the chance the patient has the disease**; **rare findings and unusual anatomy** are missed more often; and **automation bias** is real: people **follow the machine even when their own eyes disagree**. Good practice: **look at the patient and the image yourself first**, treat AI as **one input**, **document your reasoning** and **escalate disagreement** to the radiologist or doctor. || Hadein: **confidence percentage ka matlab ye nahi ke mareez ko bimari hone ka itna chance hai**; **rare findings aur ghair mamooli anatomy** zyada chhut jati hain; aur **automation bias** real hai: log **machine ki baat maan lete hain chahe unki apni aankhein disagreement karein**. Achcha tareeqa: **pehle mareez aur image khud dekhein**, AI ko **ek input** samjhein, **apni sooch likhein** aur **disagreement radiologist ya doctor tak pohnchayein**.
+analogy: Imaging AI is like **a very fast junior who never gets tired**: brilliant at routine films, but you would still not discharge a patient on the junior's word alone. || Imaging AI **ek bohat tez junior** jaisi hai jo thakta nahi: rootine films mein shandaar, magar sirf junior ke kehne par aap mareez ko discharge nahi karte.
+check: AI says "fracture, 87% confidence". The 87% means: || AI kehti hai "fracture, 87% confidence". 87% ka matlab:
+ok: The model's internal score, not the patient's true probability || Model ka andarooni score, mareez ka asal chance nahi || Yes. || Haan.
+no: There is exactly an 87% chance of fracture || Fracture ka bilkul 87% chance hai || No. || Nahi.
+no: 87% of radiologists agree || 87% radiologists agree hain || No. || Nahi.
+check: Automation bias is: || Automation bias hai:
+ok: Following the machine even when your own judgement disagrees || Machine ki baat manna chahe apni raaye different ho || Yes. || Haan.
+no: A fault in the scanner || Scanner ki kharabi || No. || Nahi.
+no: A bias against computers || Computers ke khilaf bias || No. || Nahi.
+mistake: Reading an AI confidence figure as the probability that the patient is ill. || AI ke confidence figure ko mareez ke bimar hone ka chance samajh lena.
+check: When your assessment and the AI output disagree, you should: || Jab aap ka assessment aur AI ka nateeja different hon:
+ok: Document it and discuss with the radiologist or doctor || Likhein aur radiologist ya doctor se baat karein || Yes. || Haan.
+no: Always follow the AI || Hamesha AI ki baat maanein || No. || Nahi.
+no: Ignore the AI and say nothing || AI ko nazarandaz kar ke kuch na kahein || No. || Nahi.
+memory: **"Look first, then check the machine."** || **"Pehle khud dekhein, phir machine."**
+clinic: **Write one line in the notes:** what you found, what the AI said and what you decided. || **Notes mein ek line likhein:** aap ne kya paya, AI ne kya kaha aur aap ne kya faisla kiya.
+reveal: Why can AI miss a rare fracture type? || AI rare qism ka fracture kyun miss kar sakti hai? || It learned from many common examples and few rare ones, so rare patterns look unfamiliar and are not flagged. || Us ne bohat si aam aur kam rare misaalein dekhin, is liye rare patterns anjaan lagte hain aur nishan zad nahi hote.
+summary: Imaging AI flags findings and prioritises scans as a second reader. || Imaging AI findings nishan zad aur scans ko order deti hai, doosre reader ki tarah.
+summary: A confidence number is not a diagnosis or a true probability. || Confidence number diagnosis ya asal chance nahi.
+summary: Guard against automation bias by examining first and documenting. || Pehle examination aur likhna: automation bias se bachao.
+card: Second reader? || Second reader? || AI that double-checks scans. || Scans dobara check karne wali AI.
+card: Confidence score? || Confidence score? || Model output, not true risk. || Model ka output, asal khatra nahi.
+card: Automation bias? || Automation bias? || Trusting the machine over yourself. || Apne par machine ko priority.
+card: Decision support? || Decision support? || Suggests, never decides. || Mashwara deta hai, faisla nahi.
+deeper: Chest X-ray for Physiotherapists || /learn/chest-xray-for-physiotherapists || Reading films yourself. || Films khud parhna.
+deeper: Reading a Bone X-ray || /learn/reading-xray-fractures-joints || A safe routine. || Mehfooz order.
+source: Rajpurkar P, et al. AI in health and medicine. Nature Medicine 2022;28:31-8. || ai in health and medicine
+source: Goddard K, Roudsari A, Wyatt JC. Automation bias: a systematic review. J Am Med Inform Assoc 2012;19:121-7. || automation bias
