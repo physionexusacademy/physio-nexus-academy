@@ -10,6 +10,7 @@ import { flushStudentOutbox } from "@/lib/student/flush";
 import { levelFor, levels } from "@/lib/student/levels";
 import { buildInsights, mainSources, sourceInfo, type StudentSummary } from "@/lib/student/insights";
 import { GoalsPanel } from "./GoalsPanel";
+import { PnaCard } from "./PnaCard";
 import { getPakistanDate, getUnifiedProgress } from "@/lib/unified-progress";
 
 const stages: Record<string, string> = { "year1-2": "DPT year 1–2", "year3-4": "DPT year 3–4", "final-intern": "Final year / intern", graduate: "Practising physiotherapist", other: "Learner" };
@@ -212,6 +213,8 @@ export function MyPna() {
         <div className="mp-tile"><span>Active days</span><strong>{summary.totals?.active_days ?? 0}</strong><small>since {member}</small></div>
         <div className="mp-tile"><span>Activities</span><strong>{summary.totals?.events ?? 0}</strong><small>recorded</small></div>
       </section>
+
+      <PnaCard summary={summary} />
 
       <section className="mp-league" aria-label="Weekly league"><LeaguePanel compact /></section>
 
