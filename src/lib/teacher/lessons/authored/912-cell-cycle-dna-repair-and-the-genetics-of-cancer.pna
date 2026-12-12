@@ -1,0 +1,39 @@
+slug: cell-cycle-dna-repair-and-the-genetics-of-cancer
+title: The Cell Cycle, DNA Repair and the Genetics of Cancer
+area: Biochemistry
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: Cancer is a disease of genes that lose control of cell division. That is why some cancers run in families and why some patients you rehabilitate had a gene test. || Cancer un genes ki bimari hai jo cell division par qaboo kho dete hain. Isi liye kuch cancer khandan mein chalte hain aur aap ke kuch mareezon ne gene test karwaya hota hai.
+goal: By the end, you'll describe the cell cycle, DNA repair and how gene changes lead to cancer, and why this matters in rehabilitation. || End tak aap cell cycle, DNA repair aur gene changes se cancer banne ko bata kar rehab mein is ki importance samjha sakenge.
+
+say: The **cell cycle** has **G1 (grow), S (copy DNA), G2 (check) and M (divide)**, with **checkpoints** that **stop a cell with damaged DNA**. **DNA repair systems** fix errors; if repair fails the cell can **die by apoptosis** or **survive with a mutation**. Cancer needs **several mutations** that **switch on growth genes (oncogenes such as RAS)**, **switch off brake genes (tumour suppressors such as TP53 and RB)** and **avoid death**. || **Cell cycle** mein **G1 (barhna), S (DNA ki copy), G2 (jaanch) aur M (taqseem)** hote hain, aur **checkpoints** **kharab DNA wale cell ko rok dete hain**. **DNA repair systems** ghaltiyan theek karte hain; repair na ho to cell **apoptosis se mar jata hai** ya **mutation ke saath zinda rehta hai**. Cancer ko **kayi mutations** chahiye jo **barhne wale genes (oncogenes jaise RAS) on karein**, **brake genes (tumour suppressors jaise TP53 aur RB) off karein** aur **maut se bachein**.
+say: Most cancers arise from **mutations acquired in life** (smoking, radiation, infection, age); a few are **inherited**, for example **BRCA1/BRCA2 (breast and ovarian)** and **Li-Fraumeni (TP53)**. **Targeted and immune therapies** now act on these pathways. For rehabilitation this matters because **chemotherapy and radiotherapy cause fatigue, neuropathy, bone loss and low blood counts**: **exercise is safe and helpful when adjusted**, and **new bone pain, unexplained weight loss or night pain need medical review**. || Zyada tar cancer **zindagi mein hasil honay wale mutations** se bante hain (sigaret, radiation, infection, umar); kuch **virse mein** milte hain, maslan **BRCA1/BRCA2 (chest aur ovary)** aur **Li-Fraumeni (TP53)**. **Targeted aur immune therapies** ab in raston par asar karti hain. Rehab ke liye ye is liye ahem hai ke **chemotherapy aur radiotherapy se thakan, neuropathy, haddi ki kami aur kam blood counts** hote hain: **exercise adjust karke mehfooz aur mufeed hai**, aur **naya haddi dard, be-wajah wazan ki kami ya raat ka dard doctor ko dikhane ki sign** hain.
+analogy: A cell with a cancer gene change is like **a car with a stuck accelerator and cut brakes**: it keeps going, and nobody can stop it. || Cancer gene change wala cell **us gaari jaisa hai jis ka accelerator phans gaya aur brake kat gaye**: wo chalti jati hai aur koi rok nahi sakta.
+check: Which gene type acts like a brake on cell division? || Kaunsa gene cell division par brake ki tarah kaam karta hai?
+ok: Tumour suppressor (e.g. TP53) || Tumour suppressor (maslan TP53) || Yes. || Haan.
+no: Oncogene (e.g. RAS) || Oncogene (maslan RAS) || No. || Nahi.
+no: Housekeeping gene || Housekeeping gene || No. || Nahi.
+check: Most cancers arise from: || Zyada tar cancer kis se bante hain?
+ok: Mutations acquired during life || Zindagi mein hasil honay wale mutations || Yes. || Haan.
+no: Inherited mutations only || Sirf virse ke mutations || No. || Nahi.
+no: Infection with no gene change || Gene change ke baghair infection || No. || Nahi.
+mistake: Putting a patient on heavy loading when new bone pain has appeared during cancer care. || Cancer ki dekhbhal mein naya haddi dard aane par bhaari loading shuru karna.
+check: A cancer survivor reports new night bone pain. You should: || Cancer se bacha mareez naye raat ke haddi dard ki shikayat karta hai. Aap ko chahiye:
+ok: Refer for medical review || Medical review ke liye refer karein || Yes. || Haan.
+no: Increase strengthening || Taqat ki training barhayein || No. || Nahi.
+no: Ignore it as normal ageing || Ise aam budhapa samajh kar nazarandaz karein || No. || Nahi.
+memory: **"Oncogene accelerates, tumour suppressor brakes."** || **"Oncogene accelerator, tumour suppressor brake."**
+clinic: **Ask about the oncology plan** (chemotherapy dates, blood counts, bone metastasis risk) before setting exercise intensity. || **Exercise ki intensity tay karne se pehle oncology plan poochein** (chemotherapy ki tareekhein, blood counts, haddi mein phailne ka khatra).
+reveal: Why does cancer usually need several mutations? || Cancer ko aam tor par kayi mutations kyun chahiye? || The cell has several safety systems (checkpoints, repair, apoptosis), so growth, brake and death controls must all fail together. || Cell ke kayi safety system (checkpoints, repair, apoptosis) hote hain, is liye growth, brake aur maut ke control sab ek saath fail hone chahiye.
+summary: Checkpoints and repair keep cell division safe. || Checkpoints aur repair cell division ko mehfooz rakhte hain.
+summary: Cancer comes from oncogene activation and tumour-suppressor loss. || Cancer oncogene ke chalne aur tumour suppressor ke khatam hone se aata hai.
+summary: Adjust exercise for treatment effects and refer new red flags. || Ilaaj ke asaraat ke hisaab se exercise adjust karein aur naye red flags refer karein.
+card: Oncogene? || Oncogene? || Growth gene stuck on. || Barhne wala gene jo on reh gaya.
+card: TP53? || TP53? || Tumour suppressor. || Tumour suppressor.
+card: BRCA1? || BRCA1? || Inherited breast and ovarian cancer risk. || Virse mein chest aur ovary cancer ka khatra.
+card: Apoptosis? || Apoptosis? || Programmed cell death. || Organised cell ki maut.
+deeper: Benign and Malignant Tumours || /learn/benign-and-malignant-tumours || Tumour basics. || Tumour ki buniyadein.
+deeper: Bone Metastases and Pathological Fracture || /learn/bone-metastases-and-pathological-fracture || When bone pain is cancer. || Jab haddi dard cancer ho.
+source: Hanahan D, Weinberg RA. Hallmarks of cancer: the next generation. Cell 2011;144:646-74. || hallmarks of cancer
+source: Campbell KL, et al. Exercise guidelines for cancer survivors. Med Sci Sports Exerc 2019;51:2375-90. || exercise guidelines cancer survivors

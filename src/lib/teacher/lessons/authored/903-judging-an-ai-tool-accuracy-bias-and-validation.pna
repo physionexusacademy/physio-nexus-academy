@@ -1,0 +1,39 @@
+slug: judging-an-ai-tool-accuracy-bias-and-validation
+title: Judging an AI Tool — Accuracy, Bias and Validation
+area: Professional Practice
+level: Foundation
+best: 4th year
+minutes: 8
+hook: A vendor offers your clinic an AI that "detects knee osteoarthritis with 95% accuracy". Before you buy, you need four questions. || Ek vendor aap ke clinic ko aisi AI deta hai jo "95% accuracy se knee osteoarthritis pakadti hai". Khareedne se pehle aap ko chaar sawal chahiye.
+goal: By the end, you'll read an AI tool's accuracy claim critically and spot bias. || End tak aap AI tool ke accuracy ke daawe ko tanqeedi nazar se parh kar bias pehchan sakenge.
+
+say: Judge an AI tool like any diagnostic test: **sensitivity** (finds those with the condition), **specificity** (clears those without), **positive and negative predictive value** and **how common the condition is**. **Accuracy alone misleads**: if only 5% have a disease, a tool that says "healthy" for everyone is **95% accurate** and **useless**. Ask for the **confidence interval** and for **performance in your kind of patient**. || AI tool ko kisi bhi diagnostic test ki tarah parkhein: **sensitivity** (bimar ko pakadna), **specificity** (sehatmand ko clear karna), **positive aur negative predictive value** aur **bimari kitni aam hai**. **Sirf accuracy gumrah karti hai**: agar sirf 5% ko bimari ho to jo tool sab ko "sehatmand" kahe wo **95% accurate** aur **bekaar** hai. **Confidence interval** aur **aap jaise mareezon par performance** maangein.
+say: **Bias** enters when training data **under-represent** some groups (women, older adults, darker skin, rural patients, other ethnic groups) so the tool is **less accurate for them**. Also check **who validated it** (independent or the vendor), **regulatory approval** where relevant, **how it fails** (false alarms or misses), and **what happens to patient data**. Keep **monitoring** after purchase because **performance can drift** as patients and equipment change. || **Bias** tab aata hai jab training data mein kuch groups **kam** hon (khwateen, buzurg, gehri skin, dehati mareez, doosre nasli groups) aur tool un ke liye **kam durust** ho. Ye bhi dekhein ke **validation kis ne ki** (aazad ya vendor), jahan zaroori ho **regulatory manzoori**, **ghalti kaise hoti hai** (jhoote alarm ya cheezein chhut jana) aur **mareez ka data kahan jata hai**. Khareedne ke baad bhi **monitoring** rakhein kyunke mareez aur machinein badalne se **performance behak sakti hai**.
+analogy: Accuracy alone is like **a smoke alarm that never rings**: right 99% of days because there is rarely a fire, and dangerous on the day it matters. || Sirf accuracy **us smoke alarm** jaisi hai jo kabhi nahi bajta: 99% dinon mein theek kyunke aag kam lagti hai, aur jis din zaroorat ho khatarnak.
+check: Why can 95% accuracy still be useless? || 95% accuracy phir bhi bekaar kyun ho sakti hai?
+ok: If the condition is rare, saying "healthy" to all is 95% accurate || Bimari rare ho to sab ko "sehatmand" kehna bhi 95% accurate hai || Yes. || Haan.
+no: Accuracy is always wrong || Accuracy hamesha ghalat hoti hai || No. || Nahi.
+no: Accuracy only counts fractures || Accuracy sirf fractures gintee hai || No. || Nahi.
+check: A tool was trained mostly on young male patients. The main risk is: || Tool zyada tar jawan mard mareezon par train hua. Bara khatra:
+ok: Lower accuracy in women and older adults || Khwateen aur buzurgon mein kam accuracy || Yes. || Haan.
+no: It will run slower || Wo dheema chalega || No. || Nahi.
+no: It will use more electricity || Wo zyada bijli kharch karega || No. || Nahi.
+mistake: Quoting accuracy without sensitivity, specificity and the prevalence of the condition. || Sensitivity, specificity aur bimari ki prevalence ke baghair sirf accuracy dohrana.
+check: After buying a tool you should: || Tool khareedne ke baad aap ko chahiye:
+ok: Keep monitoring its performance || Is ki performance ki monitoring jari rakhein || Yes. || Haan.
+no: Stop checking because it was validated once || Check band kar dein kyunke ek dafa validate ho chuka || No. || Nahi.
+no: Switch off safety checks || Safety checks band kar dein || No. || Nahi.
+memory: **"Accuracy hides, sensitivity and specificity show."** || **"Accuracy chhupati hai, sensitivity aur specificity dikhati hain."**
+clinic: **Test the tool on 20 of your own past patients** whose diagnosis you already know before you rely on it. || **Apne 20 purane mareezon par tool test karein** jin ki diagnosis aap jaante hain, phir us par bharosa karein.
+reveal: Why can performance drift after a tool is installed? || Tool lagne ke baad performance kyun behak sakti hai? || New scanners, new patient groups or changed protocols make the data different from the training data. || Nayi scanners, naye mareez groups ya badle protocol data ko training data se different bana dete hain.
+summary: Judge AI like a diagnostic test: sensitivity, specificity, predictive values. || AI ko diagnostic test ki tarah parkhein: sensitivity, specificity, predictive values.
+summary: Bias comes from training data that leaves groups out. || Bias un training data se aata hai jis mein kuch groups chhut jayein.
+summary: Validate locally and keep monitoring. || Local validation karein aur monitoring jari rakhein.
+card: Accuracy trap? || Accuracy ka jaal? || Rare disease, easy high score. || Rare bimari, aasan high score.
+card: Bias? || Bias? || Groups missing from training data. || Training data mein groups ki kami.
+card: Drift? || Drift? || Performance changes over time. || Waqt ke saath performance badalna.
+card: Best first check? || Pehli behtareen jaanch? || Test on your own known cases. || Apne maloom cases par test.
+deeper: Sensitivity, Specificity and Likelihood Ratios || /learn/sensitivity-specificity-and-likelihood-ratios-using-a-diagnostic-test || The test numbers. || Test ke numbers.
+deeper: Sampling Bias and Generalisability || /learn/sampling-bias-and-generalisability || Who is left out. || Kaun chhut gaya.
+source: Liu X, et al. A comparison of deep learning performance against health-care professionals. Lancet Digital Health 2019;1:e271-97. || ai diagnostic accuracy
+source: Obermeyer Z, et al. Dissecting racial bias in an algorithm used to manage the health of populations. Science 2019;366:447-53. || algorithm bias health

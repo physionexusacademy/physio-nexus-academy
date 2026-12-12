@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const url = `${site}/academia`;
     return {
       title: { absolute: "PNA Academia: DPT Year 1 to 5, Every Core Subject | PNA" },
-      description: "Study the DPT year by year: 40 core courses from Anatomy to Research, with outlines, learning outcomes, textbooks and PNA Teacher lectures. Free.",
+      description: "Study the DPT year by year: 47 core courses in the HEC semester order, from Anatomy to Research, with outlines, learning outcomes, textbooks and PNA Teacher lectures. Free.",
       alternates: { canonical: url },
       openGraph: { title: "PNA Academia — 5-Year DPT Learning Programme", description: "DPT Year 1 to 5: every core course, outlined and taught.", url, siteName: "Physio Nexus Academy", type: "website", images: DEFAULT_OG_IMAGES },
     };

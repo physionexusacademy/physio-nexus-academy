@@ -1,0 +1,39 @@
+slug: genetic-testing-counselling-and-ethics-for-physiotherapists
+title: Genetic Testing, Counselling and Ethics for Physiotherapists
+area: Biochemistry
+level: Foundation
+best: 4th year
+minutes: 8
+hook: A family asks you, "Will my second child have the same muscle disease?" You are not the genetic counsellor, but you must know where to send them and what to say. || Ek khandan poochta hai, "Kya meri doosri aulad ko bhi wohi muscle ki bimari hogi?" Aap genetic counsellor nahi, magar aap ko pata hona chahiye kahan bhejna hai aur kya kehna hai.
+goal: By the end, you'll describe common genetic tests, what counselling involves and the ethical points to respect. || End tak aap aam genetic tests, counselling mein kya hota hai aur ahem ethical nuktay bata sakenge.
+
+say: **Genetic tests** include **karyotype** (whole chromosomes, for example Down syndrome), **targeted gene tests** (one known gene), **gene panels and exome or genome sequencing** (many genes) and **carrier screening**. **Prenatal testing** and **newborn screening** find conditions early. A result can be **pathogenic, likely benign or "variant of uncertain significance"**; **a normal result does not always rule out a condition**, and **a positive result does not always predict how severe it will be**. || **Genetic tests** mein **karyotype** (poore chromosomes, maslan Down syndrome), **targeted gene tests** (ek maloom gene), **gene panels aur exome ya genome sequencing** (bohat se genes) aur **carrier screening** shamil hain. **Prenatal testing** aur **newborn screening** halatein jaldi pakadti hain. Nateeja **pathogenic, likely benign ya "variant of uncertain significance"** ho sakta hai; **normal nateeja har dafa bimari radd nahi karta** aur **positive nateeja hamesha intensity ka andaza nahi deta**.
+say: **Genetic counselling** is **non-directive** and covers **what the test can and cannot say, the chance for relatives, options and support**. Physiotherapists **do not interpret results or give reproductive advice**; we **listen, give accurate basic information, refer to a clinical geneticist or counsellor** and **keep results confidential**. Ethics: **informed consent, privacy of family information, no discrimination, no pressure** and **respect for culture and faith**, which matter strongly in **Pakistan**. || **Genetic counselling** **non-directive** hoti hai aur **test kya keh sakta hai aur kya nahi, rishtedaron ke liye chance, options aur madad** ko cover karti hai. Physiotherapists **nateeje ki tashreeh ya tawallud par mashwara nahi dete**; hum **sunte hain, durust buniyadi maloomat dete hain, clinical geneticist ya counsellor ko refer karte hain** aur **nateeje raaz mein rakhte hain**. Akhlaqiyat: **bakhabar raza mandi, khandani maloomat ki raazdari, imtiyaz nahi, dabao nahi** aur **saqafat aur aqeede ka ehtram**, jo **Pakistan** mein bohat ahem hai.
+analogy: A genetic test is like **a spell-check that can show a typo but cannot tell you how badly the sentence will read**. || Genetic test **us spell-check** jaisa hai jo ghalti dikha sakta hai magar ye nahi bata sakta ke jumla kitna bura parha jaye ga.
+check: A physiotherapist asked about the chance of a second affected child should: || Doosre bachche ke mutassira hone ke chance par poochay jaane par physiotherapist ko chahiye:
+ok: Explain basic information and refer to genetic counselling || Buniyadi maloomat dein aur genetic counselling ko refer karein || Yes. || Haan.
+no: Give a precise risk figure || Sahi risk figure batayein || No. || Nahi.
+no: Advise on whether to have more children || Aur bachchon par mashwara dein || No. || Nahi.
+check: A "variant of uncertain significance" means: || "Variant of uncertain significance" ka matlab:
+ok: It is not yet known if it causes disease || Abhi maloom nahi ke ye bimari karta hai ya nahi || Yes. || Haan.
+no: It is definitely harmful || Ye yaqeenan nuqsan deh hai || No. || Nahi.
+no: It is definitely harmless || Ye yaqeenan be-zarar hai || No. || Nahi.
+mistake: Telling a family "it is nothing to worry about" or "it will certainly happen" before a geneticist has explained the result. || Geneticist ke nateeja samjhane se pehle khandan se kehna "fikar ki baat nahi" ya "ye zaroor hoga".
+check: Genetic information about one family member: || Khandan ke ek fard ki genetic maloomat:
+ok: Is confidential and shared only with consent or by law || Raaz hai aur sirf raza mandi ya qanoon se share ho || Yes. || Haan.
+no: Can be told to any relative || Kisi bhi rishtedar ko batayi ja sakti hai || No. || Nahi.
+no: Can be posted online for awareness || Awareness ke liye online post ho sakti hai || No. || Nahi.
+memory: **"Listen, inform, refer, protect."** || **"Suniye, bataiye, refer kijiye, raaz rakhiye."**
+clinic: **Keep the name and phone of the nearest clinical genetics service** in your referral list. || **Qareebi clinical genetics service ka naam aur phone** apni referral list mein rakhein.
+reveal: Why is a normal genetic test not always reassuring? || Normal genetic test hamesha tasalli kyun nahi deta? || The test may not cover the gene that is changed in that family, or the cause may not be genetic. || Test shayad us gene ko cover na kare jo us khandan mein badla ho, ya wajah genetic hi na ho.
+summary: Genetic tests range from karyotype to whole genome sequencing. || Genetic tests karyotype se le kar poore genome sequencing tak hain.
+summary: Counselling is non-directive; physiotherapists inform and refer. || Counselling non-directive hai; physiotherapists batate aur refer karte hain.
+summary: Respect consent, confidentiality, culture and non-discrimination. || Raza mandi, raazdari, saqafat aur imtiyaz na karne ka ehtram.
+card: Karyotype? || Karyotype? || Whole-chromosome picture. || Poore chromosomes ki tasveer.
+card: VUS? || VUS? || Meaning not yet known. || Matlab abhi maloom nahi.
+card: Counselling is? || Counselling kya hai? || Non-directive support. || Non-directive madad.
+card: Our role? || Hamara kirdar? || Inform, refer, keep private. || Batayein, refer karein, raaz rakhein.
+deeper: Informed Consent and Mental Capacity || /learn/informed-consent-and-mental-capacity-in-physiotherapy-practice || Consent basics. || Raza mandi ki foundation.
+deeper: Culture, Faith and Gender in Clinical Care || /learn/culture-faith-and-gender-in-care || Respecting families. || Khandanon ka ehtram.
+source: Richards S, et al. Standards and guidelines for the interpretation of sequence variants. Genet Med 2015;17:405-24. || acmg variant classification
+source: Hamamy H, et al. Consanguineous marriages in Pakistan and genetic counselling. J Community Genet 2011;2:185-92. || consanguinity pakistan genetics

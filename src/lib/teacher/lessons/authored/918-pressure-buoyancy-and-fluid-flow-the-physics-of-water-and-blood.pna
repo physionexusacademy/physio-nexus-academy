@@ -1,0 +1,39 @@
+slug: pressure-buoyancy-and-fluid-flow-the-physics-of-water-and-blood
+title: Pressure, Buoyancy and Fluid Flow — The Physics of Water and Blood
+area: Physiology
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: Standing in a pool, your knee suddenly bears half its weight. In the same way, a slightly narrowed artery can cut blood flow dramatically. Both are fluid physics. || Pool mein khade ho kar aap ke ghutne par adha wazan reh jata hai. Isi tarah zara tang hui shiryan khoon ka behao bohat kam kar sakti hai. Dono fluid physics hain.
+goal: By the end, you'll apply pressure, buoyancy and flow ideas to aquatic therapy, compression and circulation. || End tak aap pressure, buoyancy aur flow ke ideas ko aquatic therapy, compression aur circulation par laagoo kar sakenge.
+
+say: **Pressure = force ÷ area**: the same force on a **small area** (a heel, a needle) produces **high pressure**, which is why **pressure injuries form over bony points** and **wide cuffs or wide straps spread load**. In a fluid, **hydrostatic pressure rises with depth**, pushing **evenly from all sides**, which helps **reduce swelling** in an immersed limb. **Buoyancy** (Archimedes) is an **upward force equal to the weight of water displaced**, so **an immersed body weighs less**: roughly **10% of body weight is borne at neck depth, about 30% at the chest and about 50% at the waist**. || **Pressure = force ÷ area**: wohi force **chhoti jagah** (edi, sui) par **zyada pressure** banati hai, isi liye **pressure injuries haddi ke ubhaaron par** banti hain aur **chauray cuffs ya straps load phailate** hain. Maye mein **hydrostatic pressure gehrai ke saath barhta** hai aur **har taraf se yaksan** dabata hai, jo doobe huay hisse ki **inflammation kam** karne mein madad deta hai. **Buoyancy** (Archimedes) **hataye gaye paani ke wazan ke barabar upar ki taraf force** hai, is liye **doobay hue jism ka wazan kam** hota hai: around **gardan tak 10%, chest tak 30% aur kamar tak 50% wazan** uthana padta hai.
+say: **Blood flow** depends on **pressure difference and vessel radius**: by **Poiseuille's law** flow changes with the **fourth power of the radius**, so **halving the radius cuts flow to one sixteenth**. That is why **a modest arterial narrowing in peripheral arterial disease gives calf pain on walking** and why **compression garments and elevation** (using pressure and gravity) **move venous blood and lymph**. **Water adds resistance** because of **viscosity and drag**: **faster movements meet more resistance**, so aquatic exercise **supports the joint yet strengthens the muscle**. || **Khoon ka behao** **pressure ke farq aur naali ke radius** par hai: **Poiseuille ke qanoon** ke hisaab se behao **radius ke chauthay darje** se badalta hai, is liye **radius aadha hone par behao solhwa hissa reh jata hai**. Isi liye **peripheral arterial disease mein halki tangi chalne par calf dard** deti hai aur **compression garments aur uncha rakhna** (pressure aur kashish-e-saql se) **vein ka khoon aur lymph aage barhate** hain. **Paani resistance barhata hai** **viscosity aur drag** ki wajah se: **tez movement par zyada resistance**, is liye aquatic exercise **joint ko sahara de kar muscle ko mazboot** karti hai.
+analogy: Blood vessels behave like **garden hoses**: squeeze the hose a little and the water coming out drops far more than you expect. || Khoon ki tubes **bagheeche ke paip** jaisi hain: paip ko zara dabayein to nikalne wala paani aap ki umeed se kahin zyada kam ho jata hai.
+check: If a pool is chest-deep, about how much body weight is borne? || Pool chest tak gehra ho to around kitna wazan uthana padta hai?
+ok: About 30% || Around 30% || Yes. || Haan.
+no: About 90% || Around 90% || No. || Nahi.
+no: About 100% || Around 100% || No. || Nahi.
+check: Halving a vessel's radius changes flow by about: || Naali ka radius aadha karne se behao around:
+ok: Sixteen-fold reduction || Solah guna kam || Yes. || Haan.
+no: Half || Aadha || No. || Nahi.
+no: No change || Koi change nahi || No. || Nahi.
+mistake: Assuming aquatic exercise is always gentler without checking depth, temperature and the patient's heart or breathing. || Gehrai, darja-e-hararat aur mareez ke dil ya saans ko dekhe baghair farz kar lena ke aquatic exercise hamesha narm hai.
+check: Why do pressure injuries form over bony points? || Pressure injuries haddi ke ubhaaron par kyun banti hain?
+ok: Force is concentrated on a small area || Force chhoti jagah par jama hoti hai || Yes. || Haan.
+no: The skin is thicker there || Wahan skin moti hoti hai || No. || Nahi.
+no: There is more fat there || Wahan charbi zyada hoti hai || No. || Nahi.
+memory: **"Small area, big pressure. Small radius, tiny flow."** || **"Chhoti jagah, bara pressure. Chhota radius, bohat kam behao."**
+clinic: **Choose the water depth to set the load**: waist-deep for early weight bearing, chest-deep to unload more. || **Paani ki gehrai se load tay karein**: shuru ki weight bearing ke liye kamar tak, zyada bojh kam karne ke liye chest tak.
+reveal: Why does a small narrowing matter so much for blood flow? || Chhoti tangi khoon ke behao ke liye itni ahem kyun? || Flow depends on the fourth power of the radius, so a small fall in radius produces a very large fall in flow. || Behao radius ke chauthay darje par hai, is liye radius mein chhoti kami behao mein bohat bari kami laati hai.
+summary: Pressure is force over area; small contact areas give high pressure. || Pressure force bar area hai; chhoti contact area se zyada pressure.
+summary: Buoyancy unloads the body: about 50% at the waist, 30% at the chest. || Buoyancy jism ka bojh kam karti hai: kamar par around 50%, chest par 30%.
+summary: Flow rises steeply with vessel radius, so small narrowing matters. || Behao radius ke saath tezi se barhta hai, is liye chhoti tangi bhi ahem hai.
+card: Pressure? || Pressure? || Force divided by area. || Force bar area.
+card: Buoyancy? || Buoyancy? || Upward force from displaced water. || Hataye gaye paani ki upar ki force.
+card: Waist-deep? || Kamar tak? || About 50% weight borne. || Around 50% wazan.
+card: Poiseuille? || Poiseuille? || Flow depends on radius to the fourth power. || Behao radius ke chauthay darje par.
+deeper: Hydrotherapy and Aquatic Exercise || /learn/hydrotherapy-and-aquatic-exercise || Water in practice. || Amal mein paani.
+deeper: Stress, Strain and Stiffness || /learn/stress-strain-stiffness || Mechanics of tissue. || Tissue ki mechanics.
+source: Becker BE. Aquatic therapy: scientific foundations and clinical rehabilitation applications. PM R 2009;1:859-72. || aquatic therapy physics
+source: Guyton AC, Hall JE. Textbook of Medical Physiology. 14th ed. Elsevier 2020; Ch 14-15. || blood flow poiseuille

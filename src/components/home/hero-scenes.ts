@@ -20,7 +20,7 @@ const HUMAN = `<g class="sc-human"><circle cx="60" cy="18" r="11"/><path d="M44 
 
 /** PNA Academia: five glowing year nodes along a track (Year 1 to 5), and what the programme holds. */
 export const sceneAcademia = () =>
-  `<div class="sc sc-daily sc-acad" aria-hidden="true"><div class="sc-track"><span class="sc-track-line"><i></i></span>${[1, 2, 3, 4, 5].map((y) => `<span class="sc-node" style="--n:${y}">Y${y}</span>`).join("")}</div><div class="sc-daily-row"><span class="sc-pill">5 years</span><span class="sc-pill">40 courses</span><span class="sc-pill sc-pill-xp">Every topic taught</span></div></div>`;
+  `<div class="sc sc-daily sc-acad" aria-hidden="true"><div class="sc-track"><span class="sc-track-line"><i></i></span>${[1, 2, 3, 4, 5].map((y) => `<span class="sc-node" style="--n:${y}">Y${y}</span>`).join("")}</div><div class="sc-daily-row"><span class="sc-pill">5 years</span><span class="sc-pill">47 courses</span><span class="sc-pill sc-pill-xp">Every topic taught</span></div></div>`;
 
 /** PNA Teacher: a question, a tap, the answer (English / Roman Urdu), +XP. */
 export const sceneTeacher = () =>

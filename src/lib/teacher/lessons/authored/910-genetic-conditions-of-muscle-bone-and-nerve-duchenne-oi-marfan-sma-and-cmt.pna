@@ -1,0 +1,39 @@
+slug: genetic-conditions-of-muscle-bone-and-nerve-duchenne-oi-marfan-sma-and-cmt
+title: Genetic Conditions of Muscle, Bone and Nerve — Duchenne, OI, Marfan, SMA and CMT
+area: Biochemistry
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: Some of the patients you will treat for life are born with a single changed gene. Knowing the main ones tells you what to protect and what to train. || Jin mareezon ka aap ko umar bhar ilaaj karna hai un mein se kuch ek badle huay gene ke saath paida hote hain. Bare conditions jaan kar pata chalta hai kya bachana aur kya train karna hai.
+goal: By the end, you'll name key genetic conditions of muscle, bone and nerve and the main rehabilitation priority for each. || End tak aap muscle, haddi aur nerve ki ahem genetic halaton ke naam aur har ek mein rehab ki pehli priority bata sakenge.
+
+say: **Duchenne muscular dystrophy** (X-linked, **dystrophin gene**): **progressive muscle weakness from early childhood**, **calf pseudohypertrophy**, **Gowers' sign**, later **heart and breathing muscle** weakness. **Spinal muscular atrophy (SMA)** (**SMN1 gene**, autosomal recessive): **loss of motor neurons**, floppy weakness; **new gene therapies** change the outlook. **Charcot-Marie-Tooth (CMT)** (mostly **PMP22**): slowly progressive **distal weakness, foot drop and high arches** with **sensory loss**. || **Duchenne muscular dystrophy** (X-linked, **dystrophin gene**): **bachpan se barhti muscle kamzori**, **calf ka phoolna**, **Gowers' sign**, baad mein **dil aur saans ke muscles** ki kamzori. **Spinal muscular atrophy (SMA)** (**SMN1 gene**, autosomal recessive): **motor neurons ka khatam hona**, dhili kamzori; **nayi gene therapies** nateeja badal rahi hain. **Charcot-Marie-Tooth (CMT)** (zyada tar **PMP22**): aahista barhti **door ki kamzori, foot drop aur uncha arch** aur **hissiyat ki kami**.
+say: **Osteogenesis imperfecta ("brittle bone", mostly COL1A1/COL1A2)**: **fragile bones, fractures with little force, blue sclerae, hearing loss**; handle gently and use **low-impact strengthening and water exercise**. **Marfan syndrome** (**FBN1**, autosomal dominant): **tall, long limbs, joint hypermobility, aortic root enlargement and lens dislocation**; **avoid heavy isometric or contact exercise**, and ask about **cardiac review**. General priorities: **preserve function, prevent contracture, protect the heart and lungs, avoid overwork weakness in dystrophy and support the family**. || **Osteogenesis imperfecta ("kamzor haddi", zyada tar COL1A1/COL1A2)**: **nazuk haddiyan, halki chot se fracture, neeli sclera, sunne ki kami**; narmi se sambhalein aur **kam impact strengthening aur paani ke exercises** karayein. **Marfan syndrome** (**FBN1**, autosomal dominant): **lamba qad, lambay haath paaon, joints ki laachakdari, aorta ki jar ka phailna aur lens ka khisak jana**; **bhaari isometric ya contact exercise se bachein** aur **dil ke review** ke baare mein poochein. Aam priorities: **kaam ki ability bachana, contracture rokna, dil aur lungs ki protection, dystrophy mein zyada mehnat se kamzori se bachna aur khandan ki madad**.
+analogy: A gene change is like **a typo in the building plan**: depending on the room it affects, you get weak walls (bone), weak beams (muscle) or faulty wiring (nerve). || Gene ki change **imarat ke naqshe mein ghalti** jaisi hai: jis kamre mein ho us ke hisaab se kamzor walls (haddi), kamzor beams (muscle) ya kharab wiring (nerve) milti hai.
+check: Duchenne muscular dystrophy involves which gene? || Duchenne muscular dystrophy mein kaunsa gene?
+ok: Dystrophin || Dystrophin || Yes. || Haan.
+no: FBN1 || FBN1 || No. || Nahi.
+no: PMP22 || PMP22 || No. || Nahi.
+check: Which exercise advice suits Marfan syndrome? || Marfan syndrome ke liye kaunsi exercise ki instructions sahi?
+ok: Avoid heavy isometric and contact exercise; check cardiac status || Bhaari isometric aur contact exercise se bachein; dil ka status dekhein || Yes. || Haan.
+no: Maximal heavy lifting for bone strength || Haddi ki taqat ke liye bhaari wazan || No. || Nahi.
+no: Contact sports for confidence || Aitemaad ke liye contact sports || No. || Nahi.
+mistake: Prescribing high-load eccentric training to a patient with dystrophy. || Dystrophy ke mareez ko zyada load wali eccentric training dena.
+check: Blue sclerae and repeated low-force fractures suggest: || Neeli sclera aur baar baar halki chot par fracture ka ishara:
+ok: Osteogenesis imperfecta || Osteogenesis imperfecta || Yes. || Haan.
+no: Marfan syndrome || Marfan syndrome || No. || Nahi.
+no: Spinal muscular atrophy || Spinal muscular atrophy || No. || Nahi.
+memory: **"Dystrophin muscle, collagen bone, FBN1 aorta."** || **"Dystrophin muscle, collagen haddi, FBN1 aorta."**
+clinic: **Ask the family about heart and breathing check-ups** before you plan strengthening. || **Taqat ki training se pehle khandan se dil aur saans ke check-ups ke baare mein poochein.**
+reveal: Why can over-working weak muscle hurt in Duchenne? || Duchenne mein kamzor muscle par zyada kaam nuqsan kyun deta hai? || Dystrophic fibres lack dystrophin, so heavy or eccentric loads tear the membrane and speed damage; gentle submaximal work is safer. || Dystrophic fibres mein dystrophin nahi hota, is liye bhaari ya eccentric load jhilli phaarta aur nuqsan tez karta hai; narm submaximal kaam mehfooz hai.
+summary: Single-gene conditions affect muscle, bone and nerve in predictable ways. || Ek gene ki halatein muscle, haddi aur nerve ko andaza lagane laiq tareeqay se mutassir karti hain.
+summary: Match exercise to the tissue at risk: gentle for dystrophic muscle, brittle bone and Marfan hearts. || Exercise ko kamzor tissue se milayein: dystrophic muscle, kamzor haddi aur Marfan dil ke liye narm.
+summary: Always include the family and check heart and breathing. || Hamesha khandan ko shamil karein aur dil aur saans dekhein.
+card: Duchenne gene? || Duchenne ka gene? || Dystrophin, X-linked. || Dystrophin, X-linked.
+card: OI hallmark? || OI ki nishani? || Brittle bone, blue sclerae. || Kamzor haddi, neeli sclera.
+card: Marfan risk? || Marfan ka khatra? || Aortic root enlargement. || Aorta ki jar ka phailna.
+card: CMT picture? || CMT ki tasveer? || Foot drop, high arches. || Foot drop, uncha arch.
+deeper: Muscle Contractile Proteins || /learn/muscle-contractile-proteins || The muscle machinery. || Muscle ki machinery.
+deeper: Collagen and Connective Tissue Proteins || /learn/collagen-and-connective-tissue-proteins || Tissue proteins. || Tissue ke proteins.
+source: Birnkrant DJ, et al. Diagnosis and management of Duchenne muscular dystrophy, part 1. Lancet Neurol 2018;17:251-67. || duchenne management
+source: Marini JC, et al. Osteogenesis imperfecta. Nat Rev Dis Primers 2017;3:17052. || osteogenesis imperfecta

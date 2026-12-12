@@ -1,0 +1,39 @@
+slug: heat-transfer-in-the-body-conduction-convection-radiation-and-evaporation
+title: Heat Transfer in the Body — Conduction, Convection, Radiation and Evaporation
+area: Electrotherapy
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: A hot pack, a fan and a hot-water bath all warm you, but each moves heat in a different way. Knowing the physics tells you how deep it goes and how safe it is. || Hot pack, pankha aur garam paani ka tub sab garmi dete hain, magar har ek garmi alag tareeqay se muntaqil karta hai. Physics jaanne se pata chalta hai garmi kitni gehri jati hai aur kitni mehfooz hai.
+goal: By the end, you'll name the four ways heat moves and link each to a physiotherapy modality and its safety. || End tak aap garmi ke muntaqil hone ke chaar tareeqay bata kar har ek ko physiotherapy modality aur us ki safety se jor sakenge.
+
+say: Heat moves by **conduction** (direct contact: **hot pack, paraffin wax, ice pack**), **convection** (moving fluid or air: **whirlpool, fan, fluidotherapy**), **radiation** (electromagnetic waves: **infrared lamp**, the sun) and **evaporation** (liquid turns to vapour and **takes heat away**: **vapocoolant spray, sweating**). **Conversion** is a fifth route: **ultrasound, shortwave and microwave** change other energy into heat **inside** the tissue. || Garmi **conduction** (seedhe chhoone se: **hot pack, paraffin wax, ice pack**), **convection** (behte paani ya hawa se: **whirlpool, pankha, fluidotherapy**), **radiation** (electromagnetic lehron se: **infrared lamp**, dhoop) aur **evaporation** (paani bhaap ban kar garmi **le jata hai**: **vapocoolant spray, pasina**) se muntaqil hoti hai. **Conversion** paanchwan raasta hai: **ultrasound, shortwave aur microwave** doosri tawanai ko tissue ke **andar** garmi mein badalte hain.
+say: **Surface agents** heat **skin and a few millimetres**; **fat is an insulator**, so a thick fat layer **reduces** deep heating, while **water-rich muscle** conducts better and **blood flow carries heat away**. **Therapeutic heating** aims for about **40 to 45 °C in the target tissue**; above **about 45 °C tissue is damaged**. Safety: **check sensation and circulation first**, use a **towel layer**, **never** over **impaired sensation, poor circulation or an area with no ability to report heat**, and **stop if the skin turns red-blotchy or painful**. || **Sathhi agents** **skin aur chand millimetre** garam karte hain; **charbi insulator** hai, is liye moti charbi ki tah **gehri garmi kam** kar deti hai, jabke **paani se bharpoor muscle** behtar conduct karta hai aur **khoon ka behao garmi door le jata hai**. **Ilaaji garmi** ka goal **hadaf tissue mein around 40 se 45 °C** hota hai; **around 45 °C se oopar tissue kharab ho jata hai**. Safety: **pehle hissiyat aur circulation dekhein**, **tauliye ki tah** rakhein, **kam hissiyat, kharab circulation ya jahan mareez garmi batane ke qabil na ho wahan kabhi nahi**, aur **skin dhabbay daar surkh ya dardnaak ho to rok dein**.
+analogy: Conduction is **touching a hot pan**, convection is **standing in a hot-air stream**, radiation is **feeling a fire from across the room**, and evaporation is **why wet skin feels cold in the wind**. || Conduction **garam tawe ko chhoona**, convection **garam hawa ke jhonke mein khade hona**, radiation **kamre ke paar se aag ki tapish mehsoos karna** aur evaporation **hawa mein geeli skin ka thandi lagna** hai.
+check: A hot pack warms the skin mainly by: || Hot pack skin ko zyada tar kaise garam karta hai?
+ok: Conduction || Conduction || Yes. || Haan.
+no: Radiation through the air || Hawa mein radiation || No. || Nahi.
+no: Evaporation || Evaporation || No. || Nahi.
+check: Why does a thick fat layer matter for deep heating? || Gehri garmi mein moti charbi ki tah kyun ahem hai?
+ok: Fat insulates and reduces heat reaching deeper tissue || Charbi insulate karti hai aur gehre tissue tak garmi kam pohnchne deti hai || Yes. || Haan.
+no: Fat conducts heat better than muscle || Charbi muscle se behtar conduct karti hai || No. || Nahi.
+no: Fat makes the skin colder || Charbi skin ko thanda kar deti hai || No. || Nahi.
+mistake: Applying a hot pack over an area with reduced sensation because "the patient said it feels fine". || Kam hissiyat wale hisse par hot pack lagana kyunke "mareez ne kaha theek lag raha hai".
+check: Tissue heating above which temperature risks damage? || Tissue ki garmi kis darje se oopar nuqsan ka khatra deti hai?
+ok: About 45 °C || Around 45 °C || Yes. || Haan.
+no: About 30 °C || Around 30 °C || No. || Nahi.
+no: About 37 °C || Around 37 °C || No. || Nahi.
+memory: **"Touch, flow, wave, vapour, convert."** || **"Chhoona, behao, lehar, bhaap, change."**
+clinic: **Test hot and cold sensation with two tubes** before heat, and recheck the skin after 5 minutes. || **Garmi se pehle do tubes se garam aur thanda hissiyat test karein** aur 5 minute baad skin dobara dekhein.
+reveal: Why does a fan make a hot patient feel cooler? || Pankha garam mareez ko thanda kyun mehsoos karata hai? || Moving air increases convection and evaporation of sweat, both of which remove heat from the skin. || Chalti hawa convection aur pasine ke evaporation ko barhati hai, aur dono skin se garmi door karte hain.
+summary: Heat moves by conduction, convection, radiation, evaporation and conversion. || Garmi conduction, convection, radiation, evaporation aur conversion se chalti hai.
+summary: Fat insulates and blood flow cools: depth of heating varies by person. || Charbi insulate aur khoon ka behao thanda karta hai: garmi ki gehrai insaan par depend karta hai.
+summary: Therapeutic range is about 40 to 45 degrees; always check sensation first. || Ilaaji range 40 se 45 degree hai; pehle hissiyat zaroor dekhein.
+card: Conduction? || Conduction? || Heat by contact. || Chhoone se garmi.
+card: Convection? || Convection? || Heat carried by moving fluid. || Behte maye se garmi.
+card: Evaporation? || Evaporation? || Liquid to vapour takes heat. || Maye se bhaap garmi le jati hai.
+card: Damage limit? || Nuqsan ki had? || About 45 °C. || Around 45 °C.
+deeper: Shortwave Diathermy || /learn/shortwave-diathermy-and-deep-heating || Deep heating. || Gehri garmi.
+deeper: Hydrotherapy and Aquatic Exercise || /learn/hydrotherapy-and-aquatic-exercise || Heat and water. || Garmi aur paani.
+source: Cameron MH. Physical Agents in Rehabilitation. 5th ed. Elsevier 2018; Ch 5 (thermal agents). || thermal agents physics
+source: Watson T. Electrotherapy: Evidence-Based Practice. 12th ed. Churchill Livingstone 2008. || heat transfer electrotherapy

@@ -1,0 +1,39 @@
+slug: how-ai-models-learn-training-testing-and-overfitting
+title: How AI Models Learn — Training, Testing and Overfitting
+area: Professional Practice
+level: Foundation
+best: 3rd year
+minutes: 8
+hook: An AI tool scores 99% in the company's demo and 70% in your clinic. The gap is almost always about how it was trained and tested. || Ek AI tool company ke demo mein 99% aur aap ke clinic mein 70% score karta hai. Ye farq lagbhag hamesha is se aata hai ke use kaise train aur test kiya gaya.
+goal: By the end, you'll describe training, validation and test sets and spot overfitting. || End tak aap training, validation aur test sets explain kar ke overfitting pehchan sakenge.
+
+say: A model **learns from a training set**: it adjusts internal numbers until its answers match the known answers. A **validation set** is used to **tune** it and a **test set**, **never seen during training**, gives the **honest score**. **Supervised learning** uses **labelled** examples (an X-ray marked "fracture" or "no fracture"); **unsupervised learning** finds **groups** without labels. **Labels are only as good as the people who made them.** || Model **training set se seekhta hai**: wo apne andar ke numbers tab tak badalta hai jab tak jawab maloom jawabon se mil na jayen. **Validation set** se use **theek** (tune) kiya jata hai aur **test set**, jo **training mein kabhi nahi dekha**, **imandar score** deta hai. **Supervised learning** **label shuda** misaalein use karti hai (X-ray jis par "fracture" ya "no fracture" likha ho); **unsupervised learning** bina labels ke **groups** dhoondti hai. **Labels utne hi achche jitne unhein banane wale log.**
+say: **Overfitting** means the model **memorised the training examples**, including their noise, so it scores **very high on training data but poorly on new patients**. Warning signs: a **big gap between training and test scores**, results from **one hospital only**, and **no external test**. Good models are tested on **new data from a different place and time**. || **Overfitting** ka matlab model ne **training ki misaalein (un ke shor samet) ratt li**, is liye wo **training data par bohat zyada magar naye mareezon par kamzor** score karta hai. Khatray ki nishaniyan: **training aur test score mein bara farq**, nateeje **sirf ek hospital** ke, aur **bahar ka test na hona**. Achche models **doosri jagah aur doosre waqt ke naye data** par test hote hain.
+analogy: Overfitting is like **memorising last year's answer key**: you ace that paper and fail the new one. || Overfitting **pichle saal ka answer key ratt lene** jaisa hai: wo paper top, naya paper fail.
+check: Which dataset gives the honest score of a model? || Model ka imandar score kaunsa dataset deta hai?
+ok: A test set never used in training || Aisa test set jo training mein kabhi use nahi hua || Yes. || Haan.
+no: The training set || Training set || No. || Nahi.
+no: Any set the developer chose after seeing the results || Jo developer ne nateeje dekhne ke baad chuna || No. || Nahi.
+check: A model scores 98% on training data and 65% on new data. This is: || Model training data par 98% aur naye data par 65% score karta hai. Ye hai:
+ok: Overfitting || Overfitting || Yes. || Haan.
+no: Excellent generalisation || Behtareen generalisation || No. || Nahi.
+no: Bias in the test set only || Sirf test set ki bias || No. || Nahi.
+mistake: Believing a headline accuracy figure without asking where the test data came from. || Ye poochay baghair ke test data kahan se aaya, akhbari accuracy figure par yaqeen kar lena.
+check: Supervised learning needs: || Supervised learning ko chahiye:
+ok: Labelled examples || Label shuda misaalein || Yes. || Haan.
+no: No data at all || Bilkul data nahi || No. || Nahi.
+no: Only the final answers from users || Sirf users ke aakhri jawab || No. || Nahi.
+memory: **"Train to learn, test to judge, external to trust."** || **"Seekhne ke liye train, parakhne ke liye test, bharose ke liye external."**
+clinic: **Ask the vendor:** tested on which patients, which hospitals and which years? || **Vendor se poochein:** kin mareezon, kin hospitals aur kin saalon par test hua?
+reveal: Why can a model tested on its own hospital still mislead you? || Apne hi hospital par test hone wala model phir bhi kyun gumrah kar sakta hai? || Patients, scanners and habits differ between sites; a model can learn site quirks instead of disease, so only external testing shows whether it travels. || Mareez, scanners aur aadatein jagah jagah different hain; model bimari ki jagah site ki khasusiyat seekh sakta hai, is liye sirf external test batata hai ke wo doosri jagah chalega ya nahi.
+summary: Models learn on training data and are judged on unseen test data. || Models training data par seekhte aur unseen test data par parakhe jate hain.
+summary: Overfitting is memorising: high training score, poor new-patient score. || Overfitting ratt lena hai: training score zyada, naye mareez par kam.
+summary: Ask for external testing before trusting an accuracy claim. || Accuracy ke daawe par yaqeen se pehle external testing poochein.
+card: Test set? || Test set? || Data never seen in training. || Jo training mein nahi dekha.
+card: Overfitting? || Overfitting? || Memorised training data. || Training data ratt liya.
+card: Supervised learning? || Supervised learning? || Learns from labelled examples. || Label shuda misaalon se seekhti hai.
+card: External validation? || External validation? || Tested at another place and time. || Doosri jagah aur waqt par test.
+deeper: Sampling Bias and Generalisability || /learn/sampling-bias-and-generalisability || Who the data really covers. || Data asal mein kis ko cover karta hai.
+deeper: Probability and the Normal Distribution || /learn/probability-and-the-normal-distribution || Numbers behind the scores. || Scores ke peechay ke numbers.
+source: Goodfellow I, Bengio Y, Courville A. Deep Learning. MIT Press 2016; Ch 5 (generalisation). || overfitting generalisation
+source: Collins GS, et al. TRIPOD+AI statement. BMJ 2024;385:e078378. || tripod ai reporting
