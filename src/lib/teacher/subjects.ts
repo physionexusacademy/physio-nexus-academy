@@ -20,6 +20,7 @@ export type SubjectId =
   | "research"
   | "mphil-msk"
   | "mphil-neuro"
+  | "mphil-sdg"
   | "safety"
   | "career";
 
@@ -228,6 +229,19 @@ export const subjects: Subject[] = [
       { id: "mn-pd", title: "Parkinson's disease", titleUr: "Parkinson's disease", areas: ["MPhil Neuro · Parkinson's Disease"] },
       { id: "mn-ms", title: "Multiple sclerosis", titleUr: "Multiple sclerosis", areas: ["MPhil Neuro · Multiple Sclerosis"] },
       { id: "mn-dementia", title: "Dementia and epilepsy", titleUr: "Dementia aur epilepsy", areas: ["MPhil Neuro · Dementia & Epilepsy"] },
+    ],
+  },
+  {
+    id: "mphil-sdg", title: "MPhil Sustainable Development Goals", titleUr: "MPhil Sustainable Development Goals",
+    tagline: "Postgraduate public health, taught step by step: the nine targets of SDG 3, levels of prevention, innovation and AI, global health governance, and pollution and resources.", taglineUr: "Postgraduate public health, qadam ba qadam: SDG 3 ke nau targets, prevention ke levels, innovation aur AI, global health governance, aur pollution aur resources.",
+    icon: "activity", glow: ["#2ee6d6", "#38bdf8"],
+    credit: "Based on five postgraduate course handouts (SDG 3 targets, levels of prevention, innovation and AI in health, global health governance, pollution and resource depletion), rewritten and expanded as original teaching content by PNA. Pakistan figures come from course slides and the sources named in each lesson: check the original source before citing.",
+    units: [
+      { id: "sdg-targets", title: "Targets of SDG 3", titleUr: "SDG 3 ke targets", areas: ["MPhil SDG · SDG 3 Targets"] },
+      { id: "sdg-prevention", title: "Levels of prevention", titleUr: "Prevention ke levels", areas: ["MPhil SDG · Levels of Prevention"] },
+      { id: "sdg-innovation", title: "Innovation, technology and AI", titleUr: "Innovation, technology aur AI", areas: ["MPhil SDG · Innovation and AI"] },
+      { id: "sdg-governance", title: "Global health governance and policy", titleUr: "Global health governance aur policy", areas: ["MPhil SDG · Global Health Governance"] },
+      { id: "sdg-pollution", title: "Pollution, resources and health", titleUr: "Pollution, resources aur sehat", areas: ["MPhil SDG · Pollution and Resources"] },
     ],
   },
   {

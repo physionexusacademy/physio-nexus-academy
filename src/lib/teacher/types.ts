@@ -162,7 +162,12 @@ export type TeacherArea =
   | "MPhil Neuro · Technology"
   | "MPhil Neuro · Parkinson's Disease"
   | "MPhil Neuro · Multiple Sclerosis"
-  | "MPhil Neuro · Dementia & Epilepsy";
+  | "MPhil Neuro · Dementia & Epilepsy"
+  | "MPhil SDG · SDG 3 Targets"
+  | "MPhil SDG · Levels of Prevention"
+  | "MPhil SDG · Innovation and AI"
+  | "MPhil SDG · Global Health Governance"
+  | "MPhil SDG · Pollution and Resources";
 
 export type TeacherLesson = {
   slug: string;
