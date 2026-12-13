@@ -17,7 +17,7 @@ const isHeading = (l: string) => l.length >= 3 && l.length <= 80 && !/[.,;:]$/.t
 const CHUNK = 1300;
 
 /** Splits the notes into sections of about a page-third each, at paragraph or sentence edges. */
-function toSections(raw: string): Section[] {
+export function toSections(raw: string): Section[] {
   const marked = raw.replace(/\r/g, "").split("\n").map((l) => (isHeading(l.trim()) ? `\n\n\u0001${l.trim()}\n\n` : l)).join("\n");
   const paragraphs = marked.split(/\n{2,}|\n(?=[A-Z0-9][^\n]{0,70}\n)/).map((p) => p.replace(/\s+/g, " ").trim()).filter((p) => p.length > 0);
   const out: { text: string; chapter?: string }[] = [];
@@ -44,7 +44,7 @@ type PdfJs = {
 };
 
 /** The PDF reader is a static file loaded in the browser only when a PDF is chosen, so it never enters the server bundle. */
-async function pdfToText(file: File, onPage: (done: number, total: number) => void): Promise<string> {
+export async function pdfToText(file: File, onPage: (done: number, total: number) => void): Promise<string> {
   const url = new URL("/pdfjs/pdf.min.mjs", window.location.origin).href;
   const pdfjs = (await import(/* webpackIgnore: true */ url)) as PdfJs;
   pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
