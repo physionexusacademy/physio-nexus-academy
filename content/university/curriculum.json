@@ -1370,6 +1370,10 @@
         {
          "t": "Muscle proteins: actin, myosin and titin",
          "lesson": "muscle-contractile-proteins"
+        },
+        {
+         "t": "The Pentose Phosphate Pathway and NADPH — The Cell's Repair and Defence Supplier",
+         "lesson": "pentose-phosphate-pathway-and-nadph-the-cells-repair-and-defence-supplier"
         }
        ]
       },
@@ -1436,6 +1440,18 @@
         {
          "t": "Fed and fasting states",
          "lesson": "fed-and-fasting-metabolism"
+        },
+        {
+         "t": "Integrating Metabolism Across Organs — Cori Cycle, Alanine Cycle and Who Burns What",
+         "lesson": "integrating-metabolism-across-organs-cori-cycle-alanine-cycle-and-who-burns-what"
+        },
+        {
+         "t": "The Biochemistry of Muscle Fatigue and Cramps — What Really Limits Performance",
+         "lesson": "the-biochemistry-of-muscle-fatigue-and-cramps-what-really-limits-performance"
+        },
+        {
+         "t": "AMPK, mTOR and Mitochondrial Biogenesis — The Molecular Signals of Training",
+         "lesson": "ampk-mtor-and-mitochondrial-biogenesis-the-molecular-signals-of-training"
         }
        ]
       },
@@ -1477,6 +1493,10 @@
         {
          "t": "Cholesterol and lipoproteins",
          "lesson": "cholesterol-and-lipoproteins"
+        },
+        {
+         "t": "Prostaglandins and the Arachidonic Acid Cascade — How NSAIDs and Steroids Work",
+         "lesson": "prostaglandins-and-the-arachidonic-acid-cascade-how-nsaids-and-steroids-work"
         }
        ]
       },
@@ -1506,6 +1526,14 @@
         {
          "t": "Weight and joint health",
          "lesson": "weight-and-joint-health"
+        },
+        {
+         "t": "Free Radicals, Oxidative Stress and Antioxidants — What Exercise and Ageing Do",
+         "lesson": "free-radicals-oxidative-stress-and-antioxidants-what-exercise-and-ageing-do"
+        },
+        {
+         "t": "Ageing Biochemistry — Glycation, Sarcopenia and Why Collagen Stiffens",
+         "lesson": "ageing-biochemistry-glycation-sarcopenia-and-why-collagen-stiffens"
         }
        ]
       },
@@ -1535,6 +1563,18 @@
         {
          "t": "Steroids and injections: what they do to tissue",
          "lesson": "steroids-and-injections"
+        },
+        {
+         "t": "Plasma Proteins — Albumin, Globulins, Acute-Phase Proteins and Why Oedema Forms",
+         "lesson": "plasma-proteins-albumin-globulins-and-acute-phase-proteins-and-why-oedema-forms"
+        },
+        {
+         "t": "Bone Turnover Markers and the Biochemistry of Bone Matrix and Mineralisation",
+         "lesson": "bone-turnover-markers-and-the-biochemistry-of-bone-matrix-and-mineralisation"
+        },
+        {
+         "t": "Metabolic Muscle Diseases — McArdle Disease, Carnitine Deficiency and Mitochondrial Myopathy",
+         "lesson": "metabolic-muscle-diseases-mcardle-disease-carnitine-deficiency-and-mitochondrial-myopathy"
         }
        ]
       },

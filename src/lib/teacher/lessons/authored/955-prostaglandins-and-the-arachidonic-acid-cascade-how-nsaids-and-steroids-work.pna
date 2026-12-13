@@ -1,0 +1,39 @@
+slug: prostaglandins-and-the-arachidonic-acid-cascade-how-nsaids-and-steroids-work
+title: Prostaglandins and the Arachidonic Acid Cascade — How NSAIDs and Steroids Work
+area: Biochemistry
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: Aspirin, diclofenac and steroid injections all calm inflammation, but they block different steps of one chemical chain. Seeing the chain explains their side effects. || Aspirin, diclofenac aur steroid injection sab inflammation ko sukoon dete hain, magar ek hi kimyayi zanjeer ke different qadam rokte hain. Zanjeer dekh kar un ke side effects samajh aate hain.
+goal: By the end, you'll trace the arachidonic acid cascade and explain how NSAIDs, COX-2 inhibitors and corticosteroids act and why they cause their side effects. || End tak aap arachidonic acid cascade ka raasta bata kar samjha sakenge ke NSAIDs, COX-2 inhibitors aur corticosteroids kaise kaam karte hain aur side effects kyun hote hain.
+
+say: **Phospholipase A2** frees **arachidonic acid** from cell membranes after injury. **COX enzymes (COX-1 and COX-2)** turn it into **prostaglandins and thromboxane**; **lipoxygenase** makes **leukotrienes**. **Prostaglandins (PGE2)** cause **vasodilation, swelling, fever and pain sensitisation**; **prostacyclin (PGI2)** **dilates vessels and stops platelets**; **thromboxane A2** **makes platelets clump**. **COX-1 is always on** (**stomach lining protection, platelets, kidney blood flow**); **COX-2 is induced at inflammation**. || **Phospholipase A2** chot ke baad cell membrane se **arachidonic acid** azad karta hai. **COX enzymes (COX-1 aur COX-2)** isay **prostaglandins aur thromboxane** mein badalte hain; **lipoxygenase** **leukotrienes** banata hai. **Prostaglandins (PGE2)** **tubes chaudi, sujan, bukhar aur dard ki sensitivity** paida karte hain; **prostacyclin (PGI2)** **tubes chaudi karta aur platelets rokta** hai; **thromboxane A2** **platelets ko jama** karta hai. **COX-1 hamesha on** hai (**pait ki parat ki protection, platelets, gurde ka khoon**); **COX-2 inflammation mein zyada** banta hai.
+say: **NSAIDs** (**ibuprofen, diclofenac, naproxen**) block **COX-1 and COX-2**: they **reduce pain and swelling** but can **irritate the stomach, raise bleeding tendency and reduce kidney blood flow**. **Aspirin** blocks **COX irreversibly**, so **platelets are affected for their 7 to 10-day life** (**used at low dose to prevent clots**). **COX-2 inhibitors (celecoxib, etoricoxib)** spare the stomach but may **raise heart risk**. **Corticosteroids** act **higher up**: they **switch off phospholipase A2 and many inflammatory genes**, so **block both prostaglandins and leukotrienes**, but have **wider side effects**. **Never advise starting or stopping these medicines; refer to doctor or pharmacist.** || **NSAIDs** (**ibuprofen, diclofenac, naproxen**) **COX-1 aur COX-2** dono rokte hain: **dard aur sujan kam** karte hain magar **pait ko tang, khoon behne ka trend barhate aur gurde ka khoon kam** kar sakte hain. **Aspirin** **COX ko hamesha ke liye** rokti hai, is liye **platelets par un ki 7 se 10 din ki umar tak asar** rehta hai (**kam dose mein clot se bachao ke liye**). **COX-2 inhibitors (celecoxib, etoricoxib)** pait ko bachate hain magar **dil ka khatra barha** sakte hain. **Corticosteroids** **oopar ke stage par** kaam karte hain: **phospholipase A2 aur kai inflammation ke genes band** karte hain, is liye **prostaglandins aur leukotrienes dono rokte** hain, magar **side effects zyada wasee** hain. **In dawaon ko shuru ya band karne ka mashwara kabhi na dein; doctor ya pharmacist ko refer karein.**
+analogy: The cascade is a **factory line**: steroids shut the **front gate**, NSAIDs jam the **middle machine**, and the side effects depend on which machine also made something useful. || Cascade **factory ki line** hai: steroids **samne ka gate** band karte hain, NSAIDs **beech ki machine** jam karte hain, aur side effects is par hain ke wo machine kuch faida mand bhi bana rahi thi.
+check: Which enzymes do NSAIDs block? || NSAIDs kaun se enzymes rokte hain?
+ok: COX-1 and COX-2 || COX-1 aur COX-2 || Yes. || Haan.
+no: Phospholipase only || Sirf phospholipase || No. || Nahi.
+no: Lipase || Lipase || No. || Nahi.
+check: Why can NSAIDs irritate the stomach? || NSAIDs pait ko kyun tang karte hain?
+ok: They block protective COX-1 prostaglandins || Wo protective COX-1 prostaglandins rokte hain || Yes. || Haan.
+no: They make acid directly || Wo seedha tezab banate hain || No. || Nahi.
+no: They dissolve mucus || Wo balgham ghulate hain || No. || Nahi.
+mistake: Advising a patient with stomach ulcers or kidney disease to take NSAIDs for pain. || Pait ke alsar ya gurde ki bimari wale mareez ko dard ke liye NSAIDs lene ka mashwara dena.
+check: Which step do corticosteroids act on? || Corticosteroids kis stage par kaam karte hain?
+ok: Upstream, blocking phospholipase A2 and inflammatory genes || Oopar, phospholipase A2 aur inflammation ke genes rokte hain || Yes. || Haan.
+no: Only COX-2 || Sirf COX-2 || No. || Nahi.
+no: Only platelets || Sirf platelets || No. || Nahi.
+memory: **"Membrane, arachidonic, COX, prostaglandin."** || **"Membrane, arachidonic, COX, prostaglandin."**
+clinic: When a patient on **NSAIDs reports black stools, stomach pain or reduced urine**, **stop the session and refer urgently**. || Agar **NSAIDs lene wala mareez kala pakhana, pait dard ya peshab kam** bataye to **session rokein aur fori refer** karein.
+reveal: Why does low-dose aspirin protect against clots? || Kam dose aspirin clot se kyun bachati hai? || It irreversibly blocks platelet COX-1, so platelets cannot make thromboxane A2 for their whole life. || Ye platelet COX-1 ko hamesha ke liye rokti hai, is liye platelets apni poori umar thromboxane A2 nahi bana sakte.
+summary: Membrane damage releases arachidonic acid, which COX turns into prostaglandins and thromboxane. || Membrane ke nuqsan se arachidonic acid niklta hai jise COX prostaglandins aur thromboxane mein badalta hai.
+summary: NSAIDs block COX; COX-1 blockade explains stomach, kidney and bleeding effects. || NSAIDs COX rokte hain; COX-1 ki barrier pait, gurde aur khoon behne ke asar batati hai.
+summary: Corticosteroids act upstream and have wider effects; never start or stop drugs for patients. || Corticosteroids oopar kaam karte hain aur wasee asar rakhte hain; mareez ke liye dawai shuru ya band na karein.
+card: COX? || COX? || Makes prostaglandins. || Prostaglandins banata hai.
+card: NSAID side effect? || NSAID ka side effect? || Stomach, kidney, bleeding. || Pait, gurda, khoon behna.
+card: Steroid site? || Steroid ki jagah? || Upstream: PLA2 and genes. || Oopar: PLA2 aur genes.
+card: Aspirin? || Aspirin? || Irreversible COX block. || COX ki hamesha ke liye barrier.
+deeper: Painkillers and NSAIDs || /learn/painkillers-and-nsaids || Clinical use. || Clinical istemal.
+deeper: Steroids and Injections || /learn/steroids-and-injections || Steroid effects. || Steroid ke asar.
+source: Nelson DL, Cox MM. Lehninger Principles of Biochemistry. 8th ed. W.H. Freeman 2021; Ch 21. || eicosanoids
+source: Ricciotti E, FitzGerald GA. Prostaglandins and inflammation. Arterioscler Thromb Vasc Biol 2011;31:986-1000. || prostaglandins inflammation

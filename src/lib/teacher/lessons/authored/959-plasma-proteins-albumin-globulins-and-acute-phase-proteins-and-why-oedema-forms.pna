@@ -1,0 +1,39 @@
+slug: plasma-proteins-albumin-globulins-and-acute-phase-proteins-and-why-oedema-forms
+title: Plasma Proteins — Albumin, Globulins, Acute-Phase Proteins and Why Oedema Forms
+area: Biochemistry
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: A swollen ankle can come from a clot, a failing heart or a low-protein blood. Plasma proteins decide which fluid stays in the vessel and which leaks out. || Soja hua takhna clot, dil ki kamzori ya kam protein wale khoon se ho sakta hai. Plasma proteins tay karte hain kaun sa fluid naliyon mein rahe aur kaun bahar ristey.
+goal: By the end, you'll name the main plasma proteins, explain oncotic pressure and interpret albumin and CRP in context. || End tak aap mukhya plasma proteins ke naam bata kar oncotic pressure samjha sakenge aur albumin aur CRP ko context mein parh sakenge.
+
+say: **Plasma proteins (about 60 to 80 g/L)** are made mostly by the **liver**. **Albumin (35 to 50 g/L)** is the **most abundant**: it **holds fluid in vessels (oncotic pressure)** and **carries drugs, calcium, bilirubin and fatty acids**. **Globulins**: **α and β** (**transport proteins** like **transferrin and ceruloplasmin**, **clotting factors**) and **γ-globulins** (**antibodies, immunoglobulins**). **Fibrinogen** forms **clots**. || **Plasma proteins (around 60 se 80 g/L)** zyada tar **liver** banata hai. **Albumin (35 se 50 g/L)** **sab se zyada** hai: ye **fluid ko naliyon mein roke rakhta hai (oncotic pressure)** aur **dawaen, calcium, bilirubin aur fatty acids** le jata hai. **Globulins**: **α aur β** (**transferrin aur ceruloplasmin jaise transport proteins**, **clotting factors**) aur **γ-globulins** (**antibodies, immunoglobulins**). **Fibrinogen** **clot** banata hai.
+say: **Low albumin** (**liver disease, kidney protein loss (nephrotic syndrome), malnutrition, chronic inflammation, burns**) lowers **oncotic pressure**, so **fluid leaks into tissue (oedema), often in the legs, lower back and face**. **Acute-phase proteins** (**CRP, fibrinogen, ferritin**) **rise** with **infection, injury or inflammation**, while **albumin falls** (a **"negative" acute-phase protein**). **Raised CRP is non-specific**, so **interpret with symptoms**. **New unexplained bilateral leg swelling needs medical review** rather than **exercise alone**. || **Kam albumin** (**liver ki bimari, gurde se protein ka nikalna (nephrotic syndrome), kam khorak, lagataar inflammation, jalna**) **oncotic pressure** kam karti hai, is liye **fluid tissue mein ristey hain (oedema), aksar taangon, kamar ke neeche aur chehre par**. **Acute-phase proteins** (**CRP, fibrinogen, ferritin**) **infection, chot ya inflammation** mein **barhte** hain jabke **albumin girta hai** (**"negative" acute-phase protein**). **CRP ka barhna ghair-makhsoos** hai, is liye **alamaton ke saath parhein**. **Dono taangon ki nayi be-wajah sujan** ko **sirf warzish** ke bajaye **medical review** chahiye.
+analogy: Albumin is a **sponge in the pipes**: it keeps water in the circulation; with too little sponge, water seeps into the surrounding soil (tissue). || Albumin **pipon mein sponge** hai: paani ko circulation mein rakhta hai; sponge kam ho to paani aas paas ki mitti (tissue) mein ris jata hai.
+check: Which protein is most responsible for oncotic pressure? || Oncotic pressure ke liye sab se zyada kaun sa protein zimmedar hai?
+ok: Albumin || Albumin || Yes. || Haan.
+no: Fibrinogen || Fibrinogen || No. || Nahi.
+no: Immunoglobulin G || Immunoglobulin G || No. || Nahi.
+check: Low albumin typically causes: || Kam albumin aam taur par kya karti hai?
+ok: Oedema || Oedema || Yes. || Haan.
+no: Dehydration || Pani ki kami || No. || Nahi.
+no: Higher oncotic pressure || Zyada oncotic pressure || No. || Nahi.
+mistake: Treating bilateral leg swelling with leg exercises and compression without checking for heart, kidney or liver causes. || Dono taangon ki sujan ka ilaaj dil, gurde ya liver ki wajah dekhe baghair taangon ki warzish aur compression se karna.
+check: CRP is a: || CRP kya hai?
+ok: Positive acute-phase protein || Positive acute-phase protein || Yes. || Haan.
+no: Clotting factor only || Sirf clotting factor || No. || Nahi.
+no: Antibody || Antibody || No. || Nahi.
+memory: **"Albumin holds water; low albumin lets it leak."** || **"Albumin paani rokta hai; kam albumin ristne deta hai."**
+clinic: For **new bilateral pitting oedema**, **ask about breathlessness, urine changes, alcohol and diet**, **check weight and blood pressure** and **refer** before starting compression. || **Naye dono taraf pitting oedema** mein **saans phoolna, peshab ki change, sharab aur khorak** poochhein, **wazan aur blood pressure dekhein** aur compression se pehle **refer** karein.
+reveal: Why can serum albumin fall during acute infection even if the patient eats normally? || Mamooli khane ke bawajood acute infection mein serum albumin kyun gir sakta hai? || Inflammation shifts liver production toward acute-phase proteins and increases albumin leakage from vessels. || Inflammation liver ki paidawar acute-phase proteins ki taraf moor deti hai aur naliyon se albumin ka rissna barhati hai.
+summary: Plasma proteins include albumin, globulins and fibrinogen, mostly made in the liver. || Plasma proteins mein albumin, globulins aur fibrinogen hain jo zyada tar liver banata hai.
+summary: Albumin keeps fluid in vessels; low albumin causes oedema. || Albumin fluid ko naliyon mein rakhta hai; kam albumin oedema karti hai.
+summary: CRP and fibrinogen rise and albumin falls in inflammation; interpret with symptoms. || Inflammation mein CRP aur fibrinogen barhte, albumin girti hai; alamaton ke saath parhein.
+card: Albumin? || Albumin? || Main oncotic protein. || Mukhya oncotic protein.
+card: Low albumin sign? || Kam albumin ki sign? || Oedema. || Oedema.
+card: CRP? || CRP? || Acute-phase marker. || Acute-phase nishan.
+card: γ-globulins? || γ-globulins? || Antibodies. || Antibodies.
+deeper: Plasma and Blood Cells || /learn/plasma-blood-cells || Blood components. || Khoon ke hisse.
+deeper: Inflammatory Markers and Blood Count || /learn/inflammatory-markers-and-blood-count || Using CRP. || CRP ka istemal.
+source: Burtis CA, Bruns DE (eds). Tietz Fundamentals of Clinical Chemistry. 7th ed. Elsevier 2014; Ch 19. || plasma proteins
+source: Levitt DG, Levitt MD. Human serum albumin homeostasis. Int J Gen Med 2016;9:229-255. || serum albumin

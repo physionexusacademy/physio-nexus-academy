@@ -1,0 +1,39 @@
+slug: ampk-mtor-and-mitochondrial-biogenesis-the-molecular-signals-of-training
+title: AMPK, mTOR and Mitochondrial Biogenesis — The Molecular Signals of Training
+area: Biochemistry
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: Endurance work builds mitochondria; strength work builds muscle protein. Two different chemical switches explain why the training type matters. || Endurance mitochondria banata hai; taqat ka kaam muscle protein banata hai. Do alag kimyayi switches batate hain ke training ki qism kyun ahem hai.
+goal: By the end, you'll describe AMPK and mTOR signalling and link them to endurance and strength adaptations and recovery habits. || End tak aap AMPK aur mTOR signalling bata kar un ko endurance aur strength adaptations aur recovery ki adaton se jor sakenge.
+
+say: **AMPK (AMP-activated protein kinase)** is the **cell's fuel gauge**: when **ATP falls and AMP rises** (during **endurance exercise or fasting**), AMPK **switches on energy-making** (**glucose uptake, fat oxidation**) and **switches off energy-using growth**. It also **activates PGC-1α**, the **master regulator of mitochondrial biogenesis**, so **repeated endurance training builds more and better mitochondria**, **more capillaries and better fat use**. || **AMPK (AMP-activated protein kinase)** **cell ka fuel gauge** hai: jab **ATP gire aur AMP barhe** (**endurance warzish ya roze mein**), AMPK **tawanai banane wale amal on** karta hai (**glucose uptake, fat oxidation**) aur **tawanai kharch karne wali growth band** karta hai. Ye **PGC-1α** ko bhi **fa'al** karta hai jo **mitochondria ki paidawar ka master regulator** hai, is liye **baar baar endurance training zyada aur behtar mitochondria**, **zyada capillaries aur behtar fat istemal** banati hai.
+say: **mTORC1** is the **growth switch**: **mechanical tension (resistance exercise), amino acids (especially leucine) and insulin** activate it, and it **switches on muscle protein synthesis**. **Muscle protein synthesis stays raised for about 24 to 48 hours after strength training**, which is why **protein spread across the day and adequate recovery** help. The two pathways **partly compete**: **very high-volume endurance on top of strength training can blunt hypertrophy (the interference effect)**, so **separate sessions or choose the main goal**. **Ageing blunts mTOR response (anabolic resistance)**, so **older adults need slightly more protein and heavier loading**. || **mTORC1** **growth ka switch** hai: **mechanical tension (resistance warzish), amino acids (khaas taur par leucine) aur insulin** isay on karte hain aur ye **muscle protein synthesis on** karta hai. **Taqat ki training ke baad muscle protein synthesis around 24 se 48 ghante zyada rehti hai**, isi liye **din bhar protein ki taqseem aur kafi recovery** madad deti hain. Dono raste **aanshik muqabla** karte hain: **taqat ki training ke saath bohat zyada endurance hypertrophy ko kamzor kar sakti hai (interference effect)**, is liye **alag sessions ya mukhya hadaf chunein**. **Umar mTOR response kamzor karti hai (anabolic resistance)**, is liye **bade logon ko zara zyada protein aur bhari load** chahiye.
+analogy: AMPK is the **"low fuel" warning that makes you build more power stations**; mTOR is the **"construction crew" that builds muscle when the materials and tension arrive**. || AMPK **"fuel kam"** ki warning hai jo **zyada bijli ghar banwati** hai; mTOR wo **tameeri team** hai jo maal aur tension aane par muscle banati hai.
+check: Which molecule is the master regulator of mitochondrial biogenesis? || Mitochondria ki paidawar ka master regulator kaun hai?
+ok: PGC-1α || PGC-1α || Yes. || Haan.
+no: Insulin only || Sirf insulin || No. || Nahi.
+no: Creatine kinase || Creatine kinase || No. || Nahi.
+check: What mainly activates mTORC1 in muscle? || Muscle mein mTORC1 ko zyada tar kya fa'al karta hai?
+ok: Mechanical tension and leucine || Mechanical tension aur leucine || Yes. || Haan.
+no: Fasting alone || Sirf roza || No. || Nahi.
+no: Low blood oxygen || Khoon mein oxygen ki kami || No. || Nahi.
+mistake: Doing a long run immediately before the main strength session and expecting full strength gains. || Taqat ke mukhya session se pehle lambi daur laga kar poori taqat ke faide ki umeed rakhna.
+check: The interference effect refers to: || Interference effect kya hai?
+ok: Very high endurance volume blunting strength gains || Bohat zyada endurance ka taqat ke faide kamzor karna || Yes. || Haan.
+no: Strength training improving endurance || Taqat ki training se endurance behtar hona || No. || Nahi.
+no: No adaptation to training || Training se koi adaptation nahi || No. || Nahi.
+memory: **"AMPK builds engines; mTOR builds muscle."** || **"AMPK engine banata hai; mTOR muscle."**
+clinic: For an **older patient**, schedule **heavier resistance work** plus **protein with each meal**, and **space aerobic and strength days** if possible. || **Bade mareez** ke liye **bhari resistance kaam** aur **har khane ke saath protein** rakhein aur mumkin ho to **aerobic aur taqat ke din alag** karein.
+reveal: Why do older adults need a stronger training stimulus to build muscle? || Bade logon ko muscle banane ke liye zyada taqatwar training ishara kyun chahiye? || Anabolic resistance means their mTOR response to the same load and protein is smaller. || Anabolic resistance ka matlab hai ke un ka mTOR response wohi load aur protein par chhota hota hai.
+summary: AMPK senses low energy and drives mitochondrial biogenesis through PGC-1α. || AMPK kam tawanai bhanp kar PGC-1α ke through mitochondria banata hai.
+summary: mTORC1 responds to tension, leucine and insulin to build muscle protein. || mTORC1 tension, leucine aur insulin par muscle protein banata hai.
+summary: The pathways compete a little; ageing blunts mTOR so older adults need more stimulus. || Raaste thora muqabla karte hain; umar mTOR kamzor karti hai to bade logon ko zyada ishara chahiye.
+card: AMPK? || AMPK? || Cell fuel gauge. || Cell ka fuel gauge.
+card: PGC-1α? || PGC-1α? || Mitochondrial biogenesis. || Mitochondria ki paidawar.
+card: mTORC1? || mTORC1? || Muscle growth switch. || Muscle growth ka switch.
+card: Anabolic resistance? || Anabolic resistance? || Blunted response with age. || Umar ke saath kamzor response.
+deeper: Endurance Training Adaptations || /learn/endurance-training-adaptations || Mitochondrial changes. || Mitochondria ki changes.
+deeper: Strength Training Adaptations || /learn/strength-training-adaptations || Muscle growth. || Muscle ki growth.
+source: Hawley JA et al. Integrative biology of exercise. Cell 2014;159:738-749. || exercise molecular signalling
+source: Hughes DC, Ellefsen S, Baar K. Adaptations to endurance and strength training. Cold Spring Harb Perspect Med 2018;8:a029769. || training adaptations

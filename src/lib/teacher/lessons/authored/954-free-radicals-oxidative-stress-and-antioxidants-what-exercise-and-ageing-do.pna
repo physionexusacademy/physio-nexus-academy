@@ -1,0 +1,39 @@
+slug: free-radicals-oxidative-stress-and-antioxidants-what-exercise-and-ageing-do
+title: Free Radicals, Oxidative Stress and Antioxidants — What Exercise and Ageing Do
+area: Biochemistry
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: Exercise makes free radicals, yet exercise is healthy. The dose matters, and antioxidant pills may blunt the benefit. || Warzish free radicals banati hai, phir bhi warzish sehat bakhsh hai. Dose ahem hai aur antioxidant goliyan faida kam kar sakti hain.
+goal: By the end, you'll explain what free radicals are, how antioxidant defences work and why supplements are not a simple answer. || End tak aap bata sakenge ke free radicals kya hain, antioxidant difa kaise kaam karta hai aur supplements aasan hal kyun nahi.
+
+say: **Free radicals** are molecules with an **unpaired electron**, so they **steal electrons** from lipids, proteins and DNA. The main **reactive oxygen species (ROS)** are **superoxide, hydrogen peroxide and the hydroxyl radical**; **mitochondria leak 1 to 2% of oxygen as ROS** during normal respiration, and **more during hard exercise, inflammation, smoking and ischaemia–reperfusion**. Damage includes **lipid peroxidation of membranes**, **protein oxidation** and **DNA mutation**. || **Free radicals** wo molecules hain jin ka **electron akela** hota hai, is liye wo lipids, proteins aur DNA se **electron chheenti** hain. Mukhya **reactive oxygen species (ROS)** **superoxide, hydrogen peroxide aur hydroxyl radical** hain; **mitochondria normal saans mein 1 se 2% oxygen ROS ki shakal mein ristey hain** aur **sakht warzish, inflammation, smoking aur ischaemia–reperfusion mein zyada**. Nuqsan mein **membranon ka lipid peroxidation**, **protein oxidation** aur **DNA mein mutation** shamil hain.
+say: **Defences**: **enzymes** (**superoxide dismutase, catalase, glutathione peroxidase**) and **antioxidant molecules** (**glutathione, vitamin C, vitamin E, beta-carotene, uric acid**). **Oxidative stress** is when **ROS exceed defences**, linked to **ageing, atherosclerosis, diabetes complications, neurodegeneration and muscle damage**. **Moderate regular exercise raises the body's own defences** and acts as a **signal for adaptation**; **large doses of vitamin C and E may blunt training adaptation**. **Food sources** (**fruit, vegetables, nuts, olive oil**) are preferred to **high-dose pills**. || **Difa**: **enzymes** (**superoxide dismutase, catalase, glutathione peroxidase**) aur **antioxidant molecules** (**glutathione, vitamin C, vitamin E, beta-carotene, uric acid**). **Oxidative stress** wo hai jab **ROS difa se zyada** ho jayein, jo **buRhape, atherosclerosis, diabetes ki complications, neurodegeneration aur muscle ke nuqsan** se juri hai. **Darmiyani regular warzish jism ke apne difa ko barhati** hai aur **adaptation ka ishara** hai; **vitamin C aur E ki bari dose training adaptation kamzor kar sakti hai**. **Khorak ke source** (**phal, sabziyan, mewe, zaitoon ka tel**) **zyada dose goliyon** se behtar hain.
+analogy: ROS are **sparks from a grinding wheel**: a few are harmless and even useful as signals, but too many in a dusty room start fires. || ROS **grinder se nikalne wali chingariyan** hain: chand bezarar aur ishaare ka kaam bhi karti hain, magar dhool wale kamre mein zyada hon to aag laga deti hain.
+check: Which enzyme converts superoxide to hydrogen peroxide? || Kaun sa enzyme superoxide ko hydrogen peroxide mein badalta hai?
+ok: Superoxide dismutase || Superoxide dismutase || Yes. || Haan.
+no: Catalase only || Sirf catalase || No. || Nahi.
+no: Lactate dehydrogenase || Lactate dehydrogenase || No. || Nahi.
+check: What may very high doses of vitamin C and E do to training? || Vitamin C aur E ki bohat zyada dose training par kya kar sakti hai?
+ok: Blunt adaptation || Adaptation kamzor || Yes. || Haan.
+no: Double the gains || Faida doguna || No. || Nahi.
+no: Have no effect ever || Kabhi asar nahi || No. || Nahi.
+mistake: Telling every patient to take large antioxidant pills to "cleanse" free radicals. || Har mareez ko free radicals "saaf" karne ke liye bari antioxidant goliyan lene ko kehna.
+check: Oxidative stress means: || Oxidative stress ka matlab:
+ok: ROS exceed antioxidant defences || ROS antioxidant difa se zyada || Yes. || Haan.
+no: No oxygen in tissue || Tissue mein oxygen nahi || No. || Nahi.
+no: Too much exercise only || Sirf zyada warzish || No. || Nahi.
+memory: **"A little ROS signals; too much damages."** || **"Thora ROS ishara; zyada nuqsan."**
+clinic: Advise **food first** (five portions of fruit and vegetables daily) before **supplements**; ask **smokers** to stop, since **smoke is a heavy ROS source**. || **Supplements se pehle khorak** (roz paanch hisse phal aur sabziyan) ka mashwara dein; **smokers** ko chhorne ko kahein kyunke **dhuan ROS ka bhari source** hai.
+reveal: Why can exercise be both a source of free radicals and protective? || Warzish free radicals ka source aur protection dono kaise ho sakti hai? || The small bursts of ROS act as signals that upregulate antioxidant enzymes and adaptation. || ROS ke chhote jhonke ishaare ka kaam karte hain jo antioxidant enzymes aur adaptation ko barhate hain.
+summary: Free radicals are unpaired-electron molecules that damage lipids, proteins and DNA. || Free radicals akele electron wali molecules hain jo lipids, proteins aur DNA ko nuqsan deti hain.
+summary: Enzymes and antioxidant molecules defend; oxidative stress is when defences are overwhelmed. || Enzymes aur antioxidant molecules difa karte hain; oxidative stress tab jab difa haar jaye.
+summary: Moderate exercise strengthens defences; food beats high-dose pills. || Darmiyani warzish difa mazboot karti hai; khorak zyada dose goliyon se behtar.
+card: ROS? || ROS? || Reactive oxygen species. || Reactive oxygen species.
+card: SOD? || SOD? || Superoxide dismutase. || Superoxide dismutase.
+card: Antioxidant vitamins? || Antioxidant vitamins? || C and E. || C aur E.
+card: Best source? || Behtareen source? || Fruit and vegetables. || Phal aur sabziyan.
+deeper: Oxidative Phosphorylation || /learn/oxidative-phosphorylation || Where ROS leak. || Jahan se ROS ristey hain.
+deeper: Vitamins and Minerals || /learn/vitamins-and-minerals || Antioxidant vitamins. || Antioxidant vitamins.
+source: Powers SK, Jackson MJ. Exercise-induced oxidative stress. Physiol Rev 2008;88:1243-1276. || exercise oxidative stress
+source: Nelson DL, Cox MM. Lehninger Principles of Biochemistry. 8th ed. W.H. Freeman 2021; Ch 19. || reactive oxygen species
