@@ -223,18 +223,16 @@ function CourseSection({ year: y, course: c }: { year: UniYear; course: UniCours
     <section id={id} className="uni-coursesec uni-book" aria-labelledby={`${id}-title`}>
       <div className="uni-wrap">
         <header className="uni-cover">
-          <span className="uni-cover-spine" aria-hidden="true" />
-          <p className="uni-cover-pub">Physio Nexus Academy · PNA Academia</p>
-          <span className="uni-cover-orn" aria-hidden="true">❦</span>
-          <p className="uni-cover-code">{c.code}</p>
-          <h2 id={`${id}-title`} className="uni-coursesec-title">{c.title}</h2>
-          <p className="uni-cover-lead">{c.summary}</p>
-          <p className="uni-cover-meta">Semester {c.sem} · {c.cr} credit hours · {c.kind}</p>
-          <div className="uni-prog uni-prog-lg" data-uni-lessons={cs.lessons.join(",")}>
-            <span className="uni-prog-bar"><i /></span>
-            <span className="uni-prog-n">{cs.ready} of {cs.topics} topics have a lecture</span>
+          <span className="uni-cover-spine" aria-hidden="true"><b>{c.code.replace("DPT-", "")}</b><i>PNA</i></span>
+          <div className="uni-cover-main">
+            <p className="uni-cover-code">{c.code} · Semester {c.sem} · {c.cr} credit hours</p>
+            <h2 id={`${id}-title`} className="uni-coursesec-title">{c.title}</h2>
+            <p className="uni-cover-lead">{c.summary}</p>
+            <div className="uni-prog uni-prog-lg" data-uni-lessons={cs.lessons.join(",")}>
+              <span className="uni-prog-bar"><i /></span>
+              <span className="uni-prog-n">{cs.ready} of {cs.topics} topics have a lecture</span>
+            </div>
           </div>
-          <p className="uni-cover-by">Taught by the PNA Teacher · English and Roman Urdu</p>
         </header>
         <CourseBody
           topics={cs.topics}
