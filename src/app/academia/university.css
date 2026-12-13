@@ -421,3 +421,29 @@ html[data-theme="light"] .uni-book {
 }
 /* reading a course: hide the big year header so the book starts right under the top bar */
 .uni-year:has(.uni-studio[data-view="course"]) .uni-year-head { display: none; }
+/* ---- book view polish: clean grid rows, left ribbon, no cramped leaders ---- */
+.uni-book .uni-topic-link { display: grid !important; grid-template-columns: 2.6em minmax(0, 1fr) auto 22px; column-gap: 8px; align-items: center; padding: 10px 6px 10px 2px; border-bottom: 1px dotted var(--b-rule) !important; border-radius: 0; }
+.uni-book .uni-topic:last-child .uni-topic-link { border-bottom: 0 !important; }
+.uni-book .uni-leader { display: none; }
+.uni-book .uni-sec-n { min-width: 0; font-weight: 700; }
+.uni-book .uni-topic-t { min-width: 0; overflow-wrap: anywhere; }
+.uni-book .uni-page { text-align: right; min-width: 2.6em; }
+.uni-book .uni-topic-icon { width: 22px; display: grid; place-items: center; }
+.uni-book .uni-topic.is-next::before { right: auto; left: -8px; top: 0; height: 26px; width: 10px; }
+.uni-book .uni-topic.is-next .uni-topic-link { background: color-mix(in srgb, var(--b-gold) 10%, transparent) !important; border-radius: 8px; }
+.uni-book .uni-find input, .uni-book .uni-find input:-webkit-autofill, .uni-book .uni-find input:focus { background: transparent !important; box-shadow: none !important; -webkit-box-shadow: 0 0 0 40px var(--b-paper) inset !important; -webkit-text-fill-color: var(--b-ink); }
+.uni-book .uni-unit-btn:hover .uni-unit-title { color: var(--b-gold); }
+/* desktop: a real two-page spread feel */
+@media (min-width: 900px) {
+  .uni-book .uni-wrap { max-width: 880px; }
+  .uni-cover-spine { width: 84px; }
+  .uni-cover-spine b { font-size: 2.2rem; }
+  .uni-cover-main { padding: 22px 28px; gap: 8px; }
+  .uni-book .uni-cbody2 [role="tabpanel"] { padding: 30px 44px 36px; }
+  .uni-book .uni-unit-title { font-size: 1.35rem; }
+  .uni-book .uni-topic-t { font-size: 1.05rem; }
+}
+@media (max-width: 560px) {
+  .uni-book .uni-unit-btn { padding: 12px 2px; row-gap: 2px !important; }
+  .uni-book .uni-unit-count { font-size: 13px; }
+}
