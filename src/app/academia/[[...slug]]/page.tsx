@@ -220,16 +220,21 @@ function CourseSection({ year: y, course: c }: { year: UniYear; course: UniCours
   const cs = courseStats(c);
   const id = courseSlug(c.code);
   return (
-    <section id={id} className="uni-coursesec" aria-labelledby={`${id}-title`}>
+    <section id={id} className="uni-coursesec uni-book" aria-labelledby={`${id}-title`}>
       <div className="uni-wrap">
-        <header className="uni-course-head">
-          <p className="uni-course-facts"><span className="uni-code">{c.code}</span><span>Semester {c.sem}</span><span>{c.cr} credit hours</span><span>{c.kind}</span></p>
+        <header className="uni-cover">
+          <span className="uni-cover-spine" aria-hidden="true" />
+          <p className="uni-cover-pub">Physio Nexus Academy · PNA Academia</p>
+          <span className="uni-cover-orn" aria-hidden="true">❦</span>
+          <p className="uni-cover-code">{c.code}</p>
           <h2 id={`${id}-title`} className="uni-coursesec-title">{c.title}</h2>
-          <p className="uni-course-lead">{c.summary}</p>
+          <p className="uni-cover-lead">{c.summary}</p>
+          <p className="uni-cover-meta">Semester {c.sem} · {c.cr} credit hours · {c.kind}</p>
           <div className="uni-prog uni-prog-lg" data-uni-lessons={cs.lessons.join(",")}>
             <span className="uni-prog-bar"><i /></span>
             <span className="uni-prog-n">{cs.ready} of {cs.topics} topics have a lecture</span>
           </div>
+          <p className="uni-cover-by">Taught by the PNA Teacher · English and Roman Urdu</p>
         </header>
         <CourseBody
           topics={cs.topics}
@@ -237,11 +242,11 @@ function CourseSection({ year: y, course: c }: { year: UniYear; course: UniCours
           about={(
             <div className="uni-about">
               <section className="uni-panel" aria-label={`${c.code} learning outcomes`}>
-                <h4 className="uni-h4"><Target size={17} aria-hidden="true" /> By the end you can</h4>
+                <h4 className="uni-h4"><Target size={17} aria-hidden="true" /> Preface: by the end you can</h4>
                 <ul>{c.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
               </section>
               <section className="uni-panel" aria-label={`${c.code} textbooks`}>
-                <h4 className="uni-h4"><BookMarked size={17} aria-hidden="true" /> Recommended textbooks</h4>
+                <h4 className="uni-h4"><BookMarked size={17} aria-hidden="true" /> Further reading</h4>
                 <ul>{c.texts.map((t) => <li key={t}>{t}</li>)}</ul>
               </section>
               <section className="uni-panel" aria-label="Practise and revise">

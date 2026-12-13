@@ -19,6 +19,19 @@ export function UniProgress() {
     document.querySelectorAll<HTMLElement>("[data-uni-lesson]").forEach((el) => {
       if (done[el.dataset.uniLesson ?? ""]) el.dataset.done = "1";
     });
+    // the book's ribbon: the first section not finished yet, and a "Continue reading" button that goes there
+    document.querySelectorAll<HTMLElement>(".uni-outline").forEach((book) => {
+      const next = book.querySelector<HTMLElement>("li.uni-topic[data-uni-lesson]:not([data-done])");
+      const start = book.querySelector<HTMLAnchorElement>(".uni-start");
+      const link = next?.querySelector<HTMLAnchorElement>("a");
+      if (next) next.classList.add("is-next");
+      const any = book.querySelector("li.uni-topic[data-done]");
+      if (start && link && any) {
+        start.href = link.href;
+        const label = start.querySelector("span");
+        if (label) label.textContent = "Continue reading";
+      }
+    });
     document.querySelectorAll<HTMLElement>("[data-uni-lessons]").forEach((el) => {
       const list = (el.dataset.uniLessons ?? "").split(",").filter(Boolean);
       const n = list.filter((slug) => done[slug]).length;

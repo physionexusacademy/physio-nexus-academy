@@ -336,3 +336,86 @@ html[data-theme="light"] .is-soon .uni-topic-icon { color: var(--u-dim); }
 .uni-units { gap: 10px; }
 @media (max-width: 560px) { .uni-unit-btn { flex-wrap: nowrap !important; } .uni-unit-title { flex-basis: auto !important; font-size: 1rem; } .uni-unit-count { order: 0 !important; } .uni-tab { font-size: 13px; padding: 0 6px; } }
 .uni-unit-body::before { display: none; }
+
+/* ================= BOOK VIEW: a course reads like a printed book (cover, contents, chapters, page numbers, ribbon) ================= */
+.uni-book {
+  --b-paper: #1b1712; --b-paper2: #231e17; --b-ink: #efe4cc; --b-dim: rgba(239, 228, 204, 0.68); --b-gold: #d9b45a; --b-rule: rgba(217, 180, 90, 0.35);
+  --b-ribbon: #b3342f; --b-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+}
+html[data-theme="light"] .uni-book {
+  --b-paper: #fbf5e6; --b-paper2: #f4ebd4; --b-ink: #2b2116; --b-dim: #6a5a43; --b-gold: #8f6a14; --b-rule: rgba(143, 106, 20, 0.4);
+}
+.uni-studio .uni-book { padding: 22px 0 34px; }
+.uni-book .uni-wrap { max-width: 760px; }
+/* cover */
+.uni-cover {
+  position: relative; display: grid; justify-items: center; gap: 10px; padding: 38px 24px 30px 34px; text-align: center; color: var(--b-ink);
+  border-radius: 6px 18px 18px 6px; border: 1px solid var(--b-rule);
+  background: radial-gradient(420px 260px at 50% 0%, color-mix(in srgb, var(--hall, #2ee6d6) 16%, transparent), transparent 70%), linear-gradient(160deg, var(--b-paper2), var(--b-paper));
+  box-shadow: 0 26px 50px -28px rgba(0, 0, 0, .75), inset 0 0 0 6px var(--b-paper), inset 0 0 0 7px var(--b-rule);
+}
+.uni-cover-spine { position: absolute; inset: 0 auto 0 0; width: 18px; border-radius: 6px 0 0 6px; background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(255,255,255,.07) 55%, rgba(0,0,0,.18)); }
+.uni-cover-pub { font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--b-gold); }
+.uni-cover-orn { font-size: 26px; line-height: 1; color: var(--b-gold); }
+.uni-cover-code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--b-dim); }
+.uni-book .uni-coursesec-title { margin: 0; font-family: var(--b-serif); font-size: clamp(1.8rem, 6vw, 2.7rem); line-height: 1.12; color: var(--b-ink); }
+.uni-cover-lead { max-width: 560px; font-family: var(--b-serif); font-size: 1.02rem; font-style: italic; line-height: 1.6; color: var(--b-dim); }
+.uni-cover-meta { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--b-gold); }
+.uni-cover-by { font-size: 12px; color: var(--b-dim); }
+.uni-cover .uni-prog { width: min(360px, 100%); }
+.uni-cover .uni-prog-n { color: var(--b-dim); }
+/* tabs as book tabs */
+.uni-book .uni-tabs { background: transparent; border: 0; border-bottom: 1px solid var(--b-rule); border-radius: 0; padding: 0; gap: 4px; margin-top: 26px; }
+.uni-book .uni-tab { border-radius: 10px 10px 0 0; font-family: var(--b-serif); color: var(--b-dim); }
+.uni-book .uni-tab[aria-selected="true"] { color: var(--b-ink); background: var(--b-paper2); box-shadow: none; border: 1px solid var(--b-rule); border-bottom-color: var(--b-paper2); margin-bottom: -1px; }
+/* the contents page */
+.uni-book .uni-cbody2 [role="tabpanel"] { margin-top: 0; padding: 22px 20px 26px; border: 1px solid var(--b-rule); border-top: 0; border-radius: 0 0 14px 14px; background: linear-gradient(90deg, rgba(0,0,0,.18), transparent 22px), var(--b-paper2); box-shadow: 0 22px 40px -30px rgba(0, 0, 0, .7); color: var(--b-ink); font-family: var(--b-serif); }
+.uni-book .uni-outline-tools { margin-bottom: 14px; }
+.uni-book .uni-find { background: var(--b-paper); border-color: var(--b-rule); color: var(--b-dim); font-family: inherit; }
+.uni-book .uni-find input { color: var(--b-ink); font-family: inherit; }
+.uni-book .uni-outline-all { color: var(--b-ink); border-color: var(--b-rule); font-family: inherit; }
+.uni-book .uni-find-n { color: var(--b-dim); }
+.uni-book .uni-start { color: #fff; background: var(--b-ribbon); font-family: inherit; border-radius: 4px 4px 4px 4px; letter-spacing: .04em; }
+.uni-book .uni-units { gap: 0; }
+.uni-book .uni-unit { border: 0; border-bottom: 1px solid var(--b-rule); border-radius: 0; background: transparent !important; box-shadow: none !important; overflow: visible; }
+.uni-book .uni-unit::before { display: none !important; }
+.uni-book .uni-unit-btn { padding: 16px 4px; gap: 12px; align-items: baseline; color: var(--b-ink); }
+.uni-book .uni-unit-n { display: block; width: auto; height: auto; place-items: unset; border: 0; border-radius: 0; flex: none; font: 800 11px var(--b-serif) !important; letter-spacing: .16em !important; text-transform: uppercase; color: var(--b-gold); }
+.uni-book .uni-unit-title { font-family: var(--b-serif); font-size: 1.2rem; font-weight: 700; color: var(--b-ink); }
+.uni-book .uni-unit-count { border: 0; color: var(--b-dim); font-family: var(--b-serif); font-style: italic; font-weight: 400; }
+.uni-book .uni-unit-chev { color: var(--b-gold); }
+.uni-book .uni-unit-inner { padding: 0 4px; }
+.uni-book .uni-unit[data-open="true"] .uni-unit-inner { padding-bottom: 14px; }
+.uni-book .uni-topics { gap: 0; }
+.uni-book .uni-topic { opacity: 1 !important; transform: none !important; position: relative; }
+.uni-book .uni-topic-link { min-height: 44px; padding: 8px 4px; gap: 10px; border: 0; border-radius: 6px; background: transparent !important; color: var(--b-ink); font-family: var(--b-serif); align-items: baseline; }
+.uni-book a.uni-topic-link:hover { background: color-mix(in srgb, var(--b-gold) 12%, transparent) !important; }
+.uni-sec-n { flex: none; min-width: 2.4em; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--b-gold); }
+.uni-book .uni-topic-t { flex: 0 1 auto; font-size: 1rem; line-height: 1.4; }
+.uni-leader { flex: 1; min-width: 14px; align-self: end; margin-bottom: 7px; border-bottom: 2px dotted var(--b-rule); }
+.uni-page { flex: none; font-size: 13px; font-style: italic; font-variant-numeric: tabular-nums; color: var(--b-dim); }
+.uni-book .uni-topic-icon { align-self: center; color: var(--b-gold); }
+.uni-book .uni-topic[data-done] .uni-page { color: #5bbf8f; }
+.uni-book .is-soon { color: var(--b-dim); }
+.uni-book .is-soon .uni-topic-icon, .uni-book .is-soon .uni-page { color: var(--b-dim); }
+/* the ribbon bookmark on the next unread section */
+.uni-book .uni-topic.is-next::before { content: ""; position: absolute; right: 14px; top: -4px; width: 12px; height: 20px; background: var(--b-ribbon); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); z-index: 1; }
+.uni-book .uni-topic.is-next .uni-topic-t { font-weight: 700; }
+/* preface page */
+.uni-book .uni-about { max-width: none; }
+.uni-book .uni-panel { background: transparent; border: 0; border-top: 1px solid var(--b-rule); border-radius: 0; padding: 16px 0 4px; color: var(--b-ink); }
+.uni-book .uni-panel:first-child { border-top: 0; padding-top: 0; }
+.uni-book .uni-h4 { font-family: var(--b-serif); font-size: 1.1rem; color: var(--b-gold); }
+.uni-book .uni-panel ul { color: var(--b-ink); font-family: var(--b-serif); font-size: 15px; line-height: 1.65; }
+.uni-book .uni-panel-links a { color: var(--b-ink); border-color: var(--b-rule); }
+@media (max-width: 560px) {
+  .uni-cover { padding: 30px 16px 24px 28px; }
+  .uni-book .uni-cbody2 [role="tabpanel"] { padding: 16px 12px 20px; }
+  .uni-book .uni-unit-btn { flex-wrap: wrap !important; }
+  .uni-book .uni-unit-title { flex: 1 1 100% !important; order: 1; font-size: 1.1rem; }
+  .uni-book .uni-unit-n { order: 0; }
+  .uni-book .uni-unit-count { order: 2 !important; }
+  .uni-book .uni-unit-chev { order: 3; margin-left: auto; }
+  .uni-sec-n { min-width: 2.2em; }
+  .uni-book .uni-topic-t { font-size: .95rem; }
+}

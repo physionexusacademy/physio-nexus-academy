@@ -18,22 +18,23 @@ export function CourseOutline({ units }: { units: OutlineUnit[] }) {
   const shown = useMemo(() => units.map((u) => (!query || u.title.toLowerCase().includes(query) ? u.topics : u.topics.filter((t) => t.t.toLowerCase().includes(query)))), [units, query]);
   const matches = shown.reduce((a, s) => a + s.length, 0);
   const isOpen = (i: number) => (query ? shown[i].length > 0 : open === "all" || open === i);
+  const starts = units.reduce<number[]>((a, u, i) => (a.push(i === 0 ? 1 : a[i - 1] + units[i - 1].topics.length), a), []);
   const first = units.flatMap((u) => u.topics).find((t) => t.href);
   return (
     <div className="uni-outline">
       <div className="uni-outline-tools">
         <label className="uni-find">
           <Search size={16} aria-hidden="true" />
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a topic in this course…" aria-label="Find a topic in this course" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search this book…" aria-label="Search this book" />
         </label>
         {!query && (
           <button type="button" className="uni-outline-all" onClick={() => setOpen(open === "all" ? 0 : "all")}>{open === "all" ? "Collapse" : "Expand all"}</button>
         )}
       </div>
       {first && !query && (
-        <a href={first.href} className="uni-start">Start with the first lecture <ArrowRight size={16} aria-hidden="true" /></a>
+        <a href={first.href} className="uni-start"><span>Start reading</span> <ArrowRight size={16} aria-hidden="true" /></a>
       )}
-      {query && <p className="uni-find-n" role="status">{matches ? `${matches} topic${matches === 1 ? "" : "s"} found` : "No topic matches. Try a shorter word."}</p>}
+      {query && <p className="uni-find-n" role="status">{matches ? `${matches} topic${matches === 1 ? "" : "s"} found` : "Nothing found. Try a shorter word."}</p>}
       <ol className="uni-units">
         {units.map((u, i) => {
           const id = `${base}-${i}`;
@@ -43,7 +44,7 @@ export function CourseOutline({ units }: { units: OutlineUnit[] }) {
           return (
             <li key={u.title} className="uni-unit" data-open={o ? "true" : "false"}>
               <button type="button" className="uni-unit-btn" aria-expanded={o} aria-controls={id} onClick={() => setOpen(open === i ? null : i)}>
-                <span className="uni-unit-n">{i + 1}</span>
+                <span className="uni-unit-n">Chapter {i + 1}</span>
                 <strong className="uni-unit-title">{u.title}</strong>
                 <span className="uni-unit-count">{ready === u.topics.length ? `${u.topics.length} topics` : `${ready}/${u.topics.length}`}</span>
                 <ChevronDown className="uni-unit-chev" size={20} aria-hidden="true" />
@@ -51,23 +52,23 @@ export function CourseOutline({ units }: { units: OutlineUnit[] }) {
               <div id={id} className="uni-unit-body" role="region" aria-label={u.title} {...(o ? {} : { inert: true })}>
                 <div className="uni-unit-inner">
                   <ul className="uni-topics">
-                    {shown[i].map((t) => (
-                      <li key={t.t} className="uni-topic" {...(t.lesson ? { "data-uni-lesson": t.lesson } : {})}>
-                        {t.href ? (
-                          <a href={t.href} className="uni-topic-link">
-                            <span className="uni-topic-icon" aria-hidden="true"><PlayCircle size={18} className="uni-ic-play" /><CheckCircle2 size={18} className="uni-ic-done" /></span>
-                            <span className="uni-topic-t">{t.t}</span>
-                            <span className="uni-topic-state">Lecture <ArrowRight size={14} aria-hidden="true" /></span>
-                          </a>
-                        ) : (
-                          <span className="uni-topic-link is-soon">
-                            <span className="uni-topic-icon" aria-hidden="true"><Clock3 size={18} /></span>
-                            <span className="uni-topic-t">{t.t}</span>
-                            <span className="uni-topic-state">In preparation</span>
-                          </span>
-                        )}
-                      </li>
-                    ))}
+                    {shown[i].map((t) => {
+                      const ti = u.topics.indexOf(t);
+                      const row = (
+                        <>
+                          <span className="uni-sec-n">{i + 1}.{ti + 1}</span>
+                          <span className="uni-topic-t">{t.t}</span>
+                          <span className="uni-leader" aria-hidden="true" />
+                          <span className="uni-page">{t.href ? `p. ${starts[i] + ti}` : "soon"}</span>
+                          <span className="uni-topic-icon" aria-hidden="true">{t.href ? <><PlayCircle size={16} className="uni-ic-play" /><CheckCircle2 size={16} className="uni-ic-done" /></> : <Clock3 size={16} />}</span>
+                        </>
+                      );
+                      return (
+                        <li key={t.t} className="uni-topic" {...(t.lesson ? { "data-uni-lesson": t.lesson } : {})}>
+                          {t.href ? <a href={t.href} className="uni-topic-link">{row}</a> : <span className="uni-topic-link is-soon">{row}</span>}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>

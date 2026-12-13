@@ -8,8 +8,8 @@ export function CourseBody({ lectures, about, topics }: { lectures: ReactNode; a
   return (
     <div className="uni-cbody2">
       <div className="uni-tabs" role="tablist" aria-label="Course sections">
-        <button type="button" role="tab" aria-selected={tab === "lectures"} className="uni-tab" onClick={() => setTab("lectures")}>Lectures <small>{topics}</small></button>
-        <button type="button" role="tab" aria-selected={tab === "about"} className="uni-tab" onClick={() => setTab("about")}>Outcomes &amp; books</button>
+        <button type="button" role="tab" aria-selected={tab === "lectures"} className="uni-tab" onClick={() => setTab("lectures")}>Contents <small>{topics}</small></button>
+        <button type="button" role="tab" aria-selected={tab === "about"} className="uni-tab" onClick={() => setTab("about")}>Preface &amp; reading</button>
       </div>
       <div role="tabpanel" hidden={tab !== "lectures"}>{lectures}</div>
       <div role="tabpanel" hidden={tab !== "about"}>{about}</div>
