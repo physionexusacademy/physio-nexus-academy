@@ -1,0 +1,39 @@
+slug: pentose-phosphate-pathway-and-nadph-the-cells-repair-and-defence-supplier
+title: The Pentose Phosphate Pathway and NADPH — The Cell's Repair and Defence Supplier
+area: Biochemistry
+level: Foundation
+best: 2nd year
+minutes: 8
+hook: Glycolysis makes energy, but a second glucose pathway makes no ATP at all. It makes the NADPH that builds fat and protects red cells from damage. || Glycolysis energy banata hai, magar glucose ka doosra raasta ATP bilkul nahi banata. Ye NADPH banata hai jo charbi banane aur red cells ko nuqsan se bachane ke kaam aata hai.
+goal: By the end, you'll explain what the pentose phosphate pathway makes, why red cells depend on it and what G6PD deficiency means. || End tak aap bata sakenge ke pentose phosphate pathway kya banata hai, red cells is par kyun dependent hain aur G6PD deficiency ka kya matlab hai.
+
+say: The **pentose phosphate pathway (PPP)** branches from **glucose-6-phosphate** and runs in the **cytosol**. Its **oxidative phase** produces **NADPH** (**two per glucose-6-phosphate**) and **ribose-5-phosphate** (for **nucleotides and DNA**); its **non-oxidative phase** converts spare sugars back into **glycolysis intermediates**. The rate-limiting enzyme is **glucose-6-phosphate dehydrogenase (G6PD)**. It is **very active in liver, fat tissue, adrenal cortex, lactating breast and red cells**. || **Pentose phosphate pathway (PPP)** **glucose-6-phosphate** se alag hota hai aur **cytosol** mein chalta hai. Iska **oxidative stage** **NADPH** (**har glucose-6-phosphate par do**) aur **ribose-5-phosphate** (**nucleotides aur DNA** ke liye) banata hai; **non-oxidative stage** baqi sugars ko wapis **glycolysis ke intermediates** mein badalta hai. Rate-limiting enzyme **glucose-6-phosphate dehydrogenase (G6PD)** hai. Ye **liver, charbi ke tissue, adrenal cortex, doodh pilane wali chest aur red cells** mein bohat fa'al hai.
+say: **NADPH** is the cell's **reducing power**: it drives **fatty acid and cholesterol synthesis**, and it **recycles glutathione**, which **neutralises hydrogen peroxide**. **Red cells have no mitochondria**, so **PPP is their only NADPH source**. In **G6PD deficiency** (**X-linked, common in parts of Pakistan, the Middle East and Africa**) red cells **break down (haemolysis)** after **fava beans, infections or drugs such as primaquine, sulfonamides and high-dose aspirin**, causing **jaundice, dark urine and fatigue**. || **NADPH** cell ki **reducing power** hai: ye **fatty acid aur cholesterol ki synthesis** chalata hai aur **glutathione ko dobara banata** hai jo **hydrogen peroxide ko be-asar** karta hai. **Red cells mein mitochondria nahi**, is liye **PPP unka wahid NADPH source** hai. **G6PD deficiency** (**X-linked, Pakistan, Middle East aur Africa ke kuch hisson mein aam**) mein **fava beans, infections ya primaquine, sulfonamides aur zyada dose aspirin jaisi dawaon** ke baad red cells **toot jate hain (haemolysis)** jis se **peeliya, gehra peshab aur thakawat** hoti hai.
+analogy: Glycolysis is the **power station**; the PPP is the **workshop that makes spare parts and cleaning supplies** for the cell. || Glycolysis **bijli ghar** hai; PPP wo **warkshop** hai jo cell ke liye **purze aur safai ka saman** banati hai.
+check: What is the key product of the oxidative PPP? || Oxidative PPP ki ahem product kya hai?
+ok: NADPH || NADPH || Yes. || Haan.
+no: ATP in large amounts || Bohat zyada ATP || No. || Nahi.
+no: Lactate || Lactate || No. || Nahi.
+check: Why are red cells vulnerable in G6PD deficiency? || G6PD deficiency mein red cells nazuk kyun hain?
+ok: They depend on PPP for NADPH and have no mitochondria || Wo NADPH ke liye PPP par depend hain aur mitochondria nahi || Yes. || Haan.
+no: They make too much ATP || Wo bohat ATP banate hain || No. || Nahi.
+no: They contain no glucose || Un mein glucose nahi || No. || Nahi.
+mistake: Assuming all glucose goes through glycolysis for energy only. || Ye samajhna ke saara glucose sirf energy ke liye glycolysis se guzarta hai.
+check: Ribose-5-phosphate is needed for: || Ribose-5-phosphate kis ke liye chahiye?
+ok: Nucleotides and DNA || Nucleotides aur DNA || Yes. || Haan.
+no: Fatty acid oxidation || Fatty acid oxidation || No. || Nahi.
+no: Lactate clearance || Lactate clearance || No. || Nahi.
+memory: **"PPP: NADPH for Protection and Production."** || **"PPP: NADPH protection aur paidawar ke liye."**
+clinic: Before giving a **new drug or supplement** to a patient with **known G6PD deficiency**, **check the drug list with the doctor or pharmacist**, and **report dark urine or sudden jaundice**. || **G6PD deficiency** ke maloom mareez ko **nayi dawai ya supplement** se pehle **dawaon ki list doctor ya pharmacist se check** karein aur **gehra peshab ya achanak peeliya report** karein.
+reveal: Why does infection or a drug trigger haemolysis in G6PD deficiency? || G6PD deficiency mein infection ya dawai haemolysis kyun shuru karti hai? || They raise oxidative stress; red cells lack enough NADPH to regenerate glutathione and defend themselves. || Ye oxidative stress barhate hain; red cells ke paas glutathione dobara banane ke liye kafi NADPH nahi hota.
+summary: The PPP makes NADPH and ribose-5-phosphate without producing ATP. || PPP ATP banaye baghair NADPH aur ribose-5-phosphate banata hai.
+summary: NADPH drives synthesis and recycles glutathione to neutralise peroxide. || NADPH synthesis chalata hai aur glutathione ko dobara bana kar peroxide ko be-asar karta hai.
+summary: G6PD deficiency makes red cells fragile to oxidative triggers. || G6PD deficiency red cells ko oxidative triggers ke liye nazuk bana deti hai.
+card: PPP product? || PPP ki product? || NADPH and ribose-5-P. || NADPH aur ribose-5-P.
+card: Key enzyme? || Mukhya enzyme? || G6PD. || G6PD.
+card: Red cells source? || Red cells ka source? || PPP only. || Sirf PPP.
+card: G6PD trigger? || G6PD trigger? || Fava beans, infection, some drugs. || Fava beans, infection, kuch dawaen.
+deeper: Glycolysis and the Krebs Cycle || /learn/glycolysis-and-the-krebs-cycle || The main glucose route. || Glucose ka mukhya raasta.
+deeper: Erythropoiesis and Anaemia || /learn/erythropoiesis-and-anaemia || Red cell health. || Red cell ki sehat.
+source: Nelson DL, Cox MM. Lehninger Principles of Biochemistry. 8th ed. W.H. Freeman 2021; Ch 14. || pentose phosphate pathway
+source: Luzzatto L, Ally M, Notaro R. Glucose-6-phosphate dehydrogenase deficiency. Blood 2020;136:1225-1240. || G6PD deficiency
