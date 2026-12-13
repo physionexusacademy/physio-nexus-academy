@@ -23,7 +23,8 @@ export type TeacherCategoryId =
   | "safety"
   | "culture"
   | "mphil-msk"
-  | "mphil-neuro";
+  | "mphil-neuro"
+  | "mphil-sdg";
 
 export type TeacherCategory = {
   id: TeacherCategoryId;
@@ -200,6 +201,15 @@ export const teacherCategories: TeacherCategory[] = [
     icon: "brain",
     glow: ["#a78bfa", "#2ee6d6"],
     areas: ["MPhil Neuro · Movement Neuroscience", "MPhil Neuro · Motor Control & Plasticity", "MPhil Neuro · Examination & Outcomes", "MPhil Neuro · Stroke & TBI", "MPhil Neuro · Technology", "MPhil Neuro · Parkinson's Disease", "MPhil Neuro · Multiple Sclerosis", "MPhil Neuro · Dementia & Epilepsy"],
+  },
+  {
+    id: "mphil-sdg",
+    title: "MPhil Sustainable Development Goals",
+    tagline: "Postgraduate public health: the nine targets of SDG 3, levels of prevention, innovation and AI, global health governance, and pollution and resources.",
+    taglineUr: "Postgraduate public health: SDG 3 ke nau targets, prevention ke levels, innovation aur AI, global health governance, aur pollution aur resources.",
+    icon: "activity",
+    glow: ["#2ee6d6", "#38bdf8"],
+    areas: ["MPhil SDG · SDG 3 Targets", "MPhil SDG · Levels of Prevention", "MPhil SDG · Innovation and AI", "MPhil SDG · Global Health Governance", "MPhil SDG · Pollution and Resources"],
   },
 ];
 
