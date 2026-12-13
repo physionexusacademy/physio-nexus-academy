@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { pdfToText, toSections } from "./NotesTutor";
+import { pdfToText, speakLines, stopDeviceSpeech, toSections, useDeviceVoices, type DeviceVoice } from "./NotesTutor";
 import "./tools.css";
 
 /**
@@ -16,6 +16,8 @@ const KEY_STORE = "pna-notes-podcast-key";
 const SESSION_STORE = "pna-notes-podcast-session-v2";
 const VOICES = ["Kore", "Puck", "Aoede", "Charon", "Zephyr", "Fenrir", "Leda", "Orus", "Sulafat", "Achird"];
 const PART_CHARS = 8500;
+const NATURAL = /natural|neural|online|google|enhanced|premium/i;
+const voiceLabel = (v: DeviceVoice) => `${NATURAL.test(v.name) ? "★ " : ""}${v.name} (${v.lang})`;
 
 type Lang = "en" | "ur";
 type Part = { title: string; text: string };
@@ -123,7 +125,7 @@ export function NotesPodcast() {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [urls, setUrls] = useState<Record<number, string>>({});
-  const [working, setWorking] = useState(-1);
+  const [, setWorking] = useState(-1);
   const [failed, setFailed] = useState<Record<number, string>>({});
   const [playing, setPlaying] = useState(0);
   const scripts = useRef<Record<string, string[]>>({});
@@ -131,6 +133,57 @@ export function NotesPodcast() {
   const stopFlag = useRef(false);
   const audio = useRef<HTMLAudioElement>(null);
   const urlsRef = useRef<Record<number, string>>({});
+  const voices = useDeviceVoices();
+  const [tDev, setTDev] = useState("");
+  const [sDev, setSDev] = useState("");
+  const [rate, setRate] = useState(1);
+  const [live, setLive] = useState(false);
+  const [shownPart, setShownPart] = useState(-1);
+  const [shown, setShown] = useState<string[]>([]);
+  const [nowLine, setNowLine] = useState(-1);
+  const token = useRef({ stop: false });
+
+  const devVoices = voices.filter((v) => /^(en|hi|ur)/i.test(v.lang)).sort((a, b) => Number(NATURAL.test(b.name)) - Number(NATURAL.test(a.name)));
+  const byUri = (uri: string) => devVoices.find((v) => v.voiceURI === uri);
+  const defTeacher = devVoices.find((v) => /^en[-_]IN/i.test(v.lang)) ?? devVoices[0];
+  const defStudent = devVoices.find((v) => v !== defTeacher && v.name !== defTeacher?.name && /^(en|hi)/i.test(v.lang)) ?? defTeacher;
+  const teacherDev = byUri(tDev) ?? defTeacher;
+  const studentDev = byUri(sDev) ?? defStudent;
+  const sameVoice = teacherDev && studentDev && teacherDev.voiceURI === studentDev.voiceURI;
+
+  /** Quick mode: write the conversation (a few seconds), then speak it at once with two device voices. */
+  const listen = async (start: number, all: boolean) => {
+    if (!textModel) return;
+    stopDeviceSpeech();
+    token.current.stop = true;
+    const mine = { stop: false };
+    token.current = mine;
+    setLive(true);
+    try {
+      for (let i = start; i < parts.length; i++) {
+        if (mine.stop) break;
+        setStatus(scripts.current[`${i}|${lang}`] ? "" : `Hissa ${i + 1}/${parts.length}: guftagu likh raha hun… (kuch second)`);
+        const lines = await writeScript(i);
+        if (mine.stop) break;
+        if (all && i + 1 < parts.length) void writeScript(i + 1).catch(() => undefined);
+        setStatus("");
+        setShownPart(i);
+        setShown(lines);
+        setPlaying(i);
+        await speakLines(
+          lines.map((l) => ({ text: l.replace(/^(Teacher|Student):\s*/i, ""), voice: /^Teacher/i.test(l) ? teacherDev : studentDev, pitch: sameVoice && /^Student/i.test(l) ? 1.25 : 1 })),
+          rate, mine, (n) => setNowLine(n),
+        );
+        setNowLine(-1);
+        if (!all) break;
+      }
+    } catch (e) {
+      setStatus(e instanceof Error ? e.message : "Guftagu nahi ban saki.");
+    }
+    setLive(false);
+  };
+
+  const stopListening = () => { token.current.stop = true; stopDeviceSpeech(); setLive(false); setNowLine(-1); };
 
   const audioKey = (i: number) => `${fileKey}|${i}|${lang}|${teacherVoice}|${studentVoice}`;
 
@@ -338,7 +391,7 @@ export function NotesPodcast() {
       {ready && (
         <div className="tl-card">
           <label className="tl-l" htmlFor="np-file">PDF chunein</label>
-          <input id="np-file" className="tl-in" type="file" accept="application/pdf" disabled={busy} onChange={(e) => void onFile(e.target.files?.[0])} />
+          <input id="np-file" className="tl-in" type="file" accept="application/pdf" disabled={busy || live} onChange={(e) => void onFile(e.target.files?.[0])} />
           {fileName && <p className="tl-muted" style={{ marginTop: 6 }}>Abhi ki PDF: {fileName} ({parts.length} hisse). Agli baar dobara dene ki zaroorat nahi.</p>}
           <div className="tl-grid" style={{ marginTop: 12 }}>
             <div>
@@ -349,48 +402,85 @@ export function NotesPodcast() {
               </div>
             </div>
             <div>
-              <label className="tl-l" htmlFor="np-tv">Teacher ki awaaz</label>
-              <select id="np-tv" className="tl-in" value={teacherVoice} onChange={(e) => setTeacherVoice(e.target.value)}>{VOICES.map((v) => <option key={v}>{v}</option>)}</select>
+              <label className="tl-l" htmlFor="np-dt">Teacher ki awaaz</label>
+              <select id="np-dt" className="tl-in" value={teacherDev?.voiceURI ?? ""} onChange={(e) => setTDev(e.target.value)}>
+                {devVoices.length === 0 && <option value="">Is device par awaaz nahi mili</option>}
+                {devVoices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{voiceLabel(v)}</option>)}
+              </select>
             </div>
             <div>
-              <label className="tl-l" htmlFor="np-sv">Student ki awaaz</label>
-              <select id="np-sv" className="tl-in" value={studentVoice} onChange={(e) => setStudentVoice(e.target.value)}>{VOICES.map((v) => <option key={v}>{v}</option>)}</select>
+              <label className="tl-l" htmlFor="np-ds">Student ki awaaz</label>
+              <select id="np-ds" className="tl-in" value={studentDev?.voiceURI ?? ""} onChange={(e) => setSDev(e.target.value)}>
+                {devVoices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{voiceLabel(v)}</option>)}
+              </select>
             </div>
             <div>
-              <label className="tl-l" htmlFor="np-tm">Likhne wala model</label>
+              <label className="tl-l" htmlFor="np-rate">Raftaar: {rate.toFixed(2)}x</label>
+              <input id="np-rate" type="range" min="0.7" max="1.4" step="0.05" value={rate} onChange={(e) => setRate(Number(e.target.value))} style={{ width: "100%" }} />
+            </div>
+            <div>
+              <label className="tl-l" htmlFor="np-tm">Guftagu likhne wala model</label>
               <select id="np-tm" className="tl-in" value={textModel} onChange={(e) => setTextModel(e.target.value)}>{models?.text.map((m) => <option key={m}>{m}</option>)}</select>
             </div>
-            <div>
-              <label className="tl-l" htmlFor="np-sm">Awaaz wala model</label>
-              <select id="np-sm" className="tl-in" value={ttsModel} onChange={(e) => setTtsModel(e.target.value)}>{models?.tts.map((m) => <option key={m}>{m}</option>)}</select>
-            </div>
           </div>
+          <p className="tl-muted" style={{ marginTop: 8 }}>★ wali awaazein zyada qudrati hain (Edge mein free). Do alag awaazein chunein taake teacher aur student alag sunayi dein.</p>
         </div>
       )}
 
       {ready && parts.length > 0 && (
         <div className="tl-card">
           <div className="tl-row">
-            <button className="tl-btn" disabled={busy || doneCount === parts.length} onClick={() => void run()}>{doneCount === 0 ? "Sab hisse banao" : doneCount === parts.length ? "Sab tayyar hain" : "Baqi banao"}</button>
-            {busy && <button className="tl-btn alt" onClick={() => { stopFlag.current = true; }}>Rokein</button>}
+            <button className="tl-btn" disabled={live || busy} onClick={() => void listen(0, true)}>Sab suno (jaldi)</button>
+            {live && <button className="tl-btn alt" onClick={stopListening}>Roko</button>}
           </div>
           {status && <p className="tl-muted" role="status" style={{ marginTop: 10 }}>{status}</p>}
-          <p className="tl-muted" style={{ marginTop: 8 }}>Har hissa banane mein kuch minute lagte hain aur aap ki free quota kharch hoti hai. Jo ban jaye wo is browser mein mehfooz rehta hai, dobara kharch nahi hota.</p>
+          <p className="tl-muted" style={{ marginTop: 8 }}>Guftagu Gemini likhta hai (har hissa kuch second) aur foran aap ki device ki awaazon mein sunayi jati hai. Likhi hui guftagu mehfooz rehti hai, dobara sunne par naya intezaar nahi.</p>
           <ul style={{ listStyle: "none", padding: 0, margin: "12px 0 0" }}>
             {parts.map((p, i) => (
               <li key={i} style={{ padding: "8px 0", borderTop: "1px solid rgba(255,255,255,.08)" }}>
                 <div className="tl-row" style={{ justifyContent: "space-between" }}>
-                  <span style={{ flex: 1, minWidth: 160 }}>{urls[i] ? "✓ " : working === i ? "… " : failed[i] ? "✗ " : ""}{p.title}</span>
+                  <span style={{ flex: 1, minWidth: 160 }}>{shownPart === i && live ? "▶ " : scripts.current[`${i}|${lang}`] ? "✓ " : ""}{p.title}</span>
                   <div className="tl-row">
-                    {urls[i] && <button className="tl-btn alt" onClick={() => setPlaying(i)}>{playing === i ? "Chal raha hai" : "Suno"}</button>}
+                    <button className="tl-btn alt" disabled={live || busy} onClick={() => void listen(i, false)}>Suno</button>
+                    {urls[i] && <button className="tl-btn alt" onClick={() => setPlaying(i)}>Gemini awaaz</button>}
                     {urls[i] && <a className="tl-btn alt" href={urls[i]} download={`notes-podcast-${i + 1}.wav`}>Download</a>}
-                    {!urls[i] && <button className="tl-btn alt" disabled={busy} onClick={() => void run(i)}>Sirf ye banao</button>}
                   </div>
                 </div>
                 {failed[i] && <p className="tl-muted" style={{ margin: "4px 0 0" }}>{failed[i]}</p>}
               </li>
             ))}
           </ul>
+          <details style={{ marginTop: 14 }}>
+            <summary className="tl-muted">Behtar awaaz (Gemini, dheema, download ke liye)</summary>
+            <p className="tl-muted" style={{ marginTop: 8 }}>Ye har hissa banane mein kai minute leti hai aur aap ki free quota zyada kharch karti hai. Ho sakta hai aap ke account par chale hi na. Jo ban jaye wo mehfooz rehta hai.</p>
+            <div className="tl-grid" style={{ marginTop: 8 }}>
+              <div>
+                <label className="tl-l" htmlFor="np-tv">Teacher (Gemini)</label>
+                <select id="np-tv" className="tl-in" value={teacherVoice} onChange={(e) => setTeacherVoice(e.target.value)}>{VOICES.map((v) => <option key={v}>{v}</option>)}</select>
+              </div>
+              <div>
+                <label className="tl-l" htmlFor="np-sv">Student (Gemini)</label>
+                <select id="np-sv" className="tl-in" value={studentVoice} onChange={(e) => setStudentVoice(e.target.value)}>{VOICES.map((v) => <option key={v}>{v}</option>)}</select>
+              </div>
+              <div>
+                <label className="tl-l" htmlFor="np-sm">Awaaz wala model</label>
+                <select id="np-sm" className="tl-in" value={ttsModel} onChange={(e) => setTtsModel(e.target.value)}>{models?.tts.map((m) => <option key={m}>{m}</option>)}</select>
+              </div>
+            </div>
+            <div className="tl-row" style={{ marginTop: 10 }}>
+              <button className="tl-btn alt" disabled={busy || live || doneCount === parts.length} onClick={() => void run()}>{doneCount === 0 ? "Sab ki Gemini awaaz banao" : doneCount === parts.length ? "Sab tayyar hain" : "Baqi banao"}</button>
+              {busy && <button className="tl-btn alt" onClick={() => { stopFlag.current = true; }}>Rokein</button>}
+            </div>
+          </details>
+        </div>
+      )}
+
+      {shown.length > 0 && (
+        <div className="tl-card" aria-live="polite">
+          <strong>{parts[shownPart]?.title}</strong>
+          {shown.map((l, i) => (
+            <p key={i} style={{ margin: "6px 0", lineHeight: 1.6, background: i === nowLine ? "rgba(20,184,166,.28)" : undefined, borderRadius: 4, opacity: /^Student/i.test(l) ? 0.85 : 1 }}>{l}</p>
+          ))}
         </div>
       )}
 

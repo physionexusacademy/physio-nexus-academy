@@ -69,6 +69,48 @@ export async function pdfToText(file: File, onPage: (done: number, total: number
 }
 
 const NATURAL = /natural|neural|online|google|enhanced|premium/i;
+
+/* The device voice helpers below are shared with Notes Podcast, so the browser's speech engine is used from this one file only. */
+export type DeviceVoice = SpeechSynthesisVoice;
+export type SpokenLine = { text: string; voice?: DeviceVoice; pitch?: number };
+
+/** The device's voices, kept current as the browser finishes loading them. */
+export function useDeviceVoices(): DeviceVoice[] {
+  const [v, setV] = useState<DeviceVoice[]>([]);
+  useEffect(() => {
+    if (typeof speechSynthesis === "undefined") return;
+    const load = () => setV(speechSynthesis.getVoices());
+    load();
+    speechSynthesis.addEventListener("voiceschanged", load);
+    return () => { speechSynthesis.removeEventListener("voiceschanged", load); speechSynthesis.cancel(); };
+  }, []);
+  return v;
+}
+
+export function stopDeviceSpeech() {
+  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+}
+
+/** Speaks the lines one after another, each in its own voice. Resolves when done or when token.stop is set. */
+export function speakLines(lines: SpokenLine[], rate: number, token: { stop: boolean }, onLine: (i: number) => void): Promise<void> {
+  return new Promise((resolve) => {
+    if (typeof speechSynthesis === "undefined") { resolve(); return; }
+    speechSynthesis.cancel();
+    const next = (i: number) => {
+      if (token.stop || i >= lines.length) { resolve(); return; }
+      onLine(i);
+      const l = lines[i];
+      const u = new SpeechSynthesisUtterance(l.text);
+      if (l.voice) { u.voice = l.voice; u.lang = l.voice.lang; }
+      u.rate = rate;
+      u.pitch = l.pitch ?? 1;
+      u.onend = () => next(i + 1);
+      u.onerror = () => next(i + 1);
+      speechSynthesis.speak(u);
+    };
+    next(0);
+  });
+}
 const sentences = (t: string) => (t.match(/[^.!?\n]+[.!?]*/g) ?? [t]).map((s) => s.trim()).filter((s) => s.length > 1);
 
 export function NotesTutor() {
