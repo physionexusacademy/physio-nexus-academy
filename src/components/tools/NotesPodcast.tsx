@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pdfToText, toSections } from "./NotesTutor";
 import "./tools.css";
 
@@ -8,18 +8,46 @@ import "./tools.css";
  * Notes Podcast: notes in, a two-voice study conversation out (a teacher and a student).
  * Everything runs in this browser. The visitor's own Gemini key is kept in this browser only and is sent only to Google,
  * never to our server, so it costs us nothing and adds nothing to the Worker.
+ * The PDF text, the written conversations and the finished audio are kept in this browser, so nothing is made twice.
  */
 
 const API = "https://generativelanguage.googleapis.com/v1beta";
 const KEY_STORE = "pna-notes-podcast-key";
+const SESSION_STORE = "pna-notes-podcast-session-v2";
 const VOICES = ["Kore", "Puck", "Aoede", "Charon", "Zephyr", "Fenrir", "Leda", "Orus", "Sulafat", "Achird"];
 const PART_CHARS = 8500;
 
 type Lang = "en" | "ur";
 type Part = { title: string; text: string };
 type Models = { text: string[]; tts: string[] };
+type Session = { fileKey: string; name: string; parts: Part[]; scripts: Record<string, string[]> };
+type Reply = { candidates?: { content?: { parts?: { text?: string; inlineData?: { data: string; mimeType?: string } }[] } }[]; error?: { message?: string } };
+
+class ApiError extends Error {
+  constructor(message: string, public status: number) { super(message); }
+}
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/* ---- audio is kept in the browser's IndexedDB (too big for localStorage) ---- */
+const openDb = (): Promise<IDBDatabase> => new Promise((res, rej) => {
+  const r = indexedDB.open("pna-podcast", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("wav");
+  r.onsuccess = () => res(r.result);
+  r.onerror = () => rej(r.error);
+});
+const idbGet = async (k: string): Promise<Blob | undefined> => {
+  try {
+    const db = await openDb();
+    return await new Promise((res) => { const q = db.transaction("wav").objectStore("wav").get(k); q.onsuccess = () => res(q.result as Blob | undefined); q.onerror = () => res(undefined); });
+  } catch { return undefined; }
+};
+const idbPut = async (k: string, b: Blob) => {
+  try {
+    const db = await openDb();
+    await new Promise<void>((res) => { const tx = db.transaction("wav", "readwrite"); tx.objectStore("wav").put(b, k); tx.oncomplete = () => res(); tx.onerror = () => res(); });
+  } catch { /* storage full or blocked: the audio still plays this time */ }
+};
 
 function toParts(raw: string): Part[] {
   const sections = toSections(raw);
@@ -46,15 +74,13 @@ function rank(names: string[]): string[] {
 async function listModels(key: string): Promise<Models> {
   const res = await fetch(`${API}/models?pageSize=200`, { headers: { "x-goog-api-key": key } });
   const data = (await res.json()) as { models?: { name: string; supportedGenerationMethods?: string[] }[]; error?: { message?: string } };
-  if (!res.ok) throw new Error(data.error?.message ?? "Key check nahi ho saki.");
+  if (!res.ok) throw new ApiError(data.error?.message ?? "Key check nahi ho saki.", res.status);
   const ok = (data.models ?? []).filter((m) => m.supportedGenerationMethods?.includes("generateContent")).map((m) => m.name.replace(/^models\//, ""));
   const tts = rank(ok.filter((n) => /tts/i.test(n) && !/lite/i.test(n))).concat(rank(ok.filter((n) => /tts/i.test(n) && /lite/i.test(n))));
   const text = rank(ok.filter((n) => /^gemini-/i.test(n) && /flash/i.test(n) && !/tts|image|live|audio|embed|robotics|computer|native/i.test(n) && !/lite/i.test(n)))
     .concat(rank(ok.filter((n) => /^gemini-/i.test(n) && /flash-lite/i.test(n) && !/tts|image|live|audio/i.test(n))));
   return { text, tts };
 }
-
-type Reply = { candidates?: { content?: { parts?: { text?: string; inlineData?: { data: string; mimeType?: string } }[] } }[]; error?: { message?: string } };
 
 async function gemini(key: string, model: string, body: unknown): Promise<Reply> {
   for (let attempt = 0; ; attempt++) {
@@ -67,8 +93,8 @@ async function gemini(key: string, model: string, body: unknown): Promise<Reply>
       await wait(Math.min(60, Math.max(8, secs)) * 1000);
       continue;
     }
-    if (res.status === 429) throw new Error("Aaj ki free limit ya per-minute limit lag gayi. Thori der baad ya kal dobara try karein.");
-    throw new Error(msg);
+    if (res.status === 429) throw new ApiError(`Free limit lag gayi (Google ne kaha: ${msg.slice(0, 160)}). Thori der baad ya kal "Baqi banao" dabayein. Jo ban chuka wo mehfooz hai.`, 429);
+    throw new ApiError(`${msg.slice(0, 220)} (${res.status})`, res.status);
   }
 }
 
@@ -88,38 +114,78 @@ export function NotesPodcast() {
   const [models, setModels] = useState<Models | null>(null);
   const [textModel, setTextModel] = useState("");
   const [ttsModel, setTtsModel] = useState("");
+  const [fileKey, setFileKey] = useState("");
+  const [fileName, setFileName] = useState("");
   const [parts, setParts] = useState<Part[]>([]);
-  const [partIdx, setPartIdx] = useState(0);
   const [lang, setLang] = useState<Lang>("ur");
   const [teacherVoice, setTeacherVoice] = useState("Kore");
   const [studentVoice, setStudentVoice] = useState("Puck");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
-  const [script, setScript] = useState<string[]>([]);
-  const [tracks, setTracks] = useState<string[]>([]);
-  const [trackNo, setTrackNo] = useState(0);
-  const [download, setDownload] = useState("");
+  const [urls, setUrls] = useState<Record<number, string>>({});
+  const [working, setWorking] = useState(-1);
+  const [failed, setFailed] = useState<Record<number, string>>({});
+  const [playing, setPlaying] = useState(0);
+  const scripts = useRef<Record<string, string[]>>({});
+  const [scriptTick, setScriptTick] = useState(0);
   const stopFlag = useRef(false);
   const audio = useRef<HTMLAudioElement>(null);
+  const urlsRef = useRef<Record<number, string>>({});
 
-  useEffect(() => { try { setKey(localStorage.getItem(KEY_STORE) ?? ""); } catch { /* storage blocked */ } }, []);
+  const audioKey = (i: number) => `${fileKey}|${i}|${lang}|${teacherVoice}|${studentVoice}`;
 
-  const saveKey = (k: string) => { setKey(k); setModels(null); try { if (k.trim()) localStorage.setItem(KEY_STORE, k.trim()); else localStorage.removeItem(KEY_STORE); } catch { /* ignore */ } };
-
-  const check = async () => {
-    setBusy(true);
+  const check = async (k: string, quiet = false) => {
+    if (!quiet) setBusy(true);
     setStatus("Key check kar raha hun…");
     try {
-      const m = await listModels(key.trim());
+      const m = await listModels(k.trim());
       setModels(m);
-      setTextModel(m.text[0] ?? "");
-      setTtsModel(m.tts[0] ?? "");
-      setStatus(m.text.length && m.tts.length ? "Key theek hai. Ab PDF chunein." : "Key chali, lekin is account par awaaz wala (TTS) model nahi mila.");
+      setTextModel((cur) => (cur && m.text.includes(cur) ? cur : m.text[0] ?? ""));
+      setTtsModel((cur) => (cur && m.tts.includes(cur) ? cur : m.tts[0] ?? ""));
+      setStatus(m.text.length && m.tts.length ? "" : "Key chali, lekin is account par awaaz wala (TTS) model nahi mila.");
     } catch (e) {
+      setModels(null);
       setStatus(e instanceof Error ? e.message : "Key check nahi ho saki.");
     }
-    setBusy(false);
+    if (!quiet) setBusy(false);
   };
+
+  // Come back to everything as it was: the key (checked again by itself), the PDF's parts and the conversations already written.
+  useEffect(() => {
+    try {
+      const k = localStorage.getItem(KEY_STORE) ?? "";
+      if (k) { setKey(k); void check(k, true); }
+      const raw = localStorage.getItem(SESSION_STORE);
+      if (raw) {
+        const s = JSON.parse(raw) as Session;
+        if (s.parts?.length) { setFileKey(s.fileKey); setFileName(s.name); setParts(s.parts); scripts.current = s.scripts ?? {}; }
+      }
+    } catch { /* storage blocked: start fresh */ }
+  }, []);
+
+  useEffect(() => {
+    if (!fileKey || !parts.length) return;
+    try { localStorage.setItem(SESSION_STORE, JSON.stringify({ fileKey, name: fileName, parts, scripts: scripts.current } satisfies Session)); } catch { /* storage full */ }
+  }, [fileKey, fileName, parts, scriptTick]);
+
+  // Which parts already have finished audio saved in this browser?
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const next: Record<number, string> = {};
+      for (let i = 0; i < parts.length; i++) {
+        const blob = await idbGet(`${fileKey}|${i}|${lang}|${teacherVoice}|${studentVoice}`);
+        if (blob) next[i] = URL.createObjectURL(blob);
+      }
+      if (!alive) { Object.values(next).forEach(URL.revokeObjectURL); return; }
+      Object.values(urlsRef.current).forEach(URL.revokeObjectURL);
+      urlsRef.current = next;
+      setUrls(next);
+    })();
+    return () => { alive = false; };
+  }, [fileKey, parts, lang, teacherVoice, studentVoice]);
+
+  const saveKey = (k: string) => { setKey(k); setModels(null); try { if (k.trim()) localStorage.setItem(KEY_STORE, k.trim()); else localStorage.removeItem(KEY_STORE); } catch { /* ignore */ } };
 
   const onFile = async (file: File | undefined) => {
     if (!file) return;
@@ -128,10 +194,13 @@ export function NotesPodcast() {
     try {
       const text = await pdfToText(file, (d, t) => setStatus(`PDF parh raha hun… ${d}/${t}`));
       const p = toParts(text);
+      scripts.current = {};
+      setFileKey(`${file.name}|${file.size}`);
+      setFileName(file.name);
       setParts(p);
-      setPartIdx(0);
-      setScript([]); setTracks([]); setDownload("");
-      setStatus(p.length ? `${p.length} hisse ban gaye. Aik chunein.` : "Is mein parhne layak text nahi mila (shayad scanned PDF hai).");
+      setFailed({});
+      setPlaying(0);
+      setStatus(p.length ? `${p.length} hisse ban gaye. "Sab hisse banao" dabayein.` : "Is mein parhne layak text nahi mila (shayad scanned PDF hai).");
     } catch {
       setStatus("PDF nahi khul saki.");
     }
@@ -142,88 +211,114 @@ export function NotesPodcast() {
     ? "Write in plain Roman Urdu (Urdu in English letters), the way two Pakistani friends talk. Keep medical terms in English."
     : "Write in plain, friendly English.";
 
-  const make = async () => {
-    const part = parts[partIdx];
-    if (!part || !textModel || !ttsModel) return;
-    stopFlag.current = false;
-    setBusy(true);
-    setScript([]); setTracks([]); setTrackNo(0); setDownload("");
-    try {
-      setStatus("Guftagu likh raha hun…");
-      const system = [
-        "Write a podcast-style study conversation between a teacher (named Teacher) and a curious student (named Student), based ONLY on the notes the user gives.",
-        language,
-        "Explain every point in the notes in depth with the reasoning, simple examples and one clinical example where it fits. The Student asks the natural questions, checks understanding in their own words, and sometimes guesses wrong so the Teacher can correct it kindly.",
-        "Every turn is on its own line and starts exactly with 'Teacher:' or 'Student:'. Keep turns short, one to three sentences, because it will be spoken aloud. No markdown, no bullet points, no emojis, no stage directions, no sound effects.",
-        "Stay faithful to the notes. Do not invent numbers, doses or claims that are not standard. This is for learning only, never advice for a particular patient.",
-      ].join(" ");
-      const out = await gemini(key.trim(), textModel, {
-        systemInstruction: { parts: [{ text: system }] },
-        contents: [{ role: "user", parts: [{ text: `Notes:\n"""\n${part.text}\n"""\nNow write the conversation.` }] }],
-        generationConfig: { temperature: 0.7, maxOutputTokens: 8192 },
-      });
-      const raw = out.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
-      const lines = raw.replace(/[*#`_]/g, "").split("\n").map((l) => l.trim()).filter((l) => /^(Teacher|Student)\s*:/i.test(l)).map((l) => l.replace(/^teacher\s*:/i, "Teacher:").replace(/^student\s*:/i, "Student:"));
-      if (lines.length < 4) throw new Error("Guftagu nahi ban saki. Dobara try karein.");
-      setScript(lines);
+  const writeScript = async (i: number): Promise<string[]> => {
+    const sk = `${i}|${lang}`;
+    const have = scripts.current[sk];
+    if (have?.length) return have;
+    const system = [
+      "Write a podcast-style study conversation between a teacher (named Teacher) and a curious student (named Student), based ONLY on the notes the user gives.",
+      language,
+      "Explain every point in the notes in depth with the reasoning, simple examples and one clinical example where it fits. The Student asks the natural questions, checks understanding in their own words, and sometimes guesses wrong so the Teacher can correct it kindly.",
+      "Every turn is on its own line and starts exactly with 'Teacher:' or 'Student:'. Keep turns short, one to three sentences, because it will be spoken aloud. No markdown, no bullet points, no emojis, no stage directions, no sound effects.",
+      "Stay faithful to the notes. Do not invent numbers, doses or claims that are not standard. This is for learning only, never advice for a particular patient.",
+    ].join(" ");
+    const out = await gemini(key.trim(), textModel, {
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [{ text: `Notes:\n"""\n${parts[i].text}\n"""\nNow write the conversation.` }] }],
+      generationConfig: { temperature: 0.7, maxOutputTokens: 8192 },
+    });
+    const raw = out.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+    const lines = raw.replace(/[*#`_]/g, "").split("\n").map((l) => l.trim()).filter((l) => /^(Teacher|Student)\s*:/i.test(l)).map((l) => l.replace(/^teacher\s*:/i, "Teacher:").replace(/^student\s*:/i, "Student:"));
+    if (lines.length < 4) throw new ApiError("Guftagu nahi ban saki. Dobara try karein.", 0);
+    scripts.current[sk] = lines;
+    setScriptTick((n) => n + 1);
+    return lines;
+  };
 
-      const chunks: string[][] = [];
+  const speak = async (text: string): Promise<{ pcm: Uint8Array; rate: number }> => {
+    const prompt = `Read this study conversation in a warm, natural, friendly voice, like two people talking:\n${text}`;
+    const multi = { multiSpeakerVoiceConfig: { speakerVoiceConfigs: [
+      { speaker: "Teacher", voiceConfig: { prebuiltVoiceConfig: { voiceName: teacherVoice } } },
+      { speaker: "Student", voiceConfig: { prebuiltVoiceConfig: { voiceName: studentVoice } } },
+    ] } };
+    const single = { voiceConfig: { prebuiltVoiceConfig: { voiceName: teacherVoice } } };
+    const call = (speechConfig: unknown) => gemini(key.trim(), ttsModel, { contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["AUDIO"], speechConfig } });
+    let res: Reply;
+    try {
+      res = await call(multi);
+    } catch (e) {
+      // If this model does not take two voices, read the whole conversation in one voice rather than fail.
+      if (e instanceof ApiError && e.status === 400) res = await call(single);
+      else throw e;
+    }
+    const inline = res.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
+    if (!inline?.data) throw new ApiError("Google ne awaaz wapas nahi bheji. Dobara try karein.", 0);
+    const rate = Number((inline.mimeType?.match(/rate=(\d+)/) ?? [])[1] ?? 24000);
+    return { pcm: b64(inline.data), rate };
+  };
+
+  /** One part: write the conversation, speak it, keep the audio. Returns "quota" when Google's free limit stops us. */
+  const buildPart = async (i: number): Promise<"ok" | "quota" | "fail"> => {
+    setWorking(i);
+    setFailed((f) => { const n = { ...f }; delete n[i]; return n; });
+    try {
+      setStatus(`Hissa ${i + 1}/${parts.length}: guftagu likh raha hun…`);
+      const lines = await writeScript(i);
+      const chunks: string[] = [];
       let cur: string[] = [];
       let len = 0;
       for (const l of lines) {
-        if (len + l.length > 1400 && cur.length) { chunks.push(cur); cur = []; len = 0; }
+        if (len + l.length > 1400 && cur.length) { chunks.push(cur.join("\n")); cur = []; len = 0; }
         cur.push(l); len += l.length;
       }
-      if (cur.length) chunks.push(cur);
-
+      if (cur.length) chunks.push(cur.join("\n"));
       const pcms: Uint8Array[] = [];
       let rate = 24000;
-      const urls: string[] = [];
-      for (let i = 0; i < chunks.length; i++) {
-        if (stopFlag.current) break;
-        setStatus(`Awaaz bana raha hun… ${i + 1}/${chunks.length}`);
-        const res = await gemini(key.trim(), ttsModel, {
-          contents: [{ parts: [{ text: `Read this study conversation in a warm, natural, friendly voice, like two people talking:\n${chunks[i].join("\n")}` }] }],
-          generationConfig: {
-            responseModalities: ["AUDIO"],
-            speechConfig: { multiSpeakerVoiceConfig: { speakerVoiceConfigs: [
-              { speaker: "Teacher", voiceConfig: { prebuiltVoiceConfig: { voiceName: teacherVoice } } },
-              { speaker: "Student", voiceConfig: { prebuiltVoiceConfig: { voiceName: studentVoice } } },
-            ] } },
-          },
-        });
-        const inline = res.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;
-        if (!inline?.data) throw new Error("Awaaz wapas nahi aayi. Dobara try karein.");
-        rate = Number((inline.mimeType?.match(/rate=(\d+)/) ?? [])[1] ?? rate);
-        const pcm = b64(inline.data);
-        pcms.push(pcm);
-        urls.push(URL.createObjectURL(pcmToWav(pcm, rate)));
-        setTracks([...urls]);
-        if (i === 0) setTrackNo(0);
+      for (let c = 0; c < chunks.length; c++) {
+        if (stopFlag.current) return "fail";
+        setStatus(`Hissa ${i + 1}/${parts.length}: awaaz bana raha hun… ${c + 1}/${chunks.length}`);
+        const r = await speak(chunks[c]);
+        pcms.push(r.pcm);
+        rate = r.rate;
       }
-      if (pcms.length) {
-        const all = new Uint8Array(pcms.reduce((n, p) => n + p.length, 0));
-        let o = 0;
-        for (const p of pcms) { all.set(p, o); o += p.length; }
-        setDownload(URL.createObjectURL(pcmToWav(all, rate)));
-        setStatus("Tayyar hai. Play dabayein ya download karein.");
-      }
+      const all = new Uint8Array(pcms.reduce((n, p) => n + p.length, 0));
+      let o = 0;
+      for (const p of pcms) { all.set(p, o); o += p.length; }
+      const blob = pcmToWav(all, rate);
+      await idbPut(audioKey(i), blob);
+      const url = URL.createObjectURL(blob);
+      urlsRef.current = { ...urlsRef.current, [i]: url };
+      setUrls(urlsRef.current);
+      return "ok";
     } catch (e) {
-      setStatus(e instanceof Error ? e.message : "Kuch ghalat ho gaya. Dobara try karein.");
+      const msg = e instanceof Error ? e.message : "Kuch ghalat ho gaya.";
+      setFailed((f) => ({ ...f, [i]: msg }));
+      setStatus(msg);
+      return e instanceof ApiError && e.status === 429 ? "quota" : "fail";
+    } finally {
+      setWorking(-1);
     }
+  };
+
+  const run = async (only?: number) => {
+    if (!textModel || !ttsModel) return;
+    stopFlag.current = false;
+    setBusy(true);
+    const todo = only !== undefined ? [only] : parts.map((_, i) => i).filter((i) => !urlsRef.current[i]);
+    let done = 0;
+    for (const i of todo) {
+      if (stopFlag.current) break;
+      const r = await buildPart(i);
+      if (r !== "ok") { setBusy(false); return; }
+      done++;
+    }
+    setStatus(stopFlag.current ? "Ruk gaya. Jo ban chuka wo mehfooz hai." : done ? "Tayyar hai. Neeche se play karein." : "Sab hisse pehle se tayyar hain.");
     setBusy(false);
   };
 
-  useEffect(() => {
-    if (tracks.length && audio.current && trackNo === 0 && audio.current.paused && !audio.current.currentTime) void audio.current.play().catch(() => {});
-  }, [tracks.length, trackNo]);
-
-  const onEnded = () => {
-    if (trackNo + 1 < tracks.length) setTrackNo(trackNo + 1);
-  };
-  useEffect(() => { if (trackNo > 0 && audio.current) void audio.current.play().catch(() => {}); }, [trackNo]);
-
-  const ready = useMemo(() => !!models && !!textModel && !!ttsModel, [models, textModel, ttsModel]);
+  const ready = !!models && !!textModel && !!ttsModel;
+  const doneCount = Object.keys(urls).length;
+  const src = urls[playing];
 
   return (
     <main className="tl" lang="en">
@@ -234,17 +329,17 @@ export function NotesPodcast() {
         <label className="tl-l" htmlFor="np-key">Aap ki Gemini key</label>
         <input id="np-key" className="tl-in" type="password" autoComplete="off" value={key} onChange={(e) => saveKey(e.target.value)} placeholder="Yahan paste karein" />
         <div className="tl-row" style={{ marginTop: 8 }}>
-          <button className="tl-btn" disabled={busy || key.trim().length < 20} onClick={() => void check()}>Key check karein</button>
+          <button className="tl-btn" disabled={busy || key.trim().length < 20} onClick={() => void check(key)}>{models ? "Key theek hai ✓ (dobara check)" : "Key check karein"}</button>
           {key && <button className="tl-btn alt" onClick={() => saveKey("")}>Key hata dein</button>}
         </div>
-        <p className="tl-muted" style={{ marginTop: 8 }}>Ye key sirf aap ke is browser mein rehti hai aur seedha Google ko jati hai. Hamare server par kabhi nahi aati.</p>
-        {status && <p className="tl-muted" role="status" style={{ marginTop: 8 }}>{status}</p>}
+        <p className="tl-muted" style={{ marginTop: 8 }}>Ye key sirf aap ke is browser mein rehti hai aur seedha Google ko jati hai. Hamare server par kabhi nahi aati. Agli baar khud check ho jayegi.</p>
       </div>
 
       {ready && (
         <div className="tl-card">
           <label className="tl-l" htmlFor="np-file">PDF chunein</label>
           <input id="np-file" className="tl-in" type="file" accept="application/pdf" disabled={busy} onChange={(e) => void onFile(e.target.files?.[0])} />
+          {fileName && <p className="tl-muted" style={{ marginTop: 6 }}>Abhi ki PDF: {fileName} ({parts.length} hisse). Agli baar dobara dene ki zaroorat nahi.</p>}
           <div className="tl-grid" style={{ marginTop: 12 }}>
             <div>
               <span className="tl-l">Zaban</span>
@@ -275,35 +370,39 @@ export function NotesPodcast() {
 
       {ready && parts.length > 0 && (
         <div className="tl-card">
-          <label className="tl-l" htmlFor="np-part">Kaunsa hissa sunna hai</label>
-          <select id="np-part" className="tl-in" value={partIdx} onChange={(e) => { setPartIdx(Number(e.target.value)); setScript([]); setTracks([]); setDownload(""); }}>
-            {parts.map((p, i) => <option key={i} value={i}>{p.title}</option>)}
-          </select>
-          <div className="tl-row" style={{ marginTop: 12 }}>
-            <button className="tl-btn" disabled={busy} onClick={() => void make()}>Podcast banao</button>
+          <div className="tl-row">
+            <button className="tl-btn" disabled={busy || doneCount === parts.length} onClick={() => void run()}>{doneCount === 0 ? "Sab hisse banao" : doneCount === parts.length ? "Sab tayyar hain" : "Baqi banao"}</button>
             {busy && <button className="tl-btn alt" onClick={() => { stopFlag.current = true; }}>Rokein</button>}
           </div>
-          <p className="tl-muted" style={{ marginTop: 8 }}>Aik hissa banane mein kuch minute lagte hain, aur har baar aap ki free quota kharch hoti hai.</p>
+          {status && <p className="tl-muted" role="status" style={{ marginTop: 10 }}>{status}</p>}
+          <p className="tl-muted" style={{ marginTop: 8 }}>Har hissa banane mein kuch minute lagte hain aur aap ki free quota kharch hoti hai. Jo ban jaye wo is browser mein mehfooz rehta hai, dobara kharch nahi hota.</p>
+          <ul style={{ listStyle: "none", padding: 0, margin: "12px 0 0" }}>
+            {parts.map((p, i) => (
+              <li key={i} style={{ padding: "8px 0", borderTop: "1px solid rgba(255,255,255,.08)" }}>
+                <div className="tl-row" style={{ justifyContent: "space-between" }}>
+                  <span style={{ flex: 1, minWidth: 160 }}>{urls[i] ? "✓ " : working === i ? "… " : failed[i] ? "✗ " : ""}{p.title}</span>
+                  <div className="tl-row">
+                    {urls[i] && <button className="tl-btn alt" onClick={() => setPlaying(i)}>{playing === i ? "Chal raha hai" : "Suno"}</button>}
+                    {urls[i] && <a className="tl-btn alt" href={urls[i]} download={`notes-podcast-${i + 1}.wav`}>Download</a>}
+                    {!urls[i] && <button className="tl-btn alt" disabled={busy} onClick={() => void run(i)}>Sirf ye banao</button>}
+                  </div>
+                </div>
+                {failed[i] && <p className="tl-muted" style={{ margin: "4px 0 0" }}>{failed[i]}</p>}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
-      {tracks.length > 0 && (
+      {src && (
         <div className="tl-card">
-          <strong>Sunein</strong>
-          <audio ref={audio} controls src={tracks[trackNo]} onEnded={onEnded} style={{ width: "100%", marginTop: 8 }} />
-          <p className="tl-muted" style={{ marginTop: 6 }}>Tukra {trackNo + 1} / {tracks.length}{busy ? " (baqi bante ja rahe hain)" : ""}</p>
-          {download && <a className="tl-btn alt" style={{ display: "inline-block", marginTop: 8 }} href={download} download="notes-podcast.wav">Poora audio download karein</a>}
+          <strong>{parts[playing]?.title}</strong>
+          <audio ref={audio} controls autoPlay key={src} src={src} onEnded={() => { const nx = Object.keys(urls).map(Number).filter((i) => i > playing).sort((a, b) => a - b)[0]; if (nx !== undefined) setPlaying(nx); }} style={{ width: "100%", marginTop: 8 }} />
+          <p className="tl-muted" style={{ marginTop: 6 }}>Ek hissa khatam hone par agla tayyar hissa khud chalega.</p>
         </div>
       )}
 
-      {script.length > 0 && (
-        <div className="tl-card">
-          <details>
-            <summary>Likhi hui guftagu dekhein</summary>
-            {script.map((l, i) => <p key={i} style={{ margin: "6px 0", opacity: 0.9 }}>{l}</p>)}
-          </details>
-        </div>
-      )}
+      {!ready && status && <p className="tl-muted" role="status">{status}</p>}
       <p className="tl-warn">Ye sirf seekhne ke liye hai. Kisi mareez ki tashkhees ya ilaaj ke liye use na karein. Notes aur AI ki baat hamesha apni kitab se check karein.</p>
     </main>
   );
