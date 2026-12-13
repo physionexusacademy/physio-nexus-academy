@@ -17,7 +17,7 @@ step: Classify and teach :: assign risk, set review time, teach daily foot check
 check: A patient has lost monofilament sensation at several points and has claw toes. Which risk group? || Patient ko kai points par monofilament sensation khatam hai aur claw toes hain. Kaun sa risk group?
 ok: High risk: neuropathy with deformity, review every 1 to 3 months || High risk: deformity ke saath neuropathy, har 1 se 3 mahine review || Yes — protect with footwear and frequent review. || Haan — footwear aur aksar review se protection.
 no: Low risk || Low risk || Neuropathy with deformity is high risk. || Deformity ke saath neuropathy high risk hai.
-no: No need to review || Review ki zaroorat nahi || Unsafe. || Ghair mehfooz.
+no: No need to review || Review ki zaroorat nahi || Unsafe. || Ghair safe.
 memory: **Look, feel, pulse, classify.** The riskier the foot, the sooner the review. || **Dekhein, chhoo kar dekhein, pulse, classify.** Paon jitna risky, review utna jaldi.
 mistake: **Examining only the foot that hurts.** A neuropathic foot often does not hurt. Check both feet and shoes, every visit. || **Sirf dukhta paon dekhna.** Neuropathic paon aksar dukhta nahi. Har visit dono paon aur joote dekhein.
 check: What does the monofilament test show? || Monofilament test kya dikhata hai?
@@ -38,7 +38,7 @@ card: Key test? || Ahem test? || 10 g monofilament. || 10 g monofilament.
 card: High-risk review? || High risk ka review? || Every 1 to 3 months. || Har 1 se 3 mahine.
 card: Why check both feet? || Dono paon kyun? || Neuropathic feet often do not hurt. || Neuropathic paon aksar nahi dukhte.
 card: Hot swollen foot? || Garam sujha paon? || Think Charcot; refer. || Charcot sochein; refer karein.
-deeper: Diabetic foot: neuropathy, ulcers and offloading || /learn/diabetic-foot-neuropathy-ulcers-and-offloading || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
-deeper: Foot orthoses and footwear evidence || /learn/foot-orthoses-insoles-and-footwear-evidence || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
+deeper: Diabetic foot: neuropathy, ulcers and offloading || /learn/diabetic-foot-neuropathy-ulcers-and-offloading || A related lesson to read next. || Agla parhne ke liye related lesson.
+deeper: Foot orthoses and footwear evidence || /learn/foot-orthoses-insoles-and-footwear-evidence || A related lesson to read next. || Agla parhne ke liye related lesson.
 source: Bus SA, Lavery LA, Monteiro-Soares M, et al. Guidelines on the prevention of foot ulcers in persons with diabetes (IWGDF 2019 update). Diabetes Metab Res Rev 2020;36(Suppl 1):e3269. || IWGDF 2019 guidelines prevention foot ulcers persons with diabetes
 source: Boulton AJM, Armstrong DG, Albert SF, et al. Comprehensive foot examination and risk assessment: a report of the Task Force of the Foot Care Interest Group of the American Diabetes Association. Diabetes Care 2008;31:1679-1685. || comprehensive foot examination risk assessment Task Force Foot Care Interest Group American Diabetes Association

@@ -37,7 +37,7 @@ check: Which finding is a yellow flag? || Kaun sa finding yellow flag hai?
 ok: Fear that movement will cause damage || Yeh dar ke movement nuqsan karegi || Yes. Fear-avoidance is psychosocial. || Sahi. Fear-avoidance psychosocial hai.
 no: Saddle numbness || Saddle sun hona || That is a red flag. || Yeh red flag hai.
 no: Fever with back pain || Kamar dard ke sath bukhar || That is a red flag. || Yeh red flag hai.
-check: An older patient on long-term steroids has sudden thoracic pain after a cough. What is the safest thought? || Lambay arsay se steroid lene wale buzurg ko khansi ke baad achanak thoracic dard hua. Sab se mehfooz soch?
+check: An older patient on long-term steroids has sudden thoracic pain after a cough. What is the safest thought? || Lambay arsay se steroid lene wale buzurg ko khansi ke baad achanak thoracic dard hua. Sab se safe soch?
 ok: Possible fragility fracture until proved otherwise || Jab tak sabit na ho mumkin fragility fracture || Yes. Steroids weaken bone and minor events can fracture it. || Sahi. Steroids haddi kamzor karte hain aur mamooli waqiye se fracture ho sakta hai.
 no: Muscle strain, start stretching || Muscle strain, stretching shuru karein || That ignores the red flags. || Yeh red flags nazar andaz karta hai.
 no: Nothing, it will settle || Kuch nahi, theek ho jayega || Unexamined bone pain can hide a fracture. || Be-jaanch haddi ka dard fracture chhupa sakta hai.
@@ -54,7 +54,7 @@ card: Name four red flags. || Chaar red flags batayen. || Cancer history, steroi
 card: Name three yellow flags. || Teen yellow flags batayen. || Fear-avoidance, low mood, work and compensation worry. || Fear-avoidance, kam mood, kaam aur muawze ki fikar.
 card: Can a fracture occur without trauma? || Kya bina trauma fracture ho sakta hai? || Yes, in fragility fractures. || Haan, fragility fractures mein.
 
-deeper: Assessing a suspected spinal fracture || /learn/assessing-a-suspected-spinal-fracture-history-observation-palpation-and-safe-testing || The next step: examining safely. || Agla qadam: mehfooz tareeqe se examine karna.
+deeper: Assessing a suspected spinal fracture || /learn/assessing-a-suspected-spinal-fracture-history-observation-palpation-and-safe-testing || The next step: examining safely. || Agla qadam: safe tareeqe se examine karna.
 deeper: Differential diagnosis of vertebral collapse || /learn/differential-diagnosis-of-vertebral-collapse || What else can collapse a vertebra. || Aur kya vertebra ko collapse kar sakta hai.
 source: Hasan A. Spinal Fractures: Classification, Assessment and Prognosis. Postgraduate MSK lecture, Ziauddin University (used with permission).
 source: Henschke N, Maher CG, Ostelo RW, et al. Red flags to screen for malignancy and fracture in patients with low back pain. Cochrane Database Syst Rev 2013;(2):CD008686. || Henschke red flags to screen for malignancy and fracture in patients with low back pain

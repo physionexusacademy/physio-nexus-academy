@@ -13,7 +13,7 @@ analogy: DOMS is like **new shoes rubbing**: the first wear leaves blisters, the
 check: DOMS is mainly caused by: || DOMS zyada tar kis se hota hai?
 ok: Eccentric contractions causing micro-damage || Eccentric contractions se micro-damage || Yes. || Haan.
 no: Lactic acid build-up || Lactic acid jama hona || It clears within about an hour. || Ye around ek ghante mein saaf ho jata hai.
-no: Dehydration only || Sirf paani ki kami || Not the main cause. || Mukhya wajah nahi.
+no: Dehydration only || Sirf paani ki kami || Not the main cause. || Main wajah nahi.
 mistake: **Telling patients "no pain no gain".** DOMS is not the goal. Increase load by about 10% per week, and treat sharp or joint pain as a stop signal. || **Patients ko "no pain no gain" kehna.** DOMS goal nahi. Load haftay mein around 10% barhayein aur tez ya joint dard ko rukne ki nishani samjhein.
 check: The repeated bout effect means: || Repeated bout effect ka matlab:
 ok: The next similar session causes less soreness || Agli milti julti session mein kam dard || Yes. || Haan.
@@ -30,7 +30,7 @@ summary: DOMS peaks at 24–72 hours after unaccustomed eccentric work and is no
 summary: The repeated bout effect makes later sessions easier. || Repeated bout effect baad ke sessions asaan kar deta hai.
 summary: Gradual progression, sleep and light activity help; red flags need referral. || Aahista progression, neend aur halki activity madad karte hain; red flags refer chahte hain.
 card: DOMS peak? || DOMS ki extreme? || 24–72 hours. || 24–72 ghante.
-card: Main cause? || Mukhya wajah? || Eccentric micro-damage. || Eccentric micro-damage.
+card: Main cause? || Main wajah? || Eccentric micro-damage. || Eccentric micro-damage.
 card: Lactic acid link? || Lactic acid se talluq? || None. || Koi nahi.
 card: Urgent sign? || Fori nishani? || Dark urine and weakness. || Gehra peshab aur kamzori.
 deeper: Exercise fatigue || /learn/exercise-fatigue || Fatigue. || Thakan.

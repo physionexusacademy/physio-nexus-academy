@@ -15,7 +15,7 @@ ok: Fallen or not fallen in 6 months, in two groups || 6 mahine mein gira ya nah
 no: Mean walking distance in two groups || Do groups mein mean walking distance || That is numerical, so a t-test applies. || Ye numerical hai, is liye t-test lagta hai.
 no: Correlation between age and strength || Umar aur strength ka correlation || That needs correlation. || Is ke liye correlation chahiye.
 check: A study has only 8 people and one expected cell count is 1.5. Which test is better? || Aik study mein sirf 8 log hain aur aik expected cell count 1.5 hai. Kaunsa test behtar hai?
-ok: Fisher's exact test || Fisher's exact test || Yes — it is accurate for small counts. || Haan — chhote counts ke liye durust hai.
+ok: Fisher's exact test || Fisher's exact test || Yes — it is accurate for small counts. || Haan — chhote counts ke liye sahi hai.
 no: Chi-square test || Chi-square test || Expected counts below 5 make it unreliable. || 5 se kam expected counts is ko ghair valid bana dete hain.
 no: Independent t-test || Independent t-test || The outcome is a category, not a mean. || Outcome category hai, mean nahi.
 memory: **"Counts, not means: chi-square."** Observed versus expected. || **"Counts, means nahi: chi-square."** Observed versus expected.

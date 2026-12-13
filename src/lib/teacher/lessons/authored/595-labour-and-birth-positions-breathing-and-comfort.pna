@@ -14,7 +14,7 @@ step: Practise before labour :: positions and breathing at home from the third t
 step: Use movement :: walk, sway, kneel and lean; change every 30 to 60 minutes. || Movement istemal karein :: chalna, jhoolna, ghutnon par, jhukna; har 30 se 60 minute mein badlein.
 step: Relax and breathe :: slow breathing, soft jaw, soft pelvic floor. || Dheela rahein aur saans :: dheemi saans, narm jabra, narm pelvic floor.
 step: Involve the partner :: back pressure, encouragement and hydration reminders. || Saathi ko shamil karein :: kamar ka pressure, hosla aur paani ki yaad-dehani.
-check: A woman in early labour feels strong back pain. Which position may help? || Shuruati labour mein aurat ko kamar mein severe dard hai. Kaun si position madad kar sakti hai?
+check: A woman in early labour feels strong back pain. Which position may help? || Initial labour mein aurat ko kamar mein severe dard hai. Kaun si position madad kar sakti hai?
 ok: All-fours or leaning forward on a ball with back counter-pressure || Chaar haath paon ya ball par aage jhukna, kamar par counter-pressure ke saath || Yes — often eases back pain. || Haan — aksar kamar dard kam karta hai.
 no: Lying flat on the back all the time || Hamesha seedha letna || Can worsen pain and reduce blood flow. || Dard barha sakta hai aur blood flow kam kar sakta hai.
 no: Staying completely still || Bilkul sakit rehna || Movement helps. || Movement madad karti hai.
@@ -30,7 +30,7 @@ no: Regular tightening and relaxing of the womb || Rehm ka waqfe se sakht aur dh
 no: Wanting to change position || Position badalna chahna || Normal and useful. || Aam aur madadgar.
 clinic: Run a 60-minute antenatal class with floor practice and a ball; give a one-page positions chart for the labour room. || 60 minute ki antenatal class floor practice aur ball ke saath chalayein; labour room ke liye ek page ka positions chart dein.
 reveal: Why can lying flat make labour harder? || Seedha letna labour mushkil kyun banata hai? || It can press on the large vein returning blood to the heart and reduce the space for the baby to descend. || Yeh dil ko khoon wapas lane wali bari vein par daba sakta hai aur bachay ke neeche aane ki jagah kam kar sakta hai.
-safety: **Heavy bleeding, leaking green fluid, severe constant pain, fever, fits, or reduced baby movements need immediate medical attention.** || **Zyada khoon, hare rang ka paani rissna, lagataar severe dard, bukhar, dore ya bachay ki movement kam hona fori medical tawajjo mangta hai.**
+safety: **Heavy bleeding, leaking green fluid, severe constant pain, fever, fits, or reduced baby movements need immediate medical attention.** || **Zyada khoon, hare rang ka paani rissna, lagataar severe dard, bukhar, dore ya bachay ki movement kam hona fori medical attention mangta hai.**
 summary: Upright positions and movement help labour. || Seedhi positions aur movement labour mein madad karti hain.
 summary: Breathing and relaxation reduce tension. || Saans aur relaxation tanao kam karte hain.
 summary: Medical decisions belong to the midwife and doctor. || Medical faislay midwife aur doctor ke hain.
@@ -38,7 +38,7 @@ card: Best for back pain? || Kamar dard ke liye behtar? || All-fours or leaning 
 card: Avoid? || Kis se bachein? || Lying flat on the back for long. || Der tak seedha letna.
 card: Comfort aids? || Comfort ke saadhan? || Warm compress, counter-pressure, hydration. || Garam sek, counter-pressure, paani.
 card: Who decides medically? || Medical faisla kaun? || Midwife and obstetric team. || Midwife aur obstetric team.
-deeper: Physiological changes in pregnancy || /learn/physiological-changes-in-pregnancy || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
-deeper: Pelvic floor in pregnancy and after birth || /learn/pelvic-floor-pregnancy-postnatal || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
+deeper: Physiological changes in pregnancy || /learn/physiological-changes-in-pregnancy || A related lesson to read next. || Agla parhne ke liye related lesson.
+deeper: Pelvic floor in pregnancy and after birth || /learn/pelvic-floor-pregnancy-postnatal || A related lesson to read next. || Agla parhne ke liye related lesson.
 source: Gupta JK, Sood A, Hofmeyr GJ, Vogel JP. Position in the second stage of labour for women without epidural anaesthesia. Cochrane Database Syst Rev 2017;5:CD002006. || position second stage of labour women without epidural Cochrane
 source: Lawrence A, Lewis L, Hofmeyr GJ, Styles C. Maternal positions and mobility during first stage labour. Cochrane Database Syst Rev 2013;10:CD003934. || maternal positions mobility first stage labour Cochrane

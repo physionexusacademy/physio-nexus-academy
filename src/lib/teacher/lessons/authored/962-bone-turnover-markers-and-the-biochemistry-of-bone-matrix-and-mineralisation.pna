@@ -14,7 +14,7 @@ check: Which marker reflects bone breakdown? || Kaun sa marker haddi ke toot-pho
 ok: CTX || CTX || Yes. || Haan.
 no: P1NP || P1NP || No. || Nahi.
 no: Osteocalcin || Osteocalcin || No. || Nahi.
-check: The main organic component of bone matrix is: || Haddi ke matrix ka mukhya organic hissa?
+check: The main organic component of bone matrix is: || Haddi ke matrix ka main organic hissa?
 ok: Type I collagen || Type I collagen || Yes. || Haan.
 no: Elastin || Elastin || No. || Nahi.
 no: Keratin || Keratin || No. || Nahi.

@@ -7,13 +7,13 @@ minutes: 10
 hook: Curves mainly worsen while a child is still growing. So the question after "how big is the curve?" is "how much growth is left?". The Risser sign answers it on the same X-ray. || Curves zyada tar tab barhte hain jab bachcha abhi bar raha ho. Is liye "curve kitna bara hai?" ke baad sawal hai "kitni growth baqi hai?". Risser sign isi X-ray par jawab deta hai.
 goal: By the end, you'll grade Risser 0 to 5, link it to risk of progression, and name the other growth clues you check. || Aakhir tak aap Risser 0 se 5 grade kar saken ge, isay progression ke risk se jor saken ge, aur doosre growth clues ke naam bata saken ge.
 
-say: The **Risser sign** grades the bony cap (**apophysis**) on the **iliac crest** of the pelvis on the X-ray. The cap appears at the **outer edge** and moves **inward**. **Grade 0**: no cap yet. **Grades 1 to 4**: the cap covers **25%, 50%, 75% and 100%** of the crest. **Grade 5**: the cap has **fused** to the pelvis, so growth is complete. || **Risser sign** X-ray par pelvis ki **iliac crest** par bone ki cap (**apophysis**) ko grade karta hai. Cap **bahar ke kinare** se shuru ho kar **andar** ki taraf jati hai. **Grade 0**: abhi cap nahi. **Grade 1 se 4**: cap crest ka **25%, 50%, 75% aur 100%** dhakti hai. **Grade 5**: cap pelvis se **fuse** ho gayi, yani growth mukammal.
+say: The **Risser sign** grades the bony cap (**apophysis**) on the **iliac crest** of the pelvis on the X-ray. The cap appears at the **outer edge** and moves **inward**. **Grade 0**: no cap yet. **Grades 1 to 4**: the cap covers **25%, 50%, 75% and 100%** of the crest. **Grade 5**: the cap has **fused** to the pelvis, so growth is complete. || **Risser sign** X-ray par pelvis ki **iliac crest** par bone ki cap (**apophysis**) ko grade karta hai. Cap **bahar ke kinare** se shuru ho kar **andar** ki taraf jati hai. **Grade 0**: abhi cap nahi. **Grade 1 se 4**: cap crest ka **25%, 50%, 75% aur 100%** dhakti hai. **Grade 5**: cap pelvis se **fuse** ho gayi, yani growth complete.
 figure: /teacher-img/ais/risser-stages.webp :: 407x415 :: Risser stages 0 to 5: the cap grows along the iliac crest from the outer edge inward, then fuses. || Risser stages 0 se 5: cap iliac crest par bahar se andar barhti hai, phir fuse ho jati hai.
-memory: **Quarters: 0, 25, 50, 75, 100, then fused.** Risser 0 or 1 means lots of growth left; 4 or 5 means nearly or fully mature. || **Chauthai: 0, 25, 50, 75, 100, phir fused.** Risser 0 ya 1 ka matlab bohat growth baqi; 4 ya 5 ka matlab lagbhag ya mukammal mature.
+memory: **Quarters: 0, 25, 50, 75, 100, then fused.** Risser 0 or 1 means lots of growth left; 4 or 5 means nearly or fully mature. || **Chauthai: 0, 25, 50, 75, 100, phir fused.** Risser 0 ya 1 ka matlab bohat growth baqi; 4 ya 5 ka matlab lagbhag ya complete mature.
 check: A girl has a 30° curve and Risser 0. What does this combination mean? || Larki ka curve 30° hai aur Risser 0. Is combination ka kya matlab hai?
 ok: High risk of progression because a lot of growth remains || Progression ka high risk kyunke bohat growth baqi hai || Yes. A larger curve with low Risser is the high-risk combination. || Sahi. Bara curve aur low Risser high-risk combination hai.
 no: Low risk because the curve is moderate || Low risk kyunke curve moderate hai || Growth left matters more than the number alone. || Sirf number se zyada growth baqi hona matter karta hai.
-no: Growth is complete || Growth mukammal hai || Risser 0 means no cap yet, so growth is far from finished. || Risser 0 ka matlab abhi cap nahi, growth khatam nahi hui.
+no: Growth is complete || Growth complete hai || Risser 0 means no cap yet, so growth is far from finished. || Risser 0 ka matlab abhi cap nahi, growth khatam nahi hui.
 
 compare: Growth clues beyond Risser || Risser ke ilawa growth clues
 head: Clue || Clue ;; Early (more growth left) || Early (zyada growth baqi) ;; Late (growth nearly over) || Late (growth lagbhag khatam)
@@ -27,7 +27,7 @@ clinic: **Use maturity to set the follow-up rhythm.** A growing child with Risse
 check: Risser grade 3 means the cap covers about what part of the iliac crest? || Risser grade 3 ka matlab cap iliac crest ka kitna hissa dhakti hai?
 ok: 75% || 75% || Yes. Grade 1 25%, 2 50%, 3 75%, 4 100%, 5 fused. || Sahi. Grade 1 25%, 2 50%, 3 75%, 4 100%, 5 fused.
 no: 25% || 25% || That is grade 1. || Ye grade 1 hai.
-no: Fully fused || Mukammal fuse || That is grade 5. || Ye grade 5 hai.
+no: Fully fused || Complete fuse || That is grade 5. || Ye grade 5 hai.
 check: Which pair carries the highest risk of progression? || Kaun si jori mein progression ka risk sab se zyada hai?
 ok: Large curve with Risser 0 and no menarche || Bara curve, Risser 0 aur menarche nahi || Yes. Large curve plus lots of growth left. || Sahi. Bara curve aur bohat growth baqi.
 no: Small curve with Risser 5 || Chhota curve, Risser 5 || Small and mature: low risk. || Chhota aur mature: low risk.
@@ -38,7 +38,7 @@ summary: Low Risser plus a bigger curve means a high risk of progression. || Low
 summary: Combine Risser with menarche, triradiate cartilage and height growth; never use age alone. || Risser ko menarche, triradiate cartilage aur height growth ke sath milayen; sirf umar nahi.
 
 card: Risser grade 0? || Risser grade 0? || No cap yet: lots of growth left. || Abhi cap nahi: bohat growth baqi.
-card: Risser grade 5? || Risser grade 5? || Cap fused to the pelvis: growth complete. || Cap pelvis se fuse: growth mukammal.
+card: Risser grade 5? || Risser grade 5? || Cap fused to the pelvis: growth complete. || Cap pelvis se fuse: growth complete.
 card: Which direction does the Risser cap move? || Risser cap kis taraf barhti hai? || From the outer edge of the iliac crest inward. || Iliac crest ke bahar ke kinare se andar ki taraf.
 card: Other growth clues? || Doosre growth clues? || Menarche, open triradiate cartilage, growth in height. || Menarche, khula triradiate cartilage, height ki growth.
 

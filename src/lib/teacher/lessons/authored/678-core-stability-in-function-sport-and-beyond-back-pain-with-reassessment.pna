@@ -23,7 +23,7 @@ figure: /teacher-img/core/beyond-lbp.webp :: 900x600 :: Musculoskeletal rehabili
 check: After spinal surgery, what is the right order of core work? || Spinal surgery ke baad core work ki sahi order kya hai?
 ok: Early low-load control first, then graded loading as the surgeon allows || Pehle kam load control, phir surgeon ki ijazat se graded loading || Yes. Fixation and healing set the limits. || Sahi. Fixation aur healing hudood tay karte hain.
 no: Heavy bracing and lifting in the first weeks || Pehle haftay mein bhari bracing aur lifting || That loads a fresh fixation. || Ye nayi fixation par load daalta hai.
-no: Avoid all trunk work for a year || Aik saal tak trunk work se bilkul parhez || Early gentle control is useful. || Shuru ka halka control mufeed hai.
+no: Avoid all trunk work for a year || Aik saal tak trunk work se bilkul parhez || Early gentle control is useful. || Shuru ka halka control useful hai.
 figure: /teacher-img/core/progression.webp :: 900x507 :: Reassessment and exercise progression: check control, pain and endurance each visit, then progress, hold or regress. || Reassessment aur exercise progression: har visit control, pain aur endurance check karein, phir progress, hold ya regress.
 steps: The reassessment loop at every visit || Har visit ka reassessment loop
 step: Check control :: Control without compensation? If yes, progress the exercise; if no, hold the level and re-cue. || Control check karein :: Compensation ke baghair control? Haan to exercise progress; nahi to level hold aur dobara cue.

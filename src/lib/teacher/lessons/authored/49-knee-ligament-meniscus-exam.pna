@@ -15,11 +15,11 @@ step: Test range and extension :: A knee that cannot straighten (a locked knee) 
 step: Test the ligaments :: Lachman at 20° to 30° for the ACL; posterior sag and drawer for the PCL; valgus and varus stress at 0° and 30° for the collaterals. Test the good knee first. || Ligaments test karein :: ACL ke liye 20° se 30° par Lachman; PCL ke liye posterior sag aur drawer; collaterals ke liye 0° aur 30° par valgus aur varus stress. Pehle theek knee test karein.
 step: Test the meniscus and decide :: Joint line tenderness, McMurray and the Thessaly test, together with the history of twist, locking or catching. Decide on imaging, bracing and referral. || Meniscus test karein aur faisla karein :: Joint line tenderness, McMurray aur Thessaly test, saath mein twist, locking ya catching ki history. Imaging, brace aur referral ka faisla karein.
 check: Which test is the best single clinical test for an ACL rupture? || ACL rupture ke liye sab se behtar akela clinical test kaun sa hai?
-ok: The Lachman test || Lachman test || Yes — it is more accurate than the anterior drawer, especially when the knee is swollen. || Haan — yeh anterior drawer se zyada durust hai, khaas kar jab knee sooji ho.
+ok: The Lachman test || Lachman test || Yes — it is more accurate than the anterior drawer, especially when the knee is swollen. || Haan — yeh anterior drawer se zyada sahi hai, khaas kar jab knee sooji ho.
 no: The McMurray test || McMurray test || That tests the meniscus. || Yeh meniscus test karta hai.
 no: The patellar tap || Patellar tap || That detects fluid, not the ACL. || Yeh paani dhoondta hai, ACL nahi.
 compare: Which structure, which test? || Kaun sa structure, kaun sa test?
-head: Structure || Structure ;; Main test || Mukhya test ;; Position || Position
+head: Structure || Structure ;; Main test || Main test ;; Position || Position
 row: ACL || ACL ;; Lachman (best), pivot shift (specific) || Lachman (behtareen), pivot shift (specific) ;; Knee at 20° to 30°; pivot shift leg straight to bent || Knee 20° se 30° par; pivot shift seedhi taang se mudti hui
 row: PCL || PCL ;; Posterior sag and posterior drawer || Posterior sag aur posterior drawer ;; Hip 45°, knee 90° || Hip 45°, knee 90°
 row: MCL and LCL || MCL aur LCL ;; Valgus and varus stress || Valgus aur varus stress ;; Straight and at 30° of flexion || Seedha aur 30° flexion par

@@ -34,6 +34,6 @@ card: Grade? || Grade? || How abnormal cells look. || Cells kitne ghair-normal.
 card: Stage IV? || Stage IV? || Distant spread. || Door tak expansion.
 card: M0? || M0? || No distant metastasis. || Door metastasis nahi.
 deeper: Benign and Malignant Tumours || /learn/benign-and-malignant-tumours || Tumour behaviour. || Tumour ka rawayya.
-deeper: Cancer-Related Fatigue and Bone Metastases || /learn/cancer-related-fatigue-and-bone-metastases-safe-exercise || Safe exercise. || Mehfooz warzish.
+deeper: Cancer-Related Fatigue and Bone Metastases || /learn/cancer-related-fatigue-and-bone-metastases-safe-exercise || Safe exercise. || Safe warzish.
 source: Brierley JD, Gospodarowicz MK, Wittekind C (eds). TNM Classification of Malignant Tumours. 8th ed. Wiley 2017. || TNM staging
 source: Kumar V, Abbas AK, Aster JC. Robbins and Cotran Pathologic Basis of Disease. 10th ed. Elsevier 2020; Ch 7. || tumour grading

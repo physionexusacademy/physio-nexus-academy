@@ -28,7 +28,7 @@ ok: Reduce the dose: gentler grade, shorter time, then reassess || Dose kam kare
 no: Double the dose || Dose double kar dein || That risks a bigger flare. || Bada flare ka khatra.
 no: Ignore the response || Response ko nazarandaaz karein || The response is the guide. || Response hi guide hai.
 clinic: **Ask about the last 24 hours at every visit.** The response to the last treatment is the best guide to today's dose. || **Har visit par pichle 24 ghanton ke baare mein poochhein.** Pichle ilaaj ka response aaj ke dose ka sab se achha guide hai.
-reveal: Why not use the same dose for every patient with the same diagnosis? || Same diagnosis wale har patient ko same dose kyun nahi? || Irritability, stage and the response to the last visit differ, so the safe and useful dose differs too. || Irritability, stage aur pichli visit ka response alag hote hain, is liye safe aur mufeed dose bhi alag hota hai.
+reveal: Why not use the same dose for every patient with the same diagnosis? || Same diagnosis wale har patient ko same dose kyun nahi? || Irritability, stage and the response to the last visit differ, so the safe and useful dose differs too. || Irritability, stage aur pichli visit ka response alag hote hain, is liye safe aur useful dose bhi alag hota hai.
 safety: **Severe night pain, constant pain unchanged by movement, fever, or new weakness or numbness** need medical review, not more manual therapy. || **Raat ka severe dard, constant dard jo movement se na badle, bukhar, ya naya weakness ya numbness** ko medical review chahiye, zyada manual therapy nahi.
 summary: Irritability is how easily, how strongly and how long symptoms flare. || Irritability yani symptoms kitni aasani, kitni intensity aur kitni der ke liye bharakte hain.
 summary: High irritability needs gentle, short treatment; low allows firmer work. || High irritability ko halka aur chhota ilaaj; low mein zyada mazbooti ho sakti hai.
@@ -37,7 +37,7 @@ card: Three irritability questions? || Irritability ke teen sawal? || How little
 card: High irritability means what for dose? || High irritability ka dose par kya asar? || Gentle and short. || Halka aur chhota.
 card: Best guide to today's dose? || Aaj ke dose ka behtar guide? || The response to the last treatment. || Pichle ilaaj ka response.
 card: Does diagnosis alone set the dose? || Kya sirf diagnosis dose tay karta hai? || No, irritability and stage matter. || Nahi, irritability aur stage bhi matter karte hain.
-deeper: Maitland grades and dosing || /learn/maitland-grades-and-dosing || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
-deeper: Maitland guide || /manual-therapy/maitland-joint-mobilization || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
+deeper: Maitland grades and dosing || /learn/maitland-grades-and-dosing || A related lesson to read next. || Agla parhne ke liye related lesson.
+deeper: Maitland guide || /manual-therapy/maitland-joint-mobilization || A related lesson to read next. || Agla parhne ke liye related lesson.
 source: Maitland GD, Hengeveld E, Banks K, English K. Maitland's Vertebral Manipulation. 7th ed. Elsevier; 2005. || Maitland irritability severity nature stage
 source: Jull G, Moore A, Falla D, Lewis J, McCarthy C, Sterling M. Grieve's Modern Musculoskeletal Physiotherapy. 4th ed. Elsevier; 2015. || Grieve modern musculoskeletal physiotherapy irritability

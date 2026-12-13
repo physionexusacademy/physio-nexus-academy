@@ -17,7 +17,7 @@ no: Visible light || Nazar aane wali roshni || Not UV. || UV nahi.
 mistake: **Skipping eye protection.** UV can cause painful photokeratitis within hours. Both patient and therapist must wear goggles every time. || **Aankhon ki protection chhor dena.** UV chand ghanton mein dardnak photokeratitis kar sakti hai. Patient aur therapist dono ko har dafa goggles pehnne hain.
 check: MED is: || MED hai:
 ok: The shortest UV exposure producing just-visible redness at 24 hours || Sab se chhota UV exposure jo 24 ghante par bas nazar aane wali surkhi de || Yes. || Haan.
-no: The maximum safe dose || Sab se zyada mehfooz dose || No. || Nahi.
+no: The maximum safe dose || Sab se zyada safe dose || No. || Nahi.
 no: The skin temperature || Skin ka darja-e-hararat || No. || Nahi.
 check: Which patient should NOT receive UV? || Kis patient ko UV nahi dena chahiye?
 ok: One taking photosensitising drugs || Photosensitising dawa lene wala || Yes. || Haan.
@@ -25,7 +25,7 @@ no: Mild psoriasis only || Sirf halka psoriasis || An indication. || Indication.
 no: Vitamin D deficiency || Vitamin D ki kami || An indication. || Indication.
 memory: **"A deep, B burn+D, C clean."** || **"A gehra, B jalan+D, C saaf."**
 clinic: **Test a patch first and record the skin type.** Use the same distance and goggles each visit, and review the patch at 24 hours before raising the dose. || **Pehle chhota patch test karein aur skin ki qisam likhein.** Har visit mein wahi faasla aur goggles rakhein aur dose barhane se pehle 24 ghante par patch dekhein.
-reveal: Why is UV less common in modern physiotherapy? || Aaj ki physiotherapy mein UV kam kyun? || Dermatology services and phototherapy units deliver it more safely, and better wound dressings and drugs exist; physios should know the principles and refer. || Dermatology services aur phototherapy units ise zyada mehfooz tareeqe se deti hain aur behtar dressings aur dawaein maujood hain; physios ko principle pata hone chahiye aur refer karna chahiye.
+reveal: Why is UV less common in modern physiotherapy? || Aaj ki physiotherapy mein UV kam kyun? || Dermatology services and phototherapy units deliver it more safely, and better wound dressings and drugs exist; physios should know the principles and refer. || Dermatology services aur phototherapy units ise zyada safe tareeqe se deti hain aur behtar dressings aur dawaein maujood hain; physios ko principle pata hone chahiye aur refer karna chahiye.
 summary: UVA, UVB and UVC have different depths and uses. || UVA, UVB aur UVC ki gehrai aur istemal alag hain.
 summary: Dose is guided by MED and tested on a small patch. || Dose MED se tay aur chhote patch par test hoti hai.
 summary: Eye protection and drug history are essential. || Aankhon ki protection aur dawa ki history zaroori hain.

@@ -18,7 +18,7 @@ step: Act :: Total 0 is low, 1 is medium, 2 or more is high risk. || Amal :: Kul
 check: A patient has a BMI of 17, no recent weight change and is well. What is the MUST score? || Mareez ka BMI 17 hai, haal mein wazan ki change nahi aur wo theek hai. MUST score?
 ok: "2: high risk from BMI alone" || "2: sirf BMI se zyada khatra" || Yes. || Haan.
 no: "0" || "0" || BMI below 18.5 scores 2. || BMI 18.5 se kam 2 deta hai.
-no: "1" || "1" || Not correct. || Durust nahi.
+no: "1" || "1" || Not correct. || Sahi nahi.
 check: What should you do for a high MUST score? || Zyada MUST score par kya karein?
 ok: "Refer to a dietitian or nutrition support team and adapt exercise" || "Dietitian ya nutrition support team ko refer karein aur exercise adjust karein" || Yes. || Haan.
 no: "Continue as normal" || "Aam tarah jaari" || Not appropriate. || Sahi nahi.

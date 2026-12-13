@@ -18,7 +18,7 @@ step: Watch for warning signs :: Chest pain, unusual breathlessness, irregular p
 check: Why use RPE instead of heart rate targets in a patient on a beta-blocker? || Beta-blocker wale patient mein heart rate targets ke bajaye RPE kyun use karein?
 ok: Beta-blockers blunt the heart rate response to exercise || Beta-blockers exercise par heart rate ka response kam karte hain || Yes — heart rate under-reads the effort. || Haan — heart rate effort ko kam dikhata hai.
 no: Beta-blockers make heart rate rise faster || Beta-blockers heart rate ko tez barhate hain || They slow the heart rate. || Ye heart rate slow karte hain.
-no: RPE is always more accurate in everyone || RPE har kisi mein hamesha zyada accurate hai || Heart rate is useful in many people, but not on beta-blockers. || Heart rate bohat logon mein mufeed hai, lekin beta-blockers par nahi.
+no: RPE is always more accurate in everyone || RPE har kisi mein hamesha zyada accurate hai || Heart rate is useful in many people, but not on beta-blockers. || Heart rate bohat logon mein useful hai, lekin beta-blockers par nahi.
 compare: Cardiovascular drugs and exercise || Cardiovascular drugs aur exercise
 head: Drug group || Drug group ;; Effect relevant to exercise || Exercise se related effect ;; What to do || Kya karein
 row: Beta-blockers || Beta-blockers ;; Lower resting and exercise heart rate, fatigue || Kam resting aur exercise heart rate, thakan ;; Use RPE and the talk test || RPE aur talk test use karein

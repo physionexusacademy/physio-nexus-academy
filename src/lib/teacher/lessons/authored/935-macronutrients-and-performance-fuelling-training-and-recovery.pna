@@ -19,12 +19,12 @@ ok: 9 kcal || 9 kcal || Yes. || Haan.
 no: 4 kcal || 4 kcal || No. || Nahi.
 no: 2 kcal || 2 kcal || No. || Nahi.
 mistake: Telling a weak, underweight patient to "just do more exercise" without checking they are eating enough. || Kamzor aur patle mareez ko "bas zyada warzish karo" kehna bina ye dekhe ke wo kafi khate hain ya nahi.
-check: What is the main use of protein after training? || Training ke baad protein ka mukhya kaam kya hai?
+check: What is the main use of protein after training? || Training ke baad protein ka main kaam kya hai?
 ok: Repairing and building muscle || Muscle ki repair aur nirman || Yes. || Haan.
 no: Producing most immediate energy || Foran zyada energy banana || No. || Nahi.
 no: Replacing water only || Sirf paani badalna || No. || Nahi.
 memory: **"Carb quick, fat long, protein repair."** || **"Carb tez, fat lamba, protein repair."**
-clinic: A **dizzy, shaky patient mid-session** may be **low on glucose**: **stop, sit, give sugar (juice or glucose)** if **safe and conscious**, and **inform the doctor** if **diabetic**. || **Session ke beech chakkar aur kapkapi wala mareez** **glucose ki kami** mein ho sakta hai: **ruk jayein, bithayein, chini (juice ya glucose) dein** agar **mehfooz aur hosh mein** ho, aur **diabetic** ho to **doctor ko batayein**.
+clinic: A **dizzy, shaky patient mid-session** may be **low on glucose**: **stop, sit, give sugar (juice or glucose)** if **safe and conscious**, and **inform the doctor** if **diabetic**. || **Session ke beech chakkar aur kapkapi wala mareez** **glucose ki kami** mein ho sakta hai: **ruk jayein, bithayein, chini (juice ya glucose) dein** agar **safe aur hosh mein** ho, aur **diabetic** ho to **doctor ko batayein**.
 reveal: Why does a long, low-intensity walk burn proportionally more fat than a sprint? || Lambi halki sair sprint se zyada tanasub mein fat kyun jalati hai? || Low intensity gives time and oxygen for beta-oxidation, while sprinting needs fast carbohydrate energy. || Halki intensity beta-oxidation ko waqt aur oxygen deti hai, jabke sprint ko tez carbohydrate energy chahiye.
 summary: Carbohydrate is the fast fuel; fat is the slow, large fuel; protein repairs. || Carbohydrate tez fuel; fat dheema bara fuel; protein repair.
 summary: Eat carbohydrate before hard sessions; carbohydrate plus protein after. || Mushkil sessions se pehle carbohydrate; baad mein carbohydrate aur protein.
@@ -32,7 +32,7 @@ summary: Weak or ill patients need enough total energy and protein for healing. 
 card: Fat energy? || Fat ki energy? || 9 kcal per gram. || 9 kcal per gram.
 card: Glycogen store? || Glycogen store? || Muscle and liver. || Muscle aur liver.
 card: Post-training? || Training ke baad? || Carbohydrate plus about 20-25 g protein. || Carbohydrate aur around 20-25 g protein.
-card: Shaky patient? || Kapkapi mareez? || Check glucose, sit, sugar if safe. || Glucose dekhein, bithayein, mehfooz ho to chini.
+card: Shaky patient? || Kapkapi mareez? || Check glucose, sit, sugar if safe. || Glucose dekhein, bithayein, safe ho to chini.
 deeper: Nutrition Basics for Physiotherapists || /learn/nutrition-basics-for-physiotherapists-energy-protein-and-hydration || Practical nutrition. || Practical khorak.
 deeper: Energy Systems During Exercise || /learn/energy-systems-during-exercise || Fuel pathways. || Fuel ke raaste.
 source: Thomas DT, Erdman KA, Burke LM. Position of the Academy of Nutrition and Dietetics, Dietitians of Canada, and ACSM: Nutrition and Athletic Performance. J Acad Nutr Diet 2016;116:501-528. || sports nutrition position

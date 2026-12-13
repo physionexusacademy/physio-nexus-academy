@@ -24,7 +24,7 @@ check: What if you do not know an answer? || Jawab na aata ho to?
 ok: Say you are not sure, explain how you would check, and give your best reasoning || Kahein aap ko yaqeen nahi, batayein kaise check karenge, aur apni behtar soch dein || Yes — honest reasoning is respected. || Haan — honest soch ki izzat hoti hai.
 no: Invent a confident answer || Confident jawab banayein || Risky and dishonest. || Khatarnaak aur be-imaan.
 no: Stay silent || Khamosh rahein || Show your thinking. || Apni soch dikhayein.
-check: How long should the opening talk be? || Shuruati talk kitni lambi ho?
+check: How long should the opening talk be? || Initial talk kitni lambi ho?
 ok: About 10 to 15 minutes, or as the university says || Around 10 se 15 minute, ya university ke kehne ke hisaab se || Yes — leave time for questions. || Haan — sawalon ke liye waqt chhorein.
 no: One hour || Ek ghanta || Too long. || Bohat lambi.
 no: One minute || Ek minute || Too short. || Bohat chhoti.
@@ -38,7 +38,7 @@ card: Talk length? || Talk ki lambai? || About 10 to 15 minutes. || Around 10 se
 card: Do not know? || Pata na ho? || Say so and show reasoning. || Kahein aur soch dikhayein.
 card: Why mock viva? || Mock viva kyun? || Practise hard questions and timing. || Mushkil sawalon aur waqt ki mashq.
 card: Handle limits? || Limits kaise? || Name them and say what you'd do next. || Batayein aur agla qadam batayein.
-deeper: OSCE and viva technique || /learn/osce-viva-technique || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
-deeper: Thesis and supervisor management || /learn/thesis-and-supervisor-management || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
+deeper: OSCE and viva technique || /learn/osce-viva-technique || A related lesson to read next. || Agla parhne ke liye related lesson.
+deeper: Thesis and supervisor management || /learn/thesis-and-supervisor-management || A related lesson to read next. || Agla parhne ke liye related lesson.
 source: Murray R. How to Survive Your Viva. 3rd ed. Maidenhead: Open University Press; 2015. || how to survive your viva
 source: Trafford V, Leshem S. Stepping Stones to Achieving Your Doctorate: Focusing on Your Viva From the Start. Maidenhead: Open University Press; 2008. || stepping stones achieving doctorate focusing viva

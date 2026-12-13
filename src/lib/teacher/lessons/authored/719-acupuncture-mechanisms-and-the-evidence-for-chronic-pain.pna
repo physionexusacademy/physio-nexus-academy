@@ -22,7 +22,7 @@ ok: "Gate control and segmental inhibition" || "Gate control aur segmental inhib
 no: "Draining toxins through meridians" || "Meridians se toxins nikalna" || Not supported. || Support nahi.
 no: "Magnetic alignment of cells" || "Cells ki magnetic alignment" || Not supported. || Support nahi.
 check: A patient wants acupuncture for chronic knee osteoarthritis. What is a fair summary? || Mareez ko knee osteoarthritis ke liye acupuncture chahiye. Sahi summary?
-ok: "It may give modest pain relief in some people, alongside exercise and weight management." || "Kuch logon mein thoda dard kam ho sakta hai, exercise aur wazan ke intizam ke saath." || Yes: honest and useful. || Haan: honest aur mufeed.
+ok: "It may give modest pain relief in some people, alongside exercise and weight management." || "Kuch logon mein thoda dard kam ho sakta hai, exercise aur wazan ke intizam ke saath." || Yes: honest and useful. || Haan: honest aur useful.
 no: "It will regrow cartilage" || "Yeh cartilage ugayegi" || No evidence of this. || Iska evidence nahi.
 no: "It never helps anyone" || "Yeh kisi ki madad nahi karti" || Some people do benefit. || Kuch logon ko faida hota hai.
 mistake: **Using sham results to dismiss patients who feel better.** A modest specific effect plus real context benefit still improves pain for the patient. Be honest about the size, and do not delay exercise, load management or red-flag checks. || **Sham ke nateeje se behtar mehsoos karne wale mareezon ko radd karna.** Moderate khaas asar aur asal context ka faida phir bhi dard behtar karta hai. Size ke baare mein honest rahein, aur exercise, load management ya red-flag checks mein der na karein.

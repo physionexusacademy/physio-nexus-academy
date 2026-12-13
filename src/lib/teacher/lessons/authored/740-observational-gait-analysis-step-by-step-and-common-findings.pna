@@ -26,12 +26,12 @@ ok: "About 60%" || "Lagbhag 60%" || Yes: swing is about 40%. || Haan: swing lagb
 no: "About 40%" || "Lagbhag 40%" || That is swing. || Yeh swing hai.
 no: "About 90%" || "Lagbhag 90%" || Too high. || Bohat zyada.
 check: What should you do before naming the cause of a limp? || Limp ki wajah batane se pehle kya karein?
-ok: "Watch again from different sides and test the suspected joint or muscle" || "Alag taraf se dobara dekhein aur shak wale jorr ya muscle ka test karein" || Yes: observation guides examination. || Haan: observation examination ki rehnumai karti hai.
+ok: "Watch again from different sides and test the suspected joint or muscle" || "Alag taraf se dobara dekhein aur shak wale jorr ya muscle ka test karein" || Yes: observation guides examination. || Haan: observation examination ki guidance karti hai.
 no: "Decide at once" || "Fori faisla" || This leads to errors. || Isse ghaltiyan hoti hain.
 no: "Ask the patient to run" || "Mareez ko bhagne ko kahein" || Walking first. || Pehle chalna.
 mistake: **Watching only the feet.** The cause of a gait problem is often at the trunk, pelvis or hip, not at the foot. Read the gait from the top down and look at arm swing, trunk lean and pelvic tilt before the ankle. || **Sirf paon dekhna.** Gait ke masle ki wajah aksar trunk, pelvis ya hip mein hoti hai, paon mein nahi. Gait ko upar se neeche parhein aur takhne se pehle bazu ka jhoolna, trunk ka jhukao aur pelvis ka tilt dekhein.
 clinic: **Film the walk and review it slowly.** With the patient's consent, record a short video from the side and back; slow it down and pause at contact, mid-stance and toe-off. Compare after treatment. || **Chalna film karein aur aahista dekhein.** Mareez ki ijazat se aspect aur peeche se chhoti video banayein; aahista karke contact, mid-stance aur toe-off par rok kar dekhein. Ilaaj ke baad muqabla karein.
-safety: **Keep the patient safe while they walk.** Clear the walkway, stand close with a gait belt when needed, and stop for dizziness, pain or fatigue. || **Chalte waqt mareez ko mehfooz rakhein.** Raasta khali karein, zaroorat par gait belt ke saath paas khare hon, aur chakkar, dard ya thakan par ruk jayein.
+safety: **Keep the patient safe while they walk.** Clear the walkway, stand close with a gait belt when needed, and stop for dizziness, pain or fatigue. || **Chalte waqt mareez ko safe rakhein.** Raasta khali karein, zaroorat par gait belt ke saath paas khare hon, aur chakkar, dard ya thakan par ruk jayein.
 memory: **Front, side, back; top to toe; watch twice.** || **Samne, aspect, peeche; upar se neeche; do baar dekho.**
 summary: Watch gait from three sides, in a fixed order from trunk to foot. || Gait ko teen taraf se, trunk se paon tak tay order se dekhein.
 summary: Stance is about 60% and swing about 40% of the cycle. || Cycle ka lagbhag 60% stance aur 40% swing hai.

@@ -9,7 +9,7 @@ goal: By the end you will choose cup size, pressure and time for five regions, a
 say: **Upper back and neck base**: medium cups beside the spine over the trapezius and rhomboids, never on the spine itself, light to moderate suction for 5 to 10 minutes. **Lumbar paraspinals**: medium to large cups on the muscle bands either side of the spine, avoiding the kidney area under the 12th rib. **Shoulder**: small cups on the deltoid and the scapular muscles, not over bony points. **Calf and hamstring**: large cups on the muscle belly, avoiding the back of the knee and any varicose veins. Use **sliding cups** with oil over broad muscle, and **static cups** over a local tight spot. || **Upper back aur gardan ka base**: spine ke saath trapezius aur rhomboids par medium cups, spine par kabhi nahi, halka se moderate suction 5 se 10 minute. **Lumbar paraspinals**: spine ke dono taraf muscle bands par medium se bare cups, 12th rib ke neeche kidney ke ilaaqe se bachte hue. **Kandha**: deltoid aur scapular muscles par chhote cups, haddi ke ubhaar par nahi. **Calf aur hamstring**: muscle belly par bare cups, ghutne ke peeche aur varicose veins se bachte hue. Bare muscle par tel ke saath **sliding cups**, aur local tight jagah par **static cups**.
 figure: /teacher-img/cup/cup-types.webp :: 700x360 :: Cup types and what each is for. || Cups ki qismein aur har ek ka kaam.
 analogy: Think of **watering a garden**. A hose with a wide nozzle suits a lawn, a thin spray suits a flowerbed. Cup size and suction are your nozzle, matched to the patch. || **Bagh ko paani dena** sochein. Chaura nozzle ghaas ke liye, patli phuwar phoolon ki kyari ke liye. Cup ka size aur suction aap ka nozzle hai, jagah ke hisaab se.
-compare: Region quick guide || Hisse ke liye mukhtasar guide
+compare: Region quick guide || Hisse ke liye short guide
 head: Region || Hissa ;; Cup and time || Cup aur waqt ;; Avoid || Bachein
 row: Upper back and neck base || Upper back aur gardan ka base ;; Medium, light to moderate, 5 to 10 minutes || Medium, halka se moderate, 5 se 10 minute ;; The spine itself || Spine khud
 row: Lumbar paraspinals || Lumbar paraspinals ;; Medium to large, light to moderate || Medium se bare, halka se moderate ;; Kidney area under the 12th rib || 12th rib ke neeche kidney ka ilaaqa
@@ -21,7 +21,7 @@ no: "On the paraspinal muscle bands" || "Paraspinal muscle bands par" || These a
 no: "On the trapezius" || "Trapezius par" || A normal target. || Aam target.
 check: Which area near the lumbar spine needs care? || Lumbar spine ke qareeb kaun si jagah par caution?
 ok: "The kidney area under the 12th rib" || "12th rib ke neeche kidney ka ilaaqa" || Yes: stay on the muscle bands, away from the flank. || Haan: muscle bands par rahein, flank se door.
-no: "The gluteal fold" || "Gluteal fold" || Not the main concern. || Mukhya fikr nahi.
+no: "The gluteal fold" || "Gluteal fold" || Not the main concern. || Main fikr nahi.
 no: "The calf" || "Calf" || Wrong region. || Ghalat hissa.
 check: When do you use sliding cups? || Sliding cups kab istemal karein?
 ok: "Over a broad muscle area, with oil" || "Bare muscle ke ilaaqe par, tel ke saath" || Yes: static cups are for a local spot. || Haan: static cups local jagah ke liye hain.

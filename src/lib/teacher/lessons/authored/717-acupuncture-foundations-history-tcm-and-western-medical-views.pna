@@ -14,7 +14,7 @@ head: Topic || Topic ;; Traditional || Traditional ;; Western medical || Western
 row: Explanation || Wazahat ;; Qi flows along meridians; points balance it || Qi meridians mein behti hai; points balance karte hain ;; Needling stimulates nerves, muscle and connective tissue || Needling nerves, muscle aur connective tissue ko stimulate karti hai
 row: Point choice || Point ka intekhab ;; Patterns of disharmony and meridian maps || Disharmony ke patterns aur meridian naqshe ;; Tender or tight tissue, segmental and local points || Dardnak ya tight tissue, segmental aur local points
 row: Honest status || Sach baat ;; Meridians have not been shown to exist as structures || Meridians ka structures ke taur par wujood sabit nahi ;; Mechanisms are plausible and partly measured || Mechanisms mumkin hain aur kuch naape gaye hain
-check: Which statement is most accurate? || Kaun sa bayan sab se durust hai?
+check: Which statement is most accurate? || Kaun sa bayan sab se sahi hai?
 ok: "Western medical acupuncture explains needling with nerve and tissue science, not meridians." || "Western medical acupuncture needling ko nerve aur tissue science se samjhati hai, meridians se nahi." || Yes: that is its defining difference. || Haan: yehi iska buniyadi farq hai.
 no: "Meridians are proven blood vessels" || "Meridians proven khoon ki tubes hain" || No such structures have been shown. || Aisa koi structure nahi dikhaya gaya.
 no: "Acupuncture needs no training" || "Acupuncture ke liye training nahi chahiye" || Training is essential. || Training zaroori hai.

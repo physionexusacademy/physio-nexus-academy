@@ -29,7 +29,7 @@ row: Any phase to Phase 2 || Kisi bhi phase se Phase 2 ;; Flare: clear rise in p
 check: A patient has a flare with pain and stiffness rising for more than 48 hours. What do you do? || Mareez ko flare hai aur dard aur akdan 48 ghante se zyada barh rahi hai. Aap kya karte hain?
 ok: Cut the load, keep moving gently, return toward Phase 2 and contact rheumatology if it persists || Load kam karein, narmi se chalte rahein, Phase 2 ki taraf wapis jayen aur barqarar rahe to rheumatology se rabta karein || Yes. Reduce, do not stop. || Sahi. Kam karein, band na karein.
 no: Push through to keep the schedule || Schedule ke liye zor lagayen || That worsens the flare. || Isse flare barhta hai.
-no: Stop all activity for weeks || Hafton ke liye har activity band || Complete rest increases stiffness. || Mukammal aaram akdan barhata hai.
+no: Stop all activity for weeks || Hafton ke liye har activity band || Complete rest increases stiffness. || Complete aaram akdan barhata hai.
 compare: Advanced disease and special situations || Advanced disease aur khaas halaat
 head: Situation || Situation ;; Key consideration || Aham baat ;; Physiotherapy approach || Physiotherapy approach
 row: Ankylosed spine, fixed kyphosis || Ankylosed spine, fixed kyphosis ;; Fracture risk; no thrust manipulation; fall risk || Fracture ka khatra; thrust manipulation nahi; girne ka khatra ;; Maintain hip, shoulder and chest wall motion; balance; adapt the environment || Hip, shoulder aur chest wall ki motion barqarar rakhein; balance; mahaul adapt karein

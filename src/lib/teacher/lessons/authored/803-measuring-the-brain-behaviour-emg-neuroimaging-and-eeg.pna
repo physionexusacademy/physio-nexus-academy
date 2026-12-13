@@ -25,7 +25,7 @@ reveal: Why can fMRI be called an "indirect" measure of neuron activity? || fMRI
 check: Which method gives the best timing (millisecond) resolution of brain activity? || Dimagh ki activity ki sab se behtar timing (millisecond) kaunsa tareeqa deta hai?
 ok: EEG || EEG || Yes — it records electrical activity directly in real time. || Haan — ye bijli ki activity seedhi real time mein record karta hai.
 no: PET || PET || PET is slow, minutes. || PET sust hai, minutes mein.
-no: fMRI || fMRI || fMRI is limited by blood-flow delay. || fMRI khoon ke behao ki derr se mehdood hai.
+no: fMRI || fMRI || fMRI is limited by blood-flow delay. || fMRI khoon ke behao ki derr se limited hai.
 summary: Behavioural analysis and EMG measure what the person and the muscle do. || Behavioural analysis aur EMG insaan aur muscle ka amal napte hain.
 summary: fMRI (blood oxygen), PET (tracer metabolism) and EEG (electrical waves) show brain function; choose by the clinical question. || fMRI (khoon ka oxygen), PET (tracer metabolism) aur EEG (bijli ki lehren) brain function dikhate hain; clinical sawal se chunein.
 summary: Alpha 8–13, beta 13–30, theta 4–8 and delta 0.5–4 Hz. || Alpha 8–13, beta 13–30, theta 4–8 aur delta 0.5–4 Hz.

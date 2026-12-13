@@ -18,7 +18,7 @@ check: Which makes up 'flavour'? || 'Flavour' kya banata hai?
 ok: Taste, smell and texture || Taste, smell aur texture || Yes. || Haan.
 no: Taste only || Sirf taste || No. || Nahi.
 no: Vision only || Sirf nazar || No. || Nahi.
-mistake: **Ignoring smell loss in older patients.** It may signal early Parkinson's or leave them unsafe near gas or smoke. || **Buzurgon mein smell ke khatam hone ko ignore karna.** Ye shuruati Parkinson ya gas aur dhuan ke paas khatre ki nishani ho sakti hai.
+mistake: **Ignoring smell loss in older patients.** It may signal early Parkinson's or leave them unsafe near gas or smoke. || **Buzurgon mein smell ke khatam hone ko ignore karna.** Ye initial Parkinson ya gas aur dhuan ke paas khatre ki nishani ho sakti hai.
 check: A key safety advice for anosmia is || Anosmia mein protective mashwara hai
 ok: Install smoke and gas detectors || Smoke aur gas detectors lagayein || Yes. || Haan.
 no: Eat only hot food || Sirf garam khana || No. || Nahi.
@@ -31,7 +31,7 @@ summary: Flavour needs taste and smell together. || Flavour ke liye taste aur sm
 summary: Smell loss has safety and diagnostic importance. || Smell ke khatam hone ki protective aur tashkheesi importance hai.
 card: Smell nerve? || Smell ki nerve? || CN I. || CN I.
 card: Tastes? || Tastes? || Sweet, salty, sour, bitter, umami. || Meetha, namkeen, khatta, kadwa, umami.
-card: Early PD sign? || Shuruati PD nishani? || Anosmia. || Anosmia.
+card: Early PD sign? || Initial PD nishani? || Anosmia. || Anosmia.
 card: Head injury cause? || Sir ki chot ki wajah? || Cribriform plate shearing. || Cribriform plate shearing.
 deeper: Cranial nerves || /learn/cranial-nerves || CN I, VII, IX. || CN I, VII, IX.
 deeper: Synapses and neurotransmitters || /learn/synapses-and-neurotransmitters || Signalling. || Signalling.

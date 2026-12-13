@@ -21,7 +21,7 @@ no: "Nothing; the score is enough" || "Kuch nahi; score kaafi hai" || Conditions
 check: What does a Berg score below about 45 suggest? || Lagbhag 45 se kam Berg score kya batata hai?
 ok: "An increased risk of falls" || "Girne ka zyada khatra" || Yes: add falls prevention to the plan. || Haan: plan mein girne se bachao jorein.
 no: "A normal balance" || "Aam balance" || Not true. || Sahi nahi.
-no: "A perfect score" || "Mukammal score" || Not true. || Sahi nahi.
+no: "A perfect score" || "Complete score" || Not true. || Sahi nahi.
 check: Which goal is SMART? || Kaun sa goal SMART hai?
 ok: "Walk 10 metres with a stick and no help in four weeks so she can reach the kitchen" || "Chaar haftay mein chhari ke saath bina madad ke 10 metre chalna taake woh bawarchi khane tak pahunch sake" || Yes: specific, measurable, time-bound and meaningful. || Haan: specific, measurable, waqt wala aur maani khaiz.
 no: "Get better" || "Behtar ho jana" || Not measurable. || Naapa nahi ja sakta.
@@ -38,6 +38,6 @@ card: What does the 10-metre walk test measure? || 10-metre walk test kya naapta
 card: What does SMART stand for? || SMART ka matlab? || Specific, measurable, achievable, relevant, time-bound. || Specific, measurable, achievable, relevant, time-bound.
 card: Why use the same conditions? || Wohi halat kyun? || So changes are comparable. || Taake tabdili qabil-e-muqabla ho.
 deeper: Timed Up and Go and gait speed || /learn/timed-up-and-go-gait-speed || Two quick measures. || Do tez measures.
-deeper: Acute stroke care and early rehabilitation || /learn/acute-stroke-care-and-early-rehabilitation || Early measurement. || Shuruati naap.
+deeper: Acute stroke care and early rehabilitation || /learn/acute-stroke-care-and-early-rehabilitation || Early measurement. || Initial naap.
 source: Berg KO, Wood-Dauphinee SL, Williams JI, Maki B. Measuring balance in the elderly: validation of an instrument. Can J Public Health 1992;83(Suppl 2):S7-S11. || Berg Wood-Dauphinee Williams Maki measuring balance in the elderly validation of an instrument
 source: Bohannon RW, Andrews AW. Minimal clinically important difference for comfortable speed as a measure of gait performance in patients undergoing inpatient rehabilitation after stroke. J Phys Ther Sci 2014;26:1015-1017. || Bohannon Andrews minimal clinically important difference comfortable gait speed stroke inpatient rehabilitation

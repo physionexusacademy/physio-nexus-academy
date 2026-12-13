@@ -11,7 +11,7 @@ say: **Tone** is the resistance you feel when you move a relaxed limb passively.
 analogy: Spasticity is a car door with a stiff spring: push it gently and it moves, slam it and it fights back. Rigidity is a door rusted at the hinge: it resists the same at every speed. Flaccid is a door off its hinges. || Spasticity sakht spring wala car ka darwaza hai: aahista dhakelo to chalta hai, jhatke se maro to ladta hai. Rigidity hinge par zang lagi hui darwaza hai: har speed par ek jaisi resistance. Flaccid woh darwaza hai jo hinges se utar gaya ho.
 demo: tone-coordination/mas :: Modified Ashworth Scale :: Watch the elbow moved from full flexion to full extension in about **one second**. Use the **Ashworth grade** buttons (1, 1+, 2, 3, 4) and watch the resistance curve change as the grade rises. || Elbow ko full flexion se full extension tak around **ek second** mein move hota dekhein. **Ashworth grade** buttons (1, 1+, 2, 3, 4) use karein aur grade barhne par resistance curve ko badalte dekhein.
 compare: Modified Ashworth Scale || Modified Ashworth Scale
-head: Grade || Grade ;; What you feel || Kya mehsoos hota hai ;; Short name || Mukhtasar naam
+head: Grade || Grade ;; What you feel || Kya mehsoos hota hai ;; Short name || Short naam
 row: 0 || 0 ;; No increase in tone || Tone mein increase nahi ;; Normal || Normal
 row: 1 || 1 ;; A slight catch and release, or minimal resistance at the very end of range || Halka catch aur release, ya range ke bilkul end par minimal resistance ;; Slight increase || Halka increase
 row: 1+ || 1+ ;; A catch followed by minimal resistance through less than half of the range || Catch, phir range ke aadhe se kam hissay mein minimal resistance ;; Slight increase with catch || Catch ke saath halka increase
