@@ -9,6 +9,7 @@ export const AI_PATHS: AiPath[] = [
   { file: "src/app/rehabverse/formcheck-actions.ts", feature: "camera", gate: 'gateAi("camera"', who: "the signed-in participant", note: "saving a camera record; also needs the study's camera flag" },
   { file: "src/app/admin/(dashboard)/rehabverse/actions.ts", feature: "staff_polish", gate: 'gateAi("staff_polish"', who: "a clinician", note: "smoothing a message to a patient; refused for a Group B participant" },
   { file: "src/app/api/physio-nexus-ai/route.ts", feature: "public_assistant", gate: 'gateAi("public_assistant"', who: "any visitor", note: "refused for any account enrolled in the study; its button is not drawn on RehabVerse pages" },
+  { file: "src/app/api/notes-tutor/route.ts", feature: "public_assistant", gate: 'gateAi("public_assistant"', who: "any visitor", note: "explains a section of the visitor's own notes, learning only; refused for any account enrolled in the study" },
   { file: "src/app/api/rehabverse/ai/selftest/route.ts", feature: "selftest", gate: 'gateAi("selftest"', who: "staff", note: "runs three scripted messages, no patient data" },
 ];
 
