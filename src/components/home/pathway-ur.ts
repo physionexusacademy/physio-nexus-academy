@@ -15,6 +15,7 @@ export const LINK_UR: Record<string, string> = {
   "learn|Clinical Skills Lab": "MMT, goniometry, neuro exam aur bohat kuch — expert lessons, 3D demos aur OSCE practice.",
   "learn|Virtual Patient": "Haqeeqi 3D patient ka muaina karein, diagnosis banayein aur OSCE score payein.",
   "learn|3D Body Explorer": "Poora 3D jism ghumayein, haddi, muscle aur nerves hatayein, hissa tap karein aur quiz khelein.",
+  "learn|Notes Tutor": "Apne notes ka PDF dein aur har hissa gehrai se awaaz mein samjha hua suniye.",
   "learn|Clinical Visual Atlas": "Clinical anatomy, pathology aur rehabilitation ke visuals dekhein.",
   "learn|Manual Therapy Mastery": "Approaches, haath ki jagah, dosage, safety aur reasoning.",
   "learn|Conditions & Treatment": "Condition dhoondein, depth chunein, staged plan follow karein.",
