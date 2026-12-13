@@ -7,7 +7,7 @@ import { fitDescription } from "@/lib/seo/text";
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookMarked, BookOpenCheck, CheckCircle2, Clock3, Layers, PersonStanding, PlayCircle, Target, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookMarked, BookOpenCheck, Layers, PersonStanding, Target, Trophy } from "lucide-react";
 import { courseStats, loadCurriculum, yearStats } from "@/lib/university/load";
 import { courseSlug, roman, type UniCourse, type UniYear } from "@/lib/university/types";
 import { Crest } from "@/components/university/Crest";
@@ -16,6 +16,7 @@ import { UniProgress } from "@/components/university/UniProgress";
 import { dptYear } from "@/lib/university/year-label";
 import { CourseOutline } from "@/components/university/CourseOutline";
 import { CourseBody } from "@/components/university/CourseBody";
+import { YearStudio } from "@/components/university/YearStudio";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -177,6 +178,8 @@ async function YearView({ n }: { n: string }) {
           <p className="uni-year-meta">{s.courses} courses · {s.topics} topics · {s.ready} lectures ready</p>
         </div>
       </header>
+      <YearStudio
+        grid={(
       <div className="uni-wrap uni-section">
         {sems.map((sem) => (
           <section key={sem} className="uni-sem" aria-labelledby={`sem-${sem}`}>
@@ -199,7 +202,9 @@ async function YearView({ n }: { n: string }) {
           </section>
         ))}
       </div>
-      {y.courses.map((c) => <CourseSection key={c.code} year={y} course={c} />)}
+        )}
+        courses={y.courses.map((c) => ({ slug: courseSlug(c.code), code: c.code, title: c.title, node: <CourseSection year={y} course={c} /> }))}
+      />
       <div className="uni-wrap">
         <nav className="uni-pager" aria-label="Other years">
           {prev ? <a href={`/academia/year/${prev.n}`}><ArrowLeft size={16} aria-hidden="true" /> {dptYear(prev.n)}</a> : <a href="/academia"><ArrowLeft size={16} aria-hidden="true" /> Campus</a>}
@@ -226,59 +231,26 @@ function CourseSection({ year: y, course: c }: { year: UniYear; course: UniCours
             <span className="uni-prog-n">{cs.ready} of {cs.topics} topics have a lecture</span>
           </div>
         </header>
-        <CourseBody id={id} units={c.units.length} topics={cs.topics}>
-        <div className="uni-course-grid">
-          <div>
-            <h3 className="uni-h3">Course outline</h3>
-            <CourseOutline
-              units={c.units.map((u) => ({
-                title: u.title,
-                ready: u.topics.filter((t) => t.href).length,
-                total: u.topics.length,
-                preview: u.topics.slice(0, 3).map((t) => t.t),
-                body: (
-                  <ul className="uni-topics">
-                    {u.topics.map((t) => (
-                      <li key={t.t} className="uni-topic" {...(t.lesson ? { "data-uni-lesson": t.lesson } : {})}>
-                        {t.href ? (
-                          <a href={t.href} className="uni-topic-link">
-                            <span className="uni-topic-icon" aria-hidden="true"><PlayCircle size={18} className="uni-ic-play" /><CheckCircle2 size={18} className="uni-ic-done" /></span>
-                            <span className="uni-topic-t">{t.t}</span>
-                            <span className="uni-topic-state">Lecture <ArrowRight size={14} aria-hidden="true" /></span>
-                          </a>
-                        ) : (
-                          <span className="uni-topic-link is-soon">
-                            <span className="uni-topic-icon" aria-hidden="true"><Clock3 size={18} /></span>
-                            <span className="uni-topic-t">{t.t}</span>
-                            <span className="uni-topic-state">In preparation</span>
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                ),
-              }))}
-            />
-          </div>
-          <aside className="uni-aside">
-            <section className="uni-panel" aria-label={`${c.code} learning outcomes`}>
-              <h4 className="uni-h4"><Target size={17} aria-hidden="true" /> By the end you can</h4>
-              <ul>{c.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
-            </section>
-            <section className="uni-panel" aria-label={`${c.code} textbooks`}>
-              <h4 className="uni-h4"><BookMarked size={17} aria-hidden="true" /> Recommended textbooks</h4>
-              <ul>{c.texts.map((t) => <li key={t}>{t}</li>)}</ul>
-            </section>
-            <section className="uni-panel" aria-label="Practise and revise">
-              <h4 className="uni-h4">Practise and revise</h4>
-              <p className="uni-panel-links">
-                <a href="/skills">Skills Lab</a><a href="/virtual-patient">Virtual Patient</a><a href="/learn/review">Flashcards</a><a href="/daily-challenge">Daily Challenge</a>
-              </p>
-            </section>
-            <a className="uni-backtop" href={`/academia/year/${y.n}`}>↑ All Year {y.n} courses</a>
-          </aside>
-        </div>
-        </CourseBody>
+        <CourseBody
+          topics={cs.topics}
+          lectures={<CourseOutline units={c.units.map((u) => ({ title: u.title, topics: u.topics.map((t) => ({ t: t.t, href: t.href, lesson: t.lesson })) }))} />}
+          about={(
+            <div className="uni-about">
+              <section className="uni-panel" aria-label={`${c.code} learning outcomes`}>
+                <h4 className="uni-h4"><Target size={17} aria-hidden="true" /> By the end you can</h4>
+                <ul>{c.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
+              </section>
+              <section className="uni-panel" aria-label={`${c.code} textbooks`}>
+                <h4 className="uni-h4"><BookMarked size={17} aria-hidden="true" /> Recommended textbooks</h4>
+                <ul>{c.texts.map((t) => <li key={t}>{t}</li>)}</ul>
+              </section>
+              <section className="uni-panel" aria-label="Practise and revise">
+                <h4 className="uni-h4">Practise and revise</h4>
+                <p className="uni-panel-links"><a href="/skills">Skills Lab</a><a href="/virtual-patient">Virtual Patient</a><a href="/learn/review">Flashcards</a><a href="/daily-challenge">Daily Challenge</a></p>
+              </section>
+            </div>
+          )}
+        />
       </div>
     </section>
   );
