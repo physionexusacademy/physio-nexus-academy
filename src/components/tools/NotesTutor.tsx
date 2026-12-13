@@ -26,9 +26,17 @@ function toSections(raw: string): Section[] {
   return out.map((text, i) => ({ title: `${i + 1}. ${text.slice(0, 60).replace(/\s+\S*$/, "")}…`, text }));
 }
 
+type PdfItem = { str?: string; hasEOL?: boolean; transform: number[] };
+type PdfJs = {
+  GlobalWorkerOptions: { workerSrc: string };
+  getDocument: (src: { data: ArrayBuffer }) => { promise: Promise<{ numPages: number; getPage: (n: number) => Promise<{ getTextContent: () => Promise<{ items: PdfItem[] }> }> }> };
+};
+
+/** The PDF reader is a static file loaded in the browser only when a PDF is chosen, so it never enters the server bundle. */
 async function pdfToText(file: File, onPage: (done: number, total: number) => void): Promise<string> {
-  const pdfjs = await import("pdfjs-dist");
-  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+  const url = new URL("/pdfjs/pdf.min.mjs", window.location.origin).href;
+  const pdfjs = (await import(/* webpackIgnore: true */ url)) as PdfJs;
+  pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
   const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
   let all = "";
   for (let p = 1; p <= doc.numPages; p++) {
@@ -37,8 +45,8 @@ async function pdfToText(file: File, onPage: (done: number, total: number) => vo
     let line = "";
     let lastY: number | null = null;
     for (const item of content.items) {
-      if (!("str" in item)) continue;
-      const y = item.transform[5] as number;
+      if (typeof item.str !== "string") continue;
+      const y = item.transform[5];
       if (lastY !== null && Math.abs(y - lastY) > 3) line += "\n";
       line += item.str + (item.hasEOL ? "\n" : " ");
       lastY = y;
