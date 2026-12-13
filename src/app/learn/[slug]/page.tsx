@@ -11,6 +11,7 @@ import { getLessonMeta, loadConceptLessons, loadLessonIndex } from "@/lib/teache
 import { areaName, explorerHref, forLecture } from "@/lib/anatomy-explorer/links";
 import { relatedLessons } from "@/lib/teacher/related-lessons";
 import { RelatedLessons } from "@/components/teacher/RelatedLessons";
+import { BookTrail } from "@/components/university/BookTrail";
 import { LessonPlayer } from "@/components/teacher/LessonPlayer";
 import { ConceptLab } from "@/components/teacher/ConceptLab";
 import { labData } from "@/lib/teacher/concept-lab";
@@ -94,6 +95,7 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
         <Link href="/learn" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:text-teal-800">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" /> PNA Teacher
         </Link>
+        <BookTrail slug={lesson.slug} where="top" />
         <header className="mt-4">
           <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-teal-700">{lesson.area}</p>
           <h1 className="mt-1.5 text-3xl font-bold leading-tight text-navy-800 sm:text-4xl">{lesson.title}</h1>
@@ -122,6 +124,7 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
       <div className="mt-6">
         <LessonPlayer meta={lesson} />
       </div>
+      <BookTrail slug={lesson.slug} where="bottom" />
       <div className="mx-auto mt-8 max-w-3xl space-y-4">
         {bodyView?.area ? (
           <a href={explorerHref(bodyView)} className="flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-bold text-teal-900 hover:border-teal-400">

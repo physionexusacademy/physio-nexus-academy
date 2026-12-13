@@ -76,5 +76,27 @@ if (process.argv.includes("--check")) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, routes);
 }
+// The book trail: for each lecture, where it sits in its course (chapter, section, page, previous and next), in 40 small files the lecture page fetches.
+const BUCKETS = 40;
+const bucket = (slug: string) => [...slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % BUCKETS;
+const hrefOf = new Map((JSON.parse(read("public/teacher-data/index.json")) as { slug: string; href?: string }[]).map((l) => [l.slug, l.href ?? `/learn/${l.slug}`]));
+const trail: Record<string, unknown>[] = Array.from({ length: BUCKETS }, () => ({}));
+for (const y of data.years) for (const c of y.courses) {
+  const flat = c.units.flatMap((u, ui) => u.topics.map((t, ti) => ({ t, ui, ti })));
+  flat.forEach(({ t, ui, ti }, i) => {
+    if (!t.lesson || (trail[bucket(t.lesson)] as Record<string, unknown>)[t.lesson]) return;
+    const link = (k: number) => { const o = flat[k]; return o?.t.lesson ? [hrefOf.get(o.t.lesson) ?? `/learn/${o.t.lesson}`, o.t.t] : 0; };
+    (trail[bucket(t.lesson)] as Record<string, unknown>)[t.lesson] = { c: c.code, ct: c.title, y: y.n, u: ui + 1, ut: c.units[ui].title, s: `${ui + 1}.${ti + 1}`, p: i + 1, n: flat.length, pv: link(i - 1), nx: link(i + 1) };
+  });
+}
+const trailDir = path.join(root, "public/university-data/trail");
+const trailFile = (i: number) => path.join(trailDir, `${i}.json`);
+const trailText = (i: number) => JSON.stringify(trail[i]) + "\n";
+if (process.argv.includes("--check")) {
+  for (let i = 0; i < BUCKETS; i++) if (!fs.existsSync(trailFile(i)) || fs.readFileSync(trailFile(i), "utf8") !== trailText(i)) { console.error("public/university-data/trail is stale: run npm run build:university-data"); process.exit(1); }
+} else {
+  fs.mkdirSync(trailDir, { recursive: true });
+  for (let i = 0; i < BUCKETS; i++) fs.writeFileSync(trailFile(i), trailText(i));
+}
 const topics = data.years.flatMap((y) => y.courses.flatMap((c) => c.units.flatMap((u) => u.topics)));
 console.log(`PNA Academia: ${checks} checks passed (${data.years.length} years, ${codes.size} courses, ${topics.length} topics, ${topics.filter((t) => t.lesson).length} with a lecture).`);

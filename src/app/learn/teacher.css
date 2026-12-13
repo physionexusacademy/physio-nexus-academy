@@ -687,3 +687,20 @@ html[data-fx="lite"] .pna-door, html[data-fx="lite"] .pna-unit-chev { transition
   .pna-door-go { font-size: 0.78rem; }
   .pna-room-head { flex-direction: column; }
 }
+
+/* ---- a light book touch on lectures: where this page sits in its course, and page-turning links. The lesson chat is untouched. ---- */
+.book-trail-slot { min-height: 40px; margin-top: 10px; }
+.book-trail { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(184, 137, 42, .45); background: rgba(184, 137, 42, .1); color: inherit; font-family: Georgia, "Iowan Old Style", serif; font-size: 13px; line-height: 1.35; text-decoration: none; }
+.book-trail svg { flex: none; color: #9a6f12; }
+.book-trail i { font-style: italic; opacity: .8; }
+.book-trail:hover { border-color: #b8892a; }
+.book-turn { max-width: 48rem; margin: 28px auto 0; padding-top: 18px; border-top: 1px solid rgba(184, 137, 42, .45); font-family: Georgia, "Iowan Old Style", serif; text-align: center; }
+.book-turn-pos { margin: 0 0 12px; font-size: 13px; font-style: italic; opacity: .75; }
+.book-turn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.book-turn-a { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(184, 137, 42, .45); color: inherit; text-decoration: none; text-align: left; font-weight: 700; font-size: 15px; line-height: 1.3; }
+.book-turn-a small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #9a6f12; }
+.book-turn-a.is-next { justify-content: space-between; text-align: right; background: rgba(184, 137, 42, .12); }
+.book-turn-a:hover { border-color: #b8892a; }
+.book-turn-toc { display: inline-block; margin-top: 12px; min-height: 44px; padding: 10px 6px; font-size: 14px; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 520px) { .book-turn-row { grid-template-columns: 1fr; } }
+html[data-theme="dark"] .book-trail svg, html[data-theme="dark"] .book-turn-a small { color: #e2bc62; }
