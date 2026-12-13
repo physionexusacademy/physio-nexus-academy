@@ -18,7 +18,10 @@ try {
 const assert = (await import("node:assert/strict")).default;
 const read = (f) => fs.readFileSync(f, "utf8");
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-for (const f of walk("src").filter((f) => /\.(ts|tsx)$/.test(f))) {
+// The one exception, agreed by the owner: Notes Tutor reads a visitor's own notes aloud. Those sentences cannot be recorded in advance, so that single
+// component uses the device's voice. It is not used anywhere else.
+const DEVICE_VOICE_ALLOWED = path.join("src", "components", "tools", "NotesTutor.tsx");
+for (const f of walk("src").filter((f) => /\.(ts|tsx)$/.test(f) && f !== DEVICE_VOICE_ALLOWED)) {
   assert(!/speechSynthesis|SpeechSynthesisUtterance/.test(read(f)), `${f} must not use a speech synthesiser: the voice is recordings (lib/speech/recorded.ts)`);
 }
 assert(!fs.existsSync("src/lib/speech/builtin.ts") && !fs.existsSync("public/teacher/espeak"), "The old built-in synthesiser must stay removed");
