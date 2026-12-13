@@ -4,8 +4,8 @@ area: Exercise Prescription
 level: Foundation
 best: 3rd year
 minutes: 8
-hook: Before a patient can walk, they must roll, sit and stand safely. Transfers are the most common daily task and the most common fall point. || Chalne se pehle patient ko mehfooz tareeqay se palatna, baithna aur khada hona aana chahiye. Transfers sab se aam rozmarra kaam aur girne ki sab se aam jagah hain.
-goal: By the end, you'll coach safe rolling, supine-to-sit, sit-to-stand and chair transfers. || End tak aap mehfooz rolling, supine-to-sit, sit-to-stand aur chair transfers sikha sakenge.
+hook: Before a patient can walk, they must roll, sit and stand safely. Transfers are the most common daily task and the most common fall point. || Chalne se pehle patient ko safe tareeqay se palatna, baithna aur khada hona aana chahiye. Transfers sab se aam rozmarra kaam aur girne ki sab se aam jagah hain.
+goal: By the end, you'll coach safe rolling, supine-to-sit, sit-to-stand and chair transfers. || End tak aap safe rolling, supine-to-sit, sit-to-stand aur chair transfers sikha sakenge.
 
 say: **Rolling**: bend knees, **cross arm and leg** toward the roll direction, **turn head and shoulder** first. **Supine to sit**: roll to side, **push up on elbow and swing legs** off the bed. **Sit to stand**: **feet back under knees, shoulder-width apart, lean the trunk forward ("nose over toes")**, **push through the legs**, and **extend hips and knees** together. For **hemiplegia**, **stand on the stronger leg**, **avoid pulling on the walker or on you**, and give **cues rather than pulling**. || **Rolling**: ghutne mode, **bazu aur taang** roll ki direction mein **cross** karein, pehle **sir aur kandha** muden. **Supine to sit**: side par roll, **kohni par dhakka aur taangein bistar se** neeche. **Sit to stand**: **pair ghutno ke neeche peeche, kandhe ki chaudai par, dhar aage jhukayein ("naak pairon ke oopar")**, **taangon se dhakka**, aur **hips aur ghutne saath** seedhe karein. **Hemiplegia** mein **mazboot taang par khade ho**, **walker ya aap ko kheench kar na uthein**, aur **kheenchne ke bajaye cues** dein.
 say: **Plan the transfer**: clear space, **brakes on**, correct **bed and chair height**, **gait belt if needed**, and use **two-person or hoist** when **bariatric, unstable or non-weight-bearing**. **Stand-pivot**: **turn on the feet** (not twisting the spine) then **reach back for the armrest** before sitting slowly. **Sliding board** helps **paraplegia and non-weight-bearing**. **Protect your back** with a wide stance and a close body position. || **Transfer ki planning**: jagah saaf, **brakes lage**, bed aur kursi ki **sahi unchai**, zaroorat ho to **gait belt**, aur **bhaari, ghair permanent ya non-weight-bearing** mein **do log ya hoist**. **Stand-pivot**: **pairon par mudein** (spine ko marore bagair) phir baithne se pehle **armrest ke liye peeche haath** badhayein aur aahista baithein. **Sliding board** **paraplegia aur non-weight-bearing** mein madad karta hai. Chaude stance aur jism qareeb rakh kar **apni kamar bachayein**.
@@ -19,7 +19,7 @@ ok: Brakes on and clear space || Brakes lage aur jagah saaf || Yes. || Haan.
 no: Patient's hairstyle || Patient ka hairstyle || No. || Nahi.
 no: Patient's phone || Patient ka phone || No. || Nahi.
 mistake: **Pulling the patient up by the arms.** It strains the shoulder and teaches nothing. Cue and guide the hips instead. || **Patient ko bazuon se kheench kar uthana.** Kandhe par zor aur sikhna kuch nahi. Cues dein aur hips ko rahnumai dein.
-check: When is a sliding board useful? || Sliding board kab mufeed hai?
+check: When is a sliding board useful? || Sliding board kab useful hai?
 ok: Paraplegia or non-weight-bearing || Paraplegia ya non-weight-bearing || Yes. || Haan.
 no: Healthy walking adults || Sehatmand chalne wale || No. || Nahi.
 no: Never || Kabhi nahi || No. || Nahi.

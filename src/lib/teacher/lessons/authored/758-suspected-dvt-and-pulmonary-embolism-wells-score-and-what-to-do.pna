@@ -16,7 +16,7 @@ step: Emergency :: Breathlessness, chest pain or collapse: call emergency servic
 check: A patient two weeks after a knee replacement has a swollen, tender calf. What is the first step? || Ghutna badalne ke do haftay baad mareez ki calf soji aur dardnak hai. Pehla qadam?
 ok: "Stop treating the leg and arrange same-day medical review" || "Taang ka ilaaj roken aur usi din medical review karwayein" || Yes: a clot is likely until proven otherwise. || Haan: jab tak ghalat sabit na ho clot ka imkan hai.
 no: "Massage the calf to reduce swelling" || "Sujan ke liye calf ki massage" || Dangerous with a clot. || Clot ke saath khatarnak.
-no: "Give heat and a stretch" || "Garmi aur stretch" || Unsafe. || Ghair mehfooz.
+no: "Give heat and a stretch" || "Garmi aur stretch" || Unsafe. || Ghair safe.
 check: Which symptom suggests the clot has reached the lungs? || Kaun si symptoms batati hai ke clot lungs tak pahunch gaya?
 ok: "Sudden breathlessness with pleuritic chest pain" || "Achanak saans ki tangi aur saans lene par seenay ka dard" || Yes: call emergency help. || Haan: emergency madad bulayein.
 no: "Stiffness after sitting" || "Baithne ke baad akrahat" || Not typical. || Aam nahi.

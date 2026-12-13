@@ -23,7 +23,7 @@ ok: "Single-use sterile needles and hand hygiene" || "Single-use sterile needles
 no: "Cleaning needles with a tissue" || "Needles ko tissue se saaf karna" || Not sterile. || Sterile nahi.
 no: "Sharing needles between patients" || "Mareezon ke beech needles share karna" || Never. || Kabhi nahi.
 check: A patient on warfarin needs treatment. What do you do? || Warfarin lene wale mareez ko ilaaj chahiye. Aap kya karenge?
-ok: "Take extra care, use fewer fine needles and press longer, or choose another method; get medical advice if unsure" || "Zyada caution, kam patli needles, zyada der dabana, ya doosra tareeqa; shak ho to medical salah" || Yes: risk-based and safe. || Haan: khatre par based aur mehfooz.
+ok: "Take extra care, use fewer fine needles and press longer, or choose another method; get medical advice if unsure" || "Zyada caution, kam patli needles, zyada der dabana, ya doosra tareeqa; shak ho to medical salah" || Yes: risk-based and safe. || Haan: khatre par based aur safe.
 no: "Needle deeply to be effective" || "Asar ke liye gehri needling" || This raises bleeding risk. || Is se bleeding ka khatra barhta hai.
 no: "Refuse all contact" || "Har tarah ka ilaaj mana kar dein" || Not required. || Zaroori nahi.
 mistake: **Skipping the 'sharps first' rule.** A used needle on the tray, in a pocket or in a bin without a lid is how needle-stick injuries happen. Put the sharps bin within arm's reach before you start. || **'Sharps pehle' ka principle chhor dena.** Used needle tray, jeb ya dhakkan ke baghair bin mein hona needle chubhne ka sabab banta hai. Shuru karne se pehle sharps bin haath ki pahunch mein rakhein.

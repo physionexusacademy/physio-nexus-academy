@@ -24,7 +24,7 @@ check: Which exercise advice is right for neuromuscular weakness? || Neuromuscul
 ok: Gentle, submaximal activity with rest, avoiding exhaustion || Narm, kam intensity wali activity aaram ke saath, thakan se bachein || Yes — overwork can harm weak muscles. || Haan — zyada kaam kamzor muscles ko nuqsan de sakta hai.
 no: Maximal resisted training || Zyada se zyada resisted training || Can harm. || Nuqsan de sakti hai.
 no: No activity at all || Bilkul activity nahi || Loses function and mood. || Function aur mood kho jata hai.
-check: Why does the spine need attention in SMA? || SMA mein spine par tawajjo kyun?
+check: Why does the spine need attention in SMA? || SMA mein spine par attention kyun?
 ok: Weak trunk muscles can lead to scoliosis, affecting sitting and breathing || Kamzor trunk muscles scoliosis ki taraf le ja sakte hain, jo baithne aur saans ko affected karta hai || Yes — monitor and support. || Haan — monitor aur support.
 no: It never changes || Kabhi nahi badalti || It often does. || Aksar badalti hai.
 no: Only for adults || Sirf bare logon mein || Children are at risk. || Bachon mein khatra hai.
@@ -38,7 +38,7 @@ card: What is SMA? || SMA kya hai? || Genetic loss of motor neurons causing weak
 card: Priority in a cold? || Zukam mein priority? || Cough assistance and airway clearance. || Khansi ki madad aur airway clearance.
 card: Spine risk? || Spine ka khatra? || Scoliosis. || Scoliosis.
 card: Exercise rule? || Exercise ka rule? || Gentle and submaximal. || Narm aur kam intensity.
-deeper: Cough augmentation in neuromuscular weakness || /learn/cough-augmentation-neuromuscular-weakness || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
-deeper: Duchenne muscular dystrophy || /learn/duchenne-muscular-dystrophy-physiotherapy || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
+deeper: Cough augmentation in neuromuscular weakness || /learn/cough-augmentation-neuromuscular-weakness || A related lesson to read next. || Agla parhne ke liye related lesson.
+deeper: Duchenne muscular dystrophy || /learn/duchenne-muscular-dystrophy-physiotherapy || A related lesson to read next. || Agla parhne ke liye related lesson.
 source: Mercuri E, Finkel RS, Muntoni F, et al. Diagnosis and management of spinal muscular atrophy: part 1: recommendations for diagnosis, rehabilitation, orthopedic and nutritional care. Neuromuscul Disord 2018;28:103-115. || diagnosis management spinal muscular atrophy part 1 rehabilitation orthopedic nutritional care
 source: Finkel RS, Mercuri E, Meyer OH, et al. Diagnosis and management of spinal muscular atrophy: part 2: pulmonary and acute care. Neuromuscul Disord 2018;28:197-207. || diagnosis management spinal muscular atrophy part 2 pulmonary acute care

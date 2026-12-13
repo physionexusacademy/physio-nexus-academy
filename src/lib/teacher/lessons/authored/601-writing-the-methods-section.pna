@@ -4,7 +4,7 @@ area: Research & Evidence
 level: Clinical
 best: Final year onwards
 minutes: 10
-hook: The methods section is the part a reader trusts most. If a stranger cannot repeat your study from it, it is not finished. || Methods section ko parhne wala sab se zyada bharosa karta hai. Agar koi ajnabi us se aap ki study dohra na sake to woh mukammal nahi.
+hook: The methods section is the part a reader trusts most. If a stranger cannot repeat your study from it, it is not finished. || Methods section ko parhne wala sab se zyada bharosa karta hai. Agar koi ajnabi us se aap ki study dohra na sake to woh complete nahi.
 goal: By the end, you'll write a clear methods section with design, participants, outcomes, procedures, analysis and ethics. || End tak aap design, participants, outcomes, procedures, analysis aur ethics ke saath saaf methods section likhenge.
 
 say: A clear methods section answers seven questions: **What design? Who took part and how were they chosen (eligibility, sampling, sample size)? What did you measure and with what tool (outcomes)? What exactly was done (procedure, intervention details)? How was bias controlled (randomisation, blinding)? How were data analysed (tests, software)? What approvals were obtained (ethics, consent, registration)?** Write in the **past tense**, in the order things happened, and follow a **reporting guideline** (for example CONSORT for trials, STROBE for observational studies). || Saaf methods section saat sawalon ka jawab deta hai: **Kaun sa design? Kaun shamil hua aur kaise chuna gaya (eligibility, sampling, sample size)? Aap ne kya aur kis tool se naapa (outcomes)? Asal mein kya kiya gaya (procedure, intervention ki detail)? Bias kaise control hua (randomisation, blinding)? Data ka analysis kaise hua (tests, software)? Kaun si manzooriyan li gayin (ethics, consent, registration)?** **Maazi ke zamane** mein, waqiyat ke order mein likhein, aur **reporting guideline** follow karein (jaise trials ke liye CONSORT, observational studies ke liye STROBE).
@@ -38,7 +38,7 @@ card: Seven questions? || Saat sawal? || Design, participants, outcomes, procedu
 card: Guideline for trials? || Trials ki guideline? || CONSORT. || CONSORT.
 card: Tense? || Zamana? || Past. || Maazi.
 card: Test of clarity? || Wazahat ka test? || A stranger can repeat it. || Ajnabi dohra sake.
-deeper: Writing a research proposal || /learn/writing-a-research-proposal || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
-deeper: Reporting guidelines map || /learn/reporting-guidelines-map-equator || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
+deeper: Writing a research proposal || /learn/writing-a-research-proposal || A related lesson to read next. || Agla parhne ke liye related lesson.
+deeper: Reporting guidelines map || /learn/reporting-guidelines-map-equator || A related lesson to read next. || Agla parhne ke liye related lesson.
 source: Schulz KF, Altman DG, Moher D; CONSORT Group. CONSORT 2010 statement: updated guidelines for reporting parallel group randomised trials. BMJ 2010;340:c332. || CONSORT 2010 statement updated guidelines reporting parallel group randomised trials
 source: von Elm E, Altman DG, Egger M, et al. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement. Lancet 2007;370:1453-1457. || STROBE statement strengthening reporting observational studies epidemiology

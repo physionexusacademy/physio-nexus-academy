@@ -28,7 +28,7 @@ mistake: **Claiming a weak core causes back pain or insisting on one "right" cor
 check: What does the evidence suggest about motor control exercise for chronic low back pain? || Chronic kamar dard ke liye motor control exercise ke baare mein evidence kya batata hai?
 ok: Better than minimal intervention, with similar effects to other exercise types || Kam mudakhilat se behtar, dusri exercise ki qismon jaisi asar ke saath || Yes — choose by preference and goals. || Haan — pasand aur goals se chunein.
 no: Clearly superior to all other exercise || Dusri tamam exercise se wazeh behtar || Not supported. || Support nahi.
-no: Harmful in all cases || Har surat mein nuqsaan deh || It is safe and helpful. || Mehfooz aur madadgar.
+no: Harmful in all cases || Har surat mein nuqsaan deh || It is safe and helpful. || Safe aur madadgar.
 check: Which is part of the active subsystem in Panjabi's model? || Panjabi ke model mein active subsystem ka hissa kaunsa hai?
 ok: Muscles and tendons around the spine || Spine ke aas paas muscles aur tendons || Yes — passive is bone and ligament; neural is control. || Haan — passive haddi aur ligament hai; neural control hai.
 no: Discs and ligaments || Discs aur ligaments || These are passive. || Ye passive hain.
@@ -44,6 +44,6 @@ card: Panjabi subsystems? || Panjabi ke subsystems? || Passive, active, neural. 
 card: MCE vs general exercise? || MCE aur aam exercise? || Similar effects. || Milte julte effects.
 card: Dose? || Dose? || 2-3 times weekly, 6-12 weeks. || Haftay mein 2-3 baar, 6-12 haftay.
 deeper: Anterior abdominal wall and core muscles || /learn/anterior-abdominal-wall-and-core-muscles || Core anatomy. || Core ki anatomy.
-deeper: Chronic pain pacing and graded activity || /learn/chronic-pain-pacing-graded-activity || Progressing safely. || Mehfooz tareeqe se barhna.
+deeper: Chronic pain pacing and graded activity || /learn/chronic-pain-pacing-graded-activity || Progressing safely. || Safe tareeqe se barhna.
 source: Saragiotto BT, Maher CG, Yamato TP, et al. Motor control exercise for chronic non-specific low-back pain. Cochrane Database Syst Rev. 2016;(1):CD012004. || motor control exercise chronic non-specific low-back pain Cochrane
 source: Panjabi MM. The stabilizing system of the spine. Part I. Function, dysfunction, adaptation, and enhancement. J Spinal Disord. 1992;5(4):383-389. || Panjabi stabilizing system of the spine function dysfunction adaptation

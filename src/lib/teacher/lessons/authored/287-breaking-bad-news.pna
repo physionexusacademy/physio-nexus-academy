@@ -19,8 +19,8 @@ check: What does the P in SPIKES stand for? || SPIKES mein P ka matlab kya hai?
 ok: Perception: finding out what the person already knows || Perception: jaanna ke patient pehle se kya jaanta hai || Yes — start from their understanding. || Haan — un ki samajh se shuru karein.
 no: Prescription || Prescription || SPIKES is about communication, not prescribing. || SPIKES communication ke baare mein hai, prescribe karne ke nahi.
 no: Prognosis || Prognosis || Prognosis may be part of the knowledge step. || Prognosis knowledge step ka hissa ho sakta hai.
-compare: Helpful and unhelpful ways to give bad news || Buri khabar dene ke mufeed aur ghair mufeed tareeqe
-head: Moment || Moment ;; Unhelpful || Ghair mufeed ;; Helpful || Mufeed
+compare: Helpful and unhelpful ways to give bad news || Buri khabar dene ke useful aur ghair useful tareeqe
+head: Moment || Moment ;; Unhelpful || Ghair useful ;; Helpful || Useful
 row: Opening || Shuruat ;; Giving the news in a corridor without warning || Bina warning corridor mein khabar dena ;; A private room, sitting, with a warning shot || Private kamra, baith kar, warning shot ke saath
 row: Delivering || Dena ;; Long technical explanation || Lambi technical explanation ;; Short, clear sentences with pauses || Chhote, saaf jumle waqfon ke saath
 row: Closing || Khatam ;; "There's nothing more we can do." || "Hum aur kuch nahi kar sakte." ;; "Here is what we can do next together." || "Ye hai jo hum saath agla kar sakte hain."

@@ -30,10 +30,10 @@ summary: The PPP makes NADPH and ribose-5-phosphate without producing ATP. || PP
 summary: NADPH drives synthesis and recycles glutathione to neutralise peroxide. || NADPH synthesis chalata hai aur glutathione ko dobara bana kar peroxide ko be-asar karta hai.
 summary: G6PD deficiency makes red cells fragile to oxidative triggers. || G6PD deficiency red cells ko oxidative triggers ke liye nazuk bana deti hai.
 card: PPP product? || PPP ki product? || NADPH and ribose-5-P. || NADPH aur ribose-5-P.
-card: Key enzyme? || Mukhya enzyme? || G6PD. || G6PD.
+card: Key enzyme? || Main enzyme? || G6PD. || G6PD.
 card: Red cells source? || Red cells ka source? || PPP only. || Sirf PPP.
 card: G6PD trigger? || G6PD trigger? || Fava beans, infection, some drugs. || Fava beans, infection, kuch dawaen.
-deeper: Glycolysis and the Krebs Cycle || /learn/glycolysis-and-the-krebs-cycle || The main glucose route. || Glucose ka mukhya raasta.
+deeper: Glycolysis and the Krebs Cycle || /learn/glycolysis-and-the-krebs-cycle || The main glucose route. || Glucose ka main raasta.
 deeper: Erythropoiesis and Anaemia || /learn/erythropoiesis-and-anaemia || Red cell health. || Red cell ki sehat.
 source: Nelson DL, Cox MM. Lehninger Principles of Biochemistry. 8th ed. W.H. Freeman 2021; Ch 14. || pentose phosphate pathway
 source: Luzzatto L, Ally M, Notaro R. Glucose-6-phosphate dehydrogenase deficiency. Blood 2020;136:1225-1240. || G6PD deficiency

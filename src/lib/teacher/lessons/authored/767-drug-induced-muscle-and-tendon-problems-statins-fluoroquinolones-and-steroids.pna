@@ -17,7 +17,7 @@ row: Aromatase inhibitors || Aromatase inhibitors ;; Joint pain, bone loss || Jo
 check: A 65-year-old on ciprofloxacin develops sharp heel and calf pain after four days. What do you do? || 65 saal ke mareez ko ciprofloxacin lete hue chaar din baad edi aur calf mein tez dard hota hai. Aap kya karenge?
 ok: "Stop loading the tendon and tell the prescriber urgently about a possible drug-related tendon injury" || "Tendon par load rokein aur possible dawai se tendon ki chot ke baare mein prescriber ko jald batayein" || Yes: rupture can follow. || Haan: rupture ho sakta hai.
 no: "Start heavy calf raises" || "Bhari calf raises shuru" || Could cause rupture. || Rupture ho sakta hai.
-no: "Massage deeply" || "Gehri massage" || Unsafe. || Ghair mehfooz.
+no: "Massage deeply" || "Gehri massage" || Unsafe. || Ghair safe.
 check: What proportion of statin users report muscle symptoms? || Statin istemal karne walon mein kitne pathon ki symptoms batate hain?
 ok: "About 5 to 10 percent" || "Lagbhag 5 se 10 feesad" || Yes: though blinded trials suggest most are not drug-caused. || Haan: agarche blinded trials mein zyada tar wajah dawai nahi.
 no: "Everyone" || "Har koi" || Too high. || Bohat zyada.

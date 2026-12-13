@@ -27,7 +27,7 @@ memory: **"Buoyancy unloads, pressure squeezes, drag strengthens."** || **"Buoya
 mistake: **Treating water as risk-free for every patient.** Hydrostatic pressure raises venous return and can overload a weak heart; infected wounds contaminate the pool; hot water can cause hypotension. Screen for cardiac disease, incontinence and infection, and supervise. Also, do not rely on pool work alone: land exercise is needed for functional transfer. || **Paani ko har patient ke liye be-khatar samajhna.** Hydrostatic pressure venous return barhata aur kamzor dil par bojh daal sakta hai; infected zakhm pool ko aloodah karte hain; garam paani hypotension kar sakta hai. Dil ki bimari, mathane par qaboo na hona aur infection screen karein aur monitoring karein. Ye bhi ke sirf pool ke kaam par bharosa na karein: functional muntaqili ke liye zameen ki exercise chahiye.
 check: Which patient should NOT enter the pool? || Kaunsa patient pool mein na jaye?
 ok: One with an open infected wound or bowel incontinence || Jis ka khula infected zakhm ya aanton par qaboo na ho || Yes — contraindicated. || Haan — mamnoo.
-no: A person with knee osteoarthritis || Ghutne ke osteoarthritis wala shakhs || A main indication. || Mukhya indication.
+no: A person with knee osteoarthritis || Ghutne ke osteoarthritis wala shakhs || A main indication. || Main indication.
 no: A pregnant woman with back pain || Kamar dard wali pregnant khatoon || Often benefits. || Aksar faida hota hai.
 check: What does hydrostatic pressure do to venous return? || Hydrostatic pressure venous return ka kya karta hai?
 ok: Increases it, reducing oedema but increasing cardiac preload || Barhata hai, soojan kam karta lekin dil ka preload barhata hai || Yes — caution in heart failure. || Haan — dil ki kamzori mein caution.
@@ -43,7 +43,7 @@ card: Unloading at waist? || Kamar tak unloading? || About 50%. || Around 50%.
 card: Pressure effect? || Pressure ka asar? || Reduces oedema, raises venous return. || Soojan kam, venous return zyada.
 card: Thermoneutral pool? || Thermoneutral pool? || 33-35 degrees. || 33-35 degree.
 card: Absolute contraindication? || Absolute contraindication? || Open infected wounds, bowel incontinence, unstable cardiac disease. || Khule infected zakhm, aanton par qaboo na hona, be-sabaat dil ki bimari.
-deeper: Weight and joint health || /learn/weight-and-joint-health || Joint-friendly exercise. || Jorr ke liye mufeed exercise.
+deeper: Weight and joint health || /learn/weight-and-joint-health || Joint-friendly exercise. || Jorr ke liye useful exercise.
 deeper: Total knee replacement rehabilitation || /learn/total-knee-replacement-rehab || Post-operative pool work. || Surgery ke baad pool ka kaam.
 source: Bartels EM, Juhl CB, Christensen R, et al. Aquatic exercise for the treatment of knee and hip osteoarthritis. Cochrane Database Syst Rev. 2016;3:CD005523. || aquatic exercise treatment knee and hip osteoarthritis Cochrane
 source: Becker BE. Aquatic therapy: scientific foundations and clinical rehabilitation applications. PM R. 2009;1(9):859-872. || aquatic therapy scientific foundations clinical rehabilitation applications

@@ -14,7 +14,7 @@ check: A 72-year-old cannot manage finances, needs help dressing, has anomia, is
 ok: Moderate Alzheimer's dementia || Moderate Alzheimer's dementia || Yes — MMSE 17 and needs help with ADL. || Haan — MMSE 17 aur ADL mein madad.
 no: Normal age-related forgetfulness || Aam umar ki bhool || MMSE and ADL loss are too severe. || MMSE aur ADL ki kami zyada hai.
 no: Severe Alzheimer's dementia || Severe Alzheimer's dementia || Severe has MMSE under 10 and loss of speech. || Severe mein MMSE 10 se kam aur bolna khatam.
-mistake: **Using MMSE scores alone to judge function.** A patient with a good MMSE can still be unsafe in the kitchen or on the road. Pair the score with an ADL scale and a home safety check. || **Sirf MMSE score se function ka faisla.** Achi MMSE wala patient bhi kitchen ya sarak par ghair mehfooz ho sakta hai. Score ke saath ADL scale aur ghar ki safety check karein.
+mistake: **Using MMSE scores alone to judge function.** A patient with a good MMSE can still be unsafe in the kitchen or on the road. Pair the score with an ADL scale and a home safety check. || **Sirf MMSE score se function ka faisla.** Achi MMSE wala patient bhi kitchen ya sarak par ghair safe ho sakta hai. Score ke saath ADL scale aur ghar ki safety check karein.
 check: Which scan shows amyloid plaques? || Kaunsa scan amyloid plaques dikhata hai?
 ok: PET scan || PET scan || Yes. || Haan.
 no: CT scan || CT scan || It is mainly used to rule out tumours, strokes and injuries. || Ye aksar tumour, stroke aur chot nikalne ke liye hota hai.

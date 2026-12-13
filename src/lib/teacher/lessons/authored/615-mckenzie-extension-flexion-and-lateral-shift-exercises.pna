@@ -4,7 +4,7 @@ area: Manual Therapy · McKenzie MDT
 level: Clinical
 best: Final year onwards
 minutes: 11
-hook: Once the direction is found, the exercise is the treatment. Learn the main McKenzie exercises and how to dose them. || Jab direction mil jaye to exercise hi ilaaj hai. Mukhya McKenzie exercises aur unka dose seekhein.
+hook: Once the direction is found, the exercise is the treatment. Learn the main McKenzie exercises and how to dose them. || Jab direction mil jaye to exercise hi ilaaj hai. Main McKenzie exercises aur unka dose seekhein.
 goal: By the end, you'll prescribe extension and flexion exercises by response, correct a lateral shift and set a sensible dose. || End tak aap response ke hisaab se extension aur flexion exercises denge, lateral shift theek karenge aur sahi dose set karenge.
 
 say: In a **derangement with extension preference** (the common pattern), exercises include **prone lying**, **prone on elbows**, **prone press-ups** and **standing extension**. Typical dose: about **8 to 12 repetitions**, **every 2 to 3 hours** while symptoms are acute, with the **patient checking the response** each time. With a **flexion preference**, exercises include **lying knee-to-chest** and **sitting or standing flexion**. A **lateral shift** (the trunk shifted away from the painful side) is first corrected with **side-glide exercises** or a clinician-assisted correction before extension. Signs of **improvement**: pain centralises, range increases, and function returns. Stop if **symptoms peripheralise or worsen**. || **Extension preference wale derangement** mein (aam pattern) exercises mein **prone lying**, **prone on elbows**, **prone press-ups** aur **standing extension** shamil hain. Aam dose: tqriban **8 se 12 repetitions**, acute symptoms mein **har 2 se 3 ghante**, **patient har baar response check** karta hai. **Flexion preference** mein **lying knee-to-chest** aur **sitting ya standing flexion** exercises hain. **Lateral shift** (trunk dardnaak side se door shift) ko extension se pehle **side-glide exercises** ya clinician ki madad se theek kiya jata hai. **Behtari** ki sign: dard centralise hota hai, range barhti hai aur function wapas aata hai. **Symptoms peripheralise ya bigad** jayein to ruk jayein.
@@ -26,10 +26,10 @@ no: Prescribe sit-ups || Sit-ups dein || Not appropriate. || Sahi nahi.
 no: Ignore the shift || Shift ko nazarandaaz karein || It limits the response. || Response ko limit karta hai.
 check: If an exercise worsens symptoms and peripheralises them, what next? || Agar exercise symptoms bigade aur peripheralise kare to aage kya?
 ok: Stop it, return to the last tolerated step and reassess || Ruk jayein, aakhri bardasht shuda qadam par wapas aayein aur reassess karein || Yes — wrong direction or too much force. || Haan — ghalat direction ya zyada force.
-no: Do double the reps || Double reps || Not safe. || Mehfooz nahi.
+no: Do double the reps || Double reps || Not safe. || Safe nahi.
 no: Add overpressure || Overpressure dalein || Wrong direction. || Ghalat direction.
 clinic: **Teach the signs to watch for:** centralising pain is fine, a bit of central ache is common, but pain going down the leg more or numbness means stop and call. || **Patient ko dekhne wali symptoms sikhayein:** centralise hota dard theek hai, thora central ache aam hai, lekin dard ka pair mein zyada neeche jana ya numbness ka matlab hai rukein aur rabta karein.
-reveal: Why keep the dose frequent but short? || Dose baar baar magar chhota kyun? || Frequent short sets let the patient test the response safely and hold gains, rather than one large session that may flare symptoms. || Baar baar chhote sets patient ko response mehfooz tareeqe se test karne aur faida rakhne dete hain, aik bade session ki jagah jo flare kar sakta hai.
+reveal: Why keep the dose frequent but short? || Dose baar baar magar chhota kyun? || Frequent short sets let the patient test the response safely and hold gains, rather than one large session that may flare symptoms. || Baar baar chhote sets patient ko response safe tareeqe se test karne aur faida rakhne dete hain, aik bade session ki jagah jo flare kar sakta hai.
 safety: **Avoid** repeated extension in suspected fracture, severe spinal stenosis with worsening symptoms, unstable spondylolisthesis, or progressive neurological deficit. Refer for medical review. || **Bachein** repeated extension se shak wale fracture, barhti hui severe spinal stenosis, unstable spondylolisthesis ya barhte neurological deficit mein. Medical review ke liye refer karein.
 summary: Extension exercises: prone lying, elbows, press-ups; flexion exercises for a flexion preference. || Extension exercises: prone lying, elbows, press-ups; flexion preference ke liye flexion exercises.
 summary: Dose about 8 to 12 reps, often, with response checks. || Dose tqriban 8 se 12 reps, baar baar, response check ke saath.
@@ -38,7 +38,7 @@ card: Typical extension dose? || Extension ka aam dose? || 8 to 12 reps, every 2
 card: What comes before extension in a lateral shift? || Lateral shift mein extension se pehle kya? || Correct the shift. || Shift theek karein.
 card: A flexion exercise? || Flexion exercise? || Lying knee-to-chest. || Lying knee-to-chest.
 card: When do you stop? || Kab rukte hain? || If pain peripheralises or worsens. || Agar dard peripheralise ho ya bigad jaye.
-deeper: Centralisation and progression || /learn/mckenzie-centralisation-peripheralisation-and-progression || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
-deeper: RehabVerse exercise library || /rehabverse/library || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
+deeper: Centralisation and progression || /learn/mckenzie-centralisation-peripheralisation-and-progression || A related lesson to read next. || Agla parhne ke liye related lesson.
+deeper: RehabVerse exercise library || /rehabverse/library || A related lesson to read next. || Agla parhne ke liye related lesson.
 source: McKenzie R, May S. The Lumbar Spine: Mechanical Diagnosis and Therapy. 2nd ed. Spinal Publications; 2003. || McKenzie May lumbar spine extension flexion exercises
 source: Clare HA, Adams R, Maher CG. A systematic review of efficacy of McKenzie therapy for spinal pain. Aust J Physiother 2004;50:209-216. || Clare Adams Maher McKenzie systematic review

@@ -14,7 +14,7 @@ check: Which type of stroke is most common? || Kaunsa stroke sab se aam hai?
 ok: Ischaemic stroke || Ischaemic stroke || Yes — about 85%. || Haan — around 85%.
 no: Haemorrhagic stroke || Haemorrhagic stroke || About 15%. || Around 15%.
 no: Subarachnoid only || Sirf subarachnoid || A subtype of haemorrhagic. || Haemorrhagic ki qisam.
-mistake: **Telling a TIA patient "it passed, so it's fine".** TIA is an emergency with a high short-term stroke risk; arrange urgent same-day assessment. || **TIA ke patient ko "guzar gaya, sab theek" kehna.** TIA emergency hai jis mein mukhtasar duration mein stroke ka khatra zyada hai; usi din fori assessment karwayein.
+mistake: **Telling a TIA patient "it passed, so it's fine".** TIA is an emergency with a high short-term stroke risk; arrange urgent same-day assessment. || **TIA ke patient ko "guzar gaya, sab theek" kehna.** TIA emergency hai jis mein short duration mein stroke ka khatra zyada hai; usi din fori assessment karwayein.
 check: What does the S in FAST stand for? || FAST mein S ka matlab?
 ok: Speech difficulty || Bolne mein mushkil || Yes. || Haan.
 no: Sensation || Sensation || No. || Nahi.

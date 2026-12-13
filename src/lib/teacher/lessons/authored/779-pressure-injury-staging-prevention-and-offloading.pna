@@ -22,8 +22,8 @@ no: "Exposed bone" || "Nazar aati haddi" || That is Stage 4. || Ye Stage 4 hai.
 no: "A shallow blister only" || "Sirf kam gehra chhala" || That is Stage 2. || Ye Stage 2 hai.
 check: Which action is wrong for reddened skin over a bony point? || Haddi ke point par surkh skin ke liye kaun si baat ghalat hai?
 ok: "Massaging it firmly" || "Zor se massage" || Yes: this can damage tissue. || Haan: tissue ko nuqsan de sakti hai.
-no: "Offloading the area" || "Jagah ko offload karna" || Correct. || Durust.
-no: "Inspecting daily" || "Roz examination" || Correct. || Durust.
+no: "Offloading the area" || "Jagah ko offload karna" || Correct. || Sahi.
+no: "Inspecting daily" || "Roz examination" || Correct. || Sahi.
 check: Which side-lying angle is usually recommended? || Side-lying ka kaun sa angle aam taur par?
 ok: "About 30 degrees" || "Lagbhag 30 degree" || Yes. || Haan.
 no: "90 degrees directly on the hip" || "90 degree seedha hip par" || Increases pressure. || Dabao barhata hai.

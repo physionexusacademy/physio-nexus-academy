@@ -19,7 +19,7 @@ ok: Likely frailty, so plan a multicomponent programme and check nutrition and m
 no: Normal ageing, no action || Aam budhapa, koi action nahi || Frailty is treatable. || Frailty ka ilaj mumkin hai.
 no: Rest more || Zyada aaram || Makes it worse. || Aur kharab karta hai.
 memory: **Screen, look wide, ask what matters, build reserve.** Four moves for the frail older person. || **Screen, wasee dekhein, poochhein kya ahem hai, reserve banayein.** Frail boorhe ke liye chaar kaam.
-mistake: **Treating only the diagnosis that was referred.** A hip fracture patient may also have poor nutrition, low mood and unsafe medicines. Look at the whole person. || **Sirf refer kiye gaye diagnosis ko treat karna.** Hip fracture ke patient mein kharab nutrition, udaas mood aur ghair mehfooz dawaiyan bhi ho sakti hain. Poore shakhs ko dekhein.
+mistake: **Treating only the diagnosis that was referred.** A hip fracture patient may also have poor nutrition, low mood and unsafe medicines. Look at the whole person. || **Sirf refer kiye gaye diagnosis ko treat karna.** Hip fracture ke patient mein kharab nutrition, udaas mood aur ghair safe dawaiyan bhi ho sakti hain. Poore shakhs ko dekhein.
 check: Which is part of a comprehensive geriatric assessment? || Comprehensive geriatric assessment ka hissa kaun sa hai?
 ok: Medicines, cognition, mood, nutrition, vision and home support || Dawaiyan, cognition, mood, nutrition, nazar aur ghar ki madad || Yes — it is multidimensional. || Haan — yeh multidimensional hai.
 no: Only the main diagnosis || Sirf main diagnosis || Too narrow. || Bohat tang.
@@ -27,7 +27,7 @@ no: Only a balance test || Sirf balance test || Too narrow. || Bohat tang.
 check: What is the best exercise for frail older adults? || Frail boorhon ke liye behtareen exercise?
 ok: A mix of strength, balance and walking training, progressed slowly || Strength, balance aur walking training ka mix, ahista progress || Yes — multicomponent exercise reduces falls and improves function. || Haan — multicomponent exercise girna kam aur function behtar karti hai.
 no: Only gentle stretching || Sirf narm stretching || Does not build reserve. || Reserve nahi banata.
-no: Heavy lifting from day one || Pehle din se bhari lifting || Unsafe. || Ghair mehfooz.
+no: Heavy lifting from day one || Pehle din se bhari lifting || Unsafe. || Ghair safe.
 clinic: Start every first visit with 'What is the one thing you want to keep doing?' and plan around the answer. || Har pehli visit 'woh ek kaam kya hai jo aap jari rakhna chahte hain?' se shuru karein aur jawab ke ird gird plan banayein.
 reveal: Why can a small illness cause a big decline in frailty? || Frailty mein chhoti bimari bara drop kyun laati hai? || Reduced reserves in many systems mean there is little buffer; infection or a new medicine can tip the person into delirium, weakness or a fall. || Kai nizaamon mein reserves kam hone se buffer kam hota hai; infection ya nayi dawa shakhs ko delirium, kamzori ya girne ki taraf dhakel sakti hai.
 safety: **Sudden confusion, a fall with head strike, new weakness on one side, or chest pain in an older adult needs urgent medical assessment.** Do not assume it is just ageing. || **Boorhe mein achanak uljhan, sar par chot ke saath girna, ek taraf ki nayi kamzori, ya chest ka dard fori medical assessment mangta hai.** Isay sirf budhapa na samjhein.

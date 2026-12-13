@@ -4,7 +4,7 @@ area: Post-operative Rehab
 level: Clinical
 best: 3rd year
 minutes: 9
-hook: After brain or spine surgery the same movement that helps one patient can harm another. Knowing what was done, and what pressure or instability is left, tells you what is safe. || Dimagh ya spine ki surgery ke baad wohi movement jo aik ko faida de doosre ko nuqsan de sakti hai. Ye jaan'na ke kya kiya gaya aur kaunsa dabao ya be-aitidali baqi hai batata hai kya mehfooz hai.
+hook: After brain or spine surgery the same movement that helps one patient can harm another. Knowing what was done, and what pressure or instability is left, tells you what is safe. || Dimagh ya spine ki surgery ke baad wohi movement jo aik ko faida de doosre ko nuqsan de sakti hai. Ye jaan'na ke kya kiya gaya aur kaunsa dabao ya be-aitidali baqi hai batata hai kya safe hai.
 goal: By the end, you'll describe craniotomy, CSF shunts and decompression and apply post-operative precautions. || End tak aap craniotomy, CSF shunts aur decompression bayan aur post-operative caution lagu kar sakenge.
 
 say: **Craniotomy** opens the skull to remove a **tumour, clot or aneurysm**; risks include **raised intracranial pressure (ICP), seizures, weakness, speech problems and infection**. **Signs of raised ICP**: **worsening headache, vomiting, drowsiness, confusion, pupil changes, slow pulse and high blood pressure (Cushing's response)** — **emergency**. A **CSF shunt (VP shunt)** drains excess fluid in **hydrocephalus**; **blockage or infection** gives **headache, vomiting, drowsiness or fever**. **Spinal surgery**: **laminectomy and decompression, discectomy and fusion** for **stenosis and disc herniation** (see spinal surgery lessons), with **spinal precautions** until fusion. || **Craniotomy** khopri kholti hai taake **tumour, clot ya aneurysm** nikala jaye; khatray: **intracranial pressure (ICP) barhna, daure, kamzori, bolne ki mushkil aur infection**. **ICP barhne ki nishaniyan**: **barhta sar dard, ulti, ghunoodagi, uljhan, pupil ki change, sust nabz aur zyada blood pressure (Cushing's response)** — **emergency**. **CSF shunt (VP shunt)** **hydrocephalus** mein zyada paani nikalta hai; **band hona ya infection** **sar dard, ulti, ghunoodagi ya bukhar** deta hai. **Spinal surgery**: **stenosis aur disc herniation** ke liye **laminectomy aur decompression, discectomy aur fusion** (spinal surgery lessons dekhein), fusion tak **spinal caution** ke saath.
@@ -19,7 +19,7 @@ check: A VP shunt treats: || VP shunt kis ka ilaaj karta hai?
 ok: Hydrocephalus || Hydrocephalus || Yes. || Haan.
 no: Epilepsy || Epilepsy || No. || Nahi.
 no: Stroke || Stroke || No. || Nahi.
-check: After spinal fusion, the safest advice is: || Spinal fusion ke baad sab se mehfooz salah:
+check: After spinal fusion, the safest advice is: || Spinal fusion ke baad sab se safe salah:
 ok: Walk early, log-roll and avoid bend-lift-twist for 6–12 weeks || Jaldi chalein, log-roll karein, 6–12 hafton jhukna-uthana-ghumana nahi || Yes. || Haan.
 no: Rest in bed for a month || Mahine bhar bistar par araam || Harmful. || Nuqsan-deh.
 no: Heavy lifting at 2 weeks || 2 hafton mein bhari wazan || Risk. || Khatra.

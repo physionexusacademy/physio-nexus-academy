@@ -20,7 +20,7 @@ ok: Subscapularis || Subscapularis || Yes — the only cuff muscle in front, and
 no: Supraspinatus || Supraspinatus || It attaches to the greater tubercle. || Yeh greater tubercle par lagta hai.
 no: Teres major || Teres major || Teres major is not part of the cuff. || Teres major cuff ka hissa nahi.
 compare: Cuff muscles at a glance || Cuff muscles ek nazar mein
-head: Muscle || Muscle ;; Main action || Mukhya action ;; Nerve || Nerve
+head: Muscle || Muscle ;; Main action || Main action ;; Nerve || Nerve
 row: Supraspinatus || Supraspinatus ;; Starts abduction, steadies the head || Abduction shuru, head ko thaamna ;; Suprascapular (C5, C6) || Suprascapular (C5, C6)
 row: Infraspinatus || Infraspinatus ;; Lateral rotation || Lateral rotation ;; Suprascapular (C5, C6) || Suprascapular (C5, C6)
 row: Teres minor || Teres minor ;; Lateral rotation || Lateral rotation ;; Axillary (C5, C6) || Axillary (C5, C6)
@@ -31,7 +31,7 @@ check: Which nerve supplies both supraspinatus and infraspinatus? || Kaun si ner
 ok: Suprascapular nerve || Suprascapular nerve || Yes — damage at the suprascapular notch weakens both. || Haan — suprascapular notch par chot dono ko kamzor karti hai.
 no: Axillary nerve || Axillary nerve || It supplies deltoid and teres minor. || Yeh deltoid aur teres minor ko supply karti hai.
 no: Long thoracic nerve || Long thoracic nerve || It supplies serratus anterior. || Yeh serratus anterior ko supply karti hai.
-check: What is the cuff's main job during arm elevation? || Baazu uthane ke dauran cuff ka mukhya kaam kya hai?
+check: What is the cuff's main job during arm elevation? || Baazu uthane ke dauran cuff ka main kaam kya hai?
 ok: Compress and centre the humeral head in the glenoid || Humeral head ko glenoid mein daba kar beech mein rakhna || Yes — this lets the deltoid lift without the head riding up. || Haan — is se deltoid head ke oopar chadhe baghair uthata hai.
 no: Produce most of the lifting force || Uthane ki zyada tar taqat paida karna || The deltoid produces most of it. || Zyada tar deltoid paida karta hai.
 no: Rotate the scapula upward || Scapula ko oopar ghumana || That is trapezius and serratus anterior. || Yeh trapezius aur serratus anterior ka kaam hai.

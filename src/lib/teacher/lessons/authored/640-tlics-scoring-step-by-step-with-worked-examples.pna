@@ -39,7 +39,7 @@ tstep: Morphology: burst, so 2 points. || Morphology: burst, yani 2 points.
 tstep: PLC: interspinous oedema on MRI suggests injury, so 3 points. || PLC: interspinous soojan, yani zakhmi, 3 points.
 tstep: Neurology: a nerve root deficit, so 2 points. || Neurology: nerve root deficit, yani 2 points.
 ask: What is the total and the usual recommendation? || Total kitna hai aur aam tor par kya mashwara?
-topt: 7, operative management generally recommended || 7, aam tor par operative management ka mashwara || Correct: 2 + 3 + 2 = 7, which is 5 or more, so surgery is advised. || Durust: 2 + 3 + 2 = 7, jo 5 se zyada hai, is liye surgery ka mashwara.
+topt: 7, operative management generally recommended || 7, aam tor par operative management ka mashwara || Correct: 2 + 3 + 2 = 7, which is 5 or more, so surgery is advised. || Sahi: 2 + 3 + 2 = 7, jo 5 se zyada hai, is liye surgery ka mashwara.
 topt: 3, non-operative with a brace || 3, brace ke sath non-operative || You missed the PLC and the root deficit. Add all three boxes. || Aap ne PLC aur root deficit chhor diya. Teeno dabbe jama karein.
 topt: 4, indeterminate || 4, ghair-yaqeeni || Re-add: morphology 2, PLC 3, neurology 2. || Dobara jama karein: morphology 2, PLC 3, neurology 2.
 

@@ -23,13 +23,13 @@ mistake: **Not telling the patient what to watch for.** If a late reaction appea
 check: A patient reports a growing painful swelling the next day. What do you do? || Patient agle din barhti hui dardnaak sujan batata hai. Kya karein?
 ok: Assess urgently, consider a haematoma or infection and refer if needed || Fori assess karein, haematoma ya infection sochein aur zaroorat par refer karein || Yes — it needs a prompt check. || Haan — fori check chahiye.
 no: Tell them to ignore it || Nazarandaaz karne ko kahein || Could miss a complication. || Complication chhoot sakti hai.
-no: Needle the area again || Dobara needle lagayein || Unsafe. || Ghair mehfooz.
+no: Needle the area again || Dobara needle lagayein || Unsafe. || Ghair safe.
 check: When should you review the patient? || Patient ka review kab karein?
 ok: Within about a week, to decide whether to continue, change or stop || Tqriban ek hafte ke andar, jari rakhne, badalne ya rokne ka faisla karne ke liye || Yes — it prevents repeating something that is not helping. || Haan — jo madad nahi kar raha usay dohrane se bachata hai.
 no: Never || Kabhi nahi || Follow-up is needed. || Follow-up zaroori hai.
 no: Only if the patient complains || Sirf shikayat par || Plan the review. || Review ka plan banayein.
 clinic: **Record every adverse event, even minor ones.** Patterns help you improve safety and show good practice. || **Har adverse event likhein, chhota bhi.** Patterns se safety behtar hoti hai aur achha amal zahir hota hai.
-reveal: Why record minor adverse events? || Chhote adverse events kyun likhein? || They show how often reactions occur, help you adjust dose and technique, and protect patients and you. || Yeh dikhate hain ke reactions kitni baar hote hain, dose aur technique adjust karne mein madad dete hain, aur patients aur aap ko tahaffuz dete hain.
+reveal: Why record minor adverse events? || Chhote adverse events kyun likhein? || They show how often reactions occur, help you adjust dose and technique, and protect patients and you. || Yeh dikhate hain ke reactions kitni baar hote hain, dose aur technique adjust karne mein madad dete hain, aur patients aur aap ko safety dete hain.
 safety: **Seek emergency care** for chest pain, breathlessness, collapse, fever with spreading redness or a rapidly growing swelling after needling. || **Fori emergency care lein** needling ke baad chest ke dard, saans phoolne, behoshi, bukhar ke saath phailti surkhi ya tezi se barhti sujan par.
 summary: Soreness and small bruises for 24 to 48 hours are normal. || 24 se 48 ghante soreness aur chhote bruises normal hain.
 summary: Give aftercare advice and clear warning signs verbally and in writing. || Aftercare ki salah aur saaf warning signs zubani aur likhit dein.
@@ -38,7 +38,7 @@ card: Normal reaction? || Normal reaction? || Soreness and small bruising for 24
 card: Warning signs? || Warning signs? || Chest pain, breathlessness, fever, spreading redness, numbness. || Chest ka dard, saans phoolna, bukhar, phailti surkhi, numbness.
 card: When to review? || Review kab? || Within about a week. || Tqriban ek hafte ke andar.
 card: Record what? || Kya likhein? || Muscle, dose, response and any adverse event. || Muscle, dose, response aur adverse event.
-deeper: Hygiene, consent and regulation || /learn/dry-needling-technique-hygiene-consent-and-regulation || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
-deeper: Cupping, IASTM and MFR claims audit || /learn/cupping-iastm-myofascial-release-claims-audit || A related lesson to read next. || Agla parhne ke liye mutaliqa lesson.
+deeper: Hygiene, consent and regulation || /learn/dry-needling-technique-hygiene-consent-and-regulation || A related lesson to read next. || Agla parhne ke liye related lesson.
+deeper: Cupping, IASTM and MFR claims audit || /learn/cupping-iastm-myofascial-release-claims-audit || A related lesson to read next. || Agla parhne ke liye related lesson.
 source: Brady S, McEvoy J, Dommerholt J, Doody C. Adverse events following trigger point dry needling. J Man Manip Ther 2014;22:134-140. || Brady adverse events dry needling
 source: Boyce D, Wempe H, Campbell C, et al. Adverse events associated with therapeutic dry needling. Int J Sports Phys Ther 2020;15:103-113. || Boyce adverse events dry needling

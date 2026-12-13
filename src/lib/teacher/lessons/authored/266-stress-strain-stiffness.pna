@@ -23,7 +23,7 @@ compare: Regions of the load-deformation curve || Load-deformation curve ke regi
 head: Region || Region ;; What happens || Kya hota hai ;; Clinical link || Clinical link
 row: Toe and linear (elastic) || Toe aur linear (elastic) ;; Collagen straightens and stretches; returns fully || Collagen seedha aur stretch hota hai; poora wapas aata hai ;; Normal daily loading and most exercise || Normal daily loading aur zyada tar exercise
 row: Plastic || Plastic ;; Some fibres fail; permanent lengthening || Kuch fibres fail; permanent lambai ;; Ligament sprain with laxity || Laxity ke saath ligament sprain
-row: Failure || Failure ;; Complete rupture || Mukammal rupture ;; Complete tendon or ligament tear || Mukammal tendon ya ligament tear
+row: Failure || Failure ;; Complete rupture || Complete rupture ;; Complete tendon or ligament tear || Complete tendon ya ligament tear
 memory: **"Stress is the push, strain is the stretch, stiffness is the resistance."** || **"Stress push hai, strain stretch hai, stiffness resistance hai."**
 mistake: **Stretching cold tissues forcefully and quickly.** Fast stretching makes viscoelastic tissue stiffer and increases the risk of microtearing, especially in older or immobilised tissue. Warm up first and use slow, sustained stretches with controlled force. || **Thande tissues ko zor se aur tezi se stretch karna.** Tez stretching viscoelastic tissue ko stiffer banati aur microtearing ka risk barhati hai, khaas kar buzurg ya immobilised tissue mein. Pehle warm up karein aur controlled force ke saath slow, sustained stretches use karein.
 check: A constant load applied to a tissue over time causes it to slowly lengthen. This is: || Waqt ke saath tissue par constant load lagane se woh aahista lamba hota hai. Ye kya hai?
