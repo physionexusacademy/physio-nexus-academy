@@ -4,17 +4,28 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./tools.css";
 
 type Lang = "en" | "ur";
-type Section = { title: string; text: string };
+type Section = { title: string; text: string; chapter?: string };
+type Mode = "explain" | "summary" | "quiz";
+type Saved = { key: string; name: string; sections: Section[]; idx: number; lang: Lang; depth: 1 | 2 | 3; cache: Record<string, string[]> };
+
+const STORE = "pna-notes-tutor-v1";
+const readSaved = (): Saved | null => { try { const v = localStorage.getItem(STORE); return v ? (JSON.parse(v) as Saved) : null; } catch { return null; } };
+
+/** A line that looks like a chapter heading: a keyword, a number, or ALL CAPS. Kept strict so ordinary lines are not mistaken. */
+const isHeading = (l: string) => l.length >= 3 && l.length <= 80 && !/[.,;:]$/.test(l) && (/^(chapter|unit|section|topic|part|lecture)\b/i.test(l) || /^\d{1,2}(\.\d{1,2}){0,2}[.)]?\s+[A-Za-z]/.test(l) || (/[A-Z]{3}/.test(l) && l === l.toUpperCase() && /[A-Z]/.test(l) && l.length < 60));
 
 const CHUNK = 1300;
 
 /** Splits the notes into sections of about a page-third each, at paragraph or sentence edges. */
 function toSections(raw: string): Section[] {
-  const paragraphs = raw.replace(/\r/g, "").split(/\n{2,}|\n(?=[A-Z0-9][^\n]{0,70}\n)/).map((p) => p.replace(/\s+/g, " ").trim()).filter((p) => p.length > 0);
-  const out: string[] = [];
+  const marked = raw.replace(/\r/g, "").split("\n").map((l) => (isHeading(l.trim()) ? `\n\n\u0001${l.trim()}\n\n` : l)).join("\n");
+  const paragraphs = marked.split(/\n{2,}|\n(?=[A-Z0-9][^\n]{0,70}\n)/).map((p) => p.replace(/\s+/g, " ").trim()).filter((p) => p.length > 0);
+  const out: { text: string; chapter?: string }[] = [];
   let cur = "";
-  const push = () => { if (cur.trim().length > 20) out.push(cur.trim()); cur = ""; };
+  let chapter: string | undefined;
+  const push = () => { if (cur.trim().length > 20) out.push({ text: cur.trim(), chapter }); cur = ""; };
   for (const para of paragraphs) {
+    if (para.startsWith("\u0001")) { push(); chapter = para.slice(1).trim(); continue; }
     const pieces = para.length > CHUNK ? para.match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g) ?? [para] : [para];
     for (const piece of pieces) {
       if (cur.length + piece.length > CHUNK) push();
@@ -23,7 +34,7 @@ function toSections(raw: string): Section[] {
     if (cur.length > CHUNK * 0.7) push();
   }
   push();
-  return out.map((text, i) => ({ title: `${i + 1}. ${text.slice(0, 60).replace(/\s+\S*$/, "")}…`, text }));
+  return out.map(({ text, chapter: ch }, i) => ({ title: `${i + 1}. ${ch ?? `${text.slice(0, 60).replace(/\s+\S*$/, "")}…`}`, text, chapter: ch }));
 }
 
 type PdfItem = { str?: string; hasEOL?: boolean; transform: number[] };
@@ -57,6 +68,7 @@ async function pdfToText(file: File, onPage: (done: number, total: number) => vo
   return all;
 }
 
+const NATURAL = /natural|neural|online|google|enhanced|premium/i;
 const sentences = (t: string) => (t.match(/[^.!?\n]+[.!?]*/g) ?? [t]).map((s) => s.trim()).filter((s) => s.length > 1);
 
 export function NotesTutor() {
@@ -75,8 +87,29 @@ export function NotesTutor() {
   const [cur, setCur] = useState(-1);
   const [auto, setAuto] = useState(true);
   const [question, setQuestion] = useState("");
+  const [quiz, setQuiz] = useState<{ q: string; a: string }[]>([]);
+  const [summary, setSummary] = useState<string[]>([]);
+  const [saved, setSaved] = useState<Saved | null>(null);
+  const [fileKey, setFileKey] = useState("");
+  const [fileName, setFileName] = useState("");
   const turn = useRef(0);
   const cache = useRef(new Map<string, string[]>());
+
+  useEffect(() => { setSaved(readSaved()); }, []);
+
+  useEffect(() => {
+    if (!fileKey || sections.length === 0) return;
+    const t = setTimeout(() => {
+      try {
+        const entries = Object.fromEntries(cache.current);
+        const payload: Saved = { key: fileKey, name: fileName, sections, idx, lang, depth, cache: entries };
+        let str = JSON.stringify(payload);
+        if (str.length > 2_500_000) str = JSON.stringify({ ...payload, cache: {} });
+        if (str.length < 4_000_000) localStorage.setItem(STORE, str);
+      } catch { /* storage full or blocked: the tutor still works */ }
+    }, 600);
+    return () => clearTimeout(t);
+  }, [fileKey, fileName, sections, idx, lang, depth, explanation, quiz, summary]);
 
   useEffect(() => {
     if (typeof speechSynthesis === "undefined") return;
@@ -90,7 +123,8 @@ export function NotesTutor() {
     const byUri = voices.find((v) => v.voiceURI === voiceUri);
     if (byUri) return byUri;
     const pick = (re: RegExp) => voices.find((v) => re.test(v.lang));
-    return (lang === "ur" ? pick(/^en[-_]IN/i) ?? pick(/^hi/i) ?? pick(/^ur/i) : pick(/^en[-_](IN|GB)/i)) ?? pick(/^en/i) ?? voices[0];
+    const nat = (re: RegExp) => voices.find((v) => re.test(v.lang) && NATURAL.test(v.name));
+    return (lang === "ur" ? nat(/^en[-_]IN/i) ?? nat(/^hi/i) ?? pick(/^en[-_]IN/i) ?? pick(/^hi/i) ?? pick(/^ur/i) : nat(/^en[-_](IN|GB)/i) ?? nat(/^en/i) ?? pick(/^en[-_](IN|GB)/i)) ?? pick(/^en/i) ?? voices[0];
   }, [voices, voiceUri, lang]);
 
   const stop = useCallback(() => {
@@ -119,12 +153,16 @@ export function NotesTutor() {
     next(0);
   }, [chosen, rate]);
 
-  const load = (text: string) => {
+  const load = (text: string, key: string, name: string) => {
     const s = toSections(text);
     stop();
     setSections(s);
     setIdx(0);
     setExplanation([]);
+    setQuiz([]);
+    setSummary([]);
+    setFileKey(key);
+    setFileName(name);
     cache.current.clear();
     setStatus(s.length ? `${s.length} sections ban gaye. Pehle section se shuru karein.` : "Is mein parhne layak text nahi mila (shayad scanned PDF hai).");
   };
@@ -135,45 +173,105 @@ export function NotesTutor() {
     setStatus("PDF parh raha hun…");
     try {
       const text = await pdfToText(file, (d, t) => setStatus(`PDF parh raha hun… ${d}/${t}`));
-      load(text);
+      load(text, `${file.name}|${file.size}`, file.name);
     } catch {
       setStatus("PDF nahi khul saki. Dobara try karein ya text paste karein.");
     }
     setBusy(false);
   };
 
+  /** One request to the tutor; the answer is kept so reading the same part again never calls the AI twice. */
+  const ask = async (mode: Mode, text: string, key: string, extra = ""): Promise<string | null> => {
+    const hit = cache.current.get(key);
+    if (hit) return hit.join("\n");
+    setBusy(true);
+    setStatus(mode === "quiz" ? "Sawal bana raha hun…" : mode === "summary" ? "Khulasa bana raha hun…" : "Samjha raha hun…");
+    try {
+      const res = await fetch("/api/notes-tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, lang, depth, extra, mode }) });
+      const data = (await res.json()) as { explanation?: string; error?: string };
+      if (!res.ok || !data.explanation) { setStatus(data.error ?? "Jawab nahi aaya. Dobara try karein."); setBusy(false); return null; }
+      cache.current.set(key, data.explanation.split("\n"));
+      setStatus("");
+      setBusy(false);
+      return data.explanation;
+    } catch {
+      setStatus("Network ka masla hai. Dobara try karein.");
+      setBusy(false);
+      return null;
+    }
+  };
+
   const explain = async (index: number, extra = "", playNow = true) => {
     const sec = sections[index];
     if (!sec) return;
-    const key = `${index}|${lang}|${depth}|${extra}`;
     stop();
-    const hit = cache.current.get(key);
-    if (hit) { setExplanation(hit); if (playNow) speak(hit, () => advance(index)); return; }
-    setBusy(true);
-    setStatus("Samjha raha hun…");
-    try {
-      const res = await fetch("/api/notes-tutor", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: sec.text, lang, depth, extra }) });
-      const data = (await res.json()) as { explanation?: string; error?: string };
-      if (!res.ok || !data.explanation) { setStatus(data.error ?? "Explain nahi ho saka. Dobara try karein."); setBusy(false); return; }
-      const lines = sentences(data.explanation);
-      cache.current.set(key, lines);
-      setExplanation(lines);
-      setStatus("");
-      if (playNow) speak(lines, () => advance(index));
-    } catch {
-      setStatus("Network ka masla hai. Dobara try karein.");
-    }
-    setBusy(false);
+    const key = `explain|${index}|${lang}|${depth}|${extra}`;
+    const cached = cache.current.get(key);
+    const lines = cached ?? (await ask("explain", sec.text, key, extra).then((a) => (a ? sentences(a) : null)));
+    if (!lines) return;
+    if (!cached) cache.current.set(key, lines);
+    setExplanation(lines);
+    if (playNow) speak(lines, () => advance(index));
   };
+
+  const groupText = (index: number) => {
+    const ch = sections[index]?.chapter;
+    const group = ch ? sections.filter((s) => s.chapter === ch) : sections.slice(index, index + 3);
+    return { text: group.map((s) => s.text).join(" ").slice(0, 3600), label: ch ?? "Ye aur agle hisse" };
+  };
+
+  const summarise = async () => {
+    stop();
+    const g = groupText(idx);
+    const key = `summary|${g.label}|${idx}|${lang}`;
+    const a = await ask("summary", g.text, key);
+    if (!a) return;
+    const lines = sentences(a);
+    setSummary(lines);
+    speak(lines);
+  };
+
+  const makeQuiz = async () => {
+    stop();
+    const key = `quiz|${idx}|${lang}`;
+    const a = await ask("quiz", sections[idx].text, key);
+    if (!a) return;
+    const items: { q: string; a: string }[] = [];
+    for (const line of a.split("\n")) {
+      const t = line.trim();
+      if (/^Q\s*[:.)]/i.test(t)) items.push({ q: t.replace(/^Q\s*[:.)]\s*/i, ""), a: "" });
+      else if (/^A\s*[:.)]/i.test(t) && items.length) items[items.length - 1].a = t.replace(/^A\s*[:.)]\s*/i, "");
+    }
+    if (!items.length) { setStatus("Sawal nahi ban sake. Dobara try karein."); return; }
+    setQuiz(items.filter((i) => i.q));
+  };
+
+  const resume = () => {
+    if (!saved) return;
+    stop();
+    cache.current = new Map(Object.entries(saved.cache ?? {}));
+    setSections(saved.sections);
+    setIdx(Math.min(saved.idx, saved.sections.length - 1));
+    setLang(saved.lang);
+    setDepth(saved.depth);
+    setFileKey(saved.key);
+    setFileName(saved.name);
+    setExplanation([]);
+    setStatus(`"${saved.name}" wahin se shuru: section ${saved.idx + 1}.`);
+    setSaved(null);
+  };
+
+  const forget = () => { try { localStorage.removeItem(STORE); } catch { /* ignore */ } setSaved(null); };
 
   const advance = (from: number) => {
     if (!auto) return;
     if (from + 1 < sections.length) { setIdx(from + 1); void explain(from + 1); }
   };
 
-  const go = (i: number) => { stop(); setIdx(i); setExplanation([]); };
+  const go = (i: number) => { stop(); setIdx(i); setExplanation([]); setQuiz([]); setSummary([]); };
+  const chapters = sections.reduce<{ name: string; at: number }[]>((acc, s, i) => (s.chapter && acc[acc.length - 1]?.name !== s.chapter ? [...acc, { name: s.chapter, at: i }] : acc), []);
   const sec = sections[idx];
-  const langVoices = voices.filter((v) => /^(en|hi|ur)/i.test(v.lang));
+  const langVoices = voices.filter((v) => /^(en|hi|ur)/i.test(v.lang)).sort((a, b) => Number(NATURAL.test(b.name)) - Number(NATURAL.test(a.name)));
 
   return (
     <main className="tl" lang="en">
@@ -186,11 +284,22 @@ export function NotesTutor() {
         <details style={{ marginTop: 10 }}>
           <summary className="tl-muted">Ya text paste karein</summary>
           <textarea className="tl-in" rows={5} value={paste} onChange={(e) => setPaste(e.target.value)} placeholder="Notes yahan paste karein" />
-          <button className="tl-btn alt" style={{ marginTop: 8 }} disabled={paste.trim().length < 30} onClick={() => load(paste)}>Is text ko use karein</button>
+          <button className="tl-btn alt" style={{ marginTop: 8 }} disabled={paste.trim().length < 30} onClick={() => load(paste, `paste|${paste.length}|${paste.slice(0, 40)}`, "Paste kiya hua text")}>Is text ko use karein</button>
         </details>
         {status && <p className="tl-muted" role="status" style={{ marginTop: 10 }}>{status}</p>}
         <p className="tl-muted" style={{ marginTop: 8 }}>PDF aap ke phone/computer mein hi parhi jati hai. Sirf wo ek section jo aap sunna chahte hain, samjhane ke liye bheja jata hai.</p>
       </div>
+
+      {saved && sections.length === 0 && (
+        <div className="tl-card">
+          <strong>Pichla session mila</strong>
+          <p className="tl-muted" style={{ margin: "6px 0 10px" }}>{saved.name}: section {saved.idx + 1} / {saved.sections.length}</p>
+          <div className="tl-row">
+            <button className="tl-btn" onClick={resume}>Wahin se jari rakhein</button>
+            <button className="tl-btn alt" onClick={forget}>Bhool jao</button>
+          </div>
+        </div>
+      )}
 
       {sections.length > 0 && (
         <>
@@ -215,7 +324,7 @@ export function NotesTutor() {
                 <label className="tl-l" htmlFor="nt-voice">Awaaz</label>
                 <select id="nt-voice" className="tl-in" value={voiceUri || chosen?.voiceURI || ""} onChange={(e) => setVoiceUri(e.target.value)}>
                   {langVoices.length === 0 && <option value="">Is device par awaaz nahi mili</option>}
-                  {langVoices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} ({v.lang})</option>)}
+                  {langVoices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{NATURAL.test(v.name) ? "★ " : ""}{v.name} ({v.lang})</option>)}
                 </select>
               </div>
               <div>
@@ -226,7 +335,7 @@ export function NotesTutor() {
             <label className="tl-muted" style={{ display: "block", marginTop: 10 }}>
               <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> Ek section ke baad agla khud shuru ho
             </label>
-            {lang === "ur" && <p className="tl-muted" style={{ marginTop: 6 }}>Roman Urdu ko awaaz mein parhne ke liye English-India ya Hindi awaaz behtar chalti hai.</p>}
+            <p className="tl-muted" style={{ marginTop: 6 }}>★ wali awaazein zyada qudrati hain. Microsoft Edge mein ye free milti hain (maslan "Natural" wali). {lang === "ur" ? "Roman Urdu ke liye English-India ya Hindi awaaz behtar chalti hai." : ""}</p>
           </div>
 
           <div className="tl-card">
@@ -237,6 +346,14 @@ export function NotesTutor() {
                 <button className="tl-btn alt" disabled={idx >= sections.length - 1} onClick={() => go(idx + 1)}>Agla</button>
               </div>
             </div>
+            {chapters.length > 1 && (
+              <div style={{ marginTop: 10 }}>
+                <label className="tl-l" htmlFor="nt-ch">Chapter chunein</label>
+                <select id="nt-ch" className="tl-in" value={sections[idx]?.chapter ?? ""} onChange={(e) => { const c = chapters.find((x) => x.name === e.target.value); if (c) go(c.at); }}>
+                  {chapters.map((c) => <option key={c.at} value={c.name}>{c.name}</option>)}
+                </select>
+              </div>
+            )}
             <div className="tl-bar" style={{ margin: "10px 0" }}><i style={{ width: `${((idx + 1) / sections.length) * 100}%` }} /></div>
             <details>
               <summary className="tl-muted">Aap ke notes ka ye hissa</summary>
@@ -246,9 +363,31 @@ export function NotesTutor() {
               <button className="tl-btn" disabled={busy} onClick={() => void explain(idx)}>{explanation.length ? "Dobara samjhao" : "Samjhao aur suna do"}</button>
               {explanation.length > 0 && !speaking && <button className="tl-btn alt" onClick={() => speak(explanation, () => advance(idx))}>Dobara suno</button>}
               {speaking && <button className="tl-btn alt" onClick={stop}>Roko</button>}
+              <button className="tl-btn alt" disabled={busy} onClick={() => void summarise()}>{sections[idx]?.chapter ? "Chapter ka 1 minute ka khulasa" : "Khulasa"}</button>
+              <button className="tl-btn alt" disabled={busy} onClick={() => void makeQuiz()}>Mera imtihan lo</button>
               {depth < 3 && explanation.length > 0 && <button className="tl-btn alt" disabled={busy} onClick={() => { setDepth(3); void explain(idx, "Explain this again in much more depth.") }}>Aur gehra samjhao</button>}
             </div>
           </div>
+
+          {summary.length > 0 && (
+            <div className="tl-card" aria-live="polite">
+              <strong>Khulasa</strong>
+              <p style={{ lineHeight: 1.75, margin: "6px 0 0" }}>{summary.join(" ")}</p>
+            </div>
+          )}
+
+          {quiz.length > 0 && (
+            <div className="tl-card">
+              <strong>Imtihan: pehle khud jawab sochein</strong>
+              {quiz.map((it, i) => (
+                <details key={i} style={{ marginTop: 10 }}>
+                  <summary>{i + 1}. {it.q}</summary>
+                  <p style={{ margin: "6px 0 0", opacity: 0.9 }}>{it.a}</p>
+                  <button className="tl-btn alt" style={{ marginTop: 6 }} onClick={() => speak([it.q, it.a])}>Suno</button>
+                </details>
+              ))}
+            </div>
+          )}
 
           {explanation.length > 0 && (
             <div className="tl-card" aria-live="polite">
