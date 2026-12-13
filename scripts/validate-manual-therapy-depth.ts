@@ -107,6 +107,6 @@ for (const file of readdirSync(lessonDir)) {
   assert(labTabs(labData(lesson)).length >= 3, lesson.slug + ": the Concept Lab needs at least three demonstrations");
 }
 assert(conceptCount >= 50, "the concept lessons are missing");
-assert(read("src/app/learn/[slug]/page.tsx").includes("<ConceptLab"), "the lesson page must show the Concept Lab");
+assert(!read("src/app/learn/[slug]/page.tsx").includes("<ConceptLab"), "the lesson page goes straight to the PNA Teacher chat (no Concept Lab box above it)");
 console.log("concept lab: " + conceptCount + " PNA Teacher concept lessons each have at least three demonstrations");
 
