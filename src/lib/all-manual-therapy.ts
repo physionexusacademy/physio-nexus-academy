@@ -1,8 +1,8 @@
 import {
   manualTherapyTechniques as legacyManualTherapyTechniques,
   type ManualTherapyTechnique,
-} from "@/lib/manual-therapy";
-import { manualTherapyAdditions } from "@/lib/manual-therapy-additions";
+} from "./manual-therapy.ts";
+import { manualTherapyAdditions } from "./manual-therapy-additions.ts";
 
 export const manualTherapyTechniques: ManualTherapyTechnique[] = [
   ...legacyManualTherapyTechniques,

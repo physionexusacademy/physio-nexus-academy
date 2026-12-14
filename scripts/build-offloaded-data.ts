@@ -13,6 +13,7 @@ import path from "node:path";
 import { COURSES } from "../src/lib/courses/catalog-data.ts";
 import { mskSpecialTests } from "../src/lib/msk-special-tests.ts";
 import { worldManualApproaches } from "../src/lib/manual-therapy-world.ts";
+import { manualTherapyTechniques } from "../src/lib/all-manual-therapy.ts";
 
 type Dataset = {
   file: string;
@@ -41,6 +42,12 @@ const DATASETS: Dataset[] = [
     data: worldManualApproaches,
     forbidden: /^import\s+(?!type\b)[^;]*from\s+["']@\/lib\/manual-therapy-world["']/m,
     allowed: ["src/lib/manual-therapy-chapter-build.ts", "src/lib/pna-ai/build-resources.ts"],
+  },
+  {
+    file: "public/manual-therapy-data/techniques.json",
+    data: manualTherapyTechniques,
+    forbidden: /^import\s+(?!type\b)[^;]*from\s+["']@\/lib\/(?:all-manual-therapy|manual-therapy|manual-therapy-additions)["']/m,
+    allowed: ["src/lib/manual-therapy-chapter-build.ts", "src/lib/pna-ai/build-resources.ts", "src/lib/manual-therapy-regional.ts", "src/lib/all-manual-therapy.ts"],
   },
 ];
 

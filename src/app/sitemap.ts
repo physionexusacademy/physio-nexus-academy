@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createPublicClient } from "@/lib/supabase/public";
 import { trainingHistory } from "@/lib/training-history";
-import { manualTherapyTechniques } from "@/lib/all-manual-therapy";
-import { loadWorldApproaches } from "@/lib/manual-therapy-world-loader";
+import { loadTechniques, loadWorldApproaches } from "@/lib/manual-therapy-world-loader";
 import { loadRegionIndex } from "@/lib/manual-therapy-chapter-loader";
 import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import foundations from "@/lib/conditions/generated/foundations.json";
@@ -155,7 +154,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const manualTherapyRoutes: MetadataRoute.Sitemap = [
-    ...manualTherapyTechniques.map((item) => ({
+    ...(await loadTechniques()).map((item) => ({
       url: `${base}/manual-therapy/${encodeURIComponent(item.slug)}`,
       changeFrequency: "monthly" as const,
       priority: 0.85,

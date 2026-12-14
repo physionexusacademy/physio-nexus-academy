@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 import { JsonLd, breadcrumbList, orgRef, siteUrl } from "@/lib/seo/jsonld";
-import { manualTherapyTechniques } from "@/lib/all-manual-therapy";
-import { loadWorldApproaches } from "@/lib/manual-therapy-world-loader";
+import { loadTechniques, loadWorldApproaches } from "@/lib/manual-therapy-world-loader";
 import { fitDescription } from "@/lib/seo/text";
 
 export default async function Layout({ children, params }: { children: ReactNode; params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const technique = manualTherapyTechniques.find((item) => item.slug === slug);
+  const technique = (await loadTechniques()).find((item) => item.slug === slug);
   const world = (await loadWorldApproaches()).find((item) => item.slug === slug);
   const name = world?.title ?? technique?.name;
   if (!name) return <>{children}</>;
