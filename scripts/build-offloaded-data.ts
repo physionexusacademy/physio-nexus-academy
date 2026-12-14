@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { COURSES } from "../src/lib/courses/catalog-data.ts";
 import { mskSpecialTests } from "../src/lib/msk-special-tests.ts";
+import { worldManualApproaches } from "../src/lib/manual-therapy-world.ts";
 
 type Dataset = {
   file: string;
@@ -34,6 +35,12 @@ const DATASETS: Dataset[] = [
     data: mskSpecialTests,
     forbidden: /^import\s+(?!type\b)[^;]*from\s+["']@\/lib\/msk-special-tests["']/m,
     allowed: ["src/lib/pna-ai/build-resources.ts"],
+  },
+  {
+    file: "public/manual-therapy-data/world-approaches.json",
+    data: worldManualApproaches,
+    forbidden: /^import\s+(?!type\b)[^;]*from\s+["']@\/lib\/manual-therapy-world["']/m,
+    allowed: ["src/lib/manual-therapy-chapter-build.ts", "src/lib/pna-ai/build-resources.ts"],
   },
 ];
 

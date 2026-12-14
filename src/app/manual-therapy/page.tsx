@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./encyclopedia.css";
 import { EditorialManualEncyclopedia } from "@/components/manual-therapy/EditorialManualEncyclopedia";
 import { manualTherapyTechniques } from "@/lib/all-manual-therapy";
-import { worldManualApproaches } from "@/lib/manual-therapy-world";
+import { loadWorldApproaches } from "@/lib/manual-therapy-world-loader";
 import { getPublishedManualCoverMap } from "@/lib/manual-therapy-cover-publishing";
 import { loadChapterIndex } from "@/lib/manual-therapy-chapter-loader";
 import type { ChapterCard } from "@/lib/manual-therapy-chapter-types";
@@ -59,7 +59,7 @@ const libraryFamilyBySlug: Record<string, string> = {
 };
 
 /** The cards of the encyclopedia. The long chapter text is not worker code: each card takes its one-line story, scene and closing line from the static chapter index. */
-function buildLibraryItems(cards: Record<string, ChapterCard>) {
+function buildLibraryItems(cards: Record<string, ChapterCard>, worldManualApproaches: Awaited<ReturnType<typeof loadWorldApproaches>>) {
   return [
     ...manualTherapyTechniques.map((technique) => {
       const card = cards[technique.slug];
@@ -158,7 +158,7 @@ export default async function ManualTherapyPage() {
   const index = await loadChapterIndex();
   // Every listed chapter has a card (npm run build:manual-therapy-data); a missing index must fail the build, not publish empty cards.
   if (!index) throw new Error("Manual Therapy chapter index is missing. Run: npm run build:manual-therapy-data");
-  const libraryItems = buildLibraryItems(index.cards);
+  const libraryItems = buildLibraryItems(index.cards, await loadWorldApproaches());
   const libraryFamilies = libraryFamilyOrder.filter((name) => libraryItems.some((item) => item.family === name));
   const collectionJsonLd = {
     "@context": "https://schema.org",
