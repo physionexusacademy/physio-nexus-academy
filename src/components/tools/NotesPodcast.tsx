@@ -17,7 +17,9 @@ const SESSION_STORE = "pna-notes-podcast-session-v3";
 const HOST_A = "Sara"; // explains
 const HOST_B = "Ali"; // asks
 const VOICES = ["Kore", "Puck", "Aoede", "Charon", "Zephyr", "Fenrir", "Leda", "Orus", "Sulafat", "Achird"];
-const PART_CHARS = 8500;
+const PART_CHARS = 7000;
+const MIN_PART = 3500;
+const TTS_PARALLEL = 2;
 const CHUNK_CHARS = 1800;
 const GUESS_CHUNKS = 3;
 const NATURAL = /natural|neural|online|google|enhanced|premium/i;
@@ -25,6 +27,12 @@ const voiceLabel = (v: DeviceVoice) => `${NATURAL.test(v.name) ? "★ " : ""}${v
 const LINE = new RegExp(`^(${HOST_A}|${HOST_B})\\s*:\\s*`, "i");
 
 type Lang = "en" | "ur";
+type Size = "short" | "mid" | "long";
+const SIZES: Record<Size, { label: string; turns: number; hint: string }> = {
+  short: { label: "Chhota", turns: 18, hint: "~3 minute har hissa" },
+  mid: { label: "Darmiyana", turns: 36, hint: "~5 minute har hissa" },
+  long: { label: "Poora detail", turns: 64, hint: "~9 minute har hissa" },
+};
 type Part = { title: string; text: string };
 type Models = { text: string[]; tts: string[] };
 type Session = { fileKey: string; name: string; parts: Part[]; scripts: Record<string, string[]> };
@@ -56,14 +64,17 @@ const idbPut = async (k: string, b: Blob) => {
   } catch { /* storage full or blocked: the audio still plays this time */ }
 };
 
+/** "A D V A N C E D" (letters spread out by the PDF) becomes "ADVANCED". */
+const tidy = (t: string) => t.replace(/\b(?:[A-Za-z] ){3,}[A-Za-z]\b/g, (m) => m.replace(/ /g, ""));
+
 function toParts(raw: string): Part[] {
-  const sections = toSections(raw);
+  const sections = toSections(tidy(raw));
   const parts: Part[] = [];
   let cur = "";
   let chapter: string | undefined;
   const push = () => { if (cur.trim()) parts.push({ title: `${parts.length + 1}. ${chapter ?? cur.slice(0, 50) + "…"}`, text: cur.trim() }); cur = ""; };
   for (const s of sections) {
-    if (cur && (s.chapter !== chapter || cur.length + s.text.length > PART_CHARS)) push();
+    if (cur && ((s.chapter !== chapter && cur.length >= MIN_PART) || cur.length + s.text.length > PART_CHARS)) push();
     if (!cur) chapter = s.chapter;
     cur += (cur ? " " : "") + s.text;
   }
@@ -90,9 +101,22 @@ async function listModels(key: string): Promise<Models> {
 }
 
 /** One Gemini call. A short per-minute limit is waited out once; a daily or zero free quota fails at once so the caller can try another model. */
-async function gemini(key: string, model: string, body: unknown, retries = 1): Promise<Reply> {
+async function gemini(key: string, model: string, body: unknown, retries = 1, timeoutMs = 90000): Promise<Reply> {
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch(`${API}/models/${model}:generateContent`, { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body) });
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), timeoutMs);
+    let res: Response;
+    try {
+      res = await fetch(`${API}/models/${model}:generateContent`, { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body), signal: ctl.signal });
+    } catch (e) {
+      clearTimeout(timer);
+      if (e instanceof DOMException && e.name === "AbortError") {
+        if (attempt < retries) continue;
+        throw new ApiError("Google ne bohat der tak jawab nahi diya. Internet check karke dobara try karein.", 0);
+      }
+      throw new ApiError("Internet ya Google se rabta nahi ho saka.", 0);
+    }
+    clearTimeout(timer);
     const data = (await res.json().catch(() => ({}))) as Reply;
     if (res.ok) return data;
     const msg = data.error?.message ?? `Google ne jawab nahi diya (${res.status}).`;
@@ -149,6 +173,10 @@ export function NotesPodcast() {
   const [playing, setPlaying] = useState(0);
   const [prog, setProg] = useState({ done: 0, total: 0, startedAt: 0, label: "" });
   const [showKey, setShowKey] = useState(false);
+  const [size, setSize] = useState<Size>("mid");
+  const [now, setNow] = useState(0);
+  const stepAt = useRef(0);
+  const pending = useRef(new Map<string, Promise<string[]>>());
   const scripts = useRef<Record<string, string[]>>({});
   const [scriptTick, setScriptTick] = useState(0);
   const stopFlag = useRef(false);
@@ -174,8 +202,8 @@ export function NotesPodcast() {
   const devB = byUri(sDev) ?? defB;
   const sameDev = !!devA && !!devB && devA.voiceURI === devB.voiceURI;
 
-  const sk = (i: number) => `n|${i}|${lang}`;
-  const audioKey = (i: number) => `n|${fileKey}|${i}|${lang}|${voiceA}|${voiceB}`;
+  const sk = (i: number) => `n|${i}|${lang}|${size}`;
+  const audioKey = (i: number) => `n|${fileKey}|${i}|${lang}|${size}|${voiceA}|${voiceB}`;
 
   const check = async (k: string, quiet = false) => {
     if (!quiet) setBusy(true);
@@ -215,7 +243,7 @@ export function NotesPodcast() {
     (async () => {
       const next: Record<number, string> = {};
       for (let i = 0; i < parts.length; i++) {
-        const blob = await idbGet(`n|${fileKey}|${i}|${lang}|${voiceA}|${voiceB}`);
+        const blob = await idbGet(`n|${fileKey}|${i}|${lang}|${size}|${voiceA}|${voiceB}`);
         if (blob) next[i] = URL.createObjectURL(blob);
       }
       if (!alive) { Object.values(next).forEach(URL.revokeObjectURL); return; }
@@ -224,7 +252,13 @@ export function NotesPodcast() {
       setUrls(next);
     })();
     return () => { alive = false; };
-  }, [fileKey, parts, lang, voiceA, voiceB]);
+  }, [fileKey, parts, lang, size, voiceA, voiceB]);
+
+  useEffect(() => {
+    if (!busy && !live) return;
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [busy, live]);
 
   const saveKey = (k: string) => { setKey(k); setModels(null); try { if (k.trim()) localStorage.setItem(KEY_STORE, k.trim()); else localStorage.removeItem(KEY_STORE); } catch { /* ignore */ } };
 
@@ -253,28 +287,40 @@ export function NotesPodcast() {
     ? "Write in plain Roman Urdu (Urdu written in English letters), the way two friendly Pakistanis chat. Keep medical terms in English."
     : "Write in plain, friendly English.";
 
-  const writeScript = async (i: number): Promise<string[]> => {
+  const writeScript = (i: number): Promise<string[]> => {
     const have = scripts.current[sk(i)];
-    if (have?.length) return have;
-    const system = [
-      `Write the script of a podcast "deep dive" in the style of a popular AI audio overview: two warm, curious hosts, ${HOST_A} and ${HOST_B}, talking naturally about the student's own notes, which the user gives. Use ONLY the notes as the source.`,
-      language,
-      `${HOST_A} is the knowledgeable host who explains clearly, with simple analogies, step-by-step reasoning and one clinical example where it fits. ${HOST_B} is the curious host who asks the questions a student would ask, reacts naturally ("achha!", "oh I see"), restates ideas in their own words, and sometimes guesses wrong so ${HOST_A} can correct it kindly.`,
-      "Open with a short, inviting hook about what this topic is and why it matters. Cover every important point in the notes in depth, in a logical order. End with a quick recap of the key takeaways and one thing to remember.",
-      `Every turn is on its own line and starts exactly with "${HOST_A}:" or "${HOST_B}:". Keep turns short, one to three sentences, because it will be spoken aloud. No markdown, no bullet points, no emojis, no stage directions, no sound effects.`,
-      "Stay faithful to the notes. Do not invent numbers, doses or claims that are not standard. This is for learning only, never advice for a particular patient.",
-    ].join(" ");
-    const out = await gemini(key.trim(), textModel, {
-      systemInstruction: { parts: [{ text: system }] },
-      contents: [{ role: "user", parts: [{ text: `Notes:\n"""\n${parts[i].text}\n"""\nNow write the podcast script.` }] }],
-      generationConfig: { temperature: 0.8, maxOutputTokens: 8192 },
-    }, 2);
-    const raw = out.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
-    const lines = raw.replace(/[*#`_]/g, "").split("\n").map((l) => l.trim()).filter((l) => LINE.test(l)).map((l) => l.replace(LINE, (_m, who: string) => `${who.toLowerCase() === HOST_A.toLowerCase() ? HOST_A : HOST_B}: `));
-    if (lines.length < 4) throw new ApiError("Guftagu nahi ban saki. Dobara try karein.", 0);
-    scripts.current[sk(i)] = lines;
-    setScriptTick((n) => n + 1);
-    return lines;
+    if (have?.length) return Promise.resolve(have);
+    const k = sk(i);
+    const inflight = pending.current.get(k);
+    if (inflight) return inflight;
+    const turns = SIZES[size].turns;
+    const run = (async () => {
+      const system = [
+        `Write the script of a podcast "deep dive" in the style of a popular AI audio overview: two warm, curious hosts, ${HOST_A} and ${HOST_B}, talking naturally about the student's own notes, which the user gives. Use ONLY the notes as the source.`,
+        language,
+        `${HOST_A} is the knowledgeable host who explains clearly, with simple analogies, step-by-step reasoning and one clinical example where it fits. ${HOST_B} is the curious host who asks the questions a student would ask, reacts naturally ("achha!", "oh I see"), restates ideas in their own words, and sometimes guesses wrong so ${HOST_A} can correct it kindly.`,
+        `Open with a short, inviting hook. Cover the important points of the notes in a logical order. End with a quick recap and one thing to remember. Write about ${turns} short turns in total.`,
+        `Every turn is on its own line and starts exactly with "${HOST_A}:" or "${HOST_B}:". Keep turns short, one to three sentences, because it will be spoken aloud. No markdown, no bullet points, no emojis, no stage directions, no sound effects.`,
+        "Stay faithful to the notes. Do not invent numbers, doses or claims that are not standard. This is for learning only, never advice for a particular patient.",
+      ].join(" ");
+      const body = (thinkingOff: boolean) => ({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: "user", parts: [{ text: `Notes:\n"""\n${parts[i].text}\n"""\nNow write the podcast script.` }] }],
+        generationConfig: { temperature: 0.8, maxOutputTokens: 8192, ...(thinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },
+      });
+      let out: Reply;
+      try { out = await gemini(key.trim(), textModel, body(true), 2, 75000); } catch (e) { if (e instanceof ApiError && e.status === 400) out = await gemini(key.trim(), textModel, body(false), 2, 75000); else throw e; }
+      const raw = out.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+      const lines = raw.replace(/[*#`_]/g, "").split("\n").map((l) => l.trim()).filter((l) => LINE.test(l)).map((l) => l.replace(LINE, (_m, who: string) => `${who.toLowerCase() === HOST_A.toLowerCase() ? HOST_A : HOST_B}: `));
+      if (lines.length < 4) throw new ApiError("Guftagu nahi ban saki. Dobara try karein.", 0);
+      scripts.current[k] = lines;
+      setScriptTick((n) => n + 1);
+      return lines;
+    })();
+    pending.current.set(k, run);
+    const clear = () => pending.current.delete(k);
+    run.then(clear, clear);
+    return run;
   };
 
   /** Speaks one chunk. If the chosen voice model has no free quota (or does not know the two-voice setting) the next voice model is tried. */
@@ -305,6 +351,7 @@ export function NotesPodcast() {
   };
 
   const bump = (label: string, add = 1, grow = 0) => {
+    stepAt.current = Date.now();
     units.current.done += add;
     units.current.total += grow;
     setProg({ ...units.current, label });
@@ -319,14 +366,20 @@ export function NotesPodcast() {
       const lines = await writeScript(i);
       const chunks = chunkLines(lines);
       bump(`Hissa ${i + 1}/${parts.length}: awaaz bana raha hun…`, cached ? 0 : 1, cached ? 0 : chunks.length - GUESS_CHUNKS);
-      const pcms: Uint8Array[] = [];
+      // While this part is being spoken, the next part's conversation is already being written.
+      if (i + 1 < parts.length && !urlsRef.current[i + 1]) void writeScript(i + 1).catch(() => undefined);
+      const pcms: Uint8Array[] = new Array(chunks.length);
       let rate = 24000;
-      for (let c = 0; c < chunks.length; c++) {
+      let finished = 0;
+      for (let c0 = 0; c0 < chunks.length; c0 += TTS_PARALLEL) {
         if (stopFlag.current) return "fail";
-        const r = await speak(chunks[c]);
-        pcms.push(r.pcm);
-        rate = r.rate;
-        bump(`Hissa ${i + 1}/${parts.length}: awaaz ${c + 1}/${chunks.length} tayyar`);
+        await Promise.all(chunks.slice(c0, c0 + TTS_PARALLEL).map(async (text, k) => {
+          const r = await speak(text);
+          pcms[c0 + k] = r.pcm;
+          rate = r.rate;
+          finished++;
+          bump(`Hissa ${i + 1}/${parts.length}: awaaz ${finished}/${chunks.length} tayyar`);
+        }));
       }
       const all = new Uint8Array(pcms.reduce((n, p) => n + p.length, 0));
       let o = 0;
@@ -399,6 +452,23 @@ export function NotesPodcast() {
     setLive(false);
   };
 
+  /** All finished parts, in order, joined into one WAV file. */
+  const downloadAll = async () => {
+    const ids = Object.keys(urls).map(Number).sort((a, b) => a - b);
+    const bufs: ArrayBuffer[] = [];
+    for (const i of ids) bufs.push(await (await fetch(urls[i])).arrayBuffer());
+    if (!bufs.length) return;
+    const rate = new DataView(bufs[0]).getUint32(24, true);
+    const pcm = new Uint8Array(bufs.reduce((n, b) => n + b.byteLength - 44, 0));
+    let o = 0;
+    for (const b of bufs) { pcm.set(new Uint8Array(b, 44), o); o += b.byteLength - 44; }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(pcmToWav(pcm, rate));
+    a.download = `${(fileName || "notes").replace(/\.pdf$/i, "")}-podcast.wav`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  };
+
   const stopAll = () => { stopFlag.current = true; token.current.stop = true; stopDeviceSpeech(); setLive(false); setNowLine(-1); };
 
   const ready = !!models && !!textModel && !!ttsModel;
@@ -444,6 +514,13 @@ export function NotesPodcast() {
               <button className="tl-chip" aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
             </div>
           </div>
+          <div style={{ marginTop: 10 }}>
+            <span className="tl-l">Podcast kitna lamba</span>
+            <div className="tl-row">
+              {(Object.keys(SIZES) as Size[]).map((k) => <button key={k} className="tl-chip" aria-pressed={size === k} disabled={busy} onClick={() => setSize(k)}>{SIZES[k].label}</button>)}
+            </div>
+            <p className="tl-muted" style={{ margin: "6px 0 0" }}>{SIZES[size].hint}. Chhota jaldi banta hai.</p>
+          </div>
           {status && parts.length > 0 && <p className="tl-muted" role="status" style={{ marginTop: 8 }}>{status}</p>}
         </div>
       )}
@@ -465,7 +542,7 @@ export function NotesPodcast() {
                 <span className="tl-muted">{prog.done < prog.total && eta > 0 ? `lagbhag ${mins(eta)} baqi` : "andaza lag raha hai…"}</span>
               </div>
               <div className="tl-bar" style={{ margin: "6px 0" }} role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${pct}%` }} /></div>
-              <p className="tl-muted" style={{ margin: 0 }}>{prog.label}</p>
+              <p className="tl-muted" style={{ margin: 0 }}>{prog.label}{now > stepAt.current && stepAt.current > 0 ? ` (${Math.round((now - stepAt.current) / 1000)} second se)` : ""}</p>
               <p className="tl-muted" style={{ margin: "4px 0 0" }}>{doneParts} mein se {parts.length} hisse tayyar, {Math.max(0, parts.length - doneParts)} baqi.</p>
             </div>
           )}
@@ -477,6 +554,8 @@ export function NotesPodcast() {
               <button className="tl-btn alt" disabled={busy || live} onClick={() => void listen(0, true)}>Device ki awaaz mein suno (jaldi)</button>
             </div>
           )}
+
+          {doneParts > 0 && <div className="tl-row" style={{ marginTop: 12 }}><button className="tl-btn alt" onClick={() => void downloadAll()}>{doneParts === parts.length ? "Poora podcast download karein (1 file)" : "Ab tak ka audio download karein (1 file)"}</button></div>}
 
           <ul style={{ listStyle: "none", padding: 0, margin: "14px 0 0" }}>
             {parts.map((p, i) => (
