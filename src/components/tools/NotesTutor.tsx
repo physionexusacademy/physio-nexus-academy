@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { GEMINI_VOICES, GV_STORE, KEY_STORE, groupLines, gvAudio, listTtsModels } from "./geminiVoice";
 import "./tools.css";
 
 type Lang = "en" | "ur" | "ud"; // English, Roman Urdu, Urdu script (read by a real Urdu voice)
@@ -139,7 +140,15 @@ export function NotesTutor() {
   const [fileName, setFileName] = useState("");
   const [startAt, setStartAt] = useState(0);
   const turn = useRef(0);
-  const play = useRef<{ lines: string[]; i: number; onEnd?: () => void } | null>(null);
+  const play = useRef<{ lines: string[]; i: number; onEnd?: () => void; g?: boolean } | null>(null);
+  const gAudio = useRef<HTMLAudioElement | null>(null);
+  const gStop = useRef<(() => void) | null>(null);
+  const [engine, setEngine] = useState<"device" | "gemini">("device");
+  const [gKey, setGKey] = useState("");
+  const [gModels, setGModels] = useState<string[]>([]);
+  const [gModel, setGModel] = useState("");
+  const [gVoice, setGVoice] = useState(GEMINI_VOICES[0]);
+  const [gMsg, setGMsg] = useState("");
   const exKey = useRef("");
   const wake = useRef<WakeLockSentinel | null>(null);
   const cache = useRef(new Map<string, string[]>());
@@ -180,6 +189,34 @@ export function NotesTutor() {
     return (lang === "ur" ? nat(/^en[-_]IN/i) ?? nat(/^hi/i) ?? pick(/^en[-_]IN/i) ?? pick(/^hi/i) ?? pick(/^ur/i) : nat(/^en[-_](IN|GB)/i) ?? nat(/^en/i) ?? pick(/^en[-_](IN|GB)/i)) ?? pick(/^en/i) ?? voices[0];
   }, [voices, voiceUri, lang]);
 
+  const checkKey = useCallback(async (k: string) => {
+    setGMsg("Key check kar raha hun…");
+    try {
+      const m = await listTtsModels(k.trim());
+      setGModels(m);
+      setGModel((cur) => (cur && m.includes(cur) ? cur : m[0] ?? ""));
+      setGMsg(m.length ? "Key theek hai. Gemini awaaz tayyar hai." : "Key chali, lekin is account par awaaz wala (TTS) model nahi mila.");
+    } catch (e) {
+      setGModels([]);
+      setGMsg(e instanceof Error ? e.message : "Key check nahi ho saki.");
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      const k = localStorage.getItem(KEY_STORE) ?? "";
+      const o = JSON.parse(localStorage.getItem(GV_STORE) ?? "null") as { on?: boolean; voice?: string; model?: string } | null;
+      if (k) setGKey(k);
+      if (o?.voice && GEMINI_VOICES.includes(o.voice)) setGVoice(o.voice);
+      if (o?.model) setGModel(o.model);
+      if (o?.on && k) { setEngine("gemini"); void checkKey(k); }
+    } catch { /* storage blocked: device voice only */ }
+  }, [checkKey]);
+
+  useEffect(() => {
+    try { localStorage.setItem(GV_STORE, JSON.stringify({ on: engine === "gemini", voice: gVoice, model: gModel })); } catch { /* ignore */ }
+  }, [engine, gVoice, gModel]);
+
   const keepAwake = useCallback(async (on: boolean) => {
     try {
       if (on) { if (!wake.current && "wakeLock" in navigator) wake.current = await navigator.wakeLock.request("screen"); }
@@ -190,6 +227,9 @@ export function NotesTutor() {
   const stop = useCallback(() => {
     turn.current++;
     play.current = null;
+    gStop.current?.();
+    gStop.current = null;
+    gAudio.current?.pause();
     if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
     setSpeaking(false);
     setCur(-1);
@@ -197,7 +237,7 @@ export function NotesTutor() {
   }, [keepAwake]);
 
   /** Speaks sentence by sentence from `from`. The place is remembered, so a browser that pauses the voice while the page is hidden carries on from the same sentence, not from the start or further on. */
-  const speak = useCallback((lines: string[], onEnd?: () => void, from = 0) => {
+  const speakDev = useCallback((lines: string[], onEnd?: () => void, from = 0) => {
     if (typeof speechSynthesis === "undefined" || !lines.length) return;
     speechSynthesis.cancel();
     const mine = ++turn.current;
@@ -223,18 +263,107 @@ export function NotesTutor() {
     next(from);
   }, [chosen, rate, keepAwake]);
 
+  /** "Gemini awaaz": the visitor's own key makes natural speech, a short piece at a time, the next pieces are made while one plays. Any failure carries on with the device voice from the same sentence. */
+  const speakG = useCallback(async (lines: string[], onEnd?: () => void, from = 0) => {
+    if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+    const mine = ++turn.current;
+    setSpeaking(true);
+    setStartAt(0);
+    void keepAwake(true);
+    const groups = groupLines(lines);
+    const audio = gAudio.current ?? (gAudio.current = new Audio());
+    const jobs = new Map<number, Promise<Blob>>();
+    const job = (k: number) => {
+      let j = jobs.get(k);
+      if (!j) {
+        j = gvAudio(gKey, gModels, gModel, gVoice, lang, groups[k].text).then((r) => { if (r.model !== gModel) setGModel(r.model); return r.blob; });
+        j.catch(() => jobs.delete(k));
+        jobs.set(k, j);
+      }
+      return j;
+    };
+    const fallback = (k: number, why: string) => {
+      if (mine !== turn.current) return;
+      setStatus(`${why} Device ki awaaz se jari hai.`);
+      speakDev(lines, onEnd, groups[k].from);
+    };
+    let k = Math.max(0, groups.findIndex((g) => g.to > from));
+    for (; k < groups.length; k++) {
+      if (mine !== turn.current) return;
+      const first = groups[k].from;
+      play.current = { lines, i: Math.max(first, k === 0 ? from : first), onEnd, g: true };
+      setCur(Math.max(first, k === 0 ? from : first));
+      let blob: Blob;
+      try {
+        if (!jobs.has(k)) setStatus("Gemini awaaz bana raha hun…");
+        const pending = job(k);
+        for (let a = 1; a <= 2 && k + a < groups.length; a++) void job(k + a).catch(() => undefined);
+        blob = await pending;
+      } catch (e) {
+        fallback(k, e instanceof Error ? e.message.slice(0, 120) : "Gemini awaaz nahi bani.");
+        return;
+      }
+      if (mine !== turn.current) return;
+      setStatus("");
+      const url = URL.createObjectURL(blob);
+      const g = groups[k];
+      const total = g.text.length || 1;
+      const ends = lines.slice(g.from, g.to).map((l, n, arr) => arr.slice(0, n + 1).reduce((t, x) => t + x.length + 1, 0) / (total + arr.length));
+      let at = -1;
+      const done = await new Promise<"end" | "stop" | "blocked">((res) => {
+        gStop.current = () => res("stop");
+        audio.onended = () => res("end");
+        audio.onerror = () => res("blocked");
+        audio.ontimeupdate = () => {
+          if (!audio.duration) return;
+          const f = audio.currentTime / audio.duration;
+          let n = ends.findIndex((e) => f <= e);
+          if (n < 0) n = ends.length - 1;
+          const i = g.from + n;
+          if (i !== at) {
+            at = i;
+            setCur(i);
+            if (play.current) play.current.i = i;
+            try { localStorage.setItem(POS_STORE, JSON.stringify({ key: fileKeyRef.current, idx: idxRef.current, pos: i, exKey: exKey.current } satisfies Pos)); } catch { /* ignore */ }
+          }
+        };
+        audio.src = url;
+        audio.playbackRate = rate;
+        audio.play().catch(() => res("blocked"));
+      });
+      audio.onended = audio.onerror = audio.ontimeupdate = null;
+      URL.revokeObjectURL(url);
+      if (done === "stop" || mine !== turn.current) return;
+      if (done === "blocked") { fallback(k, "Browser ne Gemini awaaz chalne nahi di."); return; }
+    }
+    if (mine !== turn.current) return;
+    play.current = null;
+    setSpeaking(false);
+    setCur(-1);
+    void keepAwake(false);
+    try { localStorage.removeItem(POS_STORE); } catch { /* ignore */ }
+    onEnd?.();
+  }, [gKey, gModels, gModel, gVoice, lang, rate, keepAwake, speakDev]);
+
+  const gReady = engine === "gemini" && gKey.trim().length > 10 && gModels.length > 0;
+  const speak = useCallback((lines: string[], onEnd?: () => void, from = 0) => {
+    if (gReady) void speakG(lines, onEnd, from);
+    else speakDev(lines, onEnd, from);
+  }, [gReady, speakG, speakDev]);
+
   // Coming back to the page: carry on from the sentence that was playing.
   useEffect(() => {
     const back = () => {
       if (document.hidden || typeof speechSynthesis === "undefined") return;
       const p = play.current;
-      if (p && (!speechSynthesis.speaking || speechSynthesis.paused)) speak(p.lines, p.onEnd, p.i);
+      if (p?.g) { const a = gAudio.current; if (a && a.paused && !a.ended && a.src) void a.play().catch(() => undefined); void keepAwake(true); return; }
+      if (p && (!speechSynthesis.speaking || speechSynthesis.paused)) speakDev(p.lines, p.onEnd, p.i);
       else if (p) void keepAwake(true);
     };
     document.addEventListener("visibilitychange", back);
     window.addEventListener("pageshow", back);
     return () => { document.removeEventListener("visibilitychange", back); window.removeEventListener("pageshow", back); };
-  }, [speak, keepAwake]);
+  }, [speakDev, keepAwake]);
 
   const load = (text: string, key: string, name: string) => {
     const s = toSections(text);
@@ -422,6 +551,32 @@ export function NotesTutor() {
                 <label className="tl-l" htmlFor="nt-rate">Raftaar: {rate.toFixed(2)}x</label>
                 <input id="nt-rate" type="range" min="0.6" max="1.4" step="0.05" value={rate} onChange={(e) => setRate(Number(e.target.value))} style={{ width: "100%" }} />
               </div>
+            </div>
+            <div style={{ marginTop: 12 }}>
+              <span className="tl-l">Kis se parhwayein</span>
+              <div className="tl-row">
+                <button className="tl-chip" aria-pressed={engine === "device"} onClick={() => { stop(); setEngine("device"); }}>Device ki awaaz</button>
+                <button className="tl-chip" aria-pressed={engine === "gemini"} onClick={() => { stop(); setEngine("gemini"); if (gKey && !gModels.length) void checkKey(gKey); }}>Gemini awaaz (tajurba)</button>
+              </div>
+              {engine === "gemini" && (
+                <div style={{ marginTop: 8 }}>
+                  <p className="tl-muted" style={{ margin: "0 0 6px" }}>Zyada qudrati insani awaaz, lekin har hissa bannay mein kuch second leta hai (agla hissa peechay se banta rehta hai). Aap ki key sirf aap ke browser mein rehti hai aur sirf Google ko jati hai. Kuch na chale to khud device ki awaaz par aa jata hai.</p>
+                  <div className="tl-row">
+                    <input className="tl-in" style={{ flex: 1, minWidth: 220 }} type="password" autoComplete="off" value={gKey} onChange={(e) => { setGKey(e.target.value); setGModels([]); try { if (e.target.value.trim()) localStorage.setItem(KEY_STORE, e.target.value.trim()); else localStorage.removeItem(KEY_STORE); } catch { /* ignore */ } }} placeholder="Gemini API key (AIza…)" aria-label="Gemini API key" />
+                    <button className="tl-btn alt" disabled={gKey.trim().length < 10} onClick={() => void checkKey(gKey)}>Key check karo</button>
+                  </div>
+                  {gModels.length > 0 && (
+                    <div className="tl-row" style={{ marginTop: 8 }}>
+                      <label className="tl-l" htmlFor="nt-gv" style={{ margin: 0 }}>Gemini awaaz</label>
+                      <select id="nt-gv" className="tl-in" style={{ maxWidth: 200 }} value={gVoice} onChange={(e) => setGVoice(e.target.value)}>
+                        {GEMINI_VOICES.map((v) => <option key={v} value={v}>{v}</option>)}
+                      </select>
+                    </div>
+                  )}
+                  {gMsg && <p className="tl-muted" role="status" style={{ margin: "6px 0 0" }}>{gMsg}</p>}
+                  {lang === "ur" && <p className="tl-warn" style={{ marginTop: 6 }}>Gemini ke liye "اردو (Pakistani awaaz)" zaban chunein, wo Roman Urdu se behtar parhta hai.</p>}
+                </div>
+              )}
             </div>
             <label className="tl-muted" style={{ display: "block", marginTop: 10 }}>
               <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> Ek section ke baad agla khud shuru ho
