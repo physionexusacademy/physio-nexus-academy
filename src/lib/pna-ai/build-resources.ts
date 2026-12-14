@@ -10,7 +10,7 @@ import { areaLabel, typeLabel } from "@/lib/conditions/taxonomy";
 import conditionKeywords from "@/lib/conditions/generated/keywords.json";
 import { loadConceptLessons } from "@/lib/teacher/lesson-index";
 import type { TeacherLessonMeta } from "@/lib/teacher/types";
-import { teacherPaths } from "@/lib/teacher/paths";
+import { teacherPaths } from "@/lib/teacher/paths-data";
 import { skillIndex } from "@/lib/skills/catalog";
 import { siteGuide } from "@/lib/pna-ai/site-guide";
 

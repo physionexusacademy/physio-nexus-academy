@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, ClipboardList, SearchCheck, ShieldCheck, Stethoscope } from "lucide-react";
-import { mskSpecialTests, mskTestCounts } from "@/lib/msk-special-tests";
+import { MSK_TEST_REGIONS } from "@/lib/msk-special-tests-types";
+import { loadMskSpecialTests } from "@/lib/msk-special-tests-loader";
 import { TestExplorer } from "@/components/msk-special-tests/TestExplorer";
 
 import { ReviewedBy } from "@/components/ReviewedBy";
@@ -21,7 +22,8 @@ export const metadata: Metadata = {
 },
 };
 
-export default function MSKSpecialTestsPage() {
+export default async function MSKSpecialTestsPage() {
+  const mskSpecialTests = await loadMskSpecialTests();
   const total = mskSpecialTests.length;
   return (
     <div className="min-h-screen bg-[#f8fbfc] text-slate-900">
@@ -46,7 +48,7 @@ export default function MSKSpecialTestsPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <span className="rounded-full border border-teal-100 bg-white px-4 py-2 text-xs font-bold text-teal-800">{total} clinical tests</span>
-              <span className="rounded-full border border-teal-100 bg-white px-4 py-2 text-xs font-bold text-teal-800">{mskTestCounts.length} body regions</span>
+              <span className="rounded-full border border-teal-100 bg-white px-4 py-2 text-xs font-bold text-teal-800">{MSK_TEST_REGIONS.length} body regions</span>
               <span className="rounded-full border border-teal-100 bg-white px-4 py-2 text-xs font-bold text-teal-800">Step-by-step procedures</span>
               <span className="rounded-full border border-teal-100 bg-white px-4 py-2 text-xs font-bold text-teal-800">Positive signs & interpretation</span>
             </div>

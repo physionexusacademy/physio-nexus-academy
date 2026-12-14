@@ -2,7 +2,7 @@ import {
   ArrowLeft, ArrowRight, BookOpenText, Brain, ExternalLink, Lightbulb,
   Microscope, ShieldAlert, Sparkles, Stethoscope, Clapperboard,
 } from "lucide-react";
-import { worldManualApproaches, type WorldManualApproach } from "@/lib/manual-therapy-world";
+import type { WorldManualApproach } from "@/lib/manual-therapy-world";
 import { WorldApproachChallenge } from "@/components/manual-therapy/WorldApproachChallenge";
 import { WorldApproachDeepDive } from "@/components/manual-therapy/WorldApproachDeepDive";
 import { MasteryGuide } from "@/components/manual-therapy/MasteryGuide";
@@ -13,8 +13,7 @@ import { ExpertDepthSections } from "@/components/manual-therapy/ExpertDepthSect
 import { UrduGuideSection } from "@/components/manual-therapy/ChapterExtras";
 
 /** Shared full chapter for the unified Manual Therapy Encyclopedia. */
-export function WorldApproachChapter({ lesson, data }: { lesson: WorldManualApproach; data: ChapterData }) {
-  const next = worldManualApproaches[(worldManualApproaches.findIndex((x) => x.slug === lesson.slug) + 1) % worldManualApproaches.length];
+export function WorldApproachChapter({ lesson, next, data }: { lesson: WorldManualApproach; next: WorldManualApproach; data: ChapterData }) {
   const deep = data.worldDeep;
   const mastery = data.mastery;
 

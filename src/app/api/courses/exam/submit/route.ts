@@ -12,7 +12,7 @@ const GRACE_MS = 20_000;
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as { slug?: unknown; ticket?: unknown; answers?: unknown; name?: unknown };
   const slug = String(body.slug ?? "");
-  const course = courseBySlug(slug);
+  const course = await courseBySlug(slug);
   const exam = course ? await loadExam(slug) : null;
   if (!course || !exam) return NextResponse.json({ error: "Course not found." }, { status: 404, headers: NO_STORE });
 

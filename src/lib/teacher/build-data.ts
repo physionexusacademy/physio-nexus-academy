@@ -8,6 +8,7 @@ import type { TeacherLesson, TeacherLessonMeta } from "./types.ts";
 import { teacherLessons, toLessonCard } from "./lessons/index.ts";
 import { manualTherapyTeacherLessons, nextManualTherapyLesson } from "./manual-therapy/index.ts";
 import { lessonHref } from "./catalog.ts";
+import { teacherPaths } from "./paths-data.ts";
 
 export type TeacherFlashcardRecord = {
   id: string;
@@ -55,6 +56,7 @@ export function serializeTeacherData() {
   const files: Record<string, string> = {
     // Read by the server through src/lib/teacher/lesson-index.ts (a static file, not part of the worker) and counted by src/lib/teacher/counts.ts.
     "public/teacher-data/index.json": JSON.stringify(index) + "\n",
+    "public/teacher-data/paths.json": JSON.stringify(teacherPaths) + "\n",
     "src/lib/teacher/generated/lesson-counts.json": JSON.stringify({
       lessons: index.length,
       concept: index.filter((lesson) => lesson.kind === "concept").length,

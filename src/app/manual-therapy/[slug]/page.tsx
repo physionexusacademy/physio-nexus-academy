@@ -16,8 +16,7 @@ import {
   Microscope,
   ExternalLink,
 } from "lucide-react";
-import { manualTherapyTechniques } from "@/lib/all-manual-therapy";
-import { worldManualApproaches } from "@/lib/manual-therapy-world";
+import { loadTechniques, loadWorldApproaches } from "@/lib/manual-therapy-world-loader";
 import { WorldApproachChapter } from "@/components/manual-therapy/WorldApproachChapter";
 import { ClinicalStoryChapter } from "@/components/manual-therapy/ClinicalStoryChapter";
 import { AttentionReset } from "@/components/manual-therapy/AttentionReset";
@@ -34,7 +33,9 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const worldManualApproaches = await loadWorldApproaches();
+  const manualTherapyTechniques = await loadTechniques();
   return [
     ...manualTherapyTechniques.map((technique) => ({ slug: technique.slug })),
     ...worldManualApproaches.map((approach) => ({ slug: approach.slug })),
@@ -48,6 +49,8 @@ function techniqueTitle(name: string) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const worldManualApproaches = await loadWorldApproaches();
+  const manualTherapyTechniques = await loadTechniques();
   const technique = manualTherapyTechniques.find((item) => item.slug === slug);
   const worldLesson = worldManualApproaches.find((item) => item.slug === slug);
 
@@ -94,14 +97,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ManualTherapyDetailPage({ params }: PageProps) {
   const { slug } = await params;
+  const worldManualApproaches = await loadWorldApproaches();
   const worldLesson = worldManualApproaches.find((item) => item.slug === slug);
-  const technique = manualTherapyTechniques.find((item) => item.slug === slug);
+  const technique = (await loadTechniques()).find((item) => item.slug === slug);
   if (!worldLesson && !technique) notFound();
   // The chapter's long-form data is a static file, not worker code (see src/lib/manual-therapy-chapter-types.ts). Every listed chapter has one
   // (npm run build:manual-therapy-data): a missing file must fail the build, never turn a real chapter into a 404.
   const data = await loadChapterData(slug);
   if (!data) throw new Error(`Manual Therapy chapter data is missing for "${slug}". Run: npm run build:manual-therapy-data`);
-  if (worldLesson) return <WorldApproachChapter lesson={worldLesson} data={data} />;
+  if (worldLesson) return <WorldApproachChapter lesson={worldLesson} next={worldManualApproaches[(worldManualApproaches.findIndex((x) => x.slug === worldLesson.slug) + 1) % worldManualApproaches.length]} data={data} />;
   const detail = data.technique;
   if (!technique || !detail) notFound();
   const { episode, guide, mechanism, mechanismEvidence, visuals, room } = detail;

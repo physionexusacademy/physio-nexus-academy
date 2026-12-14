@@ -53,7 +53,6 @@ const nextConfig = {
       // Retired sections (2026-11): keep old links and bookmarks working.
       // One address per page: the www host and the apex are the same site, so the www copy must redirect (Google had indexed www.physionexusacademy.com/about).
       { source: '/:path*', has: [{ type: 'host', value: 'www.physionexusacademy.com' }], destination: 'https://physionexusacademy.com/:path*', permanent: true },
-      { source: '/courses', destination: '/learn', permanent: true },
       { source: '/university', destination: '/academia', permanent: true },
       { source: '/university/:path*', destination: '/academia/:path*', permanent: true },
       { source: '/clinical-quiz', destination: '/daily-challenge', permanent: true },

@@ -1,5 +1,5 @@
-import { defineSpecialTest as t } from "./msk-special-tests-types";
-import { techniqueGuide as g } from "./msk-special-tests-technique-types";
+import { defineSpecialTest as t } from "./msk-special-tests-types.ts";
+import { techniqueGuide as g } from "./msk-special-tests-technique-types.ts";
 
 /**
  * Additional distinct tests reviewed against the existing PNA catalogue.

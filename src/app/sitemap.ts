@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createPublicClient } from "@/lib/supabase/public";
 import { trainingHistory } from "@/lib/training-history";
-import { manualTherapyTechniques } from "@/lib/all-manual-therapy";
-import { worldManualApproaches } from "@/lib/manual-therapy-world";
+import { loadTechniques, loadWorldApproaches } from "@/lib/manual-therapy-world-loader";
 import { loadRegionIndex } from "@/lib/manual-therapy-chapter-loader";
 import { loadConditionCatalog } from "@/lib/conditions/catalog";
 import foundations from "@/lib/conditions/generated/foundations.json";
@@ -10,11 +9,11 @@ import disabledFeatures from "../../disabled-features.json";
 import { atlasPublished, clinicalVisualAtlas } from "@/lib/clinical-visual-atlas";
 import { getAllCitySlugs } from "@/lib/locations";
 import { loadConceptLessons } from "@/lib/teacher/lesson-index";
-import { teacherPaths } from "@/lib/teacher/paths";
+import { loadTeacherPaths } from "@/lib/teacher/paths";
 import { subjects } from "@/lib/teacher/subjects";
 import { skillIndex } from "@/lib/skills/catalog";
 import { handouts } from "@/lib/handouts";
-import { COURSES } from "@/lib/courses/catalog";
+import { loadCourses } from "@/lib/courses/catalog";
 import universityRoutes from "@/lib/university/generated/routes.json";
 
 const routes = [
@@ -22,7 +21,6 @@ const routes = [
   "/learn",
   "/skills",
   "/courses",
-  ...COURSES.map((c) => `/courses/${c.slug}`),
   "/virtual-patient",
   "/rehabverse",
   "/rehabverse/library",
@@ -122,7 +120,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     workshops = []; // no database at build time: the workshop pages are simply left out until the next deploy
   }
 
-  const staticRoutes: MetadataRoute.Sitemap = routes.map((route) => ({
+  const courseRoutes = (await loadCourses()).map((c) => `/courses/${c.slug}`);
+  const staticRoutes: MetadataRoute.Sitemap = [...routes.slice(0, routes.indexOf("/courses") + 1), ...courseRoutes, ...routes.slice(routes.indexOf("/courses") + 1)].map((route) => ({
     url: `${base}${route}`,
     changeFrequency: "weekly",
     priority: getRoutePriority(route),
@@ -155,12 +154,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const manualTherapyRoutes: MetadataRoute.Sitemap = [
-    ...manualTherapyTechniques.map((item) => ({
+    ...(await loadTechniques()).map((item) => ({
       url: `${base}/manual-therapy/${encodeURIComponent(item.slug)}`,
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })),
-    ...worldManualApproaches.map((item) => ({
+    ...(await loadWorldApproaches()).map((item) => ({
       url: `${base}/manual-therapy/${encodeURIComponent(item.slug)}`,
       changeFrequency: "monthly" as const,
       priority: 0.85,
@@ -212,7 +211,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    ...teacherPaths.map((path) => ({
+    ...(await loadTeacherPaths()).map((path) => ({
       url: `${base}/learn/paths/${encodeURIComponent(path.slug)}`,
       changeFrequency: "monthly" as const,
       priority: 0.88,

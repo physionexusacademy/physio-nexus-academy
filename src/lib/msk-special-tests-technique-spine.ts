@@ -1,4 +1,4 @@
-import { techniqueGuide as g } from "./msk-special-tests-technique-types";
+import { techniqueGuide as g } from "./msk-special-tests-technique-types.ts";
 
 export const spineTechniqueGuides = [
   g("Spurling Test",

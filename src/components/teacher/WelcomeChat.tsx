@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Map as MapIcon } from "lucide-react";
-import type { BiText, TeacherGoal, TeacherLang, TeacherLessonCard, TeacherProfile, TeacherStage } from "@/lib/teacher/types";
-import { getTeacherPath, recommendPathSlug, stepsPerDay } from "@/lib/teacher/paths";
+import type { BiText, TeacherGoal, TeacherLang, TeacherLessonCard, TeacherPath, TeacherProfile, TeacherStage } from "@/lib/teacher/types";
+import { recommendPathSlug, stepsPerDay } from "@/lib/teacher/path-picks";
 import { saveTeacherProfile, teacherToday } from "@/lib/teacher/progress";
 import { withPath } from "@/lib/teacher/href";
 import { Chip, RichText, StudentBubble, TeacherBubble, TypingBubble, pick, t } from "./ui";
@@ -32,7 +32,7 @@ const minuteOptions: { value: TeacherProfile["minutes"]; label: BiText }[] = [
 
 type Answers = { lang?: TeacherLang; name?: string; stage?: TeacherStage; goal?: TeacherGoal; minutes?: TeacherProfile["minutes"] };
 
-export function WelcomeChat({ lessons, onComplete }: { lessons: TeacherLessonCard[]; onComplete: (profile: TeacherProfile) => void }) {
+export function WelcomeChat({ lessons, paths, onComplete }: { lessons: TeacherLessonCard[]; paths: TeacherPath[]; onComplete: (profile: TeacherProfile) => void }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [typing, setTyping] = useState(false);
@@ -87,7 +87,7 @@ export function WelcomeChat({ lessons, onComplete }: { lessons: TeacherLessonCar
   }
 
   const displayName = answers.name ? `, ${answers.name}` : "";
-  const path = profile ? getTeacherPath(recommendPathSlug(profile)) : undefined;
+  const path = profile ? paths.find((item) => item.slug === recommendPathSlug(profile)) : undefined;
   const firstStep = path?.steps.find((item) => item.kind === "lesson");
   const firstLesson = firstStep && firstStep.kind === "lesson" ? lessons.find((lesson) => lesson.slug === firstStep.lesson) : undefined;
 

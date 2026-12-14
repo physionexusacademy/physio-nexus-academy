@@ -1,4 +1,4 @@
-import { techniqueGuide as g } from "./msk-special-tests-technique-types";
+import { techniqueGuide as g } from "./msk-special-tests-technique-types.ts";
 
 export const upperTechniqueGuides = [
   g("Hawkins–Kennedy Test","Stand in front of or slightly beside the seated patient, facing the tested shoulder.","One hand cups the flexed elbow to hold the upper arm at shoulder height; the other grasps/supports the distal forearm near the wrist.","Keep upper arm at about 90 degrees shoulder flexion and elbow at 90 degrees. Guide the forearm downward toward the floor: this internally rotates the humerus. Use gentle motion, not a hard downward push.","Picture the elbow fixed in front of the chest as a hinge. The forearm tips down like a small gate. Ask where familiar shoulder pain appears.","Do not push the whole arm down or use the test as proof of one tendon injury."),

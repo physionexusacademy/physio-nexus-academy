@@ -59,7 +59,7 @@ assert(editorialCss.includes("@media(max-width:740px)") && editorialCss.includes
 assert(artwork.includes("getEditorialArt"), "Cached image mapping missing");
 assert(!hub.includes('data-pna-world-entry="v1"'), "Remove standalone worldwide promo card");
 assert(!hub.includes("Explore the worldwide collection"), "No second collection call-to-action");
-assert(detail.includes("...worldManualApproaches.map") && detail.includes("<WorldApproachChapter lesson={worldLesson} data={data} />"),
+assert(detail.includes("...worldManualApproaches.map") && detail.includes("<WorldApproachChapter lesson={worldLesson}"),
   "13 additional chapters must resolve on the same /manual-therapy/[slug] route");
 assert(chapter.includes('data-pna-world-final="v1"') &&
   chapter.includes('data-pna-quick-recap="v1"') &&
