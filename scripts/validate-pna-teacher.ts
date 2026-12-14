@@ -15,7 +15,8 @@ import { manualTherapyTeacherLessons } from "../src/lib/teacher/manual-therapy/i
 import { manualTherapyTechniques } from "../src/lib/manual-therapy.ts";
 import { manualTherapyAdditions } from "../src/lib/manual-therapy-additions.ts";
 import { worldManualApproaches } from "../src/lib/manual-therapy-world.ts";
-import { recommendPathSlug, teacherPaths } from "../src/lib/teacher/paths.ts";
+import { recommendPathSlug } from "../src/lib/teacher/path-picks.ts";
+import { teacherPaths } from "../src/lib/teacher/paths-data.ts";
 import type { BiText, TeacherGoal, TeacherStage } from "../src/lib/teacher/types.ts";
 import { SCENES, LESSON_SCENES } from "../src/lib/skills/scenes.ts";
 import { DEMO3D } from "../src/lib/skills/demo3d.ts";
@@ -283,6 +284,13 @@ for (const file of appSource) {
   check(
     !/@\/lib\/teacher\/(lessons|manual-therapy|catalog|build-data)/.test(source),
     `${path.relative(root, file)} imports lesson source — use @/lib/teacher/lesson-index so lesson bodies stay out of the Worker bundle`,
+  );
+}
+
+for (const file of appSource.filter((f) => !f.endsWith("build-resources.ts"))) {
+  check(
+    !/@\/lib\/teacher\/paths-data/.test(fs.readFileSync(file, "utf8")),
+    `${path.relative(root, file)} imports the learning-path source — use loadTeacherPaths() from @/lib/teacher/paths (paths.json) so it stays out of the Worker bundle`,
   );
 }
 

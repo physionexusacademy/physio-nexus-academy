@@ -5,13 +5,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Route } from "lucide-react";
 import { loadLessonIndex } from "@/lib/teacher/lesson-index";
-import { getTeacherPath, teacherPaths } from "@/lib/teacher/paths";
+import { getTeacherPath, loadTeacherPaths } from "@/lib/teacher/paths";
 import { PathJourney } from "@/components/teacher/PathJourney";
 
 const siteUrl = "https://physionexusacademy.com";
 
-export function generateStaticParams() {
-  return teacherPaths.map((path) => ({ slug: path.slug }));
+export async function generateStaticParams() {
+  return (await loadTeacherPaths()).map((path) => ({ slug: path.slug }));
 }
 
 // Cloudflare (OpenNext) has no incremental cache configured, so pages must be
@@ -21,7 +21,7 @@ export const dynamicParams = true;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const path = getTeacherPath(slug);
+  const path = await getTeacherPath(slug);
   if (!path) return {};
   const url = `${siteUrl}/learn/paths/${path.slug}`;
   const description = fitDescription(`${path.tagline.en} A free, step-by-step PNA Teacher learning path for ${path.audience}.`);
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function TeacherPathPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const path = getTeacherPath(slug);
+  const path = await getTeacherPath(slug);
   if (!path) notFound();
 
   const lessonSlugs = new Set(path.steps.flatMap((step) => (step.kind === "lesson" ? [step.lesson] : [])));

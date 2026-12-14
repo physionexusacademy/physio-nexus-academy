@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { BookOpenCheck, Brain, Hand, Lightbulb, MessagesSquare, Repeat2 } from "lucide-react";
 import { loadLessonIndex } from "@/lib/teacher/lesson-index";
-import { teacherPaths } from "@/lib/teacher/paths";
+import { loadTeacherPaths } from "@/lib/teacher/paths";
 import { ClassroomFromCards, LessonCardsProvider, TeacherHomeFromCards } from "@/components/teacher/LessonCardsContext";
 import { TeacherAvatar } from "@/components/teacher/ui";
 
@@ -142,7 +142,7 @@ export default async function LearnPage() {
         </section>
 
         <section className="mx-auto mt-8 max-w-3xl" aria-label="Your personal teacher">
-          <TeacherHomeFromCards paths={teacherPaths} />
+          <TeacherHomeFromCards paths={await loadTeacherPaths()} />
         </section>
 
         <div className="mx-auto mt-14 max-w-6xl">

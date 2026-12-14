@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, CheckCircle2, Compass, Flame, Layers, RefreshCcw, Target, Trophy, Zap } from "lucide-react";
 import type { TeacherLang, TeacherLessonCard, TeacherPath, TeacherProfile } from "@/lib/teacher/types";
-import { recommendPathSlug, stepsPerDay } from "@/lib/teacher/paths";
+import { recommendPathSlug, stepsPerDay } from "@/lib/teacher/path-picks";
 import {
   TEACHER_EVENT,
   clearTeacherProfile,
@@ -86,7 +86,7 @@ export function TeacherHome({ lessons, paths }: { lessons: TeacherLessonCard[]; 
   if (!snapshot.profile || onboarding) {
     return (
       <div className="rounded-3xl border border-teal-100 bg-gradient-to-br from-white via-teal-50/40 to-white p-4 shadow-sm sm:p-6">
-        <WelcomeChat lessons={lessons} onComplete={() => setOnboarding(false)} />
+        <WelcomeChat lessons={lessons} paths={paths} onComplete={() => setOnboarding(false)} />
       </div>
     );
   }

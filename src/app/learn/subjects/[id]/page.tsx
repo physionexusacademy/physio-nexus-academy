@@ -3,7 +3,7 @@ import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo/og";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { loadLessonIndex } from "@/lib/teacher/lesson-index";
-import { teacherPaths } from "@/lib/teacher/paths";
+import { loadTeacherPaths } from "@/lib/teacher/paths";
 import { lessonsOf, pathsOf, subjectById, subjects } from "@/lib/teacher/subjects";
 import { SubjectRoom } from "@/components/teacher/SubjectRoom";
 
@@ -37,7 +37,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ id: st
   const index = await loadLessonIndex();
   const lessons = lessonsOf(subject, index).map(({ slug, title, hook, area, level, bestFor, minutes, flashcardCount, href }) => ({ slug, title, hook, area, level, bestFor, minutes, flashcardCount, href }));
   if (!lessons.length) notFound();
-  const paths = pathsOf(subject, teacherPaths, index);
+  const paths = pathsOf(subject, await loadTeacherPaths(), index);
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

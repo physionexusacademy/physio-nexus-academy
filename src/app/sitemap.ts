@@ -10,7 +10,7 @@ import disabledFeatures from "../../disabled-features.json";
 import { atlasPublished, clinicalVisualAtlas } from "@/lib/clinical-visual-atlas";
 import { getAllCitySlugs } from "@/lib/locations";
 import { loadConceptLessons } from "@/lib/teacher/lesson-index";
-import { teacherPaths } from "@/lib/teacher/paths";
+import { loadTeacherPaths } from "@/lib/teacher/paths";
 import { subjects } from "@/lib/teacher/subjects";
 import { skillIndex } from "@/lib/skills/catalog";
 import { handouts } from "@/lib/handouts";
@@ -212,7 +212,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    ...teacherPaths.map((path) => ({
+    ...(await loadTeacherPaths()).map((path) => ({
       url: `${base}/learn/paths/${encodeURIComponent(path.slug)}`,
       changeFrequency: "monthly" as const,
       priority: 0.88,
