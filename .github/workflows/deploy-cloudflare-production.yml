@@ -68,6 +68,8 @@ jobs:
         run: npm run validate:handouts
       - name: Validate related links
         run: npm run validate:related
+      - name: Validate the offloaded data files (fresh, and kept out of the worker)
+        run: npm run validate:offloaded-data
       - name: Validate PNA Academia (five years, course codes and semesters, every lecture link exists, curriculum kept out of the worker)
         run: npm run validate:university
       - name: Validate Conditions & Treatment Guide (fresh data, complete guides, redirects, no retired links)

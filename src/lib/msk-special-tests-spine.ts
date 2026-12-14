@@ -1,4 +1,4 @@
-import { defineSpecialTest as t } from "./msk-special-tests-types";
+import { defineSpecialTest as t } from "./msk-special-tests-types.ts";
 
 export const spineSpecialTests = [
   t("Cervical Spine","Spurling Test","Assess whether cervical foraminal loading reproduces familiar arm symptoms consistent with nerve-root irritation.","Sitting upright; explain that the maneuver will stop if pain or neurological symptoms increase.",[

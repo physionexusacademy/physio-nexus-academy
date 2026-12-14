@@ -1,4 +1,4 @@
-import { defineSpecialTest as t } from "./msk-special-tests-types";
+import { defineSpecialTest as t } from "./msk-special-tests-types.ts";
 
 export const lowerLimbSpecialTests = [
   t("Hip & Pelvis","FADIR (Flexion–Adduction–Internal Rotation)","Assess reproduction of hip/groin pain during flexion and combined rotation, often used when FAIS is considered.","Supine with pelvis supported.",[

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { COURSES, courseBySlug, moduleHref } from "@/lib/courses/catalog";
+import { courseBySlug, loadCourses, moduleHref } from "@/lib/courses/catalog";
 import { CourseExam } from "./CourseExam";
 import { CourseProgress } from "./CourseProgress";
 import "../courses.css";
@@ -16,10 +16,10 @@ function wordClip(t: string, n: number): string {
 }
 
 export const dynamicParams = false;
-export const generateStaticParams = () => COURSES.map((c) => ({ slug: c.slug }));
+export const generateStaticParams = async () => (await loadCourses()).map((c) => ({ slug: c.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const c = courseBySlug((await params).slug);
+  const c = await courseBySlug((await params).slug);
   if (!c) return {};
   const clip = (t: string, n: number) => (t.length <= n ? t : `${t.slice(0, n - 1).replace(/\s+\S*$/, "")}…`);
   return {
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function CoursePage({ params }: { params: Promise<{ slug: string }> }) {
-  const c = courseBySlug((await params).slug);
+  const c = await courseBySlug((await params).slug);
   if (!c) notFound();
   const site = "https://physionexusacademy.com";
   const ld = [

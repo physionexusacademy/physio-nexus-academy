@@ -14,7 +14,7 @@ import { loadTeacherPaths } from "@/lib/teacher/paths";
 import { subjects } from "@/lib/teacher/subjects";
 import { skillIndex } from "@/lib/skills/catalog";
 import { handouts } from "@/lib/handouts";
-import { COURSES } from "@/lib/courses/catalog";
+import { loadCourses } from "@/lib/courses/catalog";
 import universityRoutes from "@/lib/university/generated/routes.json";
 
 const routes = [
@@ -22,7 +22,6 @@ const routes = [
   "/learn",
   "/skills",
   "/courses",
-  ...COURSES.map((c) => `/courses/${c.slug}`),
   "/virtual-patient",
   "/rehabverse",
   "/rehabverse/library",
@@ -122,7 +121,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     workshops = []; // no database at build time: the workshop pages are simply left out until the next deploy
   }
 
-  const staticRoutes: MetadataRoute.Sitemap = routes.map((route) => ({
+  const courseRoutes = (await loadCourses()).map((c) => `/courses/${c.slug}`);
+  const staticRoutes: MetadataRoute.Sitemap = [...routes.slice(0, routes.indexOf("/courses") + 1), ...courseRoutes, ...routes.slice(routes.indexOf("/courses") + 1)].map((route) => ({
     url: `${base}${route}`,
     changeFrequency: "weekly",
     priority: getRoutePriority(route),

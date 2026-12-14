@@ -1,12 +1,12 @@
-import { spineSpecialTests } from "./msk-special-tests-spine";
-import { upperLimbSpecialTests } from "./msk-special-tests-upper";
-import { lowerLimbSpecialTests } from "./msk-special-tests-lower";
-import { additionalSpecialTests, additionalTechniqueGuides } from "./msk-special-tests-additions";
-import { spineTechniqueGuides } from "./msk-special-tests-technique-spine";
-import { upperTechniqueGuides } from "./msk-special-tests-technique-upper";
-import { lowerTechniqueGuides } from "./msk-special-tests-technique-lower";
-import { MSK_TEST_REGIONS, type MskSpecialTest } from "./msk-special-tests-types";
-import type { MskTechniqueGuide } from "./msk-special-tests-technique-types";
+import { spineSpecialTests } from "./msk-special-tests-spine.ts";
+import { upperLimbSpecialTests } from "./msk-special-tests-upper.ts";
+import { lowerLimbSpecialTests } from "./msk-special-tests-lower.ts";
+import { additionalSpecialTests, additionalTechniqueGuides } from "./msk-special-tests-additions.ts";
+import { spineTechniqueGuides } from "./msk-special-tests-technique-spine.ts";
+import { upperTechniqueGuides } from "./msk-special-tests-technique-upper.ts";
+import { lowerTechniqueGuides } from "./msk-special-tests-technique-lower.ts";
+import { MSK_TEST_REGIONS, type MskSpecialTest } from "./msk-special-tests-types.ts";
+import type { MskTechniqueGuide } from "./msk-special-tests-technique-types.ts";
 
 export { MSK_TEST_REGIONS };
 export type { MskSpecialTest };

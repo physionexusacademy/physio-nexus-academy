@@ -45,6 +45,8 @@
     "validate:virtual-patient": "node scripts/validate-virtual-patient.mjs",
     "build:virtual-patient": "node scripts/build-virtual-patient.mjs",
     "build:conditions-data": "node --experimental-strip-types scripts/build-conditions-data.ts",
+    "build:offloaded-data": "node --experimental-strip-types scripts/build-offloaded-data.ts",
+    "validate:offloaded-data": "node --experimental-strip-types scripts/build-offloaded-data.ts --check",
     "build:related-data": "node --experimental-strip-types scripts/build-related-data.ts",
     "build:university-data": "node --experimental-strip-types scripts/build-university-data.ts",
     "validate:university": "node --experimental-strip-types scripts/build-university-data.ts --check",

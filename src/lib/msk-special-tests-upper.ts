@@ -1,4 +1,4 @@
-import { defineSpecialTest as t } from "./msk-special-tests-types";
+import { defineSpecialTest as t } from "./msk-special-tests-types.ts";
 
 export const upperLimbSpecialTests = [
   t("Shoulder","Hawkins–Kennedy Test","Check whether shoulder flexion with internal rotation reproduces subacromial/rotator-cuff-related pain.","Sitting with arm relaxed.",[

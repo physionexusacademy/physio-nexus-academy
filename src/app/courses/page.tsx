@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { COURSES } from "@/lib/courses/catalog";
+import { loadCourses } from "@/lib/courses/catalog";
 import { MyCertificates } from "./MyCertificates";
 import "./courses.css";
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://physionexusacademy.com/courses" },
 };
 
-export default function CoursesPage() {
+export default async function CoursesPage() {
   return (
     <main className="cc-wrap">
       <p className="cc-kicker">PNA Certified Courses</p>
@@ -25,7 +25,7 @@ export default function CoursesPage() {
         <li><span className="n">4</span><div><b>Get your certificate</b><p>Score 75% or more and the certificate appears on the same page, with its own ID. It stays saved to your account and under &quot;My certificates&quot; above. Print it or save it as PDF, and anyone can check it on the <Link href="/verify">verify page</Link>.</p></div></li>
       </ol>
       <h2 className="cc-h1" style={{ fontSize: 22, marginTop: 24 }}>Courses</h2>
-      {COURSES.map((c) => (
+      {(await loadCourses()).map((c) => (
         <Link key={c.slug} href={`/courses/${c.slug}`} className="cc-card">
           <h2>{c.title}</h2>
           <p>{c.tagline}</p>

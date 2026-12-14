@@ -3,8 +3,8 @@ import { Award, ArrowRight } from "lucide-react";
 import { coursesForLesson, moduleHref } from "@/lib/courses/catalog";
 
 /** Shown on a PNA Teacher lesson that is a module of a PNA Certified Course: where you are, what is next and how the certificate is earned. */
-export function CourseBanner({ lessonSlug }: { lessonSlug: string }) {
-  const found = coursesForLesson(lessonSlug);
+export async function CourseBanner({ lessonSlug }: { lessonSlug: string }) {
+  const found = await coursesForLesson(lessonSlug);
   if (found.length === 0) return null;
   return (
     <div className="mx-auto mt-6 max-w-3xl space-y-3" data-course-banner="v1">
