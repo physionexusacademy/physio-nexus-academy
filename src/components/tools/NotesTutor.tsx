@@ -3,16 +3,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./tools.css";
 
-type Lang = "en" | "ur";
+type Lang = "en" | "ur" | "ud"; // English, Roman Urdu, Urdu script (read by a real Urdu voice)
 type Section = { title: string; text: string; chapter?: string };
 type Mode = "explain" | "summary" | "quiz";
 type Saved = { key: string; name: string; sections: Section[]; idx: number; lang: Lang; depth: 1 | 2 | 3; cache: Record<string, string[]> };
 
 const STORE = "pna-notes-tutor-v1";
+const POS_STORE = "pna-notes-tutor-pos-v1";
+type Pos = { key: string; idx: number; pos: number; exKey: string };
+const readPos = (): Pos | null => { try { const v = localStorage.getItem(POS_STORE); return v ? (JSON.parse(v) as Pos) : null; } catch { return null; } };
 const readSaved = (): Saved | null => { try { const v = localStorage.getItem(STORE); return v ? (JSON.parse(v) as Saved) : null; } catch { return null; } };
 
 /** A line that looks like a chapter heading: a keyword, a number, or ALL CAPS. Kept strict so ordinary lines are not mistaken. */
-const isHeading = (l: string) => l.length >= 3 && l.length <= 80 && !/[.,;:]$/.test(l) && (/^(chapter|unit|section|topic|part|lecture)\b/i.test(l) || /^\d{1,2}(\.\d{1,2}){0,2}[.)]?\s+[A-Za-z]/.test(l) || (/[A-Z]{3}/.test(l) && l === l.toUpperCase() && /[A-Z]/.test(l) && l.length < 60));
+const isHeading = (l: string) => l.length >= 3 && l.length <= 80 && !/[.,;:]$/.test(l) && (/^(chapter|unit|section|topic|part|lecture)\b/i.test(l) || /^\d{1,2}(\.\d{1,2}){0,2}[.)]?\s+[A-Za-z]/.test(l) || (/[A-Z]{3}/.test(l) && l === l.toUpperCase() && /[A-Z]/.test(l) && l.length >= 8 && l.length < 60));
 
 const CHUNK = 1300;
 
@@ -111,14 +114,14 @@ export function speakLines(lines: SpokenLine[], rate: number, token: { stop: boo
     next(0);
   });
 }
-const sentences = (t: string) => (t.match(/[^.!?\n]+[.!?]*/g) ?? [t]).map((s) => s.trim()).filter((s) => s.length > 1);
+const sentences = (t: string) => (t.match(/[^.!?۔؟\n]+[.!?۔؟]*/g) ?? [t]).map((s) => s.trim()).filter((s) => s.length > 1);
 
 export function NotesTutor() {
   const [sections, setSections] = useState<Section[]>([]);
   const [idx, setIdx] = useState(0);
   const [paste, setPaste] = useState("");
   const [status, setStatus] = useState("");
-  const [lang, setLang] = useState<Lang>("ur");
+  const [lang, setLang] = useState<Lang>("ud");
   const [depth, setDepth] = useState<1 | 2 | 3>(2);
   const [rate, setRate] = useState(0.95);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -134,10 +137,17 @@ export function NotesTutor() {
   const [saved, setSaved] = useState<Saved | null>(null);
   const [fileKey, setFileKey] = useState("");
   const [fileName, setFileName] = useState("");
+  const [startAt, setStartAt] = useState(0);
   const turn = useRef(0);
+  const play = useRef<{ lines: string[]; i: number; onEnd?: () => void } | null>(null);
+  const exKey = useRef("");
+  const wake = useRef<WakeLockSentinel | null>(null);
   const cache = useRef(new Map<string, string[]>());
+  const fileKeyRef = useRef("");
+  const idxRef = useRef(0);
 
   useEffect(() => { setSaved(readSaved()); }, []);
+  useEffect(() => { fileKeyRef.current = fileKey; idxRef.current = idx; }, [fileKey, idx]);
 
   useEffect(() => {
     if (!fileKey || sections.length === 0) return;
@@ -166,34 +176,65 @@ export function NotesTutor() {
     if (byUri) return byUri;
     const pick = (re: RegExp) => voices.find((v) => re.test(v.lang));
     const nat = (re: RegExp) => voices.find((v) => re.test(v.lang) && NATURAL.test(v.name));
+    if (lang === "ud") return nat(/^ur/i) ?? pick(/^ur[-_]PK/i) ?? pick(/^ur/i) ?? nat(/^hi/i) ?? pick(/^hi/i) ?? pick(/^en[-_]IN/i) ?? voices[0];
     return (lang === "ur" ? nat(/^en[-_]IN/i) ?? nat(/^hi/i) ?? pick(/^en[-_]IN/i) ?? pick(/^hi/i) ?? pick(/^ur/i) : nat(/^en[-_](IN|GB)/i) ?? nat(/^en/i) ?? pick(/^en[-_](IN|GB)/i)) ?? pick(/^en/i) ?? voices[0];
   }, [voices, voiceUri, lang]);
 
+  const keepAwake = useCallback(async (on: boolean) => {
+    try {
+      if (on) { if (!wake.current && "wakeLock" in navigator) wake.current = await navigator.wakeLock.request("screen"); }
+      else { await wake.current?.release(); wake.current = null; }
+    } catch { /* not supported or refused: reading still works */ }
+  }, []);
+
   const stop = useCallback(() => {
     turn.current++;
+    play.current = null;
     if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
     setSpeaking(false);
     setCur(-1);
-  }, []);
+    void keepAwake(false);
+  }, [keepAwake]);
 
-  const speak = useCallback((lines: string[], onEnd?: () => void) => {
+  /** Speaks sentence by sentence from `from`. The place is remembered, so a browser that pauses the voice while the page is hidden carries on from the same sentence, not from the start or further on. */
+  const speak = useCallback((lines: string[], onEnd?: () => void, from = 0) => {
     if (typeof speechSynthesis === "undefined" || !lines.length) return;
     speechSynthesis.cancel();
     const mine = ++turn.current;
     setSpeaking(true);
+    setStartAt(0);
+    void keepAwake(true);
     const next = (i: number) => {
       if (mine !== turn.current) return;
-      if (i >= lines.length) { setSpeaking(false); setCur(-1); onEnd?.(); return; }
+      if (i >= lines.length) { play.current = null; setSpeaking(false); setCur(-1); void keepAwake(false); try { localStorage.removeItem(POS_STORE); } catch { /* ignore */ } onEnd?.(); return; }
+      play.current = { lines, i, onEnd };
       setCur(i);
+      try { localStorage.setItem(POS_STORE, JSON.stringify({ key: fileKeyRef.current, idx: idxRef.current, pos: i, exKey: exKey.current } satisfies Pos)); } catch { /* ignore */ }
       const u = new SpeechSynthesisUtterance(lines[i]);
       if (chosen) { u.voice = chosen; u.lang = chosen.lang; }
       u.rate = rate;
-      u.onend = () => next(i + 1);
-      u.onerror = () => next(i + 1);
+      const t0 = Date.now();
+      // While the page is hidden, a sentence that "ends" far too fast was cut off by the browser: stay here and carry on from it when the page is back, instead of skipping ahead.
+      const cutOff = () => Date.now() - t0 < (lines[i].length * 35) / rate;
+      u.onend = () => { if (document.hidden && cutOff()) return; next(i + 1); };
+      u.onerror = (e) => { if (e.error === "interrupted" || e.error === "canceled") return; next(i + 1); };
       speechSynthesis.speak(u);
     };
-    next(0);
-  }, [chosen, rate]);
+    next(from);
+  }, [chosen, rate, keepAwake]);
+
+  // Coming back to the page: carry on from the sentence that was playing.
+  useEffect(() => {
+    const back = () => {
+      if (document.hidden || typeof speechSynthesis === "undefined") return;
+      const p = play.current;
+      if (p && (!speechSynthesis.speaking || speechSynthesis.paused)) speak(p.lines, p.onEnd, p.i);
+      else if (p) void keepAwake(true);
+    };
+    document.addEventListener("visibilitychange", back);
+    window.addEventListener("pageshow", back);
+    return () => { document.removeEventListener("visibilitychange", back); window.removeEventListener("pageshow", back); };
+  }, [speak, keepAwake]);
 
   const load = (text: string, key: string, name: string) => {
     const s = toSections(text);
@@ -248,6 +289,7 @@ export function NotesTutor() {
     if (!sec) return;
     stop();
     const key = `explain|${index}|${lang}|${depth}|${extra}`;
+    exKey.current = key;
     const cached = cache.current.get(key);
     const lines = cached ?? (await ask("explain", sec.text, key, extra).then((a) => (a ? sentences(a) : null)));
     if (!lines) return;
@@ -299,7 +341,11 @@ export function NotesTutor() {
     setFileKey(saved.key);
     setFileName(saved.name);
     setExplanation([]);
-    setStatus(`"${saved.name}" wahin se shuru: section ${saved.idx + 1}.`);
+    setStartAt(0);
+    const at = readPos();
+    const hit = at && at.key === saved.key && at.idx === Math.min(saved.idx, saved.sections.length - 1) ? cache.current.get(at.exKey) : undefined;
+    if (at && hit) { exKey.current = at.exKey; setExplanation(hit); setStartAt(Math.min(at.pos, hit.length - 1)); }
+    setStatus(`"${saved.name}" wahin se shuru: section ${saved.idx + 1}${hit && at ? `, jumla ${at.pos + 1}` : ""}.`);
     setSaved(null);
   };
 
@@ -313,7 +359,9 @@ export function NotesTutor() {
   const go = (i: number) => { stop(); setIdx(i); setExplanation([]); setQuiz([]); setSummary([]); };
   const chapters = sections.reduce<{ name: string; at: number }[]>((acc, s, i) => (s.chapter && acc[acc.length - 1]?.name !== s.chapter ? [...acc, { name: s.chapter, at: i }] : acc), []);
   const sec = sections[idx];
-  const langVoices = voices.filter((v) => /^(en|hi|ur)/i.test(v.lang)).sort((a, b) => Number(NATURAL.test(b.name)) - Number(NATURAL.test(a.name)));
+  const score = (v: SpeechSynthesisVoice) => (lang === "ud" && /^ur/i.test(v.lang) ? 2 : 0) + (NATURAL.test(v.name) ? 1 : 0);
+  const langVoices = voices.filter((v) => /^(en|hi|ur)/i.test(v.lang)).sort((a, b) => score(b) - score(a));
+  const hasUrdu = voices.some((v) => /^ur/i.test(v.lang));
 
   return (
     <main className="tl" lang="en">
@@ -350,6 +398,7 @@ export function NotesTutor() {
               <div>
                 <span className="tl-l">Zaban</span>
                 <div className="tl-row">
+                  <button className="tl-chip" aria-pressed={lang === "ud"} onClick={() => setLang("ud")}>اردو (Pakistani awaaz)</button>
                   <button className="tl-chip" aria-pressed={lang === "ur"} onClick={() => setLang("ur")}>Roman Urdu</button>
                   <button className="tl-chip" aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
                 </div>
@@ -378,6 +427,7 @@ export function NotesTutor() {
               <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> Ek section ke baad agla khud shuru ho
             </label>
             <p className="tl-muted" style={{ marginTop: 6 }}>★ wali awaazein zyada qudrati hain. Microsoft Edge mein ye free milti hain (maslan "Natural" wali). {lang === "ur" ? "Roman Urdu ke liye English-India ya Hindi awaaz behtar chalti hai." : ""}</p>
+            {lang === "ud" && !hasUrdu && voices.length > 0 && <p className="tl-warn" style={{ marginTop: 6 }}>Is device par Urdu awaaz nahi mili. Microsoft Edge kholein (isme "Asad" aur "Uzma" Natural Urdu awaazein free hain), ya Android mein Settings, Text-to-speech, Google, Languages mein Urdu (Pakistan) install karein. Tab tak Roman Urdu chunein.</p>}
           </div>
 
           <div className="tl-card">
@@ -403,7 +453,8 @@ export function NotesTutor() {
             </details>
             <div className="tl-row" style={{ marginTop: 12 }}>
               <button className="tl-btn" disabled={busy} onClick={() => void explain(idx)}>{explanation.length ? "Dobara samjhao" : "Samjhao aur suna do"}</button>
-              {explanation.length > 0 && !speaking && <button className="tl-btn alt" onClick={() => speak(explanation, () => advance(idx))}>Dobara suno</button>}
+              {explanation.length > 0 && !speaking && startAt > 0 && <button className="tl-btn" onClick={() => speak(explanation, () => advance(idx), startAt)}>Wahin se suno (jumla {startAt + 1})</button>}
+              {explanation.length > 0 && !speaking && <button className="tl-btn alt" onClick={() => speak(explanation, () => advance(idx))}>{startAt > 0 ? "Shuru se suno" : "Dobara suno"}</button>}
               {speaking && <button className="tl-btn alt" onClick={stop}>Roko</button>}
               <button className="tl-btn alt" disabled={busy} onClick={() => void summarise()}>{sections[idx]?.chapter ? "Chapter ka 1 minute ka khulasa" : "Khulasa"}</button>
               <button className="tl-btn alt" disabled={busy} onClick={() => void makeQuiz()}>Mera imtihan lo</button>
@@ -433,7 +484,7 @@ export function NotesTutor() {
 
           {explanation.length > 0 && (
             <div className="tl-card" aria-live="polite">
-              <p style={{ lineHeight: 1.75, margin: 0 }}>
+              <p dir={lang === "ud" ? "rtl" : undefined} lang={lang === "ud" ? "ur" : undefined} style={{ lineHeight: lang === "ud" ? 2.1 : 1.75, fontSize: lang === "ud" ? "1.15em" : undefined, margin: 0 }}>
                 {explanation.map((s, i) => <span key={i} style={{ background: i === cur ? "rgba(20,184,166,.28)" : undefined, borderRadius: 4 }}>{s} </span>)}
               </p>
               <div style={{ marginTop: 14 }}>

@@ -36,11 +36,13 @@ type Mode = "explain" | "summary" | "quiz";
 const MODE_RULE: Record<Mode, string> = {
   explain: "",
   summary: "Instead of a full explanation, give a short spoken summary of the notes in 6 to 8 short sentences: the main idea, the key points and the one thing to remember.",
-  quiz: "Instead of explaining, write exactly 3 short exam-style questions about the notes, each followed by its short correct answer. Use exactly this format and nothing else, with each on its own line: Q: question text, then A: answer text. Do not number them.",
+  quiz: "Instead of explaining, write exactly 3 short exam-style questions about the notes, each followed by its short correct answer. Use exactly this format and nothing else, with each on its own line: Q: question text, then A: answer text. Do not number them. Keep the letters Q: and A: exactly as written, in English.",
 };
 
-function buildMessages(input: { text: string; lang: "en" | "ur"; depth: number; extra: string; mode: Mode }): ChatMessage[] {
-  const language = input.lang === "ur"
+function buildMessages(input: { text: string; lang: "en" | "ur" | "ud"; depth: number; extra: string; mode: Mode }): ChatMessage[] {
+  const language = input.lang === "ud"
+    ? "Write in Urdu script (اردو), in natural spoken Pakistani Urdu, the way a friendly Pakistani teacher talks in a classroom. Use easy everyday words, not heavy literary Persian or Arabic words. Write medical terms the way Pakistanis say them, in Urdu script (for example ڈسک، نرو، لیگامنٹ), so a voice can read them smoothly. End sentences with ۔ and questions with ؟."
+    : input.lang === "ur"
     ? "Write in plain Roman Urdu (Urdu written in English letters), the way a friendly teacher speaks in Pakistan. Keep medical terms in English. Use easy everyday words, no hard or bookish Urdu."
     : "Write in plain, simple English.";
   const system = [
@@ -68,7 +70,7 @@ export async function POST(request: Request) {
   const text = typeof body.text === "string" ? body.text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, " ").trim() : "";
   if (text.length < 20) return json({ error: "This section is too short to explain." }, 400);
   const depth = body.depth === 1 || body.depth === 3 ? body.depth : 2;
-  const lang = body.lang === "ur" ? "ur" : "en";
+  const lang = body.lang === "ur" ? "ur" : body.lang === "ud" ? "ud" : "en";
   const extra = typeof body.extra === "string" ? body.extra.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 300) : "";
   const mode: Mode = body.mode === "summary" || body.mode === "quiz" ? body.mode : "explain";
   const models = modelChain();
