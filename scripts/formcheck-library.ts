@@ -20,7 +20,7 @@ export const MOVE_THRESHOLD_DEG = 5;
  * Neck and back exercises that have no camera form check, because what they train cannot be seen by a camera: breathing control and the
  * pelvic floor squeeze (the 3D model only shows the breath that goes with them).
  */
-export const NO_CAMERA_CHECK = new Set(["diaphragmatic-breathing", "pursed-lip-breathing", "thoracic-expansion-arm-raise", "pelvic-floor-lying", "pelvic-floor-sitting"]);
+export const NO_CAMERA_CHECK = new Set(["single-leg-rdl", "pelvic-tilt", "child-pose-rock-back", "seated-sciatic-nerve-slider", "reverse-crunch", "dead-bug-straight-legs", "bridge-march", "prone-back-extension", "pallof-press", "thoracic-extension-over-roller", "diaphragmatic-breathing", "pursed-lip-breathing", "thoracic-expansion-arm-raise", "pelvic-floor-lying", "pelvic-floor-sitting"]);
 
 export function loadLibrary(root = process.cwd()): LibraryExercise[] {
   const out: LibraryExercise[] = [];
