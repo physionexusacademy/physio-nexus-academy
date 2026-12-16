@@ -47,7 +47,7 @@ for (const set of lessonWords) for (const w of set) df.set(w, (df.get(w) ?? 0) +
 const idf = (w: string) => Math.log(1 + lessons.length / (df.get(w) ?? 1));
 
 function link(sec: (typeof SECTIONS)[number], d: QDraft): Array<[string, string]> {
-  if (d.lesson?.length) return d.lesson.map((slug) => { const l = lessons.find((x) => x.slug === slug); if (!l) throw new Error(`unknown lesson ${slug}`); return [l.slug, l.title] as [string, string]; });
+  if (d.lesson) return d.lesson.map((slug) => { const l = lessons.find((x) => x.slug === slug); if (!l) throw new Error(`unknown lesson ${slug}`); return [l.slug, l.title] as [string, string]; });
   const q = words(`${d.topic} ${d.q} ${d.right} ${d.why}`);
   const score = (i: number) => q.reduce((s, w) => s + (lessonWords[i].has(w) ? idf(w) : 0), 0);
   const pick = (inArea: boolean) =>
