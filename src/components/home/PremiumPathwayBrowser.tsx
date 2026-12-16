@@ -86,7 +86,6 @@ const groups: Group[] = [
       { title: "Clinical Skills Lab", description: "MMT, goniometry, neuro exam and more — expert-depth lessons, 3D demos and OSCE practice.", href: "/skills", icon: "skills" },
       { title: "Virtual Patient", description: "Examine a realistic 3D patient, make the diagnosis and get an OSCE score.", href: "/virtual-patient", icon: "patient" },
       { title: "3D Body Explorer", description: "Turn a whole 3D body, peel bones, muscles and nerves, tap a part and take the quiz.", href: "/anatomy-explorer", icon: "eye" },
-      { title: "Notes Tutor", description: "Give your notes as a PDF and hear every section explained in depth, in simple English or Roman Urdu.", href: "/notes-tutor", icon: "book" },
       { title: "Clinical Visual Atlas", description: "See clinical anatomy, pathology and rehabilitation visuals.", href: "/clinical-visual-atlas", icon: "eye" },
       { title: "Manual Therapy Mastery", description: "Approaches, hand placement, dosage, safety and reasoning.", href: "/manual-therapy", icon: "hand" },
       { title: "Conditions & Treatment", description: "Find a condition, choose your depth, follow a staged plan.", href: "/conditions", icon: "clipboard" },

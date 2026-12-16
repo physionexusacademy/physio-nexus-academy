@@ -40,6 +40,8 @@ const nextConfig = {
     return [
       // The Anatomy Lens was retired (2026-12); the 3D Body Explorer covers the anatomy.
       { source: '/anatomy-lens', destination: '/anatomy-explorer', permanent: true },
+      { source: '/notes-tutor', destination: '/learn', permanent: true },
+      { source: '/notes-podcast', destination: '/learn', permanent: true },
       {
         source: '/manual-therapy/world-approaches',
         destination: '/manual-therapy',
