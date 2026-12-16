@@ -1984,4 +1984,38 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "clinical-gems-sport-neuro-paeds",
+    title: "Clinical Gems: Sport, Neuro and Paediatrics",
+    tagline: {
+      en: "Short, high-value lessons that prevent injuries, save lives and calm worried parents.",
+      ur: "Chhote, qeemti lessons jo injuries rokte hain, jaanein bachate hain aur pareshan walidain ko tasalli dete hain.",
+    },
+    audience: "3rd–5th year DPT and clinicians",
+    outcomes: [
+      { en: "Run an injury-prevention warm-up and groin programme", ur: "Injury-prevention warm-up aur groin programme chalayein" },
+      { en: "Recognise pusher syndrome and autonomic dysreflexia", ur: "Pusher syndrome aur autonomic dysreflexia pehchanein" },
+      { en: "Screen babies for hip dysplasia", ur: "Bachon mein hip dysplasia ki screening karein" },
+      { en: "Advise parents on toe walking and W-sitting", ur: "Walidain ko toe walking aur W-sitting par mashwara dein" },
+    ],
+    steps: [
+      { id: "cg-1", kind: "lesson", lesson: "copenhagen-adduction-and-groin-pain-prevention-in-football-and-cricket" },
+      { id: "cg-2", kind: "lesson", lesson: "fifa-11-plus-the-20-minute-warm-up-that-cuts-injuries" },
+      { id: "cg-3", kind: "lesson", lesson: "pusher-syndrome-when-the-stroke-patient-pushes-toward-the-weak-side" },
+      { id: "cg-4", kind: "lesson", lesson: "autonomic-dysreflexia-the-spinal-cord-injury-emergency-every-physio-must-know" },
+      { id: "cg-5", kind: "lesson", lesson: "developmental-dysplasia-of-the-hip-in-babies-ortolani-barlow-and-the-pavlik-harness" },
+      { id: "cg-6", kind: "lesson", lesson: "toe-walking-and-w-sitting-what-is-normal-and-what-is-a-red-flag" },
+      {
+        id: "cg-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
