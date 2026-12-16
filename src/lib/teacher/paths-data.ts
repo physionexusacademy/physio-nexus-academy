@@ -2077,6 +2077,9 @@ export const teacherPaths: TeacherPath[] = [
       { id: "jt-5", kind: "lesson", lesson: "suboccipital-muscles-the-small-muscles-behind-big-headaches" },
       { id: "jt-6", kind: "lesson", lesson: "anterior-interosseous-nerve-the-ok-sign-that-exposes-it" },
       { id: "jt-7", kind: "lesson", lesson: "gluteal-tendinopathy-the-side-hip-pain-that-is-not-bursitis" },
+      { id: "jt-8", kind: "lesson", lesson: "lisfranc-injury-the-midfoot-sprain-that-needs-surgery" },
+      { id: "jt-9", kind: "lesson", lesson: "pes-anserine-pain-the-inner-knee-pain-that-is-not-the-mcl" },
+      { id: "jt-10", kind: "lesson", lesson: "costochondritis-and-tietze-syndrome-chest-wall-pain-after-the-heart-is-cleared" },
       {
         id: "jt-m",
         kind: "mission",
