@@ -90,6 +90,7 @@ const groups: Group[] = [
       { title: "Manual Therapy Mastery", description: "Approaches, hand placement, dosage, safety and reasoning.", href: "/manual-therapy", icon: "hand" },
       { title: "Conditions & Treatment", description: "Find a condition, choose your depth, follow a staged plan.", href: "/conditions", icon: "clipboard" },
       { title: "Books & Resources", description: "Practical physiotherapy books, PDFs and study materials.", href: "/resources", icon: "book" },
+      { title: "Licensing Exam Prep", description: "DHA, SCFHS and Gulf practice: question bank, timed mocks and a lesson for every weak concept.", href: "/exam-prep", icon: "trophy" },
       { title: "Daily Clinical Challenge", description: "Practice with five clinical questions every day.", href: "/daily-challenge", icon: "trophy" },
       { title: "Weekly Leagues", description: "Earn XP from lessons and challenges and climb from Bronze to Diamond.", href: "/leagues", icon: "star" },
       { title: "Flashcard Review", description: "Spaced repetition for every lesson, so it stays in memory.", href: "/learn/review", icon: "cards" },
