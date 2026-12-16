@@ -1,0 +1,14 @@
+import { Q } from "../types.ts";
+// Batch 4. APPEND ONLY.
+export const neuro4 = [
+  Q("Stroke", "Which approach helps hemispatial neglect?", "Visual scanning training and cueing to the neglected side", "Avoid the neglected side", "Bed rest", "Passive stretching only", "Scanning and attention training improve awareness of the neglected side."),
+  Q("Stroke", "What is pusher syndrome?", "Active pushing towards the hemiplegic side with resistance to correction", "Pushing the unaffected arm away", "Fear of falling backwards only", "Spasticity of the trunk", "Pusher syndrome is a disorder of upright body orientation after stroke, often with neglect."),
+  Q("Stroke", "What is the safest first step in a stroke patient with a very low blood pressure drop on sitting?", "Return to supine and call the nurse or doctor", "Continue sitting", "Walk them quickly", "Give fluids by mouth", "Orthostatic hypotension needs reassessment before mobilising further."),
+  Q("Spinal cord injury", "Which emergency can cause severe hypertension, headache and sweating above the lesion in T6 and above injuries?", "Autonomic dysreflexia", "Postural hypotension", "Spinal shock", "Neurogenic shock", "Autonomic dysreflexia is often triggered by bladder distension and needs urgent removal of the trigger."),
+  Q("Paediatrics", "Which test screens for developmental dysplasia of the hip in newborns?", "Ortolani and Barlow tests", "Thomas test", "Trendelenburg test", "Craig test", "Ortolani reduces a dislocated hip; Barlow tests whether it can be dislocated."),
+  Q("Paediatrics", "Which reflex normally disappears by about 4 to 6 months?", "Moro reflex", "Parachute reflex", "Landau reflex", "Righting reaction", "The Moro startle reflex integrates by about 4 to 6 months; persistence may suggest neurological problems."),
+  Q("Paediatrics", "Which sitting posture is commonly discussed in toe walking and cerebral palsy?", "W-sitting", "Long sitting", "Side sitting", "Cross-legged sitting", "W-sitting widens the base but can reduce trunk rotation and encourage hip internal rotation."),
+  Q("Vestibular", "Which manoeuvre treats posterior canal BPPV?", "Epley manoeuvre", "Dix-Hallpike test", "Romberg test", "Head impulse test", "The Epley manoeuvre moves canaliths out of the posterior canal."),
+  Q("Neuro", "What does a positive Babinski sign indicate?", "Upper motor neuron lesion", "Lower motor neuron lesion", "Peripheral neuropathy only", "Normal in adults", "Dorsiflexion of the big toe with fanning indicates corticospinal tract damage in adults."),
+  Q("Neuro", "Which scale grades functional mobility in children with cerebral palsy?", "Gross Motor Function Classification System", "Glasgow Coma Scale", "Barthel Index", "Modified Rankin Scale", "GMFCS levels I to V describe self-initiated movement and mobility."),
+];

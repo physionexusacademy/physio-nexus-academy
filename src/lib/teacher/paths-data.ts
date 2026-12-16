@@ -2053,4 +2053,36 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "joint-and-tendon-hidden-diagnoses",
+    title: "Joint and Tendon Hidden Diagnoses",
+    tagline: {
+      en: "Commonly missed knee, wrist and foot problems that every clinician should catch early.",
+      ur: "Ghutne, kalai aur paon ke aam miss hone wale masail jo har clinician ko jaldi pakarne chahiye.",
+    },
+    audience: "2nd–5th year DPT and clinicians",
+    outcomes: [
+      { en: "Treat a snuffbox-tender wrist as a scaphoid fracture until proved otherwise", ur: "Snuffbox tender kalai ko scaphoid fracture samjhein jab tak sabit na ho" },
+      { en: "Spot adult-acquired flatfoot early", ur: "Adult-acquired flatfoot ko jaldi pehchanein" },
+      { en: "Recognise a pinched infrapatellar fat pad", ur: "Daba hua infrapatellar fat pad pehchanein" },
+    ],
+    steps: [
+      { id: "jt-1", kind: "lesson", lesson: "scaphoid-fracture-the-wrist-sprain-that-is-not-a-sprain" },
+      { id: "jt-2", kind: "lesson", lesson: "posterior-tibial-tendon-dysfunction-the-arch-s-secret-tendon" },
+      { id: "jt-3", kind: "lesson", lesson: "hoffa-fat-pad-the-pain-sensitive-cushion" },
+      { id: "jt-4", kind: "lesson", lesson: "iliofemoral-ligament-the-strongest-ligament-that-protects-your-hip" },
+      { id: "jt-5", kind: "lesson", lesson: "suboccipital-muscles-the-small-muscles-behind-big-headaches" },
+      {
+        id: "jt-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
