@@ -7,6 +7,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { SECTIONS } from "../src/lib/qbank/blueprint.ts";
 import type { QDraft, QItem, SectionId } from "../src/lib/qbank/types.ts";
 import { kin } from "../src/lib/qbank/questions/kin.ts";
@@ -34,6 +35,17 @@ const BANK: Record<SectionId, readonly QDraft[]> = {
   kin: [...kin, ...kin2], anat: [...anat, ...anat2], cdm: [...cdm, ...cdm2], agents: [...agents, ...agents2], ther: [...ther, ...ther2],
   special: [...special, ...special2], cardio: [...cardio, ...cardio2], sports: [...sports, ...sports2], neuro: [...neuro, ...neuro2], msk: [...msk, ...msk2],
 };
+// Later batches (questions3, questions4, ...) are picked up automatically: export const <sec><n> from src/lib/qbank/questions<n>/<sec>.ts
+for (let n = 3; n < 20; n++) {
+  for (const sec of Object.keys(BANK) as SectionId[]) {
+    const file = path.join(process.cwd(), "src", "lib", "qbank", `questions${n}`, `${sec}.ts`);
+    if (!fs.existsSync(file)) continue;
+    const mod = (await import(pathToFileURL(file).href)) as Record<string, readonly QDraft[]>;
+    const extra = mod[`${sec}${n}`];
+    if (!extra) throw new Error(`${file} must export ${sec}${n}`);
+    BANK[sec] = [...BANK[sec], ...extra];
+  }
+}
 const OUT = path.join(process.cwd(), "public", "qbank");
 const check = process.argv.includes("--check");
 
