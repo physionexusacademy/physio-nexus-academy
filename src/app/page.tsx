@@ -4,9 +4,7 @@ import { atlasPublished } from "@/lib/clinical-visual-atlas";
 import { HomeDailyBoard } from "@/components/home/HomeDailyBoard";
 import { DailyChallengeCountdown } from "@/components/daily-challenge/DailyChallengeCountdown";
 import { LobbyHero } from "@/components/home/LobbyHero";
-import { HomePostureScan } from "@/components/home/HomePostureScan";
 import { PremiumPathwayBrowser } from "@/components/home/PremiumPathwayBrowser";
-import { HomeExplore } from "@/components/home/HomeExplore";
 import { HomeNeedHelp } from "@/components/home/HomeNeedHelp";
 import { HomeFeaturesTop } from "@/components/home/HomeFeatures";
 import { HomeTestimonials } from "@/components/home/HomeTestimonials";
@@ -138,8 +136,6 @@ export default function HomePage() {
 
       <HomeFeaturesTop />
 
-      <HomePostureScan />
-
       <section data-pna-home-flagship="daily-clinical-challenge-v2" className="hdc" aria-labelledby="pna-daily-flagship-title">
         <div className="container-content">
           <div className="hdc-card nx-sky nx-grid">
@@ -170,8 +166,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <HomeExplore />
 
       <HomeFounder />
 

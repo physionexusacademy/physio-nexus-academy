@@ -1,5 +1,4 @@
-import { Activity, ArrowRight, Calculator, ClipboardCheck, GraduationCap, Hand, HeartPulse, Languages, Play, Ruler, ScanLine, ShieldCheck, Sparkles, Stethoscope, UserPlus } from "lucide-react";
-import { lessonCounts } from "@/lib/teacher/counts";
+import { Activity, ArrowRight, Calculator, ClipboardCheck, Hand, HeartPulse, Languages, Play, Ruler, ScanLine, ShieldCheck, Sparkles, Stethoscope, UserPlus } from "lucide-react";
 import { VP_TOTAL_PATIENTS as VP_CASE_COUNT } from "@/lib/virtual-patient/links";
 import { Ur } from "@/components/Ur";
 import "./home-features.css";
@@ -18,37 +17,11 @@ export function HomeFeaturesTop() {
   return (
     <section id="features" className="hf hf-top" aria-labelledby="hf-title" data-pna-home-features="top">
       <div className="container-content">
-        <p className="nx-kicker nx-kicker-light"><Ur en="What you will find here" ur="Yahan aap ko kya milega" /></p>
-        <h2 id="hf-title" className="nx-title mt-2 text-3xl text-navy-800 sm:text-4xl"><Ur en="Learn, practise and recover" ur="Seekhein, practice karein aur recover karein" /></h2>
-        <p className="hf-lead"><Ur en={<>New here? Pick one. A good first week: learn a concept in <b>PNA Teacher</b>, practise it in the <b>Skills Lab</b> or on the <b>Virtual Patient</b>, then test yourself in the <b>Daily Challenge</b>.</>} ur={<>Naye hain? Ek chun lein. Pehla hafta aise guzaarein: <b>PNA Teacher</b> mein ek concept seekhein, use <b>Skills Lab</b> ya <b>Virtual Patient</b> par practice karein, phir <b>Daily Challenge</b> mein khud ko test karein.</>} /></p>
+        <p className="nx-kicker nx-kicker-light"><Ur en="For patients and clients" ur="Patients aur clients ke liye" /></p>
+        <h2 id="hf-title" className="nx-title mt-2 text-3xl text-navy-800 sm:text-4xl"><Ur en="Recover at home with a 3D guide" ur="Ghar par 3D guide ke saath recover karein" /></h2>
+        <p className="hf-lead"><Ur en={<>Students and clinicians: choose <b>I'm a Student</b> or <b>I'm a Physiotherapist</b> above. Everything else lives inside those paths.</>} ur={<>Students aur clinicians: upar <b>I'm a Student</b> ya <b>I'm a Physiotherapist</b> chunein. Baqi sab kuch un paths ke andar hai.</>} /></p>
 
         <ul className="hf-grid hf-grid-wide">
-          <li className="hf-card hx hx-teacher">
-            <a href="/learn" className="hx-link" aria-label="PNA Teacher — free step-by-step lessons">
-              <div className="hx-stage" aria-hidden="true">
-                <div className="hx-bar">
-                  <span className="hx-dots"><i /><i /><i /></span>
-                  <span className="hx-lang"><b className="hx-lang-en">English</b><b className="hx-lang-ur">Roman Urdu</b></span>
-                </div>
-                <p className="hx-bubble hx-t-q"><em>PNA Teacher</em>In abduction, which way does the humeral head glide?</p>
-                <div className="hx-opts"><span>Superior</span><span className="hx-t-pick">Inferior</span></div>
-                <p className="hx-bubble hx-t-ans"><em>Sahi jawab ✓</em>Convex surface ulti taraf glide karti hai — isi liye inferior.<b className="hx-xp">+10 XP</b></p>
-              </div>
-              <div className="hx-body">
-                <span className="hx-badge"><GraduationCap className="h-3.5 w-3.5" aria-hidden="true" /> <Ur en="Learn · Free" ur="Seekhein · Free" /></span>
-                <h3>PNA Teacher</h3>
-                <p className="hx-tag"><Ur en="Hard concepts, explained like a great teacher would." ur="Mushkil concepts, ek achhe teacher ki tarah samjhaye hue." /></p>
-                <ul className="hx-ticks">
-                  <li><Ur en="One idea at a time, about 10 minutes" ur="Ek waqt mein ek idea, takreeban 10 minute" /></li>
-                  <li><Ur en="English or Roman Urdu — switch anytime" ur="English ya Roman Urdu — jab chahein switch karein" /></li>
-                  <li><Ur en="Quick checks, flashcards, spaced review" ur="Jaldi checks, flashcards, spaced review" /></li>
-                </ul>
-                <span className="hx-meta">{lessonCounts.lessons} lessons · {lessonCounts.manual} technique lessons</span>
-                <span className="hx-go"><Ur en="Start learning" ur="Seekhna shuru karein" /> <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
-              </div>
-            </a>
-          </li>
-
           <li className="hf-card hf-rv rvx" data-pna-home-feature="rehabverse-v1">
             <div className="rvx-top">
               <div className="rvx-copy">
