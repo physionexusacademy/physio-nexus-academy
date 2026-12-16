@@ -1971,6 +1971,7 @@ export const teacherPaths: TeacherPath[] = [
       { id: "hn-8", kind: "lesson", lesson: "piriformis-switches-jobs-how-hip-angle-changes-what-a-muscle-does" },
       { id: "hn-9", kind: "lesson", lesson: "winging-scapula-two-different-nerves-two-different-wings" },
       { id: "hn-10", kind: "lesson", lesson: "double-crush-why-a-neck-problem-can-show-up-as-carpal-tunnel" },
+      { id: "hn-11", kind: "lesson", lesson: "popliteus-the-small-muscle-that-unlocks-the-knee" },
       {
         id: "hn-m",
         kind: "mission",
@@ -2007,6 +2008,40 @@ export const teacherPaths: TeacherPath[] = [
       { id: "cg-6", kind: "lesson", lesson: "toe-walking-and-w-sitting-what-is-normal-and-what-is-a-red-flag" },
       {
         id: "cg-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
+  {
+    slug: "tools-and-techniques-honest-guide",
+    title: "Tools and Techniques: The Honest Guide",
+    tagline: {
+      en: "Foam rollers, massage guns, needles, vibration, ice baths and dynamometers — what works, what does not, and how to use each safely.",
+      ur: "Foam rollers, massage guns, needles, vibration, ice baths aur dynamometers — kya kaam karta hai, kya nahi, aur har ek ko safely kaise use karein.",
+    },
+    audience: "3rd–5th year DPT and clinicians",
+    outcomes: [
+      { en: "Explain what each tool really does", ur: "Samjhayein ke har tool asal mein kya karta hai" },
+      { en: "Choose the right tool for the goal", ur: "Maqsad ke liye sahi tool chunein" },
+      { en: "Know the contraindications", ur: "Contraindications jaanein" },
+      { en: "Measure strength with numbers", ur: "Taqat ko numbers se naapein" },
+    ],
+    steps: [
+      { id: "tt-1", kind: "lesson", lesson: "foam-rolling-and-self-myofascial-release-what-the-evidence-really-says" },
+      { id: "tt-2", kind: "lesson", lesson: "percussive-massage-guns-evidence-who-benefits-and-who-should-avoid-them" },
+      { id: "tt-3", kind: "lesson", lesson: "percutaneous-electrolysis-epi-needle-and-galvanic-current-for-stubborn-tendons" },
+      { id: "tt-4", kind: "lesson", lesson: "whole-body-vibration-and-local-vibration-in-rehabilitation-who-gains" },
+      { id: "tt-5", kind: "lesson", lesson: "cold-water-immersion-and-contrast-baths-do-ice-baths-help-recovery" },
+      { id: "tt-6", kind: "lesson", lesson: "handheld-dynamometry-and-isokinetic-testing-measuring-strength-instead-of-guessing" },
+      {
+        id: "tt-m",
         kind: "mission",
         title: "Daily Clinical Challenge",
         href: "/daily-challenge",
