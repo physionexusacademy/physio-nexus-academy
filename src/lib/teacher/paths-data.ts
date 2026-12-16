@@ -1946,4 +1946,42 @@ export const teacherPaths: TeacherPath[] = [
       },
     ],
   },
+  {
+    slug: "hidden-nerves-and-muscle-secrets",
+    title: "Hidden Nerves and Muscle Secrets",
+    tagline: {
+      en: "The nerve traps, crossovers and muscle tricks most clinicians never learn — and the patients they explain.",
+      ur: "Nerve traps, crossovers aur muscle ki chaalein jo zyada tar clinicians nahi seekhte — aur wo patients jin ko ye samjhate hain.",
+    },
+    audience: "3rd–5th year DPT and clinicians",
+    outcomes: [
+      { en: "Spot nerve entrapments that mimic back, shoulder, elbow and heel problems", ur: "Wo nerve entrapments pehchanein jo kamar, shoulder, elbow aur heel ke masle jaisi lagti hain" },
+      { en: "Explain why one muscle test can mislead you", ur: "Samjhayein ke aik muscle test dhoka kyun de sakta hai" },
+      { en: "Use joint angle to understand muscle action", ur: "Muscle action samajhne ke liye joint angle istemal karein" },
+      { en: "Examine the whole nerve path", ur: "Poora nerve path examine karein" },
+    ],
+    steps: [
+      { id: "hn-1", kind: "lesson", lesson: "hidden-nerve-crossovers-martin-gruber-and-riche-cannieu-why-textbook-nerve-maps-sometimes-lie" },
+      { id: "hn-2", kind: "lesson", lesson: "meralgia-paraesthetica-the-burning-thigh-that-is-not-a-back-problem" },
+      { id: "hn-3", kind: "lesson", lesson: "common-peroneal-nerve-at-the-fibular-head-foot-drop-from-crossed-legs-and-plaster-casts" },
+      { id: "hn-4", kind: "lesson", lesson: "suprascapular-nerve-at-the-spinoglenoid-notch-the-silent-infraspinatus-wasting" },
+      { id: "hn-5", kind: "lesson", lesson: "radial-tunnel-and-the-posterior-interosseous-nerve-the-tennis-elbow-impostor" },
+      { id: "hn-6", kind: "lesson", lesson: "superior-cluneal-nerve-entrapment-the-low-back-pain-that-hides-in-the-buttock" },
+      { id: "hn-7", kind: "lesson", lesson: "baxter-nerve-and-the-tarsal-tunnel-the-heel-pain-that-is-not-plantar-fasciitis" },
+      { id: "hn-8", kind: "lesson", lesson: "piriformis-switches-jobs-how-hip-angle-changes-what-a-muscle-does" },
+      { id: "hn-9", kind: "lesson", lesson: "winging-scapula-two-different-nerves-two-different-wings" },
+      { id: "hn-10", kind: "lesson", lesson: "double-crush-why-a-neck-problem-can-show-up-as-carpal-tunnel" },
+      {
+        id: "hn-m",
+        kind: "mission",
+        title: "Daily Clinical Challenge",
+        href: "/daily-challenge",
+        mission: {
+          en: "Checkpoint: take today's 5-question challenge. Whatever your score, read every explanation — that's where the learning is.",
+          ur: "Checkpoint: aaj ka 5 sawalon wala challenge dein. Score jo bhi ho, har explanation zaroor parhein — asal seekhna wahin hai.",
+        },
+        minutes: 5,
+      },
+    ],
+  },
 ];
