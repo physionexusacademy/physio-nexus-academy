@@ -1,0 +1,14 @@
+import { Q } from "../types.ts";
+// Batch 4. APPEND ONLY.
+export const special4 = [
+  Q("Women health", "Which exercise is commonly taught for stress urinary incontinence?", "Pelvic floor muscle training", "Heavy abdominal crunches", "Valsalva straining", "Breath holding", "Supervised pelvic floor training is first-line for stress incontinence."),
+  Q("Women health", "Which finding after pregnancy suggests diastasis recti?", "Palpable gap between the rectus abdominis muscles with a doming line", "Pelvic floor pain", "Sacroiliac pain", "Calf swelling", "Inter-recti distance is assessed with the head lifted; management focuses on progressive deep core loading."),
+  Q("Geriatrics", "Which intervention has strong evidence for fall prevention in older adults?", "Multicomponent exercise including balance and strength training", "Bed rest", "Walking only on flat ground", "Stretching alone", "Balance and strength programmes reduce falls by about a quarter or more."),
+  Q("Geriatrics", "Which factor increases fall risk in older adults?", "Polypharmacy, poor vision and reduced leg strength", "Regular exercise", "Good sleep", "Healthy diet", "Falls are multifactorial; review medications, vision, environment and strength."),
+  Q("Oncology", "What is a key precaution for exercise in patients with bone metastases?", "Avoid high impact and heavy loading and seek medical clearance", "Heavy squats", "Maximal jumping", "Ignore pain", "Bone metastases increase fracture risk, so activities are modified with medical input."),
+  Q("Oncology", "Which symptom suggests lymphoedema after breast cancer treatment?", "Persistent swelling and heaviness of the arm", "Stiffness only in the morning", "Isolated finger numbness", "Cold hands", "Early detection and compression, skin care and exercise are central to management."),
+  Q("Paediatrics", "Which condition shows delayed walking with calf pseudohypertrophy in boys?", "Duchenne muscular dystrophy", "Cerebral palsy", "Spina bifida", "Clubfoot", "Duchenne causes progressive proximal weakness with Gowers sign and calf pseudohypertrophy."),
+  Q("Paediatrics", "What is the Gowers sign?", "Using the hands to push up the thighs to rise from the floor", "Heel walking", "Toe walking", "Head lag on pulling to sit", "It indicates proximal muscle weakness, typical in Duchenne dystrophy."),
+  Q("Mental health", "Which approach is helpful for fear avoidance in chronic pain?", "Graded activity and education", "Strict bed rest", "Avoiding all movement", "Repeated imaging", "Gradual exposure to feared movements reduces avoidance and disability."),
+  Q("Ergonomics", "Which workstation advice is evidence-informed?", "Change posture frequently and take short movement breaks", "Hold one perfect posture all day", "Sit rigidly upright", "Avoid standing", "Variation of posture and regular breaks reduce discomfort better than a single ideal posture."),
+];

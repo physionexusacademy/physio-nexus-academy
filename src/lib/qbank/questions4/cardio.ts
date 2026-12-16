@@ -1,0 +1,14 @@
+import { Q } from "../types.ts";
+// Batch 4. APPEND ONLY.
+export const cardio4 = [
+  Q("Cardiac", "Which exercise intensity is commonly prescribed in phase II cardiac rehabilitation?", "About 40-80% of heart rate reserve guided by RPE 11-14", "Maximal effort only", "No exercise", "Only isometric exercise", "Moderate intensity guided by heart rate reserve and Borg RPE is typical and safe in stable patients."),
+  Q("Cardiac", "Which symptom should stop exercise immediately in a cardiac patient?", "Chest pain, severe breathlessness or dizziness", "Mild warmth", "Slight fatigue", "Sweating at moderate effort", "Angina, marked dyspnoea, dizziness or abnormal heart rhythm are indications to stop exercise."),
+  Q("Cardiac", "What does the Borg RPE scale 6-20 measure?", "Perceived exertion", "Heart rate", "Blood pressure", "Oxygen saturation", "Borg RPE rates how hard the person feels they are working and correlates with heart rate."),
+  Q("Respiratory", "Which technique helps clear secretions using forced expiration with open glottis?", "Huffing (forced expiration technique)", "Valsalva", "Breath holding", "Panting only", "The forced expiration technique with huffs mobilises secretions with less airway collapse than coughing."),
+  Q("Respiratory", "Which position optimises ventilation in a patient with unilateral lung disease?", "Good lung down in side-lying", "Bad lung down always", "Prone always", "Head-down tilt", "Gravity increases perfusion to the dependent lung, so the good lung down improves V/Q matching."),
+  Q("Respiratory", "Which breathing technique is commonly taught in COPD to reduce dyspnoea?", "Pursed lip breathing", "Hyperventilation", "Rapid shallow breathing", "Breath holding", "Pursed lip breathing prolongs expiration and keeps airways open, reducing air trapping."),
+  Q("Respiratory", "What oxygen saturation target is commonly used in COPD patients at risk of hypercapnic failure?", "88-92%", "100%", "75-80%", "95-100%", "Over-oxygenation can worsen CO2 retention, so 88-92% is a typical target."),
+  Q("Respiratory", "Which sound suggests secretions in large airways?", "Coarse crackles", "Fine crackles", "Wheeze only", "Pleural rub", "Coarse crackles are related to secretions in larger airways and may change with coughing."),
+  Q("Pulmonary rehab", "What is the main benefit of pulmonary rehabilitation in COPD?", "Improved exercise capacity, symptoms and quality of life", "Cure of COPD", "Reversal of emphysema", "Reduced need for any medication", "Pulmonary rehabilitation does not cure COPD but improves function and reduces hospitalisation."),
+  Q("Vascular", "Which test assesses peripheral arterial disease at the bedside?", "Ankle-brachial index", "Thompson test", "Allen test only", "Straight leg raise", "ABI below 0.9 suggests PAD; claudication is treated with supervised walking."),
+];
