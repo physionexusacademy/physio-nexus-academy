@@ -2080,6 +2080,8 @@ export const teacherPaths: TeacherPath[] = [
       { id: "jt-8", kind: "lesson", lesson: "lisfranc-injury-the-midfoot-sprain-that-needs-surgery" },
       { id: "jt-9", kind: "lesson", lesson: "pes-anserine-pain-the-inner-knee-pain-that-is-not-the-mcl" },
       { id: "jt-10", kind: "lesson", lesson: "costochondritis-and-tietze-syndrome-chest-wall-pain-after-the-heart-is-cleared" },
+      { id: "jt-11", kind: "lesson", lesson: "long-head-of-biceps-the-tendon-that-runs-inside-the-shoulder" },
+      { id: "jt-12", kind: "lesson", lesson: "sinus-tarsi-syndrome-the-hidden-pain-after-an-ankle-sprain" },
       {
         id: "jt-m",
         kind: "mission",
