@@ -2007,6 +2007,9 @@ export const teacherPaths: TeacherPath[] = [
       { id: "cg-5", kind: "lesson", lesson: "developmental-dysplasia-of-the-hip-in-babies-ortolani-barlow-and-the-pavlik-harness" },
       { id: "cg-6", kind: "lesson", lesson: "toe-walking-and-w-sitting-what-is-normal-and-what-is-a-red-flag" },
       { id: "cg-7", kind: "lesson", lesson: "mirror-therapy-using-the-good-side-to-teach-the-brain" },
+      { id: "cg-8", kind: "lesson", lesson: "hemiplegic-shoulder-pain-protecting-the-flaccid-arm-after-stroke" },
+      { id: "cg-9", kind: "lesson", lesson: "functional-electrical-stimulation-fes-for-foot-drop-and-arm-recovery" },
+      { id: "cg-10", kind: "lesson", lesson: "treadmill-and-body-weight-supported-gait-training-after-neurological-injury" },
       {
         id: "cg-m",
         kind: "mission",
