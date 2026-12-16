@@ -30,6 +30,8 @@
     "validate:manual-therapy-data": "node scripts/validate-manual-therapy-data.mjs",
     "build:teacher-data": "node --experimental-strip-types scripts/build-teacher-data.ts && node scripts/build-ai-data.mjs",
     "build:exam-data": "node --experimental-strip-types scripts/build-exam-data.ts",
+    "build:qbank": "node --experimental-strip-types scripts/build-qbank.ts",
+    "validate:qbank": "node --experimental-strip-types scripts/build-qbank.ts --check",
     "validate:exam-data": "node --experimental-strip-types scripts/build-exam-data.ts --check",
     "build:ai-data": "node scripts/build-ai-data.mjs",
     "validate:ai": "node scripts/validate-pna-ai.mjs",

@@ -42,6 +42,7 @@ const routes = [
   "/symptom-checker",
   "/health-calculators",
   "/mock-exam",
+  "/exam-prep",
   "/study-plan",
   "/exercise-builder",
   "/health-calculators/bmi",

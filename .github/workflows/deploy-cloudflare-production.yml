@@ -108,6 +108,10 @@ jobs:
         if: steps.auth.outputs.ready == 'true'
         run: npm run validate:exam-data
 
+      - name: Validate the licensing-exam question bank
+        if: steps.auth.outputs.ready == 'true'
+        run: npm run validate:qbank
+
       - name: Validate the Form Check engine (pixel geometry, smoothing, repetition and hold counting, set-up check, cue wording rules)
         if: steps.auth.outputs.ready == 'true'
         run: npm run validate:formcheck
