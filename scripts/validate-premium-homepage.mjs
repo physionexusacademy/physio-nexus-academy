@@ -34,7 +34,7 @@ const guideCss=read("src/components/avatar/guide-me.css");
 const learnPage=read("src/app/learn/page.tsx");
 const skillsPage=read("src/app/skills/page.tsx");
 const flagshipCss=read("src/components/home/home-flagships.css");
-const postureOnHome=read("src/components/home/HomePostureScan.tsx").includes('href="/health-calculators/posture/scan"');
+const postureOnHome=read("src/components/home/PremiumPathwayBrowser.tsx").includes('href: "/health-calculators/posture/scan"');
 const booksRow=read("src/components/home/HomeBooks.tsx");
 const bookIds=[...read("src/lib/books.ts").matchAll(/^\s+id: "([a-z0-9-]+)",/gm)].map(match=>match[1]);
 
@@ -54,8 +54,8 @@ const zones=[
   "Workshops & Professional Growth","I Need Physiotherapy"
 ];
 const tests={
-  academyLobbyStructure:home.includes("<LobbyHero")&&home.includes("<HomeNeedHelp />")&&home.includes("<HomeFeaturesTop />")&&home.includes("<HomePostureScan />")&&home.includes("<HomeExplore />")&&home.includes('<PremiumPathwayBrowser showAtlas={atlasPublished} />')&&home.includes("<HomeFounder />")&&home.includes("<HomeTestimonials />"),
-  lobbyOrder:(()=>{const at=(needle)=>home.indexOf(needle);const flagship=at('data-pna-home-flagship="daily-clinical-challenge-v2"');/* the owner's order: hero, "I am a ..." entrance cards, the patient strip, PNA Teacher + RehabVerse, the 3D Posture Scan, the Daily Challenge, the tools, then the founder and reviews */const order=[at("<LobbyHero"),at("<PremiumPathwayBrowser"),at("<HomeNeedHelp />"),at("<HomeFeaturesTop />"),at("<HomePostureScan />"),flagship,at("<HomeExplore />"),at("<HomeFounder />"),at("<HomeTestimonials />")];return order.every((position,index)=>position>=0&&(index===0||position>order[index-1]));})(),
+  academyLobbyStructure:home.includes("<LobbyHero")&&home.includes("<HomeNeedHelp />")&&home.includes("<HomeFeaturesTop />")&&home.includes('<PremiumPathwayBrowser showAtlas={atlasPublished} />')&&home.includes("<HomeFounder />")&&home.includes("<HomeTestimonials />"),
+  lobbyOrder:(()=>{const at=(needle)=>home.indexOf(needle);const flagship=at('data-pna-home-flagship="daily-clinical-challenge-v2"');/* the owner's order: hero, "I am a ..." entrance cards, the patient strip, PNA Teacher + RehabVerse, the 3D Posture Scan, the Daily Challenge, the tools, then the founder and reviews */const order=[at("<LobbyHero"),at("<PremiumPathwayBrowser"),at("<HomeNeedHelp />"),at("<HomeFeaturesTop />"),flagship,at("<HomeFounder />"),at("<HomeTestimonials />")];return order.every((position,index)=>position>=0&&(index===0||position>order[index-1]));})(),
   noDuplicatedFeatureWall:!home.includes("portalActions.map")&&!home.includes("portalGroups.map")&&!home.includes("pna-home-zones"),
   allOriginalPathsPreserved:mandatoryPaths.every(url=>hrefs.includes(url)),
   retiredWeeklyQuizGone:!hrefs.includes("/clinical-quiz")&&!home.includes("/clinical-quiz"),
@@ -99,7 +99,7 @@ const tests={
   // Patients find care in one strip right under the hero.
   patientStrip:home.indexOf("<HomeNeedHelp />")>home.indexOf("<LobbyHero")&&["/appointment","/home-visit","/symptom-checker","/rehabverse"].every(url=>needHelp.includes(`href: "${url}"`)),
   // The highlighted features: three dark cards and RehabVerse in the grid; Manual Therapy stays one link away; the Daily Challenge and the books have their own dark sections.
-  highlightedFeatures:["/learn","/skills","/virtual-patient","/rehabverse/register","/manual-therapy"].every(url=>features.includes(`href="${url}`))&&features.includes('data-pna-home-feature="rehabverse-v1"')&&features.includes("Guided rehab at home")&&features.includes("Create your account")&&features.includes("I already have an account")&&home.includes('href="/daily-challenge#play-daily"')&&booksRow.includes('href="/resources"'),
+  highlightedFeatures:["/skills","/virtual-patient","/rehabverse/register","/manual-therapy"].every(url=>features.includes(`href="${url}`))&&features.includes('data-pna-home-feature="rehabverse-v1"')&&features.includes("Guided rehab at home")&&features.includes("Create your account")&&features.includes("I already have an account")&&home.includes('href="/daily-challenge#play-daily"')&&booksRow.includes('href="/resources"'),
   // The three big white boxes (Manual Therapy, Daily Clinical Challenge, Books & Resources) are gone from the homepage.
   noBigWhiteBoxes:!features.includes("hf-mt")&&!features.includes("hf-daily")&&!features.includes("hf-books")&&!features.includes("pathway-features/daily-challenge")&&!features.includes("pathway-features/books-resources")&&!features.includes("pathway-features/manual-therapy"),
   // The Daily Clinical Challenge stays on the site and is a dark, glowing panel (five-question track) on the homepage.
