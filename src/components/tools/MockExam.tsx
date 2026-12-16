@@ -77,7 +77,9 @@ export function MockExam() {
   function start() {
     if (!pool) return;
     const src = topic === "All" ? pool : pool.filter((q) => q.topic === topic);
-    const chosen = shuffle(src).slice(0, count).map((q) => ({ q, order: shuffle(q.options.map((_, k) => k)) }));
+    const order = topics.map(([n]) => n);
+    const picked = shuffle(src).slice(0, count).sort((a, b) => order.indexOf(a.topic) - order.indexOf(b.topic));
+    const chosen = picked.map((q) => ({ q, order: shuffle(q.options.map((_, k) => k)) }));
     finished.current = false;
     setItems(chosen);
     setPicked(chosen.map(() => null));
