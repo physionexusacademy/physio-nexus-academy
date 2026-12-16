@@ -2085,6 +2085,8 @@ export const teacherPaths: TeacherPath[] = [
       { id: "jt-10", kind: "lesson", lesson: "costochondritis-and-tietze-syndrome-chest-wall-pain-after-the-heart-is-cleared" },
       { id: "jt-11", kind: "lesson", lesson: "long-head-of-biceps-the-tendon-that-runs-inside-the-shoulder" },
       { id: "jt-12", kind: "lesson", lesson: "sinus-tarsi-syndrome-the-hidden-pain-after-an-ankle-sprain" },
+      { id: "jt-13", kind: "lesson", lesson: "osgood-schlatter-and-growth-plate-traction-injuries-in-young-athletes" },
+      { id: "jt-14", kind: "lesson", lesson: "hallux-rigidus-and-the-stiff-big-toe-that-changes-the-whole-gait" },
       {
         id: "jt-m",
         kind: "mission",
