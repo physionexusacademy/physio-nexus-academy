@@ -111,7 +111,8 @@ export function ExamPrep() {
         await loadSections(SECTIONS.map((s) => s.id));
         const total = Math.min(exam.questions, manifest.total);
         const want = allocate(total, manifest);
-        chosen = shuffle(SECTIONS.flatMap((s) => shuffle(cache.current[s.id]).slice(0, want[s.id])));
+        // one section after another (blueprint order), random inside each, so the paper reads in a sensible sequence
+        chosen = SECTIONS.flatMap((s) => shuffle(cache.current[s.id]).slice(0, want[s.id]));
       } else if (mode === "section") {
         await loadSections([section]);
         chosen = shuffle(cache.current[section]).slice(0, count);
@@ -121,7 +122,9 @@ export function ExamPrep() {
         // questions answered wrongly more than rightly first, then the ones never asked
         const wrong = all.filter((q) => stats[q.id] && stats[q.id][0] < stats[q.id][1]);
         const fresh = all.filter((q) => !stats[q.id]);
-        chosen = [...shuffle(wrong), ...shuffle(fresh)].slice(0, count);
+        const pick = [...shuffle(wrong), ...shuffle(fresh)].slice(0, count);
+        const rank = (x: QItem) => SECTIONS.findIndex((sc) => x.id.startsWith(sc.id + "-"));
+        chosen = pick.sort((a, b) => rank(a) - rank(b));
       }
       if (!chosen.length) {
         setErr(true);
@@ -199,7 +202,7 @@ export function ExamPrep() {
     return (
       <main className="tl">
         <div className="tl-row" style={{ justifyContent: "space-between" }}>
-          <span className="tl-muted">{t("Question", "Sawal")} {i + 1} / {items.length} · {q.t}</span>
+          <span className="tl-muted">{t("Question", "Sawal")} {i + 1} / {items.length} · {SECTIONS.find((sc) => q.id.startsWith(sc.id + "-"))?.name ?? ""} · {q.t}</span>
           {mode === "mock" && <b aria-live="off">{fmt(Math.max(0, left))}</b>}
         </div>
         <div className="tl-bar" aria-hidden="true"><i style={{ width: `${((i + 1) / items.length) * 100}%` }} /></div>
