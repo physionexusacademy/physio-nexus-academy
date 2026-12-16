@@ -39,6 +39,7 @@ export const PLACE_UR: Record<string, { label?: string; description: string }> =
   "/resources": { label: "Books aur Resources", description: "Books, PDFs aur study material" },
   "/skills": { description: "MMT, goniometry, neuro exam aur bohat kuch — beginner se expert tak" },
   "/virtual-patient": { description: "3D patient ko examine karein, diagnose karein, OSCE score payein" },
+  "/exam-prep": { description: "DHA / SCFHS / Gulf license ki practice: bara question bank, timed mock, kamzor concept ka lesson" },
   "/mock-exam": { description: "Topic-wise timed exam, kamzor topics aur dohrane ke lessons" },
   "/study-plan": { description: "Aap ke maqsad aur waqt ke hisaab se din ba din plan" },
   "/exercise-builder": { description: "Ghar ka programme banayein, print karein ya WhatsApp par bhejein" },
