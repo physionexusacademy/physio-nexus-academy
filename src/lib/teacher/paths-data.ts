@@ -2006,6 +2006,7 @@ export const teacherPaths: TeacherPath[] = [
       { id: "cg-4", kind: "lesson", lesson: "autonomic-dysreflexia-the-spinal-cord-injury-emergency-every-physio-must-know" },
       { id: "cg-5", kind: "lesson", lesson: "developmental-dysplasia-of-the-hip-in-babies-ortolani-barlow-and-the-pavlik-harness" },
       { id: "cg-6", kind: "lesson", lesson: "toe-walking-and-w-sitting-what-is-normal-and-what-is-a-red-flag" },
+      { id: "cg-7", kind: "lesson", lesson: "mirror-therapy-using-the-good-side-to-teach-the-brain" },
       {
         id: "cg-m",
         kind: "mission",
@@ -2040,6 +2041,8 @@ export const teacherPaths: TeacherPath[] = [
       { id: "tt-4", kind: "lesson", lesson: "whole-body-vibration-and-local-vibration-in-rehabilitation-who-gains" },
       { id: "tt-5", kind: "lesson", lesson: "cold-water-immersion-and-contrast-baths-do-ice-baths-help-recovery" },
       { id: "tt-6", kind: "lesson", lesson: "handheld-dynamometry-and-isokinetic-testing-measuring-strength-instead-of-guessing" },
+      { id: "tt-7", kind: "lesson", lesson: "ischaemic-compression-and-spray-and-stretch-trigger-point-methods" },
+      { id: "tt-8", kind: "lesson", lesson: "suspension-training-trx-and-redcord-sling-based-rehab" },
       {
         id: "tt-m",
         kind: "mission",
@@ -2072,6 +2075,8 @@ export const teacherPaths: TeacherPath[] = [
       { id: "jt-3", kind: "lesson", lesson: "hoffa-fat-pad-the-pain-sensitive-cushion" },
       { id: "jt-4", kind: "lesson", lesson: "iliofemoral-ligament-the-strongest-ligament-that-protects-your-hip" },
       { id: "jt-5", kind: "lesson", lesson: "suboccipital-muscles-the-small-muscles-behind-big-headaches" },
+      { id: "jt-6", kind: "lesson", lesson: "anterior-interosseous-nerve-the-ok-sign-that-exposes-it" },
+      { id: "jt-7", kind: "lesson", lesson: "gluteal-tendinopathy-the-side-hip-pain-that-is-not-bursitis" },
       {
         id: "jt-m",
         kind: "mission",
