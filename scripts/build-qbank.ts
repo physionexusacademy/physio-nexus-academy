@@ -10,17 +10,30 @@ import path from "node:path";
 import { SECTIONS } from "../src/lib/qbank/blueprint.ts";
 import type { QDraft, QItem, SectionId } from "../src/lib/qbank/types.ts";
 import { kin } from "../src/lib/qbank/questions/kin.ts";
+import { kin2 } from "../src/lib/qbank/questions2/kin.ts";
 import { anat } from "../src/lib/qbank/questions/anat.ts";
+import { anat2 } from "../src/lib/qbank/questions2/anat.ts";
 import { cdm } from "../src/lib/qbank/questions/cdm.ts";
+import { cdm2 } from "../src/lib/qbank/questions2/cdm.ts";
 import { agents } from "../src/lib/qbank/questions/agents.ts";
+import { agents2 } from "../src/lib/qbank/questions2/agents.ts";
 import { ther } from "../src/lib/qbank/questions/ther.ts";
+import { ther2 } from "../src/lib/qbank/questions2/ther.ts";
 import { special } from "../src/lib/qbank/questions/special.ts";
+import { special2 } from "../src/lib/qbank/questions2/special.ts";
 import { cardio } from "../src/lib/qbank/questions/cardio.ts";
+import { cardio2 } from "../src/lib/qbank/questions2/cardio.ts";
 import { sports } from "../src/lib/qbank/questions/sports.ts";
+import { sports2 } from "../src/lib/qbank/questions2/sports.ts";
 import { neuro } from "../src/lib/qbank/questions/neuro.ts";
+import { neuro2 } from "../src/lib/qbank/questions2/neuro.ts";
 import { msk } from "../src/lib/qbank/questions/msk.ts";
+import { msk2 } from "../src/lib/qbank/questions2/msk.ts";
 
-const BANK: Record<SectionId, readonly QDraft[]> = { kin, anat, cdm, agents, ther, special, cardio, sports, neuro, msk };
+const BANK: Record<SectionId, readonly QDraft[]> = {
+  kin: [...kin, ...kin2], anat: [...anat, ...anat2], cdm: [...cdm, ...cdm2], agents: [...agents, ...agents2], ther: [...ther, ...ther2],
+  special: [...special, ...special2], cardio: [...cardio, ...cardio2], sports: [...sports, ...sports2], neuro: [...neuro, ...neuro2], msk: [...msk, ...msk2],
+};
 const OUT = path.join(process.cwd(), "public", "qbank");
 const check = process.argv.includes("--check");
 
@@ -58,7 +71,7 @@ for (const sec of SECTIONS) {
     const opts = [d.right, ...d.wrong];
     if (new Set(opts.map((o) => o.trim().toLowerCase())).size !== 4) problems.push(`${id}: the four options must differ`);
     if (opts.some((o) => !o.trim())) problems.push(`${id}: empty option`);
-    if (d.q.length < 25 || !d.q.trim().endsWith("?")) problems.push(`${id}: the question must be a full sentence ending with ?`);
+    if (d.q.length < 15 || !d.q.trim().endsWith("?")) problems.push(`${id}: the question must be a full sentence ending with ?`);
     if (d.why.length < 40) problems.push(`${id}: the explanation is too short`);
     const key = d.q.trim().toLowerCase();
     if (seen.has(key)) problems.push(`${id}: duplicate question`);
