@@ -54,7 +54,7 @@ function link(sec: (typeof SECTIONS)[number], d: QDraft): Array<[string, string]
     lessons.map((l, i) => ({ l, s: inArea && !sec.areas.includes(l.area) ? 0 : score(i) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 2);
   let top = pick(true);
   if (!top.length || top[0].s < 6) top = pick(false);
-  return top.filter((x, i) => x.s >= 6 && x.s >= top[0].s * 0.6 && i < 2).map((x) => [x.l.slug, x.l.title] as [string, string]);
+  return top.filter((x, i) => x.s >= 9 && x.s >= top[0].s * 0.6 && i < 2).map((x) => [x.l.slug, x.l.title] as [string, string]);
 }
 
 const hash = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
