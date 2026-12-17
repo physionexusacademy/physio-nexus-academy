@@ -5,6 +5,7 @@ import { HomeDailyBoard } from "@/components/home/HomeDailyBoard";
 import { DailyChallengeCountdown } from "@/components/daily-challenge/DailyChallengeCountdown";
 import { LobbyHero } from "@/components/home/LobbyHero";
 import { PremiumPathwayBrowser } from "@/components/home/PremiumPathwayBrowser";
+import { HomeMystery } from "@/components/home/HomeMystery";
 import { HomeBodyLab } from "@/components/home/HomeBodyLab";
 import { HomeNeedHelp } from "@/components/home/HomeNeedHelp";
 import { HomeFeaturesTop } from "@/components/home/HomeFeatures";
@@ -144,6 +145,8 @@ export default function HomePage() {
 
       {/* "I'm a student / physiotherapist / I need physiotherapy": the first choice a new visitor makes, straight after the hero */}
       <PremiumPathwayBrowser showAtlas={atlasPublished} />
+
+      <HomeMystery />
 
       <HomeBodyLab />
 
