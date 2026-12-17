@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { motionReduced } from "@/lib/motion";
 import { Heart, RotateCcw, Share2 } from "lucide-react";
 import { GameBoard, ScoreSubmit, loadStore, shareScore, useBeep, useTx } from "./GameKit";
 import { MAX_GATES, START_LIVES, makeDeck, multiplier, pointsFor, speedFor, type Gate, type NerveData } from "@/lib/games/nerve-logic";
@@ -95,7 +96,7 @@ export default function NerveRunner() {
     const c = cv.current; if (!c) return;
     const ctx = c.getContext("2d"); if (!ctx) return;
     let raf = 0, last = performance.now();
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const reduce = motionReduced();
     const sc = (p: number) => 0.3 + 0.7 * p * p; // perspective scale
     const gy = (s: number) => VY + (H * 0.96 - VY) * s;
     const frame = (now: number) => {
