@@ -1,0 +1,44 @@
+/* Mystery Patient: its own dark palette so nothing depends on the site theme. */
+.my-page{color:#cbd5e1;background:#0b1220;padding-bottom:120px;min-height:70vh}
+.my-hero,.my-wrap{width:min(720px,calc(100% - 32px));margin-inline:auto}
+.my-hero{padding:36px 0 8px}
+.my-page h1,.my-page h2{color:#f1f5f9;-webkit-text-fill-color:#f1f5f9;background:none}
+.my-hero h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:.35em 0;letter-spacing:-.02em}
+.my-hero p{color:#94a3b8;line-height:1.7}
+.my-eyebrow{display:inline-flex;gap:.45em;align-items:center;font-weight:800;color:#fbbf24;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.my-eyebrow svg{width:1.1em;height:1.1em}
+.my-wrap{padding-top:14px}
+.my-stats{display:flex;flex-wrap:wrap;gap:10px}
+.my-stats span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#1b2a46;border:1px solid rgba(148,163,184,.25);font-size:.9rem}
+.my-stats svg{width:16px;height:16px;color:#fbbf24}
+.my-stats b{color:#f1f5f9}
+.my-mode{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);color:#fde68a}
+.my-mode button{background:none;border:0;color:#5eead4;text-decoration:underline;cursor:pointer;font:inherit;min-height:44px}
+.my-clues{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.my-clues li{display:grid;gap:4px;padding:14px 16px;border-radius:14px;background:linear-gradient(180deg,#1b2a46,#142037);border:1px solid rgba(148,163,184,.22);line-height:1.55}
+.my-clues li b{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#5eead4}
+.my-clues li span{color:#e2e8f0;font-size:1.02rem}
+.my-new{border-color:#fbbf24!important;box-shadow:0 0 0 3px rgba(251,191,36,.15);animation:my-pop .35s ease-out}
+.my-locked{opacity:.45}
+@keyframes my-pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.my-new{animation:none}}
+.my-guesses{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.my-guesses li{padding:6px 12px;border-radius:999px;font-weight:700;font-size:.9rem}
+.my-bad{background:rgba(248,113,113,.15);color:#fca5a5;border:1px solid rgba(248,113,113,.4)}
+.my-ok{background:rgba(45,212,191,.16);color:#5eead4;border:1px solid rgba(45,212,191,.5)}
+.my-guess{margin-top:18px;display:grid;gap:8px}
+.my-guess label{font-weight:800;color:#f1f5f9}
+.my-guess input{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(148,163,184,.4);background:#0f172a;color:#f1f5f9;font-size:1rem}
+.my-opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.my-opts button{width:100%;min-height:46px;text-align:left;padding:0 14px;border-radius:12px;border:1px solid rgba(148,163,184,.3);background:#1b2a46;color:#e2e8f0;font-size:1rem;cursor:pointer}
+.my-opts button:hover,.my-opts button:focus-visible{border-color:#2dd4bf;outline:none}
+.my-hint,.my-fine{color:#94a3b8;font-size:.85rem;line-height:1.55}
+.my-end{margin-top:18px;padding:18px;border-radius:16px;background:#142037;border:1px solid rgba(45,212,191,.4)}
+.my-end h2{margin:0 0 6px;font-size:1.4rem}
+.my-ans strong{color:#5eead4}
+.my-share{white-space:pre-wrap;margin:12px 0;padding:12px 14px;border-radius:12px;background:#0f172a;border:1px dashed rgba(148,163,184,.4);color:#e2e8f0;font:inherit;line-height:1.6}
+.my-actions{display:flex;flex-wrap:wrap;gap:10px}
+.my-btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:0;background:#2dd4bf;color:#06201c;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none}
+.my-btn svg{width:18px;height:18px}
+.my-alt{background:#1b2a46;color:#e2e8f0;border:1px solid rgba(148,163,184,.35)}
+.my-err{color:#fca5a5;font-weight:700}

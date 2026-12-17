@@ -72,6 +72,8 @@ jobs:
         run: npm run validate:body-lab-coach
       - name: Validate Body Lab accuracy (noise, margins, quality warnings)
         run: npm run validate:body-lab-accuracy
+      - name: Validate Mystery Patient game (six clues, two languages, real lessons, no leaked answers)
+        run: npm run validate:mystery
       - name: Validate clinical calculators
         run: npm run validate:calculators
       - name: Validate patient handouts

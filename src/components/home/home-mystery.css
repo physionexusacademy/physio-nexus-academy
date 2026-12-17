@@ -1,0 +1,16 @@
+/* Homepage: Mystery Patient card. Dark, amber accent, no animation. */
+.hmy{padding:28px 0 8px}
+.hmy-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center;padding:clamp(22px,3.4vw,40px);border-radius:28px;color:#eaf6ff;background:radial-gradient(110% 120% at 0% 100%,#5a3a06 0%,#1a1630 55%,#0a0f22 100%);border:1px solid rgba(251,191,36,.4);box-shadow:0 34px 80px -46px rgba(251,191,36,.6)}
+.hmy-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 13px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fde68a;background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.5)}
+.hmy h2{margin:14px 0 0;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.06;font-weight:800;letter-spacing:-.025em;color:#fff}
+.hmy-sub{display:block;margin-top:8px;font-size:clamp(1.02rem,1.7vw,1.3rem);font-weight:700;letter-spacing:0;color:#fbbf24}
+.hmy-copy p{margin:14px 0 0;max-width:36rem;line-height:1.65;color:#d5dbe8}
+.hmy-cta{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.hmy-note{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:#fcd34d}
+.hmy-demo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hmy-demo li{padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-size:.92rem;color:#e8eefc}
+.hmy-demo b{display:block;font-size:.68rem;letter-spacing:.1em;color:#5eead4;margin-bottom:2px}
+.hmy-lock{opacity:.5}
+.hmy-demo .hmy-score{text-align:center;font-weight:800;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.45);letter-spacing:.08em}
+.hmy a:focus-visible{outline:3px solid #3cc8ff;outline-offset:3px;border-radius:12px}
+@media (max-width:760px){.hmy-card{grid-template-columns:1fr}}

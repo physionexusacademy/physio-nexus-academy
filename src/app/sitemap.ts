@@ -47,6 +47,7 @@ const routes = [
   "/exercise-builder",
   "/health-calculators/bmi",
   "/health-calculators/clinical",
+  "/mystery",
   "/body-lab",
   "/body-lab/gait",
   "/body-lab/movement",
