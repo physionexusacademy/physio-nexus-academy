@@ -1,0 +1,16 @@
+/* Homepage: Body Lab card. Dark panel, no animation. */
+.hbl { padding: 28px 0 8px; }
+.hbl-card { padding: clamp(22px, 3.4vw, 40px); border-radius: 28px; color: #eaf6ff; background: radial-gradient(110% 120% at 100% 0%, #0b4a52 0%, #071a33 58%, #050f22 100%); border: 1px solid rgba(46, 230, 214, .38); box-shadow: 0 34px 80px -46px rgba(46, 230, 214, .6); }
+.hbl-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 13px; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8ff3e8; background: rgba(46, 230, 214, .12); border: 1px solid rgba(46, 230, 214, .5); }
+.hbl h2 { margin: 14px 0 0; font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.06; font-weight: 800; letter-spacing: -.025em; color: #fff; }
+.hbl-sub { display: block; margin-top: 8px; font-size: clamp(1.02rem, 1.7vw, 1.3rem); font-weight: 700; letter-spacing: 0; color: #5eead4; }
+.hbl-lead { margin: 14px 0 0; max-width: 46rem; line-height: 1.65; color: #c4d6e8; }
+.hbl-tools { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.hbl-tools a { display: flex; flex-direction: column; gap: 2px; min-height: 56px; padding: 11px 14px; border-radius: 14px; text-decoration: none; color: #eaf6ff; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); }
+.hbl-tools a:hover { border-color: rgba(46, 230, 214, .7); background: rgba(46, 230, 214, .1); }
+.hbl-tools b { font-size: .92rem; }
+.hbl-tools span { font-size: .78rem; color: #9db4cc; }
+.hbl-cta { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.hbl-note { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 700; color: #7be7c4; }
+.hbl-fine { margin: 12px 0 0; font-size: .8rem; color: #93a9c1; }
+.hbl a:focus-visible { outline: 3px solid #3cc8ff; outline-offset: 3px; border-radius: 12px; }
