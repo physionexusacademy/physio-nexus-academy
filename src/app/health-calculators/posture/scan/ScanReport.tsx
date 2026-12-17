@@ -11,6 +11,7 @@ import { BAND_TEXT, METRIC_TEXT, NEXT_STEPS, type Bi } from "@/lib/posture/text"
 import { BEND_NOTE_TEXT, BEND_TEXT, COMPARE_TEXT, FACTORS, REGION_FACTORS, REGION_TEXT, REPORT_SAFE, SEVERITY_TEXT, VIEW_TEXT, type FactorId } from "@/lib/posture/scan-text";
 import type { SkeletonApi, ViewerLabels } from "@/components/posture/SkeletonViewer";
 import { PDF_TEXT, directionOf, glanceLines } from "@/lib/posture/report-text";
+import { saveSection } from "@/lib/bodylab/store";
 import { canSharePdf, downloadPdf, pdfFileName, sharePdf, toJpeg } from "./pdf-client";
 
 const SkeletonViewer = dynamic(() => import("@/components/posture/SkeletonViewer"), { ssr: false, loading: () => <div className="sv-load" aria-busy="true" /> });
@@ -126,6 +127,17 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
       footer: L(PDF_TEXT.footer), pageWord: L(PDF_TEXT.page),
     });
     return { bytes, name: pdfFileName(pdfName) };
+  };
+  const [labSaved, setLabSaved] = useState<"idle" | "ok" | "no">("idle");
+  const addToLab = () => {
+    const unitOf = (id: PostureMetricId) => (metricDef(id).unit === "deg" ? "°" : "%");
+    const ok = saveSection({
+      id: `posture-${at}`, tool: "posture", at,
+      title: { en: who.trim() ? `Scan for ${who.trim()}` : "Four-view scan", ur: who.trim() ? `${who.trim()} ka scan` : "Chaar view ka scan" },
+      summary: glanceLines({ severities, label: (r) => REGION_TEXT[r].label.en, lang: "en" }).map((en, i) => ({ en, ur: glanceLines({ severities, label: (r) => REGION_TEXT[r].label.ur, lang: "ur" })[i] ?? en })),
+      metrics: metricIds.map((id) => { const c = summary[id]!; return { label: METRIC_TEXT[id].label, value: `${c.value}${unitOf(id)}`, margin: `± ${c.plusMinus}${unitOf(id)}` }; }),
+    });
+    setLabSaved(ok ? "ok" : "no");
   };
   const onDownload = async () => {
     setPdfState("making");
@@ -321,6 +333,8 @@ export default function ScanReport({ captures, photos, onAgain, onMore }: { capt
           )}
         </div>
         <div className="ps-row" data-print-hide>
+          <button type="button" className="ps-btn ps-ghost" onClick={addToLab}><FileText aria-hidden="true" /> {labSaved === "ok" ? t({ en: "Added to Body Lab", ur: "Body Lab mein shamil" }) : t({ en: "Add to Body Lab report", ur: "Body Lab report mein shamil karein" })}</button>
+          {labSaved === "ok" && <Link className="ps-btn ps-ghost" href="/body-lab">{t({ en: "Open Body Lab", ur: "Body Lab kholein" })}</Link>}
           <button type="button" className="ps-btn" onClick={onDownload} disabled={pdfState === "making"}><Download aria-hidden="true" /> {t(pdfState === "making" ? PDF_TEXT.making : PDF_TEXT.download)}</button>
           {canShare && <button type="button" className="ps-btn ps-ghost" onClick={onShare} disabled={pdfState === "making"}><Share2 aria-hidden="true" /> {t(PDF_TEXT.share)}</button>}
         </div>

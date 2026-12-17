@@ -1,0 +1,36 @@
+/* Body Lab is a dark page in both site themes: its own colours, so nothing depends on the theme switch. */
+.bl-page{color:#cbd5e1;background:#0b1220;padding-bottom:120px;min-height:70vh}
+.bl-hero,.bl-wrap{width:min(980px,calc(100% - 32px));margin-inline:auto}
+.bl-hero{padding:36px 0 8px}
+.bl-page h1,.bl-page h2,.bl-page h3{color:#f1f5f9;-webkit-text-fill-color:#f1f5f9;background:none}
+.bl-hero h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:.35em 0;letter-spacing:-.02em}
+.bl-hero p{color:#94a3b8;line-height:1.7;max-width:680px}
+.bl-eyebrow{display:inline-flex;gap:.45em;align-items:center;font-weight:800;color:#5eead4;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.bl-eyebrow svg{width:1.1em;height:1.1em}
+.bl-wrap h2{display:flex;gap:.45em;align-items:center;font-size:1.25rem;margin:1.7em 0 .7em}
+.bl-wrap h2 svg{width:1.1em;height:1.1em;color:#2dd4bf}
+.bl-grid{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.bl-card{border:1px solid rgba(148,163,184,.2);border-radius:16px;padding:16px;background:linear-gradient(180deg,#1b2a46,#142037);display:flex;flex-direction:column;gap:8px}
+.bl-card h3{margin:0;font-size:1.05rem}
+.bl-card p{margin:0;color:#aab6c8;font-size:.92rem;flex:1;line-height:1.5}
+.bl-card.is-soon{background:#101a2d;opacity:.9}
+.bl-soon{font-size:.8rem;font-weight:700;color:#7d8aa0}
+.bl-btn{display:inline-flex;gap:.4em;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:12px;background:#2dd4bf;color:#04122a;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:800}
+.bl-btn:disabled{opacity:.45;cursor:not-allowed}
+.bl-btn svg{width:1.1em;height:1.1em}
+.bl-main{margin-top:14px}
+.bl-results{border:1px solid rgba(148,163,184,.2);border-radius:16px;padding:4px 16px 18px;background:#121c31}
+.bl-empty{color:#aab6c8;line-height:1.6}
+.bl-list{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:6px}
+.bl-list li{display:flex;gap:8px;align-items:center;background:#1b2a46;border:1px solid rgba(148,163,184,.16);border-radius:12px;padding:6px 10px}
+.bl-list label{flex:1;display:flex;gap:10px;align-items:center;min-height:46px;cursor:pointer;color:#e2e8f0}
+.bl-list input{width:20px;height:20px;accent-color:#2dd4bf;flex:none}
+.bl-list em{color:#7d8aa0;font-size:.8rem;margin-left:.5em;font-style:normal}
+.bl-ico{width:44px;height:44px;border:0;background:transparent;border-radius:10px;cursor:pointer;color:#cbd5e1;flex:none}
+.bl-ico:hover{background:rgba(148,163,184,.15)}
+.bl-ico svg{width:20px;height:20px}
+.bl-form{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.bl-form label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:700;color:#cbd5e1}
+.bl-form input,.bl-form select{min-height:46px;padding:0 12px;border:1px solid rgba(148,163,184,.35);border-radius:10px;font:inherit;background:#0b1220;color:#f1f5f9}
+.bl-err{color:#fca5a5;font-weight:700}
+.bl-page a:focus-visible,.bl-page button:focus-visible,.bl-page input:focus-visible,.bl-page select:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
