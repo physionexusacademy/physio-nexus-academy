@@ -6,6 +6,7 @@ import { DailyChallengeCountdown } from "@/components/daily-challenge/DailyChall
 import { LobbyHero } from "@/components/home/LobbyHero";
 import { PremiumPathwayBrowser } from "@/components/home/PremiumPathwayBrowser";
 import { HomeMystery } from "@/components/home/HomeMystery";
+import { HomeGames } from "@/components/home/HomeGames";
 import { HomeBodyLab } from "@/components/home/HomeBodyLab";
 import { HomeNeedHelp } from "@/components/home/HomeNeedHelp";
 import { HomeFeaturesTop } from "@/components/home/HomeFeatures";
@@ -147,6 +148,8 @@ export default function HomePage() {
       <PremiumPathwayBrowser showAtlas={atlasPublished} />
 
       <HomeMystery />
+
+      <HomeGames />
 
       <HomeBodyLab />
 
