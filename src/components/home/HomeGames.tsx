@@ -10,13 +10,12 @@ export function HomeGames() {
         <div className="hgm-head">
           <span className="hgm-badge"><Gamepad2 className="h-3.5 w-3.5" aria-hidden="true" /> <Ur en="PNA Games · Free" ur="PNA Games · Free" /></span>
           <h2 id="hgm-title"><Ur en="Learn by playing" ur="Khelte khelte seekhein" /></h2>
-          <p><Ur en="Four quick games built on real clinical content. Beat your best, climb the leaderboard and challenge a friend." ur="Asal clinical content par bane chaar tez games. Apna best todein, leaderboard par chadhein aur dost ko challenge karein." /></p>
+          <p><Ur en="Three quick games built on real clinical content. Beat your best, climb the leaderboard and challenge a friend." ur="Asal clinical content par bane teen tez games. Apna best todein, leaderboard par chadhein aur dost ko challenge karein." /></p>
         </div>
         <div className="hgm-grid">
           <a className="hgm-tile" href="/games/nerve-runner"><span className="hgm-em" aria-hidden="true">⚡</span><h3>Nerve Runner</h3><p><Ur en="Run down the nerve and steer to the right one for each muscle or sign." ur="Nerve mein daudein aur har muscle ya sign ke liye sahi nerve chunein." /></p><span className="hgm-go"><Ur en="Play" ur="Khelein" /> <ArrowRight className="h-4 w-4" aria-hidden="true" /></span></a>
-          <a className="hgm-tile" href="/games/reflex-hammer"><span className="hgm-em" aria-hidden="true">🔨</span><h3>Reflex Hammer</h3><p><Ur en="Tap the tendon, time the strike, grade the reflex from 0 to 4+." ur="Tendon par tap karein, strike ka waqt chunein, reflex ko 0 se 4+ grade dein." /></p><span className="hgm-go"><Ur en="Play" ur="Khelein" /> <ArrowRight className="h-4 w-4" aria-hidden="true" /></span></a>
           <a className="hgm-tile" href="/games/boss-battle"><span className="hgm-em" aria-hidden="true">⚔️</span><h3>Disease Boss Battle</h3><p><Ur en="Choose the right treatment cards to beat each condition. Avoid the harmful ones." ur="Har bimari ko harane ke liye sahi ilaaj ke cards chunein. Nuksan deh se bachein." /></p><span className="hgm-go"><Ur en="Play" ur="Khelein" /> <ArrowRight className="h-4 w-4" aria-hidden="true" /></span></a>
-          <a className="hgm-tile" href="/games/neuro-clinic"><span className="hgm-em" aria-hidden="true">🧠</span><h3>Neuro Clinic</h3><p><Ur en="Examine a 3D patient: power, dermatomes and reflexes. Find the nerve root level." ur="3D mareez ka muaina: taqat, dermatomes aur reflexes. Nerve root level dhoondein." /></p><span className="hgm-go"><Ur en="Play" ur="Khelein" /> <ArrowRight className="h-4 w-4" aria-hidden="true" /></span></a>
+          <a className="hgm-tile" href="/games/neuro-clinic"><span className="hgm-em" aria-hidden="true">🧠</span><h3>Neuro Exam</h3><p><Ur en="Examine a 3D patient: power, dermatomes and reflexes. Find the nerve root level." ur="3D mareez ka muaina: taqat, dermatomes aur reflexes. Nerve root level dhoondein." /></p><span className="hgm-go"><Ur en="Play" ur="Khelein" /> <ArrowRight className="h-4 w-4" aria-hidden="true" /></span></a>
         </div>
       </div>
     </section>

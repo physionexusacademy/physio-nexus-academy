@@ -7,9 +7,7 @@ import { LobbyHero } from "@/components/home/LobbyHero";
 import { PremiumPathwayBrowser } from "@/components/home/PremiumPathwayBrowser";
 import { HomeMystery } from "@/components/home/HomeMystery";
 import { HomeGames } from "@/components/home/HomeGames";
-import { HomeBodyLab } from "@/components/home/HomeBodyLab";
 import { HomeNeedHelp } from "@/components/home/HomeNeedHelp";
-import { HomeFeaturesTop } from "@/components/home/HomeFeatures";
 import { HomeTestimonials } from "@/components/home/HomeTestimonials";
 import { HomeFounder } from "@/components/home/HomeFounder";
 import { Ur } from "@/components/Ur";
@@ -151,11 +149,9 @@ export default function HomePage() {
 
       <HomeGames />
 
-      <HomeBodyLab />
 
       <HomeNeedHelp />
 
-      <HomeFeaturesTop />
 
       <section data-pna-home-flagship="daily-clinical-challenge-v2" className="hdc" aria-labelledby="pna-daily-flagship-title">
         <div className="container-content">

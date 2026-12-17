@@ -54,8 +54,8 @@ const zones=[
   "Workshops & Professional Growth","I Need Physiotherapy"
 ];
 const tests={
-  academyLobbyStructure:home.includes("<LobbyHero")&&home.includes("<HomeNeedHelp />")&&home.includes("<HomeFeaturesTop />")&&home.includes('<PremiumPathwayBrowser showAtlas={atlasPublished} />')&&home.includes("<HomeFounder />")&&home.includes("<HomeTestimonials />"),
-  lobbyOrder:(()=>{const at=(needle)=>home.indexOf(needle);const flagship=at('data-pna-home-flagship="daily-clinical-challenge-v2"');/* the owner's order: hero, "I am a ..." entrance cards, the patient strip, PNA Teacher + RehabVerse, the 3D Posture Scan, the Daily Challenge, the tools, then the founder and reviews */const order=[at("<LobbyHero"),at("<PremiumPathwayBrowser"),at("<HomeNeedHelp />"),at("<HomeFeaturesTop />"),flagship,at("<HomeFounder />"),at("<HomeTestimonials />")];return order.every((position,index)=>position>=0&&(index===0||position>order[index-1]));})(),
+  academyLobbyStructure:home.includes("<LobbyHero")&&home.includes("<HomeNeedHelp />")&&home.includes('<PremiumPathwayBrowser showAtlas={atlasPublished} />')&&home.includes("<HomeFounder />")&&home.includes("<HomeTestimonials />"),
+  lobbyOrder:(()=>{const at=(needle)=>home.indexOf(needle);const flagship=at('data-pna-home-flagship="daily-clinical-challenge-v2"');/* the owner's order: hero, "I am a ..." entrance cards, the patient strip, PNA Teacher + RehabVerse, the 3D Posture Scan, the Daily Challenge, the tools, then the founder and reviews */const order=[at("<LobbyHero"),at("<PremiumPathwayBrowser"),at("<HomeNeedHelp />"),flagship,at("<HomeFounder />"),at("<HomeTestimonials />")];return order.every((position,index)=>position>=0&&(index===0||position>order[index-1]));})(),
   noDuplicatedFeatureWall:!home.includes("portalActions.map")&&!home.includes("portalGroups.map")&&!home.includes("pna-home-zones"),
   allOriginalPathsPreserved:mandatoryPaths.every(url=>hrefs.includes(url)),
   retiredWeeklyQuizGone:!hrefs.includes("/clinical-quiz")&&!home.includes("/clinical-quiz"),

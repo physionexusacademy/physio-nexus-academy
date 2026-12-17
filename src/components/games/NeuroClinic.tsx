@@ -62,7 +62,7 @@ export default function NeuroClinic() {
     setScore((s) => s + pts2); setDone((d) => [...d, { level: c.level, guess: g, used, points: pts2 }]); setPhase("result");
   };
   const next = () => { if (i + 1 >= CASES_PER_RUN) { setPhase("over"); setBest((b) => Math.max(b, score)); return; } setI(i + 1); reset(); setPhase("exam"); };
-  const share = () => shareScore(`🧠 Neuro Clinic on PNA: ${score} points, found ${done.filter((d) => d.level === d.guess).length}/${CASES_PER_RUN} lesion levels. Can you do better?`);
+  const share = () => shareScore(`🧠 Neuro Exam on PNA: ${score} points, found ${done.filter((d) => d.level === d.guess).length}/${CASES_PER_RUN} lesion levels. Can you do better?`);
   const tabs: [Tab, string][] = [["power", tx("Power", "Taqat")], ["pin", tx("Sensation", "Ehsaas")], ["reflex", tx("Reflexes", "Reflexes")]];
 
   return (
@@ -75,7 +75,7 @@ export default function NeuroClinic() {
       </div>
       {phase === "ready" && (
         <div className="gm-card">
-          <h2>{tx("Neuro Clinic", "Neuro Clinic")}</h2>
+          <h2>{tx("Neuro Exam", "Neuro Exam")}</h2>
           <ol className="gm-list">
             <li>{tx("Each patient has one irritated nerve root in the neck or low back. You must find which level.", "Har mareez ki gardan ya kamar mein aik nerve root pareshan hai. Aap ko level dhoondna hai.")}</li>
             <li>{tx("You have 7 tests: muscle power (myotomes), pin-prick at the key sensory points (dermatomes) and tendon reflexes.", "Aap ke paas 7 tests hain: muscle ki taqat (myotomes), key sensory points par pin (dermatomes) aur tendon reflexes.")}</li>
@@ -118,7 +118,7 @@ export default function NeuroClinic() {
       {phase === "over" && (
         <>
           <div className="gm-card">
-            <h2>{tx("Clinic finished!", "Clinic mukammal!")}</h2>
+            <h2>{tx("Exam finished!", "Exam mukammal!")}</h2>
             <p><b style={{ fontSize: "1.6rem" }}>{score}</b> {tx("points", "points")}</p>
             <div className="gm-row">
               <button type="button" className="gm-btn hot" onClick={start}><RotateCcw aria-hidden="true" style={{ width: 16, height: 16, verticalAlign: "-3px" }} /> {tx("Play again", "Dobara khelein")}</button>
