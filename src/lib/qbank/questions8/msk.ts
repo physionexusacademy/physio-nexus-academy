@@ -1,0 +1,12 @@
+import { Q } from "../types.ts";
+// Batch 8. APPEND ONLY.
+export const msk8 = [
+  Q("Hand", "Which injury results from a fall on a ski pole causing laxity of the thumb MCP joint?", "Ulnar collateral ligament tear", "Scaphoid fracture", "De Quervain tenosynovitis", "Trigger thumb", "Forced radial deviation stresses the ulnar collateral ligament of the thumb; complete tears may form a Stener lesion."),
+Q("Hand", "What is a Stener lesion?", "Adductor aponeurosis trapped between a torn thumb UCL and bone", "A fracture of the scaphoid waist", "Inflammation of the first dorsal compartment", "Dupuytren cord of the palm", "The trapped aponeurosis prevents healing of the ligament and usually needs surgery."),
+Q("Wrist", "Which clinical test is more typical for De Quervain tenosynovitis than for intersection syndrome?", "Finkelstein test", "Phalen test", "Tinel at the elbow", "Froment sign", "De Quervain involves the first dorsal compartment at the radial styloid, which is stressed by ulnar deviation with thumb flexed."),
+Q("Wrist", "Where is the tenderness in intersection syndrome?", "About 4-6 cm proximal to the wrist on the radial dorsal forearm", "At the anatomical snuffbox", "Over the pisiform", "Over the lunate dorsally", "This is where APL and EPB cross the radial extensors, giving swelling and sometimes crepitus."),
+Q("Foot", "Which footwear advice helps Morton's neuroma?", "Wide toe-box shoes with a metatarsal pad", "Narrow high-heeled shoes", "Barefoot on hard floors only", "Tight lace-up boots", "Wide shoes reduce the squeeze between the metatarsal heads and a pad spreads them behind the painful area."),
+Q("Foot", "Which test is used to reproduce the click and pain of Morton's neuroma?", "Mulder click test", "Thompson test", "Windlass test", "Anterior drawer", "Squeezing the metatarsal heads while pressing the web space compresses the nerve and may produce a click."),
+Q("Elbow", "Which condition can mimic carpal tunnel but present with forearm ache and negative wrist tests?", "Pronator teres syndrome", "Cubital tunnel syndrome", "Lateral epicondylalgia", "Olecranon bursitis", "Median nerve compression in the proximal forearm causes thenar numbness and forearm discomfort with normal wrist provocation tests."),
+Q("Hand", "What is the usual splint for a partial thumb UCL sprain?", "Thumb spica splint for about 4 weeks", "Elbow cast for 6 weeks", "No splint with heavy pinching", "Wrist drop splint", "Protecting the ligament in a spica splint allows healing before graded motion and pinch strengthening."),
+];
