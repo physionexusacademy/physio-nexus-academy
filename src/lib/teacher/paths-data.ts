@@ -2089,6 +2089,9 @@ export const teacherPaths: TeacherPath[] = [
       { id: "jt-14", kind: "lesson", lesson: "hallux-rigidus-and-the-stiff-big-toe-that-changes-the-whole-gait" },
       { id: "jt-15", kind: "lesson", lesson: "snapping-hip-syndrome-three-different-clicks-three-different-causes" },
       { id: "jt-16", kind: "lesson", lesson: "gamekeepers-thumb-the-ulnar-collateral-ligament-injury-that-weakens-pinch" },
+      { id: "jt-17", kind: "lesson", lesson: "mortons-neuroma-the-pebble-in-the-forefoot-that-is-a-nerve-not-a-bone" },
+      { id: "jt-18", kind: "lesson", lesson: "intersection-syndrome-the-forearm-squeak-above-the-wrist-that-is-not-de-quervain" },
+      { id: "jt-19", kind: "lesson", lesson: "pronator-teres-syndrome-the-median-nerve-squeeze-in-the-forearm-that-mimics-carpal-tunnel" },
       {
         id: "jt-m",
         kind: "mission",
