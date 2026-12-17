@@ -2087,6 +2087,8 @@ export const teacherPaths: TeacherPath[] = [
       { id: "jt-12", kind: "lesson", lesson: "sinus-tarsi-syndrome-the-hidden-pain-after-an-ankle-sprain" },
       { id: "jt-13", kind: "lesson", lesson: "osgood-schlatter-and-growth-plate-traction-injuries-in-young-athletes" },
       { id: "jt-14", kind: "lesson", lesson: "hallux-rigidus-and-the-stiff-big-toe-that-changes-the-whole-gait" },
+      { id: "jt-15", kind: "lesson", lesson: "snapping-hip-syndrome-three-different-clicks-three-different-causes" },
+      { id: "jt-16", kind: "lesson", lesson: "gamekeepers-thumb-the-ulnar-collateral-ligament-injury-that-weakens-pinch" },
       {
         id: "jt-m",
         kind: "mission",
