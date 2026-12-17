@@ -83,6 +83,152 @@ export const CAUSES: Record<string, CauseEntry> = {
     confirm: b("Measure knee flexion and extension range and test quadriceps and dorsiflexor strength.", "Knee flexion aur extension ki range napein aur quadriceps aur dorsiflexor ki taqat test karein."),
     lesson: "/learn/knee-and-patellofemoral-kinesiology", confidence: "low",
   },
+  squatShallow: {
+    fault: b("The squat stays shallow (the hips do not go down far)", "Squat gehra nahi hota (hips zyada neeche nahi jate)"),
+    possible: [
+      b("Limited ankle dorsiflexion (stiff calf or ankle joint)", "Ankle dorsiflexion ki kami (akri hui pindli ya ankle joint)"),
+      b("Stiff hips, or a hip joint that pinches at the front", "Akre hips, ya hip joint jo aage se chubhta hai"),
+      b("Pain or fear of bending the knees, or weak quadriceps", "Knees mudne se dard ya dar, ya kamzor quadriceps"),
+      b("Limited thoracic or shoulder mobility when arms are overhead", "Arms oopar hone par thoracic ya kandhe ki mobility ki kami"),
+    ],
+    confirm: b("Weight-bearing lunge test for ankle range, hip flexion range, and a pain check at the bottom.", "Ankle range ke liye weight-bearing lunge test, hip flexion range, aur neeche dard ka check."),
+    lesson: "/learn/ankle-and-foot-kinesiology", confidence: "low",
+  },
+  kneeValgus: {
+    fault: b("The knees drift inward during the squat", "Squat mein knees andar ki taraf jate hain"),
+    possible: [
+      b("Weak or late hip abductors and external rotators (gluteus medius and maximus)", "Kamzor ya dair se active hone wale hip abductors aur external rotators (gluteus medius aur maximus)"),
+      b("Limited ankle dorsiflexion, so the knee falls inward to go lower", "Ankle dorsiflexion ki kami jis ki wajah se knee andar girta hai"),
+      b("Foot pronation (flat foot) or tight adductors", "Foot pronation (flat foot) ya tight adductors"),
+      b("Learned movement habit with poor control", "Seekhi hui aadat jis mein control kamzor hai"),
+    ],
+    confirm: b("Single-leg squat and step-down, gluteal strength testing, and an ankle lunge test.", "Single-leg squat aur step-down, gluteal strength test, aur ankle lunge test."),
+    lesson: "/learn/patellofemoral-pain-assessment-and-management", confidence: "moderate",
+  },
+  hipShift: {
+    fault: b("The hips shift to one side at the bottom of the squat", "Squat ke neeche hips aik taraf shift ho jate hain"),
+    possible: [
+      b("Pain or stiffness in the hip, knee or ankle on the side the body moves away from", "Jis taraf se jism hat raha hai us taraf hip, knee ya ankle ka dard ya akrahat"),
+      b("Weakness on one side, so the stronger side takes more load", "Aik taraf ki kamzori, is liye mazboot taraf zyada bojh uthati hai"),
+      b("Different ankle or hip range between the two sides", "Dono taraf ankle ya hip ki range ka farq"),
+      b("Poor trunk and pelvic control", "Trunk aur pelvis ka kamzor control"),
+    ],
+    confirm: b("Compare hip, knee and ankle range and strength of both legs, and ask about pain.", "Dono taangon ke hip, knee aur ankle ki range aur taqat ka muqabla karein, aur dard poochein."),
+    lesson: "/learn/lumbopelvic-control-load-transfer-and-feedforward-activation", confidence: "low",
+  },
+  squatShoulderTilt: {
+    fault: b("One shoulder sits lower than the other during the squat", "Squat mein aik kandha dusre se neecha rehta hai"),
+    possible: [
+      b("A side-bend or hip shift of the trunk", "Trunk ka side-bend ya hip shift"),
+      b("Tight shoulder or chest muscles on one side", "Aik taraf kandhe ya seene ke muscles ki akrahat"),
+      b("Camera not level", "Camera ka seedha na hona"),
+    ],
+    confirm: b("Repeat with the camera level, then compare shoulder range of motion.", "Camera seedha rakh kar dobara karein, phir kandhe ki range ka muqabla karein."),
+    lesson: "/learn/shoulder-complex-kinesiology", confidence: "low",
+  },
+  squatLean: {
+    fault: b("The trunk leans far forward in the squat", "Squat mein trunk bohat aage jhukta hai"),
+    possible: [
+      b("Limited ankle dorsiflexion, so the body tips forward to keep balance", "Ankle dorsiflexion ki kami, balance ke liye jism aage jhukta hai"),
+      b("Weak quadriceps or a tight hip, so the hips load more than the knees", "Kamzor quadriceps ya tight hip, is liye bojh knees ke bajaye hips par"),
+      b("Weak back extensors or a long torso compared with the legs", "Kamzor back extensors ya taangon ke muqable lamba trunk"),
+    ],
+    confirm: b("Weight-bearing lunge test, quadriceps strength, and try a heel lift under the heels.", "Weight-bearing lunge test, quadriceps ki taqat, aur edi ke neeche heel lift laga kar dekhein."),
+    lesson: "/learn/hip-kinesiology", confidence: "low",
+  },
+  holdShort: {
+    fault: b("The single-leg stance could not be held for long", "Ek taang par khade hona der tak nahi ho saka"),
+    possible: [
+      b("Reduced balance control or ankle and hip stability", "Balance ya ankle aur hip stability ki kami"),
+      b("Weak gluteal or calf muscles on the stance leg", "Stance wali taang ke gluteal ya pindli ke muscles ki kamzori"),
+      b("Pain, fear of falling, or age-related balance change", "Dard, girne ka dar, ya umar ke sath balance ki tabdeeli"),
+    ],
+    confirm: b("Repeat each side with eyes open, then timed up-and-go and strength tests of the stance leg.", "Har taraf aankhein khuli rakh kar dobara karein, phir timed up-and-go aur stance wali taang ki taqat ke tests."),
+    lesson: "/learn/ageing-balance-and-gait", confidence: "low",
+  },
+  pelvicDrop: {
+    fault: b("The pelvis drops on the lifted-foot side during single-leg stance", "Ek taang par khade hone mein utha hua paon wali taraf pelvis gir jata hai"),
+    possible: [
+      b("Weak or tired gluteus medius on the stance leg (a Trendelenburg-type sign)", "Stance wali taang ka kamzor ya thaka hua gluteus medius (Trendelenburg jaisa ishara)"),
+      b("Hip pain or an unstable hip on the stance side", "Stance wali taraf hip ka dard ya ghair-mustahkam hip"),
+      b("Weak trunk side muscles or poor control", "Trunk ki side ke kamzor muscles ya kamzor control"),
+    ],
+    confirm: b("Trendelenburg test and manual muscle testing of gluteus medius.", "Trendelenburg test aur gluteus medius ka manual muscle test."),
+    lesson: "/learn/mmt-lower-limb-gluteals", confidence: "moderate",
+  },
+  stanceSway: {
+    fault: b("The trunk sways a lot over the standing leg", "Khade hue taang ke oopar trunk bohat hilta hai"),
+    possible: [
+      b("Compensation for weak hip abductors, leaning over the stance leg", "Kamzor hip abductors ki compensation, stance wali taang ki taraf jhukna"),
+      b("Poor balance reactions", "Balance ke reactions ki kami"),
+      b("Pain on the stance side", "Stance wali taraf dard"),
+    ],
+    confirm: b("Timed single-leg stance with the arms folded, and gluteus medius strength.", "Arms fold karke waqt ke sath ek taang par khade hona, aur gluteus medius ki taqat."),
+    lesson: "/learn/gluteal-muscles-and-their-roles", confidence: "low",
+  },
+  rom_knee: {
+    fault: b("Knee bending is less than the usual range", "Knee ka mudna aam range se kam hai"),
+    possible: [
+      b("Joint swelling or pain limiting the bend", "Soojan ya dard jo mudne ko rokta hai"),
+      b("Tight quadriceps or a stiff joint capsule", "Tight quadriceps ya akra hua joint capsule"),
+      b("Recent surgery or injury, or osteoarthritis", "Haal ka operation ya chot, ya osteoarthritis"),
+      b("Camera angle: the side view must be exactly side-on", "Camera angle: side view bilkul side se hona chahiye"),
+    ],
+    confirm: b("Measure with a goniometer, note the end-feel, and compare with the other knee.", "Goniometer se napein, end-feel note karein, aur doosre knee se muqabla karein."),
+    lesson: "/learn/goniometry-lower-limb", confidence: "low",
+  },
+  rom_elbow: {
+    fault: b("Elbow bending is less than the usual range", "Kohni ka mudna aam range se kam hai"),
+    possible: [
+      b("Pain, swelling or a stiff joint after injury", "Chot ke baad dard, soojan ya akra hua joint"),
+      b("Tight triceps or scar tissue around the elbow", "Tight triceps ya kohni ke gird scar tissue"),
+      b("Camera angle: the arm must move in the picture's plane", "Camera angle: bazoo picture ke plane mein hilna chahiye"),
+    ],
+    confirm: b("Goniometry of elbow flexion and a check of the end-feel on both arms.", "Elbow flexion ki goniometry aur dono bazuon ka end-feel check."),
+    lesson: "/learn/goniometry-upper-limb", confidence: "low",
+  },
+  rom_shoulderAbd: {
+    fault: b("Raising the arm out to the side is less than the usual range", "Bazoo side se oopar uthana aam range se kam hai"),
+    possible: [
+      b("Shoulder pain or rotator cuff irritation limiting the lift", "Kandhe ka dard ya rotator cuff ki jalan jo uthne ko rokti hai"),
+      b("A stiff shoulder capsule (for example a frozen shoulder pattern)", "Akra hua shoulder capsule (maslan frozen shoulder ka pattern)"),
+      b("Weak scapular or cuff muscles, or poor shoulder blade movement", "Kamzor scapular ya cuff muscles, ya shoulder blade ki kam harkat"),
+      b("Leaning the trunk to the side to cheat the lift", "Lift ke liye trunk ko side mein jhukana"),
+    ],
+    confirm: b("Active and passive range, capsular pattern, painful arc, and scapular movement.", "Active aur passive range, capsular pattern, painful arc, aur scapula ki harkat."),
+    lesson: "/learn/shoulder-complex-kinesiology", confidence: "low",
+  },
+  rom_shoulderFlex: {
+    fault: b("Raising the arm forward is less than the usual range", "Bazoo aage se oopar uthana aam range se kam hai"),
+    possible: [
+      b("Shoulder pain, stiffness or a tight capsule", "Kandhe ka dard, akrahat ya tight capsule"),
+      b("Tight latissimus dorsi or pectoral muscles", "Tight latissimus dorsi ya seene ke muscles"),
+      b("Poor shoulder blade rhythm", "Shoulder blade ki kamzor rhythm"),
+      b("Arching the lower back to look higher", "Zyada oopar dikhane ke liye kamar ko arch karna"),
+    ],
+    confirm: b("Compare active and passive flexion and watch the scapulohumeral rhythm.", "Active aur passive flexion ka muqabla karein aur scapulohumeral rhythm dekhein."),
+    lesson: "/learn/scapulohumeral-rhythm", confidence: "low",
+  },
+  rom_hip: {
+    fault: b("Hip bending is less than the usual range", "Hip ka mudna aam range se kam hai"),
+    possible: [
+      b("Hip joint stiffness or pain at the front of the hip", "Hip joint ki akrahat ya hip ke aage dard"),
+      b("Tight gluteal or hamstring muscles resisting the movement", "Tight gluteal ya hamstring muscles jo harkat ko rokte hain"),
+      b("Pelvis or lower back moving instead of the hip", "Hip ke bajaye pelvis ya kamar ka hilna"),
+    ],
+    confirm: b("Goniometry of hip flexion with the pelvis held still, and the end-feel.", "Pelvis ko saakin rakh kar hip flexion ki goniometry, aur end-feel."),
+    lesson: "/learn/hip-kinesiology", confidence: "low",
+  },
+  rom_trunk: {
+    fault: b("Side-bending of the trunk is less than the usual range", "Trunk ka side mein jhukna aam range se kam hai"),
+    possible: [
+      b("Stiffness of the spine or ribcage, or one-sided muscle tightness", "Reedh ya pasliyon ki akrahat, ya aik taraf ke muscles ki tightness"),
+      b("Pain on bending to that side", "Us taraf jhukne par dard"),
+      b("Camera not level or the person leaning forward", "Camera ka seedha na hona ya shakhs ka aage jhukna"),
+    ],
+    confirm: b("Compare left and right side-bend, and check the lumbar spine movement.", "Dayen aur bayen side-bend ka muqabla karein aur lumbar spine ki harkat check karein."),
+    lesson: "/learn/spine-kinesiology", confidence: "low",
+  },
 };
 
 export function causesFor(faults: string[]): LabCause[] {

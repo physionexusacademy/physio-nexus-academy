@@ -66,6 +66,8 @@ jobs:
         run: npm run validate:body-lab
       - name: Validate Body Lab gait engine (known faults found, clean walks raise nothing, causes name real lessons)
         run: npm run validate:body-lab-gait
+      - name: Validate Body Lab movement engine (squat and single-leg faults found, clean movements raise nothing)
+        run: npm run validate:body-lab-movement
       - name: Validate clinical calculators
         run: npm run validate:calculators
       - name: Validate patient handouts

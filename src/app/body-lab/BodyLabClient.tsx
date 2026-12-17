@@ -11,8 +11,8 @@ import { downloadPdf } from "../health-calculators/posture/scan/pdf-client";
 export const TOOLS: { id: LabToolId; href?: string; en: string; ur: string }[] = [
   { id: "posture", href: "/health-calculators/posture/scan", en: "Four-view 3D posture scan with your phone.", ur: "Phone se chaar view ka 3D posture scan." },
   { id: "gait", href: "/body-lab/gait", en: "Walk past the camera: step, hip drop, arm swing.", ur: "Camera ke samne chalein: qadam, hip ka girna, bazoo ka jhoolna." },
-  { id: "movement", en: "Squat and single-leg screen with likely contributing factors.", ur: "Squat aur single-leg screen, mumkina wajoohaat ke sath." },
-  { id: "rom", en: "Joint range of motion measured by the camera.", ur: "Camera se joint ki range ki napai." },
+  { id: "movement", href: "/body-lab/movement", en: "Squat and single-leg screen with likely contributing factors.", ur: "Squat aur single-leg screen, mumkina wajoohaat ke sath." },
+  { id: "rom", href: "/body-lab/rom", en: "Joint range of motion measured by the camera.", ur: "Camera se joint ki range ki napai." },
   { id: "tests", en: "Practise special tests and palpation with live feedback.", ur: "Special tests aur palpation live feedback ke sath practice karein." },
 ];
 
