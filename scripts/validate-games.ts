@@ -4,6 +4,7 @@ import { MAX_SCORE, rng } from "../src/lib/games/common.ts";
 import { MAX_GATES, makeDeck, simulateRun, type NerveData } from "../src/lib/games/nerve-logic.ts";
 import { MAX_TRIAL_SCORE, TRIALS, amplitude, gradeScore, makeTrials, timingQuality, trialScore, type ReflexData } from "../src/lib/games/reflex-logic.ts";
 import { MAX_BOSS_SCORE, PLAYER_HP, RUN_BOSSES, autoFight, bossScore, dealHand, makeRun, newFight, play, rate, type BossData } from "../src/lib/games/boss-logic.ts";
+import { ARM_LEVELS, BUDGET, CASES_PER_RUN, LEG_LEVELS, LEVEL_SUMMARY, MAX_NEURO_SCORE, MYOTOMES, POINTS, REFLEXES, caseScore, makeCases, solvable, testPower, testReflex, type Level } from "../src/lib/games/neuro-logic.ts";
 import { cleanNickname } from "../src/lib/mystery-score.ts";
 
 const problems: string[] = [];
@@ -130,8 +131,28 @@ for (const [id, cards] of Object.entries(mustNotBeStrong)) { const b = bd.bosses
   for (let s = 1; s <= 100; s++) { const run = makeRun(bd, s); check(run.length === RUN_BOSSES && new Set(run.map((b) => b.id)).size === RUN_BOSSES && run.filter((b) => b.red).length <= 1, "boss run: five different bosses, at most one red flag"); }
   console.log(`boss-battle: ${bd.bosses.length} bosses, ${bd.cards.length} cards, random-play loss rate ${(100 * losses / runs).toFixed(0)}%, best single boss ${maxFight}`);
 }
+// ---------- Neuro Clinic ----------
+{
+  const all = [...ARM_LEVELS, ...LEG_LEVELS] as Level[];
+  const ASIA_MUSCLE: Record<string, RegExp> = { C5: /elbow flexion/i, C6: /wrist extension/i, C7: /elbow extension/i, C8: /finger flexion/i, L3: /knee extension/i, L4: /dorsiflexion/i, L5: /toe extension/i, S1: /plantarflexion/i };
+  for (const l of all) {
+    check(solvable(l), `${l}: a lesion must show weakness and numbness at its own level only`);
+    check(MYOTOMES.filter((m) => m.level === l).length === 1 && ASIA_MUSCLE[l].test(MYOTOMES.find((m) => m.level === l)!.name.en), `${l}: key muscle follows ASIA`);
+    check(POINTS.filter((p) => p.level === l).length === 1, `${l}: one key sensory point`);
+    check(bi(LEVEL_SUMMARY[l], 30), `${l}: bilingual summary`);
+  }
+  // reflex roots: no reflex for C8 or L5 (teaching point), others reduce at their own roots
+  const probe = (level: Level) => REFLEXES.filter((r) => testReflex({ level, story: { en: "", ur: "" }, weakGrade: 3, sensory: "reduced", side: "right" }, r).reduced).map((r) => r.id).join();
+  check(probe("C8") === "" && probe("L5") === "", "C8 and L5 have no reflex change");
+  check(probe("C6") === "biceps,brachioradialis" && probe("C7") === "triceps" && probe("L4") === "patellar" && probe("S1") === "achilles" && probe("L3") === "patellar" && probe("C5") === "biceps", "reflex roots");
+  check(testPower({ level: "C6", story: { en: "", ur: "" }, weakGrade: 2, sensory: "absent", side: "left" }, MYOTOMES[0]).weak === false, "other myotomes stay normal");
+  for (let s = 1; s <= 200; s++) { const cs = makeCases(s); check(cs.length === CASES_PER_RUN && new Set(cs.map((c) => c.level)).size === CASES_PER_RUN, "six different levels per run"); check(cs.filter((c) => c.level.startsWith("C")).length === 3, "three arm and three leg patients"); }
+  check(caseScore(true, 3) === 100 + (BUDGET - 3) * 10 && caseScore(true, 7) === 100 && caseScore(false, 3) === 0, "case scoring");
+  check(MAX_NEURO_SCORE <= MAX_SCORE["neuro-clinic"], "neuro clinic max score under cap");
+  console.log(`neuro-clinic: 8 levels solvable, max score ${MAX_NEURO_SCORE}`);
+}
 check(cleanNickname("Dr Ali") === "Dr Ali" && cleanNickname("x") === null, "nickname rules shared with the games API");
-check(existsSync("supabase/migrations/20261217130000_pna_game_scores.sql"), "game scores migration file exists");
+check(existsSync("supabase/migrations/20261217130000_pna_game_scores.sql") && existsSync("supabase/migrations/20261217140000_pna_game_scores_neuro_clinic.sql"), "game scores migration files exist");
 
 if (problems.length) { console.error("Games validation failed:\n- " + [...new Set(problems)].join("\n- ")); process.exit(1); }
 console.log("Games validation passed.");
