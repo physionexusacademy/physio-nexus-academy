@@ -4,11 +4,12 @@
  * the thresholds are rough teaching values, not validated clinical cut-offs, and the report says so.
  */
 import { LM, type Frame, type LandmarkName } from "../formcheck/types.ts";
+import { assess, smoothFrames, type Quality } from "./quality.ts";
 
 export type View = "front" | "side";
 export type Flag = "ok" | "watch" | "flag";
 export type Finding = { id: string; value: number; unit: "deg" | "pct" | "spm" | "ratio"; margin: number; flag: Flag; note?: string };
-export type AnalysisResult = { ok: boolean; reason?: "too_few_frames" | "no_person" | "too_dark" | "too_short" | "no_movement"; frames: number; seconds: number; findings: Finding[]; faults: string[] };
+export type AnalysisResult = { ok: boolean; reason?: "too_few_frames" | "no_person" | "too_dark" | "too_short" | "no_movement"; frames: number; seconds: number; findings: Finding[]; faults: string[]; quality?: Quality };
 
 const MIN_VIS = 0.5;
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -67,7 +68,7 @@ export function stepCount(frames: Frame[]) {
   return { steps, usedFrames: d.length };
 }
 
-export function analyseGait(frames: Frame[], view: View): AnalysisResult {
+function gaitCore(frames: Frame[], view: View): AnalysisResult {
   const { seen, dark } = usable(frames);
   const seconds = duration(frames);
   const base = { frames: frames.length, seconds: round1(seconds) };
@@ -141,7 +142,7 @@ function gate(frames: Frame[], minSeconds: number): { fail?: AnalysisResult; see
 const grade = (v: number, watch: number, flag: number): Flag => (v >= flag ? "flag" : v >= watch ? "watch" : "ok");
 
 /** Squat: front view (knees, weight shift, shoulders) or side view (depth, forward lean). The bottom is where the hips are lowest. */
-export function analyseSquat(frames: Frame[], view: View): AnalysisResult {
+function squatCore(frames: Frame[], view: View): AnalysisResult {
   const g = gate(frames, 3);
   if (g.fail) return g.fail;
   const base = { frames: frames.length, seconds: round1(g.seconds) };
@@ -192,7 +193,7 @@ export function analyseSquat(frames: Frame[], view: View): AnalysisResult {
 }
 
 /** Single-leg stance: how long the raised foot stays up, how far the pelvis drops, how much the trunk leans. Works on whichever foot is raised. */
-export function analyseSingleLeg(frames: Frame[]): AnalysisResult {
+function singleLegCore(frames: Frame[]): AnalysisResult {
   const g = gate(frames, 3);
   if (g.fail) return g.fail;
   const base = { frames: frames.length, seconds: round1(g.seconds) };
@@ -234,7 +235,7 @@ export const ROM_NORM: Record<RomJoint, number> = { knee: 135, elbow: 145, shoul
 export const ROM_VIEW: Record<RomJoint, View> = { knee: "side", elbow: "side", shoulderAbd: "front", shoulderFlex: "side", hip: "side", trunk: "front" };
 
 /** Range of motion of one joint on one side: the camera reads the angle every frame; the peak (95th percentile, so one jumpy frame cannot make it) is compared with the usual full range. */
-export function analyseRom(frames: Frame[], joint: RomJoint, side: Side): AnalysisResult {
+function romCore(frames: Frame[], joint: RomJoint, side: Side): AnalysisResult {
   const g = gate(frames, 3);
   if (g.fail) return g.fail;
   const base = { frames: frames.length, seconds: round1(g.seconds) };
@@ -264,3 +265,21 @@ export function analyseRom(frames: Frame[], joint: RomJoint, side: Side): Analys
   findings.push({ id: "romPct", value: round1(pct), unit: "pct", margin: 5, flag, note: `${S}` });
   return { ok: true, ...base, findings, faults: flag === "ok" ? [] : [id] };
 }
+
+/**
+ * Every tool reads the SMOOTHED clip, then the clip quality (jitter, framing, wrong view, frame rate) is measured on the raw clip.
+ * Angle margins are never smaller than twice the measured angular noise, so a shaky clip reports a wider "±" instead of false precision.
+ */
+function assured(raw: Frame[], view: View | null, core: (smooth: Frame[]) => AnalysisResult): AnalysisResult {
+  const smooth = smoothFrames(raw);
+  const res = core(smooth);
+  if (!res.ok) return res;
+  const quality = assess(raw, smooth, view);
+  const floor = Math.round(quality.noiseDeg * 20) / 10;
+  for (const f of res.findings) if (f.unit === "deg" && f.margin < floor) f.margin = floor;
+  return { ...res, quality };
+}
+export const analyseGait = (frames: Frame[], view: View) => assured(frames, view, (f) => gaitCore(f, view));
+export const analyseSquat = (frames: Frame[], view: View) => assured(frames, view, (f) => squatCore(f, view));
+export const analyseSingleLeg = (frames: Frame[]) => assured(frames, null, (f) => singleLegCore(f));
+export const analyseRom = (frames: Frame[], joint: RomJoint, side: Side) => assured(frames, ROM_VIEW[joint], (f) => romCore(f, joint, side));
