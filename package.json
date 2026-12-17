@@ -60,6 +60,7 @@
     "validate:body-lab-coach": "node --experimental-strip-types scripts/validate-body-lab-coach.ts",
     "validate:body-lab-accuracy": "node --experimental-strip-types scripts/validate-body-lab-accuracy.ts",
     "validate:mystery": "node --experimental-strip-types scripts/validate-mystery.ts",
+    "validate:games": "node --experimental-strip-types scripts/validate-games.ts",
     "validate:body-lab": "node --experimental-strip-types scripts/validate-body-lab.ts",
     "validate:calculators": "node --experimental-strip-types scripts/validate-calculators.ts",
     "validate:handouts": "node --experimental-strip-types scripts/validate-handouts.ts",

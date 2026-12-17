@@ -1,0 +1,966 @@
+{
+ "version": 1,
+ "note": "Original teaching content. Card ratings are evidence-informed teaching simplifications and do not replace clinical judgement.",
+ "cards": [
+  {
+   "id": "edu",
+   "emoji": "🗣️",
+   "name": {
+    "en": "Explain & reassure",
+    "ur": "Samjhayein aur tasalli dein"
+   },
+   "desc": {
+    "en": "Explain the problem, the outlook and what to do",
+    "ur": "Masla, aage ka hal aur kya karna hai samjhayein"
+   }
+  },
+  {
+   "id": "activity",
+   "emoji": "🚶",
+   "name": {
+    "en": "Keep active (pain-guided)",
+    "ur": "Harkat jari rakhein (dard ke andaaze se)"
+   },
+   "desc": {
+    "en": "Stay moving and return to normal activity as pain allows",
+    "ur": "Dard ke hisaab se chalte phirte rahein, normal kaam par wapas aayein"
+   }
+  },
+  {
+   "id": "strength",
+   "emoji": "🏋️",
+   "name": {
+    "en": "Progressive strengthening",
+    "ur": "Tadreeji mazbooti ki exercises"
+   },
+   "desc": {
+    "en": "Gradually heavier exercises for the affected muscles",
+    "ur": "Mutassira muscles ki hawali se aahista aahista bhari exercises"
+   }
+  },
+  {
+   "id": "iso",
+   "emoji": "⏱️",
+   "name": {
+    "en": "Isometric holds",
+    "ur": "Isometric holds"
+   },
+   "desc": {
+    "en": "Hold a contraction without moving the joint",
+    "ur": "Joint hilaye baghair muscle ko tight rakhein"
+   }
+  },
+  {
+   "id": "stretch",
+   "emoji": "↔️",
+   "name": {
+    "en": "Stretching",
+    "ur": "Stretching"
+   },
+   "desc": {
+    "en": "Gentle lengthening of the tight tissues",
+    "ur": "Tight tissues ki halki khenchai"
+   }
+  },
+  {
+   "id": "mobilise",
+   "emoji": "🤲",
+   "name": {
+    "en": "Joint mobilisation",
+    "ur": "Joint mobilisation"
+   },
+   "desc": {
+    "en": "Gentle hands-on gliding of the joint",
+    "ur": "Joint ki halki haath se harkat"
+   }
+  },
+  {
+   "id": "thrust",
+   "emoji": "⚡",
+   "name": {
+    "en": "Manipulation (thrust)",
+    "ur": "Manipulation (thrust)"
+   },
+   "desc": {
+    "en": "A quick hands-on thrust to the joint",
+    "ur": "Joint par tez haath se jhatka"
+   }
+  },
+  {
+   "id": "massage",
+   "emoji": "💆",
+   "name": {
+    "en": "Massage",
+    "ur": "Massage"
+   },
+   "desc": {
+    "en": "Soft-tissue rubbing",
+    "ur": "Muscles ki malish"
+   }
+  },
+  {
+   "id": "heat",
+   "emoji": "♨️",
+   "name": {
+    "en": "Heat pack",
+    "ur": "Garam seik"
+   },
+   "desc": {
+    "en": "Warm pack on the sore area",
+    "ur": "Dard wali jagah par garam pack"
+   }
+  },
+  {
+   "id": "ice",
+   "emoji": "🧊",
+   "name": {
+    "en": "Ice pack",
+    "ur": "Baraf ka pack"
+   },
+   "desc": {
+    "en": "Cold pack on the sore area",
+    "ur": "Dard wali jagah par thanda pack"
+   }
+  },
+  {
+   "id": "tens",
+   "emoji": "🔌",
+   "name": {
+    "en": "Electrical stimulation",
+    "ur": "Electrical stimulation"
+   },
+   "desc": {
+    "en": "TENS or muscle stimulation",
+    "ur": "TENS ya muscle stimulation"
+   }
+  },
+  {
+   "id": "tape",
+   "emoji": "🩹",
+   "name": {
+    "en": "Tape / brace / splint",
+    "ur": "Tape / brace / splint"
+   },
+   "desc": {
+    "en": "Support the area with tape, a brace or a splint",
+    "ur": "Tape, brace ya splint se support dein"
+   }
+  },
+  {
+   "id": "balance",
+   "emoji": "⚖️",
+   "name": {
+    "en": "Balance training",
+    "ur": "Balance ki training"
+   },
+   "desc": {
+    "en": "Practise standing on one leg and unstable surfaces",
+    "ur": "Aik taang par khade hone aur na-hamwar sath par mashq"
+   }
+  },
+  {
+   "id": "task",
+   "emoji": "🎯",
+   "name": {
+    "en": "Task practice with cues",
+    "ur": "Kaam ki mashq cues ke saath"
+   },
+   "desc": {
+    "en": "Repeat the real task (walking, turning) with cues",
+    "ur": "Asal kaam (chalna, mudna) cues ke saath dohrayein"
+   }
+  },
+  {
+   "id": "rest",
+   "emoji": "🛏️",
+   "name": {
+    "en": "Bed rest / immobilise",
+    "ur": "Aaram / hilne se rokna"
+   },
+   "desc": {
+    "en": "Stop moving the area for a long time",
+    "ur": "Lambay arse tak hissa na hilayein"
+   }
+  },
+  {
+   "id": "inject",
+   "emoji": "💉",
+   "name": {
+    "en": "Refer for steroid injection",
+    "ur": "Steroid injection ke liye refer"
+   },
+   "desc": {
+    "en": "Ask a doctor for a corticosteroid injection",
+    "ur": "Doctor se corticosteroid injection ki darkhwast"
+   }
+  },
+  {
+   "id": "pulley",
+   "emoji": "🪢",
+   "name": {
+    "en": "Overhead pulleys",
+    "ur": "Overhead pulleys"
+   },
+   "desc": {
+    "en": "Pull the arm overhead with a rope and pulley",
+    "ur": "Rassi aur pulley se bazu sar ke upar khenchna"
+   }
+  },
+  {
+   "id": "force",
+   "emoji": "💥",
+   "name": {
+    "en": "Forceful stretch / push through pain",
+    "ur": "Zor ki khenchai / dard ke bawajood zor"
+   },
+   "desc": {
+    "en": "Push hard into the pain",
+    "ur": "Dard ke andar zor se dabao"
+   }
+  },
+  {
+   "id": "refer",
+   "emoji": "🚨",
+   "name": {
+    "en": "Urgent medical referral",
+    "ur": "Fori medical referral"
+   },
+   "desc": {
+    "en": "Send to a doctor or emergency care now",
+    "ur": "Foran doctor ya emergency ke paas bhejein"
+   }
+  },
+  {
+   "id": "support",
+   "emoji": "🛟",
+   "name": {
+    "en": "Support & positioning",
+    "ur": "Support aur positioning"
+   },
+   "desc": {
+    "en": "Support the arm on pillows or a tray",
+    "ur": "Bazu ko takiye ya tray par sahara dein"
+   }
+  },
+  {
+   "id": "load",
+   "emoji": "📉",
+   "name": {
+    "en": "Adjust the load",
+    "ur": "Bojh adjust karein"
+   },
+   "desc": {
+    "en": "Cut back the painful activity for a while but keep moving",
+    "ur": "Dard wali activity kuch der kam karein magar harkat jari rakhein"
+   }
+  }
+ ],
+ "bosses": [
+  {
+   "id": "ankle-sprain",
+   "emoji": "🦶",
+   "name": {
+    "en": "Acute lateral ankle sprain",
+    "ur": "Takhne ki taza moch (lateral sprain)"
+   },
+   "nick": {
+    "en": "The Rolling Ankle",
+    "ur": "Ghoomta Takhna"
+   },
+   "story": {
+    "en": "A 22-year-old footballer rolled his ankle yesterday. It is swollen and tender over the outer side, but he can take a few steps.",
+    "ur": "22 saal ke footballer ka takhna kal mura. Bahar ki taraf soojan aur dard hai, magar wo kuch qadam chal sakta hai."
+   },
+   "strong": [
+    "edu",
+    "activity",
+    "tape"
+   ],
+   "ok": [
+    "balance",
+    "strength",
+    "ice"
+   ],
+   "harmful": [
+    "heat",
+    "rest"
+   ],
+   "why": {
+    "edu": {
+     "en": "Most sprains recover well. Knowing what to expect and when to worry helps.",
+     "ur": "Zyada tar moch achi tarah theek hoti hai. Kya umeed rakhein aur kab fikar karein, ye janna madad karta hai."
+    },
+    "activity": {
+     "en": "Early protected weight-bearing and movement speed up recovery.",
+     "ur": "Jaldi, hifazat ke saath wazan daalna aur harkat recovery tez karta hai."
+    },
+    "tape": {
+     "en": "A brace or tape gives support while it heals.",
+     "ur": "Brace ya tape theek hote waqt sahara deta hai."
+    },
+    "heat": {
+     "en": "Heat in the first days can increase swelling.",
+     "ur": "Pehle dino mein garmi soojan barha sakti hai."
+    },
+    "rest": {
+     "en": "Long rest and immobilisation delay recovery and weaken the ankle.",
+     "ur": "Lamba aaram aur hilne se rokna recovery mein der karta hai aur takhna kamzor karta hai."
+    }
+   },
+   "teach": {
+    "en": "Early protected movement, support and later balance and strength work beat long rest. Balance training lowers the chance of another sprain.",
+    "ur": "Jaldi hifazat ke saath harkat, support, phir balance aur strength kaam lambay aaram se behtar hain. Balance training dobara moch ka khatra kam karti hai."
+   },
+   "red": false
+  },
+  {
+   "id": "frozen-shoulder",
+   "emoji": "🥶",
+   "name": {
+    "en": "Frozen shoulder, painful early stage",
+    "ur": "Frozen shoulder, dard wala shuruaati marhala"
+   },
+   "nick": {
+    "en": "The Frost Giant",
+    "ur": "Barfeela Dev"
+   },
+   "story": {
+    "en": "A 52-year-old woman with diabetes has had a month of constant shoulder pain, worse at night. Movement is getting stiffer in every direction.",
+    "ur": "Diabetes wali 52 saal ki khatoon ko aik mahine se kandhe mein musalsal dard hai, raat ko zyada. Har taraf harkat sakht hoti ja rahi hai."
+   },
+   "strong": [
+    "edu",
+    "activity",
+    "inject"
+   ],
+   "ok": [
+    "mobilise",
+    "pulley",
+    "heat",
+    "tens"
+   ],
+   "harmful": [
+    "force",
+    "rest"
+   ],
+   "why": {
+    "edu": {
+     "en": "The condition is long but usually settles. Knowing the stages reduces fear.",
+     "ur": "Ye bimari lambi hai magar aam tor par theek ho jati hai. Marahil jaanna dar kam karta hai."
+    },
+    "activity": {
+     "en": "Gentle movement within comfortable range keeps what motion is left.",
+     "ur": "Aaram deh range mein halki harkat bachi hui range ko barqarar rakhti hai."
+    },
+    "inject": {
+     "en": "In the early painful stage a corticosteroid injection can give short-term pain relief.",
+     "ur": "Shuruaati dard ke marhale mein corticosteroid injection se kuch muddat ke liye dard mein aaram aa sakta hai."
+    },
+    "force": {
+     "en": "Pushing hard into a stiff, irritable shoulder flares the pain.",
+     "ur": "Sakht, chirchire kandhe ko zor se dabana dard bhadka deta hai."
+    },
+    "rest": {
+     "en": "Stopping movement makes the shoulder stiffer.",
+     "ur": "Harkat band karne se kandha aur sakht hota hai."
+    }
+   },
+   "teach": {
+    "en": "In the painful stage: calm the pain, keep gentle movement and do not force the stiffness. Stretching harder comes later, if at all.",
+    "ur": "Dard ke marhale mein dard ko kam karein, halki harkat jari rakhein aur akrahat ko zabardasti na kholein. Zor ki khenchai baad mein, agar zaroorat ho."
+   },
+   "red": false
+  },
+  {
+   "id": "knee-oa",
+   "emoji": "🦴",
+   "name": {
+    "en": "Knee osteoarthritis",
+    "ur": "Ghutne ka osteoarthritis"
+   },
+   "nick": {
+    "en": "The Grinding Knee",
+    "ur": "Chirchirata Ghutna"
+   },
+   "story": {
+    "en": "A 63-year-old man has had stiff, aching knees for two years. Stairs hurt and he has started avoiding walks.",
+    "ur": "63 saal ke aadmi ke ghutne do saal se sakht aur dukhte hain. Seedhiyan dard deti hain aur usne sair chhor di hai."
+   },
+   "strong": [
+    "strength",
+    "activity",
+    "edu"
+   ],
+   "ok": [
+    "tape",
+    "tens",
+    "heat",
+    "load"
+   ],
+   "harmful": [
+    "rest"
+   ],
+   "why": {
+    "strength": {
+     "en": "Leg strengthening reduces pain and improves function in knee osteoarthritis.",
+     "ur": "Taangon ki mazbooti knee osteoarthritis mein dard kam aur kaam behtar karti hai."
+    },
+    "activity": {
+     "en": "Regular walking or cycling helps pain and keeps the joint nourished.",
+     "ur": "Baqaida chalna ya cycling dard mein madad deti hai."
+    },
+    "edu": {
+     "en": "Knowing that exercise is safe for the joint and what helps weight and sleep.",
+     "ur": "Ye janna ke exercise joint ke liye mehfooz hai aur wazan o neend mein kya madad karta hai."
+    },
+    "rest": {
+     "en": "Avoiding movement weakens the muscles and makes the knee worse.",
+     "ur": "Harkat se bachna muscles kamzor karta hai aur ghutna bigarta hai."
+    }
+   },
+   "teach": {
+    "en": "Exercise and education are first-line care for knee osteoarthritis, even when the joint looks worn on an X-ray.",
+    "ur": "X-ray mein ghutna ghisa hua dikhe tab bhi exercise aur education knee osteoarthritis ka pehla ilaaj hain."
+   },
+   "red": false
+  },
+  {
+   "id": "tennis-elbow",
+   "emoji": "🎾",
+   "name": {
+    "en": "Lateral elbow tendinopathy (tennis elbow)",
+    "ur": "Kuhni ka bahar wala tendinopathy (tennis elbow)"
+   },
+   "nick": {
+    "en": "The Gripping Elbow",
+    "ur": "Pakadne Wali Kuhni"
+   },
+   "story": {
+    "en": "A 45-year-old carpenter has had outer-elbow pain for three months. Gripping and lifting hurt, and the spot is tender to press.",
+    "ur": "45 saal ke carpenter ko teen mahine se kuhni ke bahar dard hai. Pakadna aur uthana dard deta hai, aur wo jagah dabane par dukhti hai."
+   },
+   "strong": [
+    "strength",
+    "edu",
+    "load"
+   ],
+   "ok": [
+    "tape",
+    "mobilise"
+   ],
+   "harmful": [
+    "inject"
+   ],
+   "why": {
+    "strength": {
+     "en": "Gradually loading the forearm extensors rebuilds tendon capacity.",
+     "ur": "Forearm extensors par aahista bojh daalne se tendon ki bardasht dobara banti hai."
+    },
+    "edu": {
+     "en": "Explaining that it is a load problem, not inflammation, guides recovery.",
+     "ur": "Ye batana ke ye bojh ka masla hai, soojan nahi, recovery ka rasta dikhata hai."
+    },
+    "load": {
+     "en": "Cutting back the aggravating grip tasks lets the tendon settle while it is rebuilt.",
+     "ur": "Dard barhane wale grip kaam kam karne se tendon ko sambhalne ka mauqa milta hai."
+    },
+    "inject": {
+     "en": "A steroid injection can ease pain for weeks but trials show worse results by 6 to 12 months than waiting or physiotherapy.",
+     "ur": "Steroid injection kuch hafton ke liye dard kam karta hai, magar 6 se 12 mahine mein intezar ya physiotherapy se natijay badtar aate hain."
+    }
+   },
+   "teach": {
+    "en": "Progressive loading plus sensible load management is the core of treating tendinopathy.",
+    "ur": "Tadreeji bojh aur samajhdar load management tendinopathy ke ilaaj ki buniyad hain."
+   },
+   "red": false
+  },
+  {
+   "id": "acute-lbp",
+   "emoji": "🔥",
+   "name": {
+    "en": "Acute non-specific low back pain",
+    "ur": "Kamar ka taza non-specific dard"
+   },
+   "nick": {
+    "en": "The Lightning Lumbago",
+    "ur": "Bijli Wala Kamar Dard"
+   },
+   "story": {
+    "en": "A 34-year-old office worker felt a sharp twinge bending to lift a bag. There is no leg weakness, no numbness and no bladder change.",
+    "ur": "34 saal ke daftar mulazim ko bag uthate waqt kamar mein tez jhatka laga. Taangon mein kamzori, sunn-pan ya peshab ki tabdeeli nahi."
+   },
+   "strong": [
+    "edu",
+    "activity"
+   ],
+   "ok": [
+    "heat",
+    "mobilise",
+    "thrust",
+    "tens"
+   ],
+   "harmful": [
+    "rest"
+   ],
+   "why": {
+    "edu": {
+     "en": "Reassurance that most back pain settles, and that staying active is safe.",
+     "ur": "Tasalli ke zyada tar kamar dard theek ho jata hai aur active rehna mehfooz hai."
+    },
+    "activity": {
+     "en": "Staying active gives faster recovery than rest.",
+     "ur": "Active rehna aaram se tez recovery deta hai."
+    },
+    "rest": {
+     "en": "Bed rest prolongs pain and disability compared with staying active.",
+     "ur": "Bistar par aaram active rehne ke muqable mein dard aur muazoori barhata hai."
+    }
+   },
+   "teach": {
+    "en": "Advice to stay active and reassurance come first. Heat or hands-on care may ease pain a little in the short term. Check for red flags first.",
+    "ur": "Active rehne ki naseehat aur tasalli sab se pehle. Garmi ya haath ka ilaaj kuch der ke liye dard kam kar sakta hai. Pehle red flags zaroor dekhein."
+   },
+   "red": false
+  },
+  {
+   "id": "plantar-heel",
+   "emoji": "👣",
+   "name": {
+    "en": "Plantar heel pain (plantar fasciopathy)",
+    "ur": "Eri ke neeche dard (plantar fasciopathy)"
+   },
+   "nick": {
+    "en": "The Heel Hammer",
+    "ur": "Eri Ka Hathoda"
+   },
+   "story": {
+    "en": "A 48-year-old teacher has sharp heel pain with the first steps each morning that eases and returns by evening.",
+    "ur": "48 saal ki teacher ko har subah pehle qadmon par eri mein tez dard hota hai jo kam ho kar shaam ko wapas aa jata hai."
+   },
+   "strong": [
+    "strength",
+    "edu"
+   ],
+   "ok": [
+    "tape",
+    "stretch",
+    "load"
+   ],
+   "harmful": [],
+   "why": {
+    "strength": {
+     "en": "High-load, slow calf and plantar fascia strengthening improves pain and function.",
+     "ur": "Bhari aur aahista calf aur plantar fascia ki mazbooti dard aur kaam behtar karti hai."
+    },
+    "edu": {
+     "en": "Knowing it settles with load management and strengthening, and which shoes help.",
+     "ur": "Ye janna ke load management aur mazbooti se theek hota hai, aur kaun se joote madadgar hain."
+    }
+   },
+   "teach": {
+    "en": "Slow heavy strengthening of the calf and foot is the most helpful exercise. Tape and a plantar fascia stretch can add short-term relief.",
+    "ur": "Calf aur paon ki aahista bhari mazbooti sab se mufeed exercise hai. Tape aur plantar fascia stretch kuch der ka aaram de sakte hain."
+   },
+   "red": false
+  },
+  {
+   "id": "pfp",
+   "emoji": "🦵",
+   "name": {
+    "en": "Patellofemoral pain",
+    "ur": "Ghutne ke samne dard (patellofemoral pain)"
+   },
+   "nick": {
+    "en": "The Kneecap Kraken",
+    "ur": "Ghutne Ka Bala"
+   },
+   "story": {
+    "en": "A 19-year-old runner has pain around the front of the knee when running downhill, using stairs or sitting a long time.",
+    "ur": "19 saal ke runner ko dhalwan par daudte, seedhiyan chadhte ya der tak baithne par ghutne ke samne dard hota hai."
+   },
+   "strong": [
+    "strength",
+    "edu",
+    "load"
+   ],
+   "ok": [
+    "tape",
+    "balance"
+   ],
+   "harmful": [],
+   "why": {
+    "strength": {
+     "en": "Combined hip and knee strengthening is the best-supported treatment.",
+     "ur": "Hip aur ghutne dono ki mazbooti sab se zyada saabit shuda ilaaj hai."
+    },
+    "edu": {
+     "en": "Explaining the load pattern and a gradual return to running.",
+     "ur": "Bojh ka nizaam aur daudne par aahista wapsi samjhana."
+    },
+    "load": {
+     "en": "Temporarily reducing downhill running and stairs while rebuilding capacity.",
+     "ur": "Dhalwan aur seedhiyan kuch der kam karna jab tak bardasht dobara banti hai."
+    }
+   },
+   "teach": {
+    "en": "Hip plus knee strengthening with sensible load management leads treatment. Taping can give short-term pain relief.",
+    "ur": "Hip aur knee ki mazbooti ke saath samajhdar load management ilaaj ki qiyadat karte hain. Taping kuch der ke liye dard kam kar sakti hai."
+   },
+   "red": false
+  },
+  {
+   "id": "hemi-shoulder",
+   "emoji": "🧠",
+   "name": {
+    "en": "Flaccid shoulder after stroke",
+    "ur": "Stroke ke baad dhili kandha"
+   },
+   "nick": {
+    "en": "The Drooping Arm",
+    "ur": "Latakta Bazu"
+   },
+   "story": {
+    "en": "A 68-year-old man had a stroke two weeks ago. His right arm is limp and the shoulder hurts when it is moved or hangs.",
+    "ur": "68 saal ke aadmi ko do hafte pehle stroke hua. Seedha bazu dhila hai aur hilane ya latakne par kandha dukhta hai."
+   },
+   "strong": [
+    "support",
+    "edu"
+   ],
+   "ok": [
+    "tape",
+    "tens"
+   ],
+   "harmful": [
+    "pulley",
+    "force"
+   ],
+   "why": {
+    "support": {
+     "en": "Supporting the weak arm on pillows or a tray protects the shoulder from pulling on its capsule.",
+     "ur": "Kamzor bazu ko takiye ya tray par sahara dene se kandhe ke capsule par khichao nahi padta."
+    },
+    "edu": {
+     "en": "Teaching the team and family safe handling (never pull on the arm).",
+     "ur": "Staff aur ghar walon ko mehfooz handling sikhana (bazu ko kabhi na kheenchein)."
+    },
+    "pulley": {
+     "en": "Overhead pulleys can injure the unprotected shoulder and increase pain after stroke.",
+     "ur": "Overhead pulleys stroke ke baad be-hifazat kandhe ko zakhmi kar sakti hain aur dard barha sakti hain."
+    },
+    "force": {
+     "en": "Forceful stretching or pulling on a flaccid arm damages the shoulder.",
+     "ur": "Dhile bazu ko zor se kheenchna kandhe ko nuksan pohnchata hai."
+    }
+   },
+   "teach": {
+    "en": "Protect the flaccid shoulder with support and safe handling. Avoid overhead pulleys and pulling on the arm.",
+    "ur": "Dhile kandhe ko support aur mehfooz handling se bachayein. Overhead pulleys aur bazu ko kheenchne se parhez karein."
+   },
+   "red": false
+  },
+  {
+   "id": "parkinson-fog",
+   "emoji": "🧊",
+   "name": {
+    "en": "Parkinson's: freezing of gait",
+    "ur": "Parkinson's: chalte waqt jam jana"
+   },
+   "nick": {
+    "en": "The Frozen Footsteps",
+    "ur": "Jamay Hue Qadam"
+   },
+   "story": {
+    "en": "A 72-year-old woman with Parkinson's disease suddenly 'sticks' at doorways and when turning, then nearly falls.",
+    "ur": "72 saal ki Parkinson's khatoon darwazon par aur mudte waqt achanak 'chipak' jati hai aur girte girte bachti hai."
+   },
+   "strong": [
+    "task",
+    "balance",
+    "strength"
+   ],
+   "ok": [
+    "edu",
+    "activity"
+   ],
+   "harmful": [
+    "rest"
+   ],
+   "why": {
+    "task": {
+     "en": "Practising the real walking tasks with rhythmic or visual cues helps unfreeze steps.",
+     "ur": "Asal chalne ke kaam rhythm ya nazar wale cues ke saath mashq karne se jamay qadam khulte hain."
+    },
+    "balance": {
+     "en": "Balance training lowers the risk of falls.",
+     "ur": "Balance training girne ka khatra kam karti hai."
+    },
+    "strength": {
+     "en": "Strength training improves gait and posture.",
+     "ur": "Mazbooti ki training chaal aur posture behtar karti hai."
+    },
+    "rest": {
+     "en": "Inactivity makes stiffness, weakness and freezing worse.",
+     "ur": "Be-harkati akrahat, kamzori aur jam jana barhati hai."
+    }
+   },
+   "teach": {
+    "en": "Specific, cued walking practice, balance and strength training are the exercise priorities in Parkinson's disease.",
+    "ur": "Parkinson's mein khaas, cues ke saath chalne ki mashq, balance aur mazbooti ki training exercise ki tarjeehat hain."
+   },
+   "red": false
+  },
+  {
+   "id": "cuff-pain",
+   "emoji": "💪",
+   "name": {
+    "en": "Rotator cuff related shoulder pain",
+    "ur": "Rotator cuff se mutaliq kandhe ka dard"
+   },
+   "nick": {
+    "en": "The Cuff Crusher",
+    "ur": "Cuff Ka Dushman"
+   },
+   "story": {
+    "en": "A 55-year-old painter has pain lifting his arm above shoulder height and lying on that side. There was no injury.",
+    "ur": "55 saal ke painter ko bazu kandhe se upar uthane aur us karwat lete dard hota hai. Koi chot nahi lagi thi."
+   },
+   "strong": [
+    "strength",
+    "edu",
+    "activity"
+   ],
+   "ok": [
+    "mobilise",
+    "tape",
+    "inject"
+   ],
+   "harmful": [
+    "rest"
+   ],
+   "why": {
+    "strength": {
+     "en": "Progressive shoulder strengthening is the best-supported treatment.",
+     "ur": "Kandhe ki tadreeji mazbooti sab se zyada saabit shuda ilaaj hai."
+    },
+    "edu": {
+     "en": "Explaining that pain does not always mean damage and how to progress.",
+     "ur": "Ye batana ke dard ka matlab hamesha nuksan nahi aur aage kaise barhna hai."
+    },
+    "activity": {
+     "en": "Staying active within comfort keeps the shoulder healthy.",
+     "ur": "Aaram deh dayre mein active rehna kandhe ko sehatmand rakhta hai."
+    },
+    "rest": {
+     "en": "A sling or long rest weakens the cuff.",
+     "ur": "Sling ya lamba aaram cuff ko kamzor karta hai."
+    }
+   },
+   "teach": {
+    "en": "Exercise-based care with education is first-line for most shoulder cuff pain. Injections give short-term pain relief only.",
+    "ur": "Zyada tar cuff dard mein exercise aur education pehla ilaaj hain. Injection sirf kuch der ka aaram dete hain."
+   },
+   "red": false
+  },
+  {
+   "id": "achilles",
+   "emoji": "🏃",
+   "name": {
+    "en": "Midportion Achilles tendinopathy",
+    "ur": "Achilles tendon ka beech ka tendinopathy"
+   },
+   "nick": {
+    "en": "The Heel Cord Dragon",
+    "ur": "Eri Ki Rassi Ka Azdaha"
+   },
+   "story": {
+    "en": "A 40-year-old runner has morning stiffness and pain in the middle of the Achilles tendon that warms up and returns after runs.",
+    "ur": "40 saal ke runner ko Achilles tendon ke beech mein subah akrahat aur dard hai jo garam hone par kam aur daud ke baad wapas aata hai."
+   },
+   "strong": [
+    "strength",
+    "edu",
+    "load"
+   ],
+   "ok": [
+    "iso",
+    "tape"
+   ],
+   "harmful": [
+    "inject",
+    "force"
+   ],
+   "why": {
+    "strength": {
+     "en": "Heavy, slow calf loading rebuilds tendon capacity. It is the main treatment.",
+     "ur": "Bhari aur aahista calf loading tendon ki bardasht dobara banati hai. Ye asal ilaaj hai."
+    },
+    "edu": {
+     "en": "Understanding the load pattern keeps runners from stopping and restarting.",
+     "ur": "Bojh ka nizaam samajhne se runner baar baar ruk kar dobara shuru nahi karta."
+    },
+    "load": {
+     "en": "Trim running volume while the tendon adapts, rather than stopping completely.",
+     "ur": "Tendon ke dhalne tak daud kam karein, poori tarah band nahi."
+    },
+    "inject": {
+     "en": "Steroid injection near the Achilles can weaken the tendon and risks rupture.",
+     "ur": "Achilles ke qareeb steroid injection tendon ko kamzor kar sakta hai aur phatne ka khatra hai."
+    },
+    "force": {
+     "en": "Aggressive stretching or pushing through sharp pain overloads the tendon.",
+     "ur": "Aggressive stretching ya tez dard mein zor lagana tendon par bojh barhata hai."
+    }
+   },
+   "teach": {
+    "en": "Heavy slow resistance loading is the cornerstone. Avoid injections around the tendon and aggressive stretching.",
+    "ur": "Bhari aahista resistance loading buniyad hai. Tendon ke aas paas injection aur aggressive stretching se bachein."
+   },
+   "red": false
+  },
+  {
+   "id": "whiplash",
+   "emoji": "🚗",
+   "name": {
+    "en": "Acute whiplash neck pain",
+    "ur": "Gardan ka taza whiplash dard"
+   },
+   "nick": {
+    "en": "The Whiplash Wraith",
+    "ur": "Jhatke Ka Saaya"
+   },
+   "story": {
+    "en": "A 30-year-old driver was rear-ended yesterday. His neck is sore and stiff, with no head injury, no arm weakness and he can walk normally.",
+    "ur": "30 saal ke driver ki gaari ko kal peeche se takkar lagi. Gardan dukhti aur sakht hai, sar par chot nahi, bazu kamzor nahi aur wo normal chalta hai."
+   },
+   "strong": [
+    "edu",
+    "activity"
+   ],
+   "ok": [
+    "tens",
+    "strength",
+    "heat"
+   ],
+   "harmful": [
+    "rest"
+   ],
+   "why": {
+    "edu": {
+     "en": "Reassurance that most people recover and that early movement is safe.",
+     "ur": "Tasalli ke zyada tar log theek ho jate hain aur jaldi harkat mehfooz hai."
+    },
+    "activity": {
+     "en": "Early gentle neck movement and normal activity beat collars and rest.",
+     "ur": "Gardan ki jaldi halki harkat aur normal kaam collar aur aaram se behtar hain."
+    },
+    "rest": {
+     "en": "Resting in a collar for long delays recovery.",
+     "ur": "Lambay waqt collar mein aaram recovery mein der karta hai."
+    }
+   },
+   "teach": {
+    "en": "Early movement and advice give better recovery than a collar. Serious injury signs would need urgent assessment.",
+    "ur": "Jaldi harkat aur mashwara collar se behtar recovery dete hain. Sanjeeda chot ki alamaat ho to fori assessment chahiye."
+   },
+   "red": false
+  },
+  {
+   "id": "cauda-equina",
+   "emoji": "🚨",
+   "name": {
+    "en": "Red flag: suspected cauda equina syndrome",
+    "ur": "Red flag: cauda equina syndrome ka shuba"
+   },
+   "nick": {
+    "en": "The Silent Emergency",
+    "ur": "Khamosh Emergency"
+   },
+   "story": {
+    "en": "A 41-year-old man has back pain, numbness between his legs, trouble passing urine and weakness in both legs that began today.",
+    "ur": "41 saal ke aadmi ko kamar dard, taangon ke darmiyan sunn-pan, peshab mein mushkil aur dono taangon mein kamzori aaj shuru hui."
+   },
+   "strong": [
+    "refer"
+   ],
+   "ok": [],
+   "harmful": [],
+   "why": {
+    "refer": {
+     "en": "Saddle numbness, bladder change and bilateral leg weakness need emergency assessment and scan now. Delay can cause permanent damage.",
+     "ur": "Saddle area mein sunn-pan, peshab ki tabdeeli aur dono taangon ki kamzori ke liye fori emergency jaanch aur scan chahiye. Der se mustaqil nuksan ho sakta hai."
+    }
+   },
+   "teach": {
+    "en": "Red flags change the plan. Do not treat. Refer urgently.",
+    "ur": "Red flags plan badal dete hain. Ilaaj nahi, fori refer karein."
+   },
+   "red": true
+  },
+  {
+   "id": "dvt",
+   "emoji": "🩸",
+   "name": {
+    "en": "Red flag: suspected DVT after hip replacement",
+    "ur": "Red flag: hip replacement ke baad DVT ka shuba"
+   },
+   "nick": {
+    "en": "The Calf Clot",
+    "ur": "Pindli Ka Thakka"
+   },
+   "story": {
+    "en": "A 66-year-old woman, four days after hip surgery, has a hot, swollen, tender calf on one side and mild breathlessness.",
+    "ur": "66 saal ki khatoon ko hip surgery ke chaar din baad aik pindli garam, soji hui aur dukhti hai aur halki saans phoolti hai."
+   },
+   "strong": [
+    "refer"
+   ],
+   "ok": [],
+   "harmful": [],
+   "why": {
+    "refer": {
+     "en": "A swollen, tender calf after surgery may be a deep vein clot that can travel to the lungs. It needs urgent medical assessment.",
+     "ur": "Surgery ke baad soji hui, dukhti pindli deep vein ka thakka ho sakti hai jo phephron tak ja sakta hai. Fori medical jaanch chahiye."
+    }
+   },
+   "teach": {
+    "en": "Do not massage or exercise a suspected clot. Refer urgently.",
+    "ur": "Shuba-zada thakke ki malish ya exercise na karein. Fori refer karein."
+   },
+   "red": true
+  },
+  {
+   "id": "scaphoid",
+   "emoji": "✋",
+   "name": {
+    "en": "Red flag: suspected scaphoid fracture",
+    "ur": "Red flag: scaphoid fracture ka shuba"
+   },
+   "nick": {
+    "en": "The Hidden Bone",
+    "ur": "Chhupi Hui Haddi"
+   },
+   "story": {
+    "en": "A 24-year-old fell on an outstretched hand yesterday. The wrist is tender deep in the thumb-side hollow (anatomical snuffbox) but looks only slightly swollen.",
+    "ur": "24 saal ke nojawan ne kal haath phaila kar girte hue chot khayi. Kalai mein angoothe wali gehri jagah (snuffbox) dukhti hai magar soojan thori hai."
+   },
+   "strong": [
+    "refer"
+   ],
+   "ok": [],
+   "harmful": [],
+   "why": {
+    "refer": {
+     "en": "A scaphoid fracture can be missed on early X-rays and may fail to heal. Splint and refer for imaging.",
+     "ur": "Scaphoid fracture shuruaati X-ray mein chhoot sakta hai aur jur na sakne ka khatra hai. Splint lagayein aur imaging ke liye refer karein."
+    }
+   },
+   "teach": {
+    "en": "Snuffbox tenderness after a fall on the hand means treat as a fracture until proven otherwise. Refer.",
+    "ur": "Haath par girne ke baad snuffbox mein dard ho to jab tak saabit na ho fracture samjhein. Refer karein."
+   },
+   "red": true
+  }
+ ]
+}

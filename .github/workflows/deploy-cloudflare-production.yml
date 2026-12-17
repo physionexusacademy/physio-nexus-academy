@@ -74,6 +74,8 @@ jobs:
         run: npm run validate:body-lab-accuracy
       - name: Validate Mystery Patient game (six clues, two languages, real lessons, no leaked answers)
         run: npm run validate:mystery
+      - name: Validate PNA games (nerve supply, reflex grading, treatment cards, scoring caps)
+        run: npm run validate:games
       - name: Validate clinical calculators
         run: npm run validate:calculators
       - name: Validate patient handouts
