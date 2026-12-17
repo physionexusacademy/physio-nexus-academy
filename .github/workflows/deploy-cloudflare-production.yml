@@ -64,6 +64,8 @@ jobs:
         run: npm run validate:posture-scan
       - name: Validate Body Lab (the PDF holds exactly the results chosen)
         run: npm run validate:body-lab
+      - name: Validate Body Lab gait engine (known faults found, clean walks raise nothing, causes name real lessons)
+        run: npm run validate:body-lab-gait
       - name: Validate clinical calculators
         run: npm run validate:calculators
       - name: Validate patient handouts
