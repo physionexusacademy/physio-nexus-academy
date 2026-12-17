@@ -11,12 +11,28 @@ export const FINDING_TEXT: Record<string, { label: Bi; what: Bi }> = {
   trunkSway: { label: b("Trunk side-sway", "Trunk ka side mein hilna"), what: b("How much the upper body sways sideways over the hips.", "Upper body hips ke oopar kitni side mein hilti hai.") },
   trunkLean: { label: b("Trunk lean", "Trunk ka jhukao"), what: b("Average lean of the trunk from upright (side lean from the front, forward lean from the side).", "Trunk ka seedhe se ausat jhukao (saamne se side ka, side se aage ka).") },
   stepAsymmetry: { label: b("Foot lift difference", "Paon uthne ka farq"), what: b("How much more one foot lifts or swings than the other (1.0 means equal).", "Aik paon dusre se kitna zyada uthta ya jhoolta hai (1.0 matlab barabar).") },
+  squatDepth: { label: b("Squat depth", "Squat ki gehrai"), what: b("How far the hips lowered, as a percentage of standing hip height. About 50% is a parallel squat.", "Hips kitne neeche gaye, khade hone ki unchai ke fisad mein. Taqriban 50% parallel squat hai.") },
+  kneeValgus: { label: b("Knees drifting inward", "Knees ka andar jana"), what: b("How far the knee falls inward from a straight hip-to-ankle line at the bottom, as a percentage of thigh length.", "Neeche par knee seedhi hip-se-ankle line se kitna andar gira, thigh ki lambai ke fisad mein.") },
+  hipShift: { label: b("Hip shift to one side", "Hips ka aik taraf shift hona"), what: b("How far the hips moved sideways away from the middle of the feet at the bottom.", "Neeche par hips paon ke beech se kitne side mein hate.") },
+  squatShoulderTilt: { label: b("Shoulder tilt in the squat", "Squat mein kandhon ka jhukao"), what: b("Average tilt of the shoulder line at the bottom.", "Neeche par kandhon ki line ka ausat jhukao.") },
+  squatLean: { label: b("Forward lean in the squat", "Squat mein aage jhukao"), what: b("Trunk angle from upright at the bottom of a side-view squat.", "Side view squat mein neeche par trunk ka seedhe se angle.") },
+  holdSeconds: { label: b("Hold time (one leg)", "Hold ka waqt (ek taang)"), what: b("How many seconds one foot stayed off the floor. Ten seconds or more is a reasonable goal for adults.", "Aik paon kitne second zameen se utha raha. Bado ke liye das second ya zyada munasib hadaf hai.") },
+  pelvicDrop: { label: b("Pelvic tilt on one leg", "Ek taang par pelvis ka jhukao"), what: b("Average tilt of the hip line while standing on one leg.", "Ek taang par khade hue hip line ka ausat jhukao.") },
+  stanceSway: { label: b("Trunk sway on one leg", "Ek taang par trunk ka hilna"), what: b("How much the trunk swayed side to side while standing on one leg.", "Ek taang par khade hue trunk side mein kitna hila.") },
+  rom_knee: { label: b("Knee bend (flexion)", "Knee ka mudna (flexion)"), what: b("The greatest knee bend the camera saw. Typical full range is about 135°.", "Camera ne knee ka sab se zyada mudna dekha. Aam poori range taqriban 135° hai.") },
+  rom_elbow: { label: b("Elbow bend (flexion)", "Kohni ka mudna (flexion)"), what: b("The greatest elbow bend the camera saw. Typical full range is about 145°.", "Camera ne kohni ka sab se zyada mudna dekha. Aam poori range taqriban 145° hai.") },
+  rom_shoulderAbd: { label: b("Shoulder raised to the side (abduction)", "Kandha side se oopar (abduction)"), what: b("The highest the arm went to the side. Typical full range is about 180°.", "Bazoo side se sab se oopar kahan gaya. Aam poori range taqriban 180° hai.") },
+  rom_shoulderFlex: { label: b("Shoulder raised forward (flexion)", "Kandha aage se oopar (flexion)"), what: b("The highest the arm went forward. Typical full range is about 180°.", "Bazoo aage se sab se oopar kahan gaya. Aam poori range taqriban 180° hai.") },
+  rom_hip: { label: b("Hip bend (flexion)", "Hip ka mudna (flexion)"), what: b("The greatest hip bend the camera saw. Typical full range is about 120°.", "Camera ne hip ka sab se zyada mudna dekha. Aam poori range taqriban 120° hai.") },
+  rom_trunk: { label: b("Trunk side-bend", "Trunk ka side mein jhukna"), what: b("The greatest side-bend of the trunk toward the chosen side. Typical range is about 35°.", "Chuni hui taraf trunk ka sab se zyada jhukna. Aam range taqriban 35° hai.") },
+  romPct: { label: b("Share of the usual range", "Aam range ka hissa"), what: b("The measured peak as a percentage of the usual full range for this movement. 90% or more is within the usual range.", "Napa gaya peak is harkat ki aam poori range ke fisad mein. 90% ya zyada aam range hai.") },
   kneePeakDiff: { label: b("Knee bend difference", "Knee ke mudne ka farq"), what: b("Difference between the left and right knee's greatest bend while walking.", "Chalte hue dayen aur bayen knee ke sab se zyada mudne ka farq.") },
 };
 
 export const UNIT: Record<Finding["unit"], string> = { deg: "°", pct: "%", spm: " steps/min", ratio: "×" };
-export const fmt = (f: Finding) => `${f.value}${UNIT[f.unit]}`;
-export const fmtMargin = (f: Finding) => `± ${f.margin}${f.unit === "spm" ? "" : UNIT[f.unit]}`;
+const SECONDS = new Set(["holdSeconds"]);
+export const fmt = (f: Finding) => (SECONDS.has(f.id) ? `${f.value} s` : `${f.value}${UNIT[f.unit]}`);
+export const fmtMargin = (f: Finding) => (SECONDS.has(f.id) ? `± ${f.margin} s` : `± ${f.margin}${f.unit === "spm" ? "" : UNIT[f.unit]}`);
 
 export const FLAG_TEXT: Record<Finding["flag"], Bi> = { ok: b("Within the usual range", "Aam range mein"), watch: b("Worth watching", "Nazar rakhne wali"), flag: b("Clearly outside the usual range", "Aam range se wazeh bahar") };
 
@@ -24,6 +40,7 @@ export const PROBLEM_TEXT: Record<NonNullable<AnalysisResult["reason"]>, Bi> = {
   too_few_frames: b("The camera did not record enough frames. Try again.", "Camera ne kaafi frames record nahi kiye. Dobara koshish karein."),
   no_person: b("The whole body was not clearly visible. Stand back so head to feet fit in the picture, with good light.", "Poora jism saaf nazar nahi aaya. Peeche hatein taake sar se paon tak picture mein aaye, aur roshni achhi ho."),
   too_dark: b("The picture is too dark. Move to a brighter place.", "Picture bohat andhi hai. Roshan jagah par jayein."),
+  no_movement: b("No squat or single-leg lift was seen. Make sure the whole body is in view and do the movement clearly.", "Koi squat ya ek taang uthana nazar nahi aaya. Poora jism nazar aaye aur harkat wazeh karein."),
   too_short: b("The clip was too short. Record at least 5 seconds of walking.", "Clip bohat chhoti thi. Kam az kam 5 second chalne ki recording karein."),
 };
 
