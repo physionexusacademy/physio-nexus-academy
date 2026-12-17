@@ -62,6 +62,8 @@ jobs:
         run: npm run validate:posture
       - name: Validate the full posture scan (four views, hand-worked maths, skeleton files, honest limits, nothing sent, camera policy)
         run: npm run validate:posture-scan
+      - name: Validate Body Lab (the PDF holds exactly the results chosen)
+        run: npm run validate:body-lab
       - name: Validate clinical calculators
         run: npm run validate:calculators
       - name: Validate patient handouts
