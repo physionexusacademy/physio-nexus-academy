@@ -15,6 +15,7 @@ import { BookTrail } from "@/components/university/BookTrail";
 import { LessonPlayer } from "@/components/teacher/LessonPlayer";
 import type { TeacherLesson } from "@/lib/teacher/types";
 import { conditionsLinkingTo } from "@/lib/related";
+import { LessonReadableText, loadLessonBody, lessonFaq } from "@/components/teacher/LessonReadableText";
 import { UsedInConditions } from "@/components/related/RelatedPanel";
 
 const siteUrl = "https://physionexusacademy.com";
@@ -52,9 +53,15 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
   if (lesson?.kind === "manual") permanentRedirect(`/manual-therapy/${slug}#pna-teacher`);
   if (!lesson) notFound();
 
+  const body = await loadLessonBody(lesson.slug);
+  const faq = lessonFaq(body);
+  const faqLd = faq.length
+    ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }
+    : null;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LearningResource",
+    "@type": ["LearningResource", "MedicalWebPage"],
+    about: { "@type": "MedicalEntity", name: lesson.title },
     name: lesson.title,
     description: lesson.goal.en,
     url: `${siteUrl}/learn/${lesson.slug}`,
@@ -83,6 +90,7 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
   return (
     <div className="container-content pb-16 pt-6 sm:pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      {faqLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs).replace(/</g, "\\u003c") }} />
       <div className="mx-auto max-w-3xl">
         <Link href="/learn" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:text-teal-800">
@@ -115,6 +123,7 @@ export default async function TeacherLessonPage({ params }: { params: Promise<{ 
       <div className="mt-6">
         <LessonPlayer meta={lesson} />
       </div>
+      <LessonReadableText body={body} />
       <CourseBanner lessonSlug={lesson.slug} />
       <BookTrail slug={lesson.slug} where="bottom" />
       <div className="mx-auto mt-8 max-w-3xl space-y-4">
