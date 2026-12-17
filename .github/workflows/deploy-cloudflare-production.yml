@@ -70,6 +70,8 @@ jobs:
         run: npm run validate:body-lab-movement
       - name: Validate Body Lab coach (special-test and manual-therapy positions, oscillation rhythm, real lesson links)
         run: npm run validate:body-lab-coach
+      - name: Validate Body Lab accuracy (noise, margins, quality warnings)
+        run: npm run validate:body-lab-accuracy
       - name: Validate clinical calculators
         run: npm run validate:calculators
       - name: Validate patient handouts

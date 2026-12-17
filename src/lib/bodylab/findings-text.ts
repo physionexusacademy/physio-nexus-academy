@@ -42,6 +42,13 @@ const SECONDS = new Set(["holdSeconds", "holdBest"]);
 export const fmt = (f: Finding) => (f.id === "oscHz" ? `${f.value} Hz` : f.id.startsWith("chk_") && f.unit === "ratio" ? `${f.value}` : SECONDS.has(f.id) ? `${f.value} s` : `${f.value}${UNIT[f.unit]}`);
 export const fmtMargin = (f: Finding) => (f.id === "oscHz" ? `± ${f.margin} Hz` : f.id.startsWith("chk_") && f.unit === "ratio" ? `± ${f.margin}` : SECONDS.has(f.id) ? `± ${f.margin} s` : `± ${f.margin}${f.unit === "spm" ? "" : UNIT[f.unit]}`);
 
+export const WARNING_TEXT: Record<string, Bi> = {
+  framing: b("Part of the body was at the edge of the picture or the feet were not always visible. Step back so head to feet stay inside the picture; numbers may be less reliable.", "Jism ka koi hissa picture ke kinare par tha ya paon hamesha nazar nahi aaye. Peeche hatein taake sar se paon tak andar rahe; numbers kam bharose ke ho sakte hain."),
+  wrong_view: b("The body looks turned the other way from the view you chose (front or side). Check the view setting and film again for a reliable reading.", "Jism us view se ulta nazar aata hai jo aap ne chuna (front ya side). View check karke dobara record karein."),
+  noisy: b("The skeleton was shaky in this clip (poor light or a moving camera), so the margins are wider. Use good light and rest the phone on something steady.", "Is clip mein skeleton hil raha tha (roshni kam ya camera hil raha tha), is liye margins zyada hain. Achhi roshni lein aur phone kisi saakin cheez par rakhein."),
+  low_fps: b("The phone recorded too few pictures per second, so quick movements may be missed. Close other apps and try again.", "Phone ne har second mein kam pictures li, tez harkat chhoot sakti hai. Doosri apps band karke dobara koshish karein."),
+};
+
 export const FLAG_TEXT: Record<Finding["flag"], Bi> = { ok: b("Within the usual range", "Aam range mein"), watch: b("Worth watching", "Nazar rakhne wali"), flag: b("Clearly outside the usual range", "Aam range se wazeh bahar") };
 
 export const PROBLEM_TEXT: Record<NonNullable<AnalysisResult["reason"]>, Bi> = {
@@ -60,7 +67,7 @@ export function toSection(tool: LabToolId, result: AnalysisResult, title: Bi, at
     : [b("No clear differences were found by the camera in this clip. That does not rule out a problem.", "Camera ko is clip mein koi wazeh farq nahi mila. Is ka matlab yeh nahi ke koi masla nahi.")];
   return {
     id: `${tool}-${at}`, tool, at, title,
-    summary: [...summary, ...extra],
+    summary: [...summary, ...(result.quality?.warnings ?? []).map((w) => WARNING_TEXT[w]).filter(Boolean), ...extra],
     metrics: result.findings.map((f) => ({ label: FINDING_TEXT[f.id]?.label ?? b(f.id, f.id), value: fmt(f), margin: fmtMargin(f), note: FINDING_TEXT[f.id]?.what })),
     causes: causesFor(result.faults),
   };

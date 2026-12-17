@@ -12,6 +12,14 @@ Body Lab turns one phone camera (or an uploaded video) into movement measurement
 
 This proves the **arithmetic**, not that a real person on a real phone gets the same number as a clinician.
 
+## Accuracy measures built into the tools
+
+- **Smoothing:** every clip is median-filtered (3 frames) and averaged before measuring, so one-frame pose spikes and jitter are not counted as movement.
+- **Noise-aware margins:** the clip's own jitter is measured; no angle margin is ever smaller than twice the measured angular noise. A shaky clip honestly shows a wider "±".
+- **Recording warnings:** body at the picture edge or feet often missing, the body turned the other way from the chosen view (front/side), a shaky skeleton, a low frame rate.
+- **Synthetic accuracy test in CI (`validate:body-lab-accuracy`):** made-up skeletons with known values plus phone-like noise, 40 random runs each. Currently: knee range error about 1 degree on average (limit 3.5), stated margin covers the error in at least 90% of runs, false alarms on a clean walker at most 5%, a 12 degree pelvic swing found in at least 95% of runs. This tests the maths only, not the pose model on real bodies.
+- **Accuracy check log (in the app):** after any result with a hand-checkable number (knee/elbow/shoulder/hip/trunk range, cadence, single-leg hold time) the user types a goniometer reading, a hand count or a stopwatch time. Differences are kept in the browser and exported from the Body Lab page as a CSV (time, tool, finding, camera, reference, error). Use this CSV for the 20-30 person study below.
+
 ## What is NOT validated yet (say so in every report)
 - agreement with a goniometer, a motion-capture lab or a clinician on real people
 - the screening thresholds (they are teaching values, not published cut-offs)

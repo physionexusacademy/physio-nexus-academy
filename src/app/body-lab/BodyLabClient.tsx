@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Download, FileText, Trash2 } from "lucide-react";
 import { useLang } from "@/lib/lang";
 import { loadSections, removeSection } from "@/lib/bodylab/store";
+import { accuracyCsv, accuracySummary, clearAccuracy, loadAccuracy, type AccuracyRow } from "@/lib/bodylab/accuracy";
 import { TOOL_NAMES, type LabSection, type LabToolId } from "@/lib/bodylab/types";
 import { downloadPdf } from "../health-calculators/posture/scan/pdf-client";
 
@@ -26,6 +27,9 @@ export default function BodyLabClient() {
   const [name, setName] = useState("");
   const [pdfLang, setPdfLang] = useState<"en" | "ur">("en");
   const [state, setState] = useState<"idle" | "making" | "failed">("idle");
+  const [acc, setAcc] = useState<AccuracyRow[]>([]);
+  useEffect(() => { const r = () => setAcc(loadAccuracy()); r(); window.addEventListener("pna-bodylab-accuracy", r); return () => window.removeEventListener("pna-bodylab-accuracy", r); }, []);
+  const downloadCsv = () => { const url = URL.createObjectURL(new Blob([accuracyCsv(acc)], { type: "text/csv" })); const a = document.createElement("a"); a.href = url; a.download = "body-lab-accuracy-check.csv"; a.click(); URL.revokeObjectURL(url); };
 
   const refresh = useCallback(() => {
     const l = loadSections();
@@ -103,6 +107,17 @@ export default function BodyLabClient() {
           </>
         )}
       </section>
+      {acc.length > 0 && (
+        <section className="bl-card" aria-labelledby="bl-acc-h">
+          <h2 id="bl-acc-h">{tx("Accuracy check log", "Accuracy check ka record")}</h2>
+          <p className="bl-sub">{tx("Your own measurements compared with the camera. Stored only in this browser.", "Aap ki apni measurements camera ke muqable mein. Sirf is browser mein.")}</p>
+          <ul>{accuracySummary(acc).map((r) => <li key={r.finding}>{r.finding}: {tx(`${r.n} comparison(s), average error ${r.mae}, bias ${r.bias > 0 ? "+" : ""}${r.bias}`, `${r.n} muqable, ausat ghalti ${r.mae}, jhukao ${r.bias > 0 ? "+" : ""}${r.bias}`)}</li>)}</ul>
+          <div className="bl-actions">
+            <button type="button" className="bl-btn" onClick={downloadCsv}><Download aria-hidden="true" /> {tx("Download CSV", "CSV download karein")}</button>
+            <button type="button" className="bl-btn bl-alt" onClick={() => clearAccuracy()}><Trash2 aria-hidden="true" /> {tx("Clear log", "Record saaf karein")}</button>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
