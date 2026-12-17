@@ -108,6 +108,7 @@ const groups: Group[] = [
       { title: "Clinical Skills Lab", description: "Sharpen assessment skills — MMT, ROM, neuro exam, balance and outcome measures.", href: "/skills", icon: "skills" },
       { title: "Virtual Patient", description: "Work up 3D patients with hidden diagnoses — red flags included.", href: "/virtual-patient", icon: "patient" },
       { title: "Clinical Calculators", description: "Heart-rate zones, BMI, waist-hip, one-rep max, daily energy and outcome change (MCID), all in one place.", href: "/health-calculators", icon: "calculator" },
+      { title: "Body Lab", description: "Phone-camera gait, squat, range-of-motion and special-test coaching, with a PDF of only the results you pick.", href: "/body-lab", icon: "scan" },
       { title: "Full Posture Scan (3D)", description: "Four phone views on a 3D skeleton: screen a client's posture and show them the numbers.", href: "/health-calculators/posture/scan", icon: "scan" },
       { title: "Daily Clinical Challenge", description: "Five questions daily, points and public leaderboards.", href: "/daily-challenge", icon: "trophy" },
       { title: "RehabVerse for Your Patients", description: "Approve a home programme your patients follow with a 3D guide.", href: "/rehabverse", icon: "rehab" },

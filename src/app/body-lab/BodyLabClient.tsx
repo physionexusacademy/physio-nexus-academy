@@ -62,6 +62,17 @@ export default function BodyLabClient() {
         </ul>
       </section>
 
+      <section aria-labelledby="bl-route" className="bl-route">
+        <h2 id="bl-route">{tx("A full-body check in four steps", "Poore jism ka jaiza chaar qadam mein")}</h2>
+        <ol>
+          <li>{tx("Posture scan: four phone views.", "Posture scan: phone ke chaar view.")}</li>
+          <li>{tx("Gait check: walk toward and past the camera.", "Chaal ka jaiza: camera ki taraf aur samne se chalein.")}</li>
+          <li>{tx("Movement screen: squat and one-leg stance.", "Harkat ka jaiza: squat aur ek taang par khade hona.")}</li>
+          <li>{tx("Range of motion: any joint that feels stiff, both sides.", "Joint ki range: jo joint akra lage, dono taraf.")}</li>
+        </ol>
+        <p>{tx("After each step press “Add to Body Lab report”, then tick what you want below and download one PDF. You can also use just one tool and download only that result.", "Har qadam ke baad “Body Lab report mein shamil karein” dabayein, phir neeche jo chahiye tick karke aik PDF download karein. Aap sirf aik tool bhi use kar ke sirf wohi nateeja download kar sakte hain.")}</p>
+      </section>
+
       <section aria-labelledby="bl-res" className="bl-results">
         <h2 id="bl-res"><FileText aria-hidden="true" /> {tx("My results and PDF", "Mere nateeje aur PDF")}</h2>
         {list.length === 0 ? (
