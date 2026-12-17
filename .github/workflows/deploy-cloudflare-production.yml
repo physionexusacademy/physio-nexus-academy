@@ -803,3 +803,19 @@ jobs:
           path: artifacts/pathway-production
           if-no-files-found: error
           retention-days: 14
+
+  indexnow:
+    name: Tell search engines about new pages (IndexNow, optional)
+    needs: seo-live
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Submit changed pages
+        run: node scripts/indexnow-ping.mjs
