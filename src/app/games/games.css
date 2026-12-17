@@ -103,3 +103,7 @@
 .gm-pad button small{font-size:.75rem;color:#fbbf24}
 .gm-pad button[aria-pressed=true]{border-color:#fbbf24;box-shadow:0 0 0 2px rgba(251,191,36,.35)}
 .gm-pad button:disabled{opacity:.6}
+.gm-stage{position:relative;height:clamp(260px,52vw,420px);border-radius:18px;overflow:hidden;border:1px solid rgba(148,163,184,.3);background:#070b18}
+.gm-stage-gl{position:absolute;inset:0}
+.gm-stage-fb{position:absolute;inset:0;display:grid;place-items:center;font-size:6rem;pointer-events:none}
+.gm-nerve-gl{width:100%;height:clamp(300px,62vw,460px);background:#050914}

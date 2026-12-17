@@ -1,13 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motionReduced } from "@/lib/motion";
+import { createNerveScene, type NerveScene } from "./three/nerveScene";
 import { Heart, RotateCcw, Share2 } from "lucide-react";
 import { GameBoard, ScoreSubmit, loadStore, shareScore, useBeep, useTx } from "./GameKit";
 import { MAX_GATES, START_LIVES, makeDeck, multiplier, pointsFor, speedFor, type Gate, type NerveData } from "@/lib/games/nerve-logic";
 
-const W = 800, H = 520, VX = W / 2, VY = H * 0.36;
-type Spark = { x: number; y: number; vx: number; vy: number; life: number; c: string };
 type Phase = "ready" | "play" | "over";
 type Miss = { id: string; text: string; nerve: string };
 
@@ -25,13 +23,14 @@ export default function NerveRunner() {
   const [boardKey, setBoardKey] = useState(0);
   const [best, setBest] = useState(0);
   const [laneUi, setLaneUi] = useState(1);
-  const cv = useRef<HTMLCanvasElement | null>(null);
-  const G = useRef({ lane: 1, laneX: 1, p: 0, gate: null as Gate | null, n: 0, lives: START_LIVES, combo: 0, score: 0, sparks: [] as Spark[], shake: 0, t: 0, over: true, deck: null as ReturnType<typeof makeDeck> | null, misses: [] as Miss[], flash: 0, flashC: "#2dd4bf", wait: 0 });
+  const G = useRef({ lane: 1, laneX: 1, p: 0, gate: null as Gate | null, n: 0, lives: START_LIVES, combo: 0, score: 0, events: [] as { lane: number; ok: boolean }[], shake: 0, t: 0, over: true, deck: null as ReturnType<typeof makeDeck> | null, misses: [] as Miss[], flash: 0, flashC: "#2dd4bf", wait: 0 });
   const dataRef = useRef<NerveData | null>(null);
   const langRef = useRef(ur); langRef.current = ur;
+  const phaseRef = useRef<Phase>("ready"); phaseRef.current = phase;
 
   useEffect(() => { fetch("/games-data/nerves.json").then((r) => (r.ok ? r.json() : Promise.reject())).then((d: NerveData) => { setData(d); dataRef.current = d; }).catch(() => setFailed(true)); setBest(loadStore().best["nerve-runner"] ?? 0); }, []);
   const nerveName = useCallback((id: string) => dataRef.current?.nerves.find((n) => n.id === id)?.name ?? id, []);
+  const nerveNameRef = useRef(nerveName); nerveNameRef.current = nerveName;
 
   const spawn = useCallback(() => {
     const g = G.current;
@@ -43,7 +42,7 @@ export default function NerveRunner() {
   const start = useCallback(() => {
     if (!dataRef.current) return;
     const g = G.current;
-    setLaneUi(1); Object.assign(g, { lane: 1, laneX: 1, p: 0, n: 0, lives: START_LIVES, combo: 0, score: 0, sparks: [], shake: 0, t: 0, over: false, deck: makeDeck(dataRef.current, (Date.now() ^ (Math.random() * 1e9)) >>> 0), misses: [], flash: 0, wait: 0 });
+    setLaneUi(1); Object.assign(g, { lane: 1, laneX: 1, p: 0, n: 0, lives: START_LIVES, combo: 0, score: 0, events: [], shake: 0, t: 0, over: false, deck: makeDeck(dataRef.current, (Date.now() ^ (Math.random() * 1e9)) >>> 0), misses: [], flash: 0, wait: 0 });
     setHud({ score: 0, lives: START_LIVES, combo: 0, gate: 0 }); setMisses([]); setFb(null); setPhase("play");
     spawn();
   }, [spawn]);
@@ -57,17 +56,14 @@ export default function NerveRunner() {
     const s = loadStore(); setBest(Math.max(s.best["nerve-runner"] ?? 0, g.score));
   }, []);
 
-  const burst = (x: number, y: number, c: string, n = 22) => { const g = G.current; for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 2 + Math.random() * 5; g.sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, life: 1, c }); } };
-
   const resolve = useCallback(() => {
     const g = G.current; const gate = g.gate!;
     const ok = g.lane === gate.correct;
     const nerve = dataRef.current!.nerves.find((n) => n.id === gate.item.nerve)!;
     const t = langRef.current ? gate.item.text.ur : gate.item.text.en;
     const line = `${t} → ${nerve.name} (${nerve.root})`;
-    const lx = VX + (g.lane - 1) * W * 0.28;
-    if (ok) { g.score += pointsFor(g.combo); g.combo++; good(); burst(lx, H * 0.78, "#2dd4bf"); g.flash = 1; g.flashC = "#2dd4bf"; }
-    else { g.lives--; g.combo = 0; bad(); g.shake = 1; burst(lx, H * 0.78, "#f87171", 30); g.flash = 1; g.flashC = "#f87171"; g.misses.push({ id: gate.item.id, text: gate.item.text.en, nerve: `${nerve.name} (${nerve.root})` }); }
+    if (ok) { g.score += pointsFor(g.combo); g.combo++; good(); g.events.push({ lane: g.lane, ok: true }); g.flash = 1; g.flashC = "#2dd4bf"; }
+    else { g.lives--; g.combo = 0; bad(); g.shake = 1; g.events.push({ lane: g.lane, ok: false }); g.flash = 1; g.flashC = "#f87171"; g.misses.push({ id: gate.item.id, text: gate.item.text.en, nerve: `${nerve.name} (${nerve.root})` }); }
     g.n++;
     setHud({ score: g.score, lives: g.lives, combo: g.combo, gate: g.n });
     setFb({ ok, line });
@@ -91,75 +87,34 @@ export default function NerveRunner() {
     return () => window.removeEventListener("keydown", k);
   }, [move, phase]);
 
-  // render + update loop
+  // update + render loop (the 3D scene is created lazily)
+  const host = useRef<HTMLDivElement | null>(null);
+  const sceneRef = useRef<NerveScene | null>(null);
+  const [gl, setGl] = useState<"loading" | "ok" | "none">("loading");
   useEffect(() => {
-    const c = cv.current; if (!c) return;
-    const ctx = c.getContext("2d"); if (!ctx) return;
-    let raf = 0, last = performance.now();
-    const reduce = motionReduced();
-    const sc = (p: number) => 0.3 + 0.7 * p * p; // perspective scale
-    const gy = (s: number) => VY + (H * 0.96 - VY) * s;
+    const el = host.current; if (!el) return;
+    let live = true, raf = 0;
+    createNerveScene(el).then((sc) => { if (!live) { sc?.dispose(); return; } sceneRef.current = sc; setGl(sc ? "ok" : "none"); });
+    let last = performance.now(), gateId = 0, lastGate: Gate | null = null;
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       const g = G.current;
-      if (!g.over && phase === "play") {
+      if (!g.over && phaseRef.current === "play") {
         g.t += dt;
-        if (g.gate) {
-          g.p += speedFor(g.n) * dt;
-          if (g.p >= 0.9) resolve();
-        } else if (g.wait > 0) { g.wait -= dt; if (g.wait <= 0 && !g.over) spawn(); }
+        if (g.gate) { g.p += speedFor(g.n) * dt; if (g.p >= 0.9) resolve(); }
+        else if (g.wait > 0) { g.wait -= dt; if (g.wait <= 0 && !g.over) spawn(); }
       }
       g.laneX += (g.lane - g.laneX) * Math.min(1, dt * 14);
-      // draw
-      ctx.save();
-      ctx.clearRect(0, 0, W, H);
-      const sh = reduce ? 0 : g.shake * 8;
+      if (g.gate !== lastGate) { lastGate = g.gate; gateId++; }
+      for (const e of g.events.splice(0)) sceneRef.current?.burst(e.lane, e.ok);
       if (g.shake > 0) g.shake = Math.max(0, g.shake - dt * 3);
-      ctx.translate((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh);
-      const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#050914"); bg.addColorStop(1, "#0d1b33");
-      ctx.fillStyle = bg; ctx.fillRect(-20, -20, W + 40, H + 40);
-      // tunnel rings (a nerve sheath)
-      for (let k = 0; k < 9; k++) {
-        const p = ((k / 9) + (reduce ? 0 : g.t * 0.35)) % 1;
-        const s = sc(p);
-        const hw = W * 0.5 * s, top = VY + (H * 0.06 - VY) * s * 0.0 + (1 - s) * 0, bottom = gy(s);
-        const topY = VY - (VY - H * 0.04) * s;
-        ctx.strokeStyle = `rgba(45,212,191,${0.08 + 0.35 * s})`; ctx.lineWidth = 1 + 2 * s;
-        ctx.strokeRect(VX - hw, topY, hw * 2, bottom - topY); void top;
-      }
-      // lane dividers
-      ctx.strokeStyle = "rgba(148,163,184,.25)"; ctx.lineWidth = 2;
-      for (const off of [-0.14, 0.14]) { ctx.beginPath(); ctx.moveTo(VX + off * W * 0.2, VY); ctx.lineTo(VX + off * W * 1.9, H); ctx.stroke(); }
-      // gate
-      if (g.gate) {
-        const s = sc(g.p), y = gy(s);
-        const pw = W * 0.255 * s, ph = H * 0.42 * s;
-        g.gate.options.forEach((id, i) => {
-          const x = VX + (i - 1) * W * 0.28 * s;
-          ctx.fillStyle = `rgba(27,42,70,${0.55 + 0.4 * s})`; ctx.strokeStyle = "#5eead4"; ctx.lineWidth = 2 + 2 * s;
-          ctx.beginPath(); ctx.roundRect(x - pw / 2, y - ph, pw, ph, 10 * s + 4); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#f1f5f9"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.font = `900 ${Math.round(30 + 60 * s)}px system-ui,sans-serif`;
-          ctx.fillText(String(i + 1), x, y - ph / 2);
-        });
-      }
-      // player signal
-      const px = VX + (g.laneX - 1) * W * 0.28 * 0.92, py = H * 0.9;
-      const glow = ctx.createRadialGradient(px, py, 2, px, py, 34); glow.addColorStop(0, "rgba(251,191,36,1)"); glow.addColorStop(1, "rgba(251,191,36,0)");
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(px, py, 34, 0, 6.3); ctx.fill();
-      ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(px, py, 11, 0, 6.3); ctx.fill();
-      // sparks
-      for (const sp of g.sparks) { sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.15; sp.life -= dt * 1.6; }
-      g.sparks = g.sparks.filter((s) => s.life > 0);
-      for (const sp of g.sparks) { ctx.globalAlpha = Math.max(0, sp.life); ctx.fillStyle = sp.c; ctx.fillRect(sp.x, sp.y, 4, 4); }
-      ctx.globalAlpha = 1;
-      if (g.flash > 0) { ctx.fillStyle = g.flashC; ctx.globalAlpha = g.flash * 0.18; ctx.fillRect(-20, -20, W + 40, H + 40); ctx.globalAlpha = 1; g.flash = Math.max(0, g.flash - dt * 3); }
-      ctx.restore();
+      if (g.flash > 0) g.flash = Math.max(0, g.flash - dt * 3);
+      sceneRef.current?.render({ laneX: g.laneX, p: g.p, gateNames: g.gate ? g.gate.options.map((id) => nerveNameRef.current(id)) : null, gateId, t: g.t, speed: g.over ? 0.12 : speedFor(g.n), flash: g.flash, flashC: g.flashC === "#2dd4bf" ? 0x2dd4bf : 0xf43f5e, shake: g.shake, zone: Math.floor(g.n / 20) }, dt);
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
-  }, [phase, resolve, spawn, nerveName]);
+    return () => { live = false; cancelAnimationFrame(raf); sceneRef.current?.dispose(); sceneRef.current = null; };
+  }, [resolve, spawn]);
 
   // pointer: tap a lane or swipe
   const startX = useRef<number | null>(null);
@@ -188,7 +143,8 @@ export default function NerveRunner() {
       </div>
       {phase === "play" && <p className="gm-prompt" aria-live="polite"><span>{prompt?.item.kind === "sign" ? tx("Which nerve is injured?", "Kaun si nerve zakhmi hai?") : tx("Which nerve supplies…", "Kaun si nerve supply karti hai…")}</span> <b>{promptText}</b></p>}
       <div className="gm-canvas-box" onPointerDown={down} onPointerUp={up}>
-        <canvas ref={cv} width={W} height={H} role="img" aria-label={tx("Nerve tunnel: choose the lane with the correct nerve", "Nerve tunnel: sahi nerve wali lane chunein")} />
+        <div ref={host} className="gm-nerve-gl" role="img" aria-label={tx("Nerve tunnel: choose the lane with the correct nerve", "Nerve tunnel: sahi nerve wali lane chunein")} />
+        {gl === "none" && <p className="gm-err" style={{ position: "absolute", inset: "auto 12px 12px" }}>{tx("3D is not supported on this device, but you can still play with the lane buttons below.", "Is device par 3D nahi chalta, magar neeche ke lane buttons se khel sakte hain.")}</p>}
         {phase === "ready" && (
           <div className="gm-over"><div>
             <h2>{tx("Nerve Runner", "Nerve Runner")}</h2>

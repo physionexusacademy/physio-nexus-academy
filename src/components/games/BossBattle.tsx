@@ -5,6 +5,7 @@ import { RotateCcw, Share2 } from "lucide-react";
 import { GameBoard, ScoreSubmit, loadStore, shareScore, useBeep, useTx } from "./GameKit";
 import { BOSS_HP, PLAYER_HP, RUN_BOSSES, bossScore, dealHand, makeRun, newFight, play, type Boss, type BossData, type Fight, type Rating } from "@/lib/games/boss-logic";
 import { rng } from "@/lib/games/common";
+import BossStage, { type Cue } from "./three/BossStage";
 
 type Phase = "ready" | "fight" | "boss-end" | "over";
 type Done = { boss: Boss; won: boolean; points: number };
@@ -25,22 +26,28 @@ export default function BossBattle() {
   const [boardKey, setBoardKey] = useState(0);
   const [best, setBest] = useState(0);
   const [shake, setShake] = useState(false);
+  const [cue, setCue] = useState<Cue>(null);
+  const [dead, setDead] = useState(false);
   const r = useRef<() => number>(() => Math.random());
   const L = (b: { en: string; ur: string }) => (ur ? b.ur : b.en);
 
   useEffect(() => { fetch("/games-data/bosses.json").then((x) => (x.ok ? x.json() : Promise.reject())).then(setData).catch(() => setFailed(true)); setBest(loadStore().best["boss-battle"] ?? 0); }, []);
 
-  const begin = (boss: Boss, d: BossData) => { setFight(newFight(boss)); setHand(dealHand(boss, d.cards, r.current)); setMsg(null); setPhase("fight"); };
+  const begin = (boss: Boss, d: BossData) => { setFight(newFight(boss)); setHand(dealHand(boss, d.cards, r.current)); setMsg(null); setCue(null); setDead(false); setPhase("fight"); };
   const start = () => {
     if (!data) return;
     r.current = rng((Date.now() ^ (Math.random() * 1e9)) >>> 0);
     const rn = makeRun(data, (Date.now() ^ (Math.random() * 1e9)) >>> 0);
+    const want = new URLSearchParams(window.location.search).get("boss"); // ?boss=achilles lets teachers jump to one condition
+    const pick = want ? data.bosses.find((b) => b.id === want) : null;
+    if (pick) rn[0] = pick;
     setRun(rn); setBi(0); setScore(0); setDone([]); begin(rn[0], data);
   };
   const choose = (id: string) => {
     if (!fight || !data || fight.over) return;
     const res = play(fight, id);
-    setFight(res.fight); setMsg({ rating: res.rating, card: id });
+    setFight(res.fight); setMsg({ rating: res.rating, card: id }); setCue({ n: Date.now(), rating: res.rating });
+    if (res.fight.won) setTimeout(() => setDead(true), 350);
     if (res.rating === "strong" || res.rating === "ok") good(); else bad();
     if (res.rating === "harmful" || res.rating === "redflag") { setShake(true); setTimeout(() => setShake(false), 400); }
     if (res.fight.over) {
@@ -93,6 +100,7 @@ export default function BossBattle() {
       {data && boss && fight && (phase === "fight" || phase === "boss-end") && (
         <>
           <div className={`gm-card gm-boss${shake ? " gm-shake" : ""}`}>
+            <BossStage bossId={boss.id} emoji={boss.emoji} hp={fight.hp / BOSS_HP} health={fight.health / PLAYER_HP} cue={cue} defeated={dead} label={`${L(boss.nick)}: ${L(boss.name)}`} />
             <div className="gm-boss-top"><span className="gm-boss-em" aria-hidden="true">{boss.emoji}</span><div><h2>{L(boss.nick)}</h2><p className="gm-fine">{L(boss.name)}{boss.red && <b className="gm-redtag"> · {tx("RED FLAG", "RED FLAG")}</b>}</p></div></div>
             <p>{L(boss.story)}</p>
             <div className="gm-bars">
