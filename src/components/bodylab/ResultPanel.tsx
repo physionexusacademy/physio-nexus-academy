@@ -12,7 +12,7 @@ import type { LabSection } from "@/lib/bodylab/types";
 import { downloadPdf } from "@/app/health-calculators/posture/scan/pdf-client";
 
 /** The result of any Body Lab tool: numbers with margins, what looks different, the possible contributors (an idea to check), and the buttons to keep or download it. */
-export default function ResultPanel({ result, section, faults, onAgain }: { result: AnalysisResult; section: LabSection; faults: string[]; onAgain: () => void }) {
+export default function ResultPanel({ result, section, faults, onAgain, coach }: { result: AnalysisResult; section: LabSection; faults: string[]; onAgain: () => void; coach?: { feedback: { en: string; ur: string }[]; teach: { en: string; ur: string }; lesson: string } }) {
   const [lang] = useLang();
   const ur = lang === "ur";
   const L = (b: { en: string; ur: string }) => (ur ? b.ur : b.en);
@@ -51,7 +51,14 @@ export default function ResultPanel({ result, section, faults, onAgain }: { resu
           </li>
         ))}
       </ul>
-      {faults.length > 0 ? (
+      {coach ? (
+        <div className="bl-why">
+          <h3>{tx("Coach feedback", "Coach ki rehnumai")}</h3>
+          <ul>{coach.feedback.map((f, i) => <li key={i}>{L(f)}</li>)}</ul>
+          <h4>{tx("What this test is for", "Yeh test kis liye hai")}</h4>
+          <p>{L(coach.teach)} <Link href={coach.lesson}>{tx("Read the PNA lesson", "PNA lesson parhein")}</Link></p>
+        </div>
+      ) : faults.length > 0 ? (
         <div className="bl-why">
           <h3>{tx("What could be contributing (an idea to check, not a diagnosis)", "Kya wajah ho sakti hai (check karne ka andaza, tashkhees nahi)")}</h3>
           {faults.map((id) => { const c = CAUSES[id]; if (!c) return null; return (

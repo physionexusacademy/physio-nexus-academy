@@ -1,6 +1,6 @@
 /** One finished result from a Body Lab tool, kept small (text and numbers only, no pictures) so a person can pick which results go into one PDF. */
 export type Bi = { en: string; ur: string };
-export type LabToolId = "posture" | "gait" | "movement" | "rom" | "tests";
+export type LabToolId = "posture" | "gait" | "movement" | "rom" | "tests" | "manual";
 
 export type LabMetric = { label: Bi; value: string; margin?: string; note?: Bi };
 export type LabCause = { fault: Bi; possible: Bi[]; confirm: Bi; lesson?: string };
@@ -21,6 +21,7 @@ export const TOOL_NAMES: Record<LabToolId, Bi> = {
   movement: { en: "Movement screen", ur: "Harkat ka jaiza" },
   rom: { en: "Range of motion", ur: "Joint ki range" },
   tests: { en: "Special-test coach", ur: "Special test coach" },
+  manual: { en: "Manual therapy practice", ur: "Manual therapy practice" },
 };
 
 export const isBi = (v: unknown): v is Bi => !!v && typeof (v as Bi).en === "string" && typeof (v as Bi).ur === "string";

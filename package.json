@@ -57,6 +57,7 @@
     "validate:posture-scan": "node --experimental-strip-types scripts/validate-posture-scan.ts",
     "validate:body-lab-gait": "node --experimental-strip-types scripts/validate-body-lab-gait.ts",
     "validate:body-lab-movement": "node --experimental-strip-types scripts/validate-body-lab-movement.ts",
+    "validate:body-lab-coach": "node --experimental-strip-types scripts/validate-body-lab-coach.ts",
     "validate:body-lab": "node --experimental-strip-types scripts/validate-body-lab.ts",
     "validate:calculators": "node --experimental-strip-types scripts/validate-calculators.ts",
     "validate:handouts": "node --experimental-strip-types scripts/validate-handouts.ts",

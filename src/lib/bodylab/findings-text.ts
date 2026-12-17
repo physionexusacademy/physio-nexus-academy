@@ -1,5 +1,6 @@
 import type { AnalysisResult, Finding } from "./analysis.ts";
 import { causesFor } from "./causes.ts";
+import { TESTS } from "./tests.ts";
 import type { Bi, LabSection, LabToolId } from "./types.ts";
 
 const b = (en: string, ur: string): Bi => ({ en, ur });
@@ -29,10 +30,17 @@ export const FINDING_TEXT: Record<string, { label: Bi; what: Bi }> = {
   kneePeakDiff: { label: b("Knee bend difference", "Knee ke mudne ka farq"), what: b("Difference between the left and right knee's greatest bend while walking.", "Chalte hue dayen aur bayen knee ke sab se zyada mudne ka farq.") },
 };
 
+// one label per coach check, built from the test list so a new test needs no second table
+for (const t of TESTS) for (const c of t.checks) FINDING_TEXT[`chk_${t.id}_${c.id}`] = { label: c.label, what: b(`Typical reading while the position was held. The target range is ${c.lo}-${c.hi}${c.unit === "deg" ? "°" : ""}.`, `Position ke dauran aam reading. Hadaf ki range ${c.lo}-${c.hi}${c.unit === "deg" ? "°" : ""} hai.`) };
+FINDING_TEXT.holdBest = { label: b("Best steady hold", "Behtareen sthir hold"), what: b("The longest time every check was met at once.", "Sab se lambi muddat jis mein sab checks aik sath poore hue.") };
+FINDING_TEXT.oscHz = { label: b("Oscillations per second", "Oscillations per second"), what: b("How many push-and-release cycles per second. About 1-2 is a common teaching rhythm.", "Har second mein kitne push-release cycles. Taqriban 1-2 aam teaching rhythm hai.") };
+FINDING_TEXT.oscRhythm = { label: b("Timing unevenness", "Timing ka na-hamwar hona"), what: b("How much the time between cycles varies (lower is steadier).", "Cycles ke beech waqt kitna badalta hai (kam ka matlab hamwar).") };
+FINDING_TEXT.oscAmplitude = { label: b("Size unevenness", "Size ka na-hamwar hona"), what: b("How much the size of each cycle varies (lower is more even).", "Har cycle ka size kitna badalta hai (kam ka matlab hamwar).") };
+
 export const UNIT: Record<Finding["unit"], string> = { deg: "°", pct: "%", spm: " steps/min", ratio: "×" };
-const SECONDS = new Set(["holdSeconds"]);
-export const fmt = (f: Finding) => (SECONDS.has(f.id) ? `${f.value} s` : `${f.value}${UNIT[f.unit]}`);
-export const fmtMargin = (f: Finding) => (SECONDS.has(f.id) ? `± ${f.margin} s` : `± ${f.margin}${f.unit === "spm" ? "" : UNIT[f.unit]}`);
+const SECONDS = new Set(["holdSeconds", "holdBest"]);
+export const fmt = (f: Finding) => (f.id === "oscHz" ? `${f.value} Hz` : f.id.startsWith("chk_") && f.unit === "ratio" ? `${f.value}` : SECONDS.has(f.id) ? `${f.value} s` : `${f.value}${UNIT[f.unit]}`);
+export const fmtMargin = (f: Finding) => (f.id === "oscHz" ? `± ${f.margin} Hz` : f.id.startsWith("chk_") && f.unit === "ratio" ? `± ${f.margin}` : SECONDS.has(f.id) ? `± ${f.margin} s` : `± ${f.margin}${f.unit === "spm" ? "" : UNIT[f.unit]}`);
 
 export const FLAG_TEXT: Record<Finding["flag"], Bi> = { ok: b("Within the usual range", "Aam range mein"), watch: b("Worth watching", "Nazar rakhne wali"), flag: b("Clearly outside the usual range", "Aam range se wazeh bahar") };
 
@@ -55,5 +63,14 @@ export function toSection(tool: LabToolId, result: AnalysisResult, title: Bi, at
     summary: [...summary, ...extra],
     metrics: result.findings.map((f) => ({ label: FINDING_TEXT[f.id]?.label ?? b(f.id, f.id), value: fmt(f), margin: fmtMargin(f), note: FINDING_TEXT[f.id]?.what })),
     causes: causesFor(result.faults),
+  };
+}
+
+/** A coach result (special test or manual-therapy practice) as one small saved section: the feedback lines first, then what the test is for. */
+export function coachSection(tool: LabToolId, result: AnalysisResult, title: Bi, at: string, feedback: Bi[], teach?: Bi): LabSection {
+  return {
+    id: `${tool}-${at}`, tool, at, title,
+    summary: [...feedback, ...(teach ? [b(`What this is for: ${teach.en}`, `Yeh kis liye hai: ${teach.ur}`)] : [])],
+    metrics: result.findings.map((f) => ({ label: FINDING_TEXT[f.id]?.label ?? b(f.id, f.id), value: fmt(f), margin: fmtMargin(f), note: FINDING_TEXT[f.id]?.what })),
   };
 }

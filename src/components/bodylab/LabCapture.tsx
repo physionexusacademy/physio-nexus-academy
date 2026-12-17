@@ -25,7 +25,7 @@ const PROBLEM: Record<CameraProblem, { en: string; ur: string }> = {
 
 export type CaptureDone = { frames: Frame[]; source: "camera" | "video" };
 
-export default function LabCapture({ seconds, countdown = 3, hint, onDone, facing = "environment" }: { seconds: number; countdown?: number; hint: { en: string; ur: string }; onDone: (r: CaptureDone) => void; facing?: "user" | "environment" }) {
+export default function LabCapture({ seconds, countdown = 3, hint, onDone, onFrame, facing = "environment" }: { seconds: number; countdown?: number; hint: { en: string; ur: string }; onDone: (r: CaptureDone) => void; onFrame?: (f: Frame) => void; facing?: "user" | "environment" }) {
   const [lang] = useLang();
   const ur = lang === "ur";
   const tx = (b: { en: string; ur: string }) => (ur ? b.ur : b.en);
@@ -82,7 +82,7 @@ export default function LabCapture({ seconds, countdown = 3, hint, onDone, facin
         if (tSec - last >= 0.06 && v.readyState >= 2) {
           last = tSec;
           const { frame, landmarks } = rt.detect(v, tSec * 1000);
-          framesRef.current.push(frame); draw(landmarks); setElapsed(tSec);
+          framesRef.current.push(frame); draw(landmarks); setElapsed(tSec); onFrame?.(frame);
         }
         schedule();
       };
