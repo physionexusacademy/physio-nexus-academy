@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGES } from "@/lib/seo/og";
 import type { Metadata } from "next";
 import { Activity } from "lucide-react";
 import { Ur } from "@/components/Ur";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   description: "PNA Body Lab: free phone-camera posture scan, gait, movement and range-of-motion screening. Pick one tool or several and download a PDF of only the results you choose. Nothing is uploaded.",
   keywords: ["posture scan", "gait analysis", "movement screen", "range of motion", "physiotherapy tools", "Physio Nexus Academy"],
   alternates: { canonical: url },
-  openGraph: { title: "Body Lab | Physio Nexus Academy", description: "Free phone-camera posture, gait and movement screening with a PDF of the results you choose.", url, siteName: "Physio Nexus Academy", type: "website" },
+  openGraph: { title: "Body Lab | Physio Nexus Academy", description: "Free phone-camera posture, gait and movement screening with a PDF of the results you choose.", url, siteName: "Physio Nexus Academy", type: "website", images: DEFAULT_OG_IMAGES },
   robots: { index: true, follow: true },
 };
 

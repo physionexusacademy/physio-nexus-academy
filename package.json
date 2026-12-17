@@ -55,6 +55,7 @@
     "validate:related": "node --experimental-strip-types scripts/build-related-data.ts --check",
     "validate:posture": "node --experimental-strip-types scripts/validate-posture.ts",
     "validate:posture-scan": "node --experimental-strip-types scripts/validate-posture-scan.ts",
+    "validate:body-lab-gait": "node --experimental-strip-types scripts/validate-body-lab-gait.ts",
     "validate:body-lab": "node --experimental-strip-types scripts/validate-body-lab.ts",
     "validate:calculators": "node --experimental-strip-types scripts/validate-calculators.ts",
     "validate:handouts": "node --experimental-strip-types scripts/validate-handouts.ts",
