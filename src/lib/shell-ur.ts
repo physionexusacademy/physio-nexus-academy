@@ -38,6 +38,7 @@ export const PLACE_UR: Record<string, { label?: string; description: string }> =
   "/clinical-visual-atlas": { description: "Anatomy aur pathology ke visuals" },
   "/resources": { label: "Books aur Resources", description: "Books, PDFs aur study material" },
   "/skills": { description: "MMT, goniometry, neuro exam aur bohat kuch — beginner se expert tak" },
+  "/body-lab": { description: "Phone camera se gait, squat, ROM aur special-test practice, sirf chune hue results ka PDF" },
   "/virtual-patient": { description: "3D patient ko examine karein, diagnose karein, OSCE score payein" },
   "/exam-prep": { description: "DHA / SCFHS / Gulf license ki practice: bara question bank, timed mock, kamzor concept ka lesson" },
   "/mock-exam": { description: "Topic-wise timed exam, kamzor topics aur dohrane ke lessons" },
