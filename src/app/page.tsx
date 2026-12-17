@@ -18,7 +18,7 @@ import "./home-mobile.css";
 export const metadata: Metadata = {
   title: { absolute: "Physio Nexus Academy — Physiotherapy Learning in Pakistan" },
   description:
-    "Physio Nexus Academy (PNA): free clinical learning, PNA Teacher, Skills Lab, Virtual Patient, RehabVerse, workshops and physiotherapy care in Pakistan.",
+    "Physio Nexus Academy (PNA): free physiotherapy lessons, 68 condition guides, special tests, exercises, DHA/SCFHS exam practice, RehabVerse home rehab and physio at home in Pakistan.",
   keywords: [
     "Physio Nexus Academy",
     "Physio Nexus Academy Pakistan",
@@ -30,11 +30,23 @@ export const metadata: Metadata = {
     "Dr Sajjad Raza PT",
     "PNA Teacher",
     "physiotherapy students Pakistan",
+    "physiotherapy exercises",
+    "back pain treatment physiotherapy",
+    "knee pain physiotherapy",
+    "sciatica physiotherapy",
+    "neck pain exercises",
+    "shoulder pain physiotherapy",
+    "stroke rehabilitation",
+    "physiotherapy at home Pakistan",
+    "DHA physiotherapy exam",
+    "SCFHS physiotherapy exam questions",
+    "musculoskeletal special tests",
+    "physiotherapy lessons Roman Urdu",
   ],
   openGraph: {
     title: "Physio Nexus Academy — Physiotherapy Learning in Pakistan",
     description:
-      "Physio Nexus Academy (PNA): free clinical learning, PNA Teacher, Skills Lab, Virtual Patient, RehabVerse, workshops and physiotherapy care in Pakistan.",
+      "Physio Nexus Academy (PNA): free physiotherapy lessons, 68 condition guides, special tests, exercises, DHA/SCFHS exam practice, RehabVerse home rehab and physio at home in Pakistan.",
     url: "https://physionexusacademy.com",
     siteName: "Physio Nexus Academy",
     locale: "en_PK",
@@ -58,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Physio Nexus Academy — Physiotherapy Learning in Pakistan",
     description:
-      "Physio Nexus Academy (PNA): free clinical learning, PNA Teacher, Skills Lab, Virtual Patient, RehabVerse, workshops and physiotherapy care in Pakistan.",
+      "Physio Nexus Academy (PNA): free physiotherapy lessons, 68 condition guides, special tests, exercises, DHA/SCFHS exam practice, RehabVerse home rehab and physio at home in Pakistan.",
     images: ["https://physionexusacademy.com/images/pna-logo.png"],
   },
   alternates: {
