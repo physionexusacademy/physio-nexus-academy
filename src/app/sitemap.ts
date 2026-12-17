@@ -50,7 +50,6 @@ const routes = [
   "/mystery",
   "/games",
   "/games/nerve-runner",
-  "/games/reflex-hammer",
   "/games/boss-battle",
   "/games/neuro-clinic",
   "/body-lab",

@@ -9,12 +9,12 @@ import "../games.css";
 const url = "https://physionexusacademy.com/games/neuro-clinic";
 
 export const metadata: Metadata = {
-  title: "Neuro Clinic | Physiotherapy Learning Game",
+  title: "Neuro Exam | Physiotherapy Learning Game",
   description: "Examine a 3D patient: test muscle power (myotomes), pin-prick at key dermatome points and tendon reflexes to find the nerve root level. Free, with a leaderboard.",
-  keywords: ["physiotherapy game", "Neuro Clinic", "physiotherapy students", "learn anatomy by playing", "Physio Nexus Academy"],
+  keywords: ["physiotherapy game", "Neuro Exam", "physiotherapy students", "learn anatomy by playing", "Physio Nexus Academy"],
   alternates: { canonical: url },
-  openGraph: { title: "Neuro Clinic | Physio Nexus Academy", description: "Examine a 3D patient: test muscle power (myotomes), pin-prick at key dermatome points and tendon reflexes to find the nerve root level. Free, with a leaderboard.", url, siteName: "Physio Nexus Academy", type: "website", images: DEFAULT_OG_IMAGES },
-  twitter: { card: "summary_large_image", title: "Neuro Clinic | Physio Nexus Academy", description: "Examine a 3D patient: test muscle power (myotomes), pin-prick at key dermatome points and tendon reflexes to find the nerve root level. Free, with a leaderboard.", images: ["https://physionexusacademy.com/images/pna-logo.png"] },
+  openGraph: { title: "Neuro Exam | Physio Nexus Academy", description: "Examine a 3D patient: test muscle power (myotomes), pin-prick at key dermatome points and tendon reflexes to find the nerve root level. Free, with a leaderboard.", url, siteName: "Physio Nexus Academy", type: "website", images: DEFAULT_OG_IMAGES },
+  twitter: { card: "summary_large_image", title: "Neuro Exam | Physio Nexus Academy", description: "Examine a 3D patient: test muscle power (myotomes), pin-prick at key dermatome points and tendon reflexes to find the nerve root level. Free, with a leaderboard.", images: ["https://physionexusacademy.com/images/pna-logo.png"] },
   robots: { index: true, follow: true },
 };
 

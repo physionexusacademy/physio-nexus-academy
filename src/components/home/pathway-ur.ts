@@ -21,7 +21,7 @@ export const LINK_UR: Record<string, string> = {
   "learn|Conditions & Treatment": "Condition dhoondein, depth chunein, staged plan follow karein.",
   "learn|Books & Resources": "Practical physiotherapy books, PDFs aur study material.",
   "learn|Mystery Patient": "Roz aik naya case: clues parhein, tashkhees guess karein, streak qaim rakhein aur board par oopar jayein.",
-  "learn|PNA Games": "Nerve Runner, Reflex Hammer aur Disease Boss Battle: khel khel mein nerves, reflexes aur ilaaj ke faislay seekhein, leaderboard ke saath.",
+  "learn|PNA Games": "Nerve Runner, Neuro Exam aur Disease Boss Battle: khel khel mein nerves, reflexes aur ilaaj ke faislay seekhein, leaderboard ke saath.",
   "learn|Body Lab": "Phone camera se chalna, squat aur joint ki range napein aur special tests live feedback ke saath practice karein.",
   "learn|Full Posture Scan (3D)": "3D skeleton par phone ke chaar views: posture parhna aur numbers ka matlab seekhein.",
   "learn|RehabVerse": "Dekhein 3D guide wala home exercise programme kaise chalta hai aur camera form check ke saath practice karein.",

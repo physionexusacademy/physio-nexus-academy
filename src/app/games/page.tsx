@@ -9,7 +9,7 @@ const url = "https://physionexusacademy.com/games";
 
 export const metadata: Metadata = {
   title: "PNA Games | Physiotherapy Learning Games with Leaderboards",
-  description: "Nerve Runner, Reflex Hammer and Disease Boss Battle: free arcade games that teach nerve supply, reflex grading and evidence-based treatment choices to physiotherapy students.",
+  description: "Nerve Runner, Neuro Exam and Disease Boss Battle: free arcade games that teach nerve supply, reflex grading and evidence-based treatment choices to physiotherapy students.",
   keywords: ["physiotherapy games", "nerve supply game", "reflex grading game", "physiotherapy treatment cards", "learn by playing", "Physio Nexus Academy"],
   alternates: { canonical: url },
   openGraph: { title: "PNA Games | Physio Nexus Academy", description: "Three free arcade games that teach nerves, reflexes and treatment choices.", url, siteName: "Physio Nexus Academy", type: "website", images: DEFAULT_OG_IMAGES },
@@ -28,11 +28,8 @@ export default function Page() {
       <div className="gm-wrap">
         <div className="gm-tiles">
           <Link className="gm-tile" href="/games/nerve-runner"><span className="em" aria-hidden="true">⚡</span><h2>Nerve Runner</h2><p><Ur en="Run down the nerve. Each gate names a muscle or a clinical sign: steer into the lane with the right nerve. Build a combo, keep your three lives." ur="Nerve mein daudein. Har gate par muscle ya clinical sign hota hai: sahi nerve wali lane mein jayein. Combo banayein, teen lives bachayein." /></p><span className="go"><Ur en="Play" ur="Khelein" /> →</span></Link>
-          <Link className="gm-tile" href="/games/reflex-hammer"><span className="em" aria-hidden="true">🔨</span><h2>Reflex Hammer</h2><p><Ur en="Tap the right tendon, time your strike, then grade the reflex from 0 to 4+. Learn roots, reinforcement and the signs of UMN and LMN lesions." ur="Sahi tendon par tap karein, strike ka waqt chunein, phir reflex ko 0 se 4+ grade dein. Roots, reinforcement aur UMN/LMN ki alamaat seekhein." /></p><span className="go"><Ur en="Play" ur="Khelein" /> →</span></Link>
           <Link className="gm-tile" href="/games/boss-battle"><span className="em" aria-hidden="true">⚔️</span><h2>Disease Boss Battle</h2><p><Ur en="Each boss is a real condition. Play the treatment cards the evidence supports, avoid the harmful ones and spot the red flags that need urgent referral." ur="Har boss aik asal bimari hai. Wo ilaaj ke cards chalein jin ka saboot hai, nuksan deh se bachein aur fori referral wale red flags pehchanein." /></p><span className="go"><Ur en="Play" ur="Khelein" /> →</span></Link>
-        </div>
-        <div className="gm-tiles one">
-          <Link className="gm-tile" href="/games/neuro-clinic"><span className="em" aria-hidden="true">🧠</span><h2>Neuro Clinic</h2><p><Ur en="Examine a 3D patient. Test muscle power (myotomes), pin-prick at key dermatome points and reflexes, then name the nerve root level. Fewer tests, more points." ur="3D mareez ka muaina karein. Muscle ki taqat (myotomes), key dermatome points par pin aur reflexes test karke nerve root level batayein. Kam tests, zyada points." /></p><span className="go"><Ur en="Play" ur="Khelein" /> →</span></Link>
+          <Link className="gm-tile" href="/games/neuro-clinic"><span className="em" aria-hidden="true">🧠</span><h2>Neuro Exam</h2><p><Ur en="Examine a 3D patient. Test muscle power (myotomes), pin-prick at key dermatome points and reflexes, then name the nerve root level. Fewer tests, more points." ur="3D mareez ka muaina karein. Muscle ki taqat (myotomes), key dermatome points par pin aur reflexes test karke nerve root level batayein. Kam tests, zyada points." /></p><span className="go"><Ur en="Play" ur="Khelein" /> →</span></Link>
         </div>
         <p className="gm-card"><Ur en="Looking for something calmer?" ur="Kuch sukoon wala chahiye?" /> <Link className="gm-back" href="/mystery"><Ur en="Try today's Mystery Patient" ur="Aaj ka Mystery Patient khelein" /></Link></p>
       </div>
