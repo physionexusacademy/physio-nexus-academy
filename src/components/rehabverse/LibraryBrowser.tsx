@@ -66,6 +66,12 @@ export function LibraryBrowser({ initialId, initialRegion }: { initialId?: strin
             <button key={g.id} type="button" onClick={() => setGoal(goal === g.id ? null : g.id)} aria-pressed={goal === g.id} className={"rv-pill " + (goal === g.id ? "rv-pill-on" : "")}>{t(g.label)}</button>
           ))}
         </div>
+        {goal === "pelvic" ? (
+          <p className="rounded-xl bg-pink-50 px-3 py-2 text-[13px] leading-5 text-slate-700">
+            {lang === "ru" ? "Pelvic floor exercises ka squeeze camera ya 3D model se nazar nahi aata: 3D saans aur posture dikhata hai. Aap ke physiotherapist ki hidayat zaroori hai. Bleeding, peshab mein jalan ya khoon, neeche ubhaar ya garam soojhi pindli ho to ruk kar doctor se milein. " : "The squeeze cannot be seen by a camera or the 3D model: the 3D shows the breath and posture. Follow your physiotherapist's advice. With bleeding, burning or blood in the urine, a bulge down below or a hot swollen calf, stop and see a doctor. "}
+            <a className="font-bold text-pink-700 underline" href="/healthacon">{lang === "ru" ? "Women's rehab demo dekhein" : "See the women's rehab demo"}</a> · <a className="font-bold text-pink-700 underline" href="/rehab-games/kegel-elevator">Kegel Elevator</a>
+          </p>
+        ) : null}
         <div className="-mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible [&>*]:shrink-0" role="group" aria-label={lang === "ru" ? "Position" : "Position"}>
           <span className="mr-1 text-xs font-extrabold uppercase tracking-wide text-slate-500">{lang === "ru" ? "Kaise" : "How"}</span>
           {(Object.keys(POSITION_LABEL) as Position[]).map((p) => (
