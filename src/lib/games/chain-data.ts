@@ -1,4 +1,5 @@
 import type { Bi } from "./nerve-logic.ts";
+import { MORE_CHAINS } from "./chain-more.ts";
 
 export type Region = "foot" | "ankle" | "knee" | "hip" | "pelvis" | "thoracic" | "shoulder" | "neck";
 export type TestKind = "rom" | "load";
@@ -43,7 +44,7 @@ export type Chain = {
   learn: string;
 };
 
-export const CHAINS: Chain[] = [
+const BASE_CHAINS: Chain[] = [
   { id: "ankle-df", root: "ankle", complaint: { en: "A 24-year-old footballer has pain at the front of the knee when squatting and landing. The knee drifts inwards.", ur: "24 saal ke footballer ko squat aur landing par ghutne ke samne dard hai. Ghutna andar ki taraf jhukta hai." }, mech: "A stiff ankle cannot dorsiflex, so the knee and foot collapse inwards to let the body squat deeper",
     abn: { "ankle.rom": { text: "Dorsiflexion only 5° with the knee bent (a tight calf and stiff joint). Heel lifts early.", kind: "cause" }, "knee.load": { text: "On a squat the knee collapses inwards (dynamic valgus) and the heel rises.", kind: "comp" }, "hip.load": { text: "Hip abduction strength is normal but the thigh turns in during the squat.", kind: "comp" } },
     steps: [{ region: "ankle", text: "The ankle runs out of dorsiflexion early." }, { region: "hip", text: "The thigh turns in to find extra depth." }, { region: "knee", text: "The knee falls inwards and overloads the front of the knee." }], pose: { hip: { flex: 55, rot: 12 }, knee: { flex: 70, abd: 10 }, ankle: { flex: 4 } }, learn: "Limited ankle dorsiflexion is commonly linked with dynamic knee valgus and patellofemoral pain. Check dorsiflexion before you only strengthen the hip." },
@@ -75,4 +76,5 @@ export const CHAINS: Chain[] = [
     abn: { "foot.rom": { text: "Big toe extension only 15° and painful (hallux rigidus).", kind: "cause" }, "knee.load": { text: "Walking pattern shows the foot turning out and loading the outer side.", kind: "comp" }, "hip.load": { text: "Shorter step and reduced hip extension on that side.", kind: "comp" } },
     steps: [{ region: "foot", text: "The big toe cannot extend at push-off." }, { region: "knee", text: "The foot rolls outwards to avoid the toe." }, { region: "hip", text: "The stride shortens and the hip and knee take the load." }], pose: { ankle: { rot: 10 }, hip: { rot: -6 } }, learn: "A painful stiff first MTP joint changes gait and may shift load to the knee and hip. Examine the foot in a patient with unexplained knee or hip overload." },
 ];
+export const CHAINS: Chain[] = [...BASE_CHAINS, ...MORE_CHAINS];
 export type ChainQ = { chain: Chain; mechOptions: string[]; mechAnswer: number };

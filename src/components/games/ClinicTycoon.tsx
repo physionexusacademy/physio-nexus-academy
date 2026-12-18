@@ -47,7 +47,12 @@ export default function ClinicTycoon() {
   const resRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => { if (phase === "result") { try { resRef.current?.scrollIntoView({ block: "center" }); } catch { /* ignore */ } } }, [phase]);
   useEffect(() => { setBest(loadStore().best["clinic-tycoon"] ?? 0); }, []);
-  useEffect(() => { fetch("/games-data/bosses.json").then((x) => (x.ok ? x.json() : Promise.reject())).then(setData).catch(() => setFailed(true)); }, []);
+  useEffect(() => {
+    const get = (u: string) => fetch(u).then((x) => (x.ok ? x.json() : Promise.reject()));
+    // the 15 Boss Battle patients plus the extra clinic-only patients; the extra file is optional so the game still works without it
+    Promise.all([get("/games-data/bosses.json"), get("/games-data/clinic-extra.json").catch(() => ({ bosses: [] }))])
+      .then(([a, b]) => setData({ ...a, bosses: [...a.bosses, ...(b.bosses ?? [])] })).catch(() => setFailed(true));
+  }, []);
   const toTop = () => { try { top.current?.scrollIntoView({ block: "start" }); } catch { /* ignore */ } };
   const b = queue[pi];
   const cardOf = (id: string) => data!.cards.find((c) => c.id === id)!;

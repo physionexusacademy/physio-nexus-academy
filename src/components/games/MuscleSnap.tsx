@@ -105,7 +105,7 @@ export default function MuscleSnap() {
     if (!q) return;
     setPicked(answer);
     const pts = ok ? snapScore(secondsLeft, combo) : 0;
-    const note = q.type === "tap" ? q.note : (MUSCLES.find((m) => m.id === q.muscle)?.action ?? "");
+    const note = q.type === "tap" || q.type === "quiz" ? q.note : (MUSCLES.find((m) => m.id === q.muscle)?.action ?? "");
     setLast({ ok, note, points: pts });
     setDone((d) => [...d, { name: q.name, ok, note, points: pts }]);
     if (ok) { good(); setScore((s) => s + pts); setCombo((c) => c + 1); setPop({ n: Date.now(), text: `+${pts}`, ok: true }); }
@@ -118,7 +118,7 @@ export default function MuscleSnap() {
     const ok = id === q.lm && side === q.side;
     finish(ok, `${id}|${side}`, secs);
   };
-  const pickOption = (n: number) => { if (phase !== "play" || q?.type !== "action") return; finish(n === q.answer, n, secs); };
+  const pickOption = (n: number) => { if (phase !== "play" || (q?.type !== "action" && q?.type !== "quiz")) return; finish(n === q.answer, n, secs); };
   const toTop = () => { try { stageBox.current?.parentElement?.scrollIntoView({ block: "start" }); } catch { /* ignore */ } };
   const start = () => { toTop(); setQs(makeRun((Date.now() ^ (Math.random() * 1e9)) >>> 0)); setI(0); setScore(0); setLives(LIVES); setCombo(0); setDone([]); setLast(null); setPicked(null); setHint(false); setAngle("f"); setWhole(false); resetPose(); setPhase("play"); };
   const next = () => {
@@ -154,6 +154,7 @@ export default function MuscleSnap() {
           <h2>💪 Muscle Snap</h2>
           <ol className="gm-list">
             <li>{tx("A muscle flashes up. Tap where it starts (origin) or ends (insertion) on the 3D patient, or pick its main action.", "Aik muscle samne aata hai. 3D mareez par tap karein ke wo kahan se shuru (origin) ya kahan khatam (insertion) hota hai, ya uska main action chunein.")}</li>
+            <li>{tx("Some rounds ask which nerve supplies a muscle, and in Injury detective you read a patient's signs and name the injured nerve.", "Kuch rounds mein poochha jata hai ke muscle ko kaun si nerve deti hai, aur Injury detective mein mareez ki alamat parh kar zakhmi nerve batani hoti hai.")}</li>
             <li>{tx(`You have ${SECONDS_PER_QUESTION} seconds. Faster answers and combos score more. Three lives.`, `Aap ke paas ${SECONDS_PER_QUESTION} second hain. Tez jawab aur combo se zyada points. Teen lives.`)}</li>
             <li>{tx("Left and right matter. Turn the patient with the angle buttons. A hint shows the landmark names but costs points.", "Left aur right ka farq zaroori hai. Angle buttons se mareez ko ghumayein. Hint landmark ke naam dikhata hai magar points kaatta hai.")}</li>
           </ol>
@@ -166,12 +167,13 @@ export default function MuscleSnap() {
       {phase !== "ready" && phase !== "over" && q && (
         <div className="gm-card ms-prompt">
           <div className="ms-timer" role="progressbar" aria-valuemin={0} aria-valuemax={SECONDS_PER_QUESTION} aria-valuenow={Math.ceil(secs)}><i style={{ width: `${(phase === "play" ? secs / SECONDS_PER_QUESTION : 0) * 100}%` }} className={secs < 4 && phase === "play" ? "low" : ""} /></div>
-          <p className="ms-kind">{q.type === "tap" ? tx(`Tap the ${q.kind.toUpperCase()}`, `${q.kind === "origin" ? "ORIGIN" : "INSERTION"} par tap karein`) : tx("What is the main ACTION?", "Main ACTION kya hai?")}</p>
+          <p className="ms-kind">{q.type === "tap" ? tx(`Tap the ${q.kind.toUpperCase()}`, `${q.kind === "origin" ? "ORIGIN" : "INSERTION"} par tap karein`) : q.type === "quiz" ? (q.kind === "nerve" ? tx("Which nerve supplies this muscle?", "Is muscle ko kaun si nerve deti hai?") : tx("Which nerve is injured?", "Kaun si nerve zakhmi hai?")) : tx("What is the main ACTION?", "Main ACTION kya hai?")}</p>
           <h2 className="ms-name">{q.name}{q.type === "tap" && q.side !== "mid" ? ` — ${q.side === "left" ? tx("LEFT side", "ULTI (left) taraf") : tx("RIGHT side", "SEEDHI (right) taraf")}` : q.type === "action" ? ` — ${q.side === "left" ? tx("left", "left") : tx("right", "right")}` : ""}</h2>
         </div>
       )}
 
-      {phase === "play" && q?.type === "action" && (
+      {q?.type === "quiz" && q.prompt && <div className="gm-card ms-case"><p>{q.prompt}</p></div>}
+      {phase === "play" && (q?.type === "action" || q?.type === "quiz") && (
         <div className="ms-opts">
           {q.options.map((o, n) => <button key={n} type="button" onClick={() => pickOption(n)}>{o}</button>)}
         </div>

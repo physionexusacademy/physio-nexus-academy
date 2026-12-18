@@ -1,7 +1,7 @@
 import { rng, shuffle } from "./common.ts";
 import { CHAINS, REGIONS, type Chain, type ChainQ, type Region, type TestKind } from "./chain-data.ts";
 
-export const CASES_PER_RUN = 6;
+export const CASES_PER_RUN = 10;
 export const BUDGET = 6;
 export const makeRun = (seed: number): ChainQ[] => {
   const r = rng(seed);
