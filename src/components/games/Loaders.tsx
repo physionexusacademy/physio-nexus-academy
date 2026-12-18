@@ -24,3 +24,7 @@ export const BalloonNeckLoader = dynamic(() => import("./MoveGame").then((m) => 
 export const SurfLeanLoader = dynamic(() => import("./MoveGame").then((m) => m.SurfLean), { ssr: false, loading: Loading });
 export const BeamDuckerLoader = dynamic(() => import("./MoveGame").then((m) => m.BeamDucker), { ssr: false, loading: Loading });
 export const TightropeLoader = dynamic(() => import("./MoveGame").then((m) => m.Tightrope), { ssr: false, loading: Loading });
+export const SideKickLoader = dynamic(() => import("./MoveGame").then((m) => m.SideKick), { ssr: false, loading: Loading });
+export const MarchParadeLoader = dynamic(() => import("./MoveGame").then((m) => m.MarchParade), { ssr: false, loading: Loading });
+export const PianoPinchLoader = dynamic(() => import("./MoveGame").then((m) => m.PianoPinch), { ssr: false, loading: Loading });
+export const FistFireworksLoader = dynamic(() => import("./MoveGame").then((m) => m.FistFireworks), { ssr: false, loading: Loading });

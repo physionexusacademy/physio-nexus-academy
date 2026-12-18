@@ -13,7 +13,7 @@ import { MAX_TYCOON_SCORE, simulate as simulateClinic } from "../src/lib/games/t
 import { CHAINS, NORMAL, REGIONS } from "../src/lib/games/chain-data.ts";
 import { CASES_PER_RUN as CHAIN_CASES, MAX_CHAIN_SCORE, makeRun as makeChainRun } from "../src/lib/games/chain-logic.ts";
 import { GATES_PER_RUN, MAX_GATE_SCORE, makeGateDeck, simulateGates, type GateData } from "../src/lib/games/gate-logic.ts";
-import { GAMES as MOVE, MOVE_IDS, LEVELS as MOVE_LEVELS, armElevation, atRest, evaluate as moveEval, footLift, maxScore as moveMax, onTarget, repPlan, squatDepth, standBase, steadiness, syntheticPose, trunkLean, upperBase, shoulderTilt } from "../src/lib/games/move-logic.ts";
+import { GAMES as MOVE, MOVE_IDS, LEVELS as MOVE_LEVELS, armElevation, atRest, evaluate as moveEval, footLift, maxScore as moveMax, onTarget, repPlan, squatDepth, standBase, steadiness, syntheticPose, trunkLean, upperBase, shoulderTilt, hipAbduction, hipFlexion, handBase, faceBase, curlPercent, pinching, evaluateHand, evaluateFace, syntheticHand, syntheticFace } from "../src/lib/games/move-logic.ts";
 import { cleanNickname } from "../src/lib/mystery-score.ts";
 
 const problems: string[] = [];
@@ -259,7 +259,7 @@ for (const [id, file, minItems] of [["dermatome-dash", "dermatome", 40], ["fract
   // plans and targets
   for (const id of MOVE_IDS) {
     const g = MOVE[id]; check(bi(g.goal, 20) && bi(g.setup, 20) && bi(g.name, 4) && bi(g.tagline, 10) && bi(g.area, 3) && bi(g.muscles, 8), `${id}: bilingual texts`);
-    for (const lv of MOVE_LEVELS) { const list = g.targets[lv]; check(list.length >= 3 && list.every((v, i) => i === 0 || v > list[i - 1]), `${id}/${lv}: targets rise`); for (const side of ["left", "right"] as const) check(repPlan(id, lv, side).length === g.reps, `${id}/${lv}: plan has ${g.reps} reps`); }
+    for (const lv of MOVE_LEVELS) { const list = g.targets[lv]; check(list.length >= 3 && (id === "piano-pinch" || list.every((v, i) => i === 0 || v > list[i - 1])), `${id}/${lv}: targets rise`); for (const side of ["left", "right"] as const) check(repPlan(id, lv, side).length === g.reps, `${id}/${lv}: plan has ${g.reps} reps`); }
     check(MOVE.tightrope.targets.gentle[0] >= 3, "tightrope: shortest hold is 3 s");
     check(moveMax(id) > 0, `${id}: max score`);
   }
@@ -273,6 +273,26 @@ for (const [id, file, minItems] of [["dermatome-dash", "dermatome", 40], ["fract
   check(onTarget("beam-ducker", 26, 20, 1, 3) && !onTarget("beam-ducker", 40, 20, 1, 3) && !onTarget("beam-ducker", 10, 20, 1, 3), "move: squat window is deep enough but not far deeper");
   check(atRest("star-catcher", 10) && !atRest("star-catcher", 60) && atRest("beam-ducker", 2) && !atRest("beam-ducker", 20), "move: rest detection");
   check(steadiness(0.05) === 1 && steadiness(0.6) === 0, "tightrope: steadiness range");
+  // new games: hip abduction, hip flexion, hand, face
+  for (const a of [0, 10, 20, 35]) { near(hipAbduction(syntheticPose({ abdR: a }), "right", base), a, 1.5, `hip abduction right ${a}`); near(hipAbduction(syntheticPose({ abdL: a }), "left", base), a, 1.5, `hip abduction left ${a}`); }
+  for (const m of [0, 30, 60, 90]) { near(hipFlexion(syntheticPose({ marchR: m }), "right", base), m, 1.5, `hip flexion right ${m}`); near(hipFlexion(syntheticPose({ marchL: m }), "left", base), m, 1.5, `hip flexion left ${m}`); }
+  check(moveEval("side-kick", syntheticPose({ abdR: 20 }), base, { dir: 1 }).ok && moveEval("side-kick", syntheticPose({ abdR: 20, lean: 14 }), base, { dir: 1 }).cues.includes("trunk"), "side kick: clean kick fine, leaning called out");
+  check(moveEval("side-kick", syntheticPose({ abdL: 20 }), base, { dir: 1 }).value === 0 || (moveEval("side-kick", syntheticPose({ abdL: 20 }), base, { dir: 1 }).value ?? 99) < 1, "side kick: the other leg does not count");
+  const hb = handBase(syntheticHand())!; check(!!hb && Math.abs((hb.open ?? 0) - 2) < 0.1, "hand: open hand baseline about 2 hand sizes");
+  check(handBase(syntheticHand({ curl: 1 })) === null, "hand: no baseline from a closed hand");
+  for (const c of [0, 0.25, 0.5, 0.75, 1]) near(curlPercent(syntheticHand({ curl: c }), hb.open!), c * 100, 3, `hand curl ${c}`);
+  for (const f of [1, 2, 3, 4]) check(pinching(syntheticHand({ pinch: f })).join() === String(f), `hand: pinch with finger ${f} read alone`);
+  check(pinching(syntheticHand()).length === 0, "hand: an open hand touches nothing");
+  check(evaluateHand("piano-pinch", syntheticHand({ pinch: 3 }), hb).value === 3 && evaluateHand("piano-pinch", syntheticHand(), hb).value === 0, "piano pinch: finger read, rest read");
+  check(evaluateHand("fist-fireworks", null, hb).value === null, "fist fireworks: no hand, no reading");
+  const fb = faceBase(syntheticFace())!; check(!!fb, "face: baseline found");
+  for (const y of [-60, -30, 0, 30, 60]) near(evaluateFace(syntheticFace({ yaw: y }), fb).value, y, 1.5, `face yaw ${y}`);
+  check(evaluateFace(syntheticFace({ yaw: 30, roll: 25 }), fb).cues.includes("tilt"), "face: tilting while turning is called out");
+  check(evaluateFace(syntheticFace({ yaw: 40, yawAbs: null }), fb).value !== null && Math.sign(evaluateFace(syntheticFace({ yaw: 40, yawAbs: null }), fb).value ?? 0) === 1, "face: falls back to the landmarks when the matrix is missing");
+  check(evaluateFace(null, fb).value === null, "face: no face, no reading");
+  check(MOVE["side-kick"].targets.full.at(-1)! <= 40 && MOVE["march-parade"].targets.full.at(-1)! <= 95, "hip games: never ask for more than 40 deg abduction or 95 deg flexion");
+  check(onTarget("piano-pinch", 2, 2, 1, 0) && !onTarget("piano-pinch", -1, 2, 1, 0), "piano pinch: exactly the lit finger");
+  check(onTarget("fist-fireworks", 62, 60, 1, 6) && !onTarget("fist-fireworks", 40, 60, 1, 6), "fist fireworks: target window");
   console.log(`move games: ${MOVE_IDS.length} games, geometry and form rules checked on synthetic poses`);
 }
 check(cleanNickname("Dr Ali") === "Dr Ali" && cleanNickname("x") === null, "nickname rules shared with the games API");
