@@ -5,6 +5,10 @@ import { MAX_GATES, makeDeck, simulateRun, type NerveData } from "../src/lib/gam
 import { MAX_TRIAL_SCORE, TRIALS, amplitude, gradeScore, makeTrials, timingQuality, trialScore, type ReflexData } from "../src/lib/games/reflex-logic.ts";
 import { MAX_BOSS_SCORE, PLAYER_HP, RUN_BOSSES, autoFight, bossScore, dealHand, makeRun, newFight, play, rate, type BossData } from "../src/lib/games/boss-logic.ts";
 import { ARM_LEVELS, BUDGET, CASES_PER_RUN, LEG_LEVELS, LEVEL_SUMMARY, MAX_NEURO_SCORE, MYOTOMES, POINTS, REFLEXES, caseScore, makeCases, solvable, testPower, testReflex, type Level } from "../src/lib/games/neuro-logic.ts";
+import { LANDMARKS, MUSCLES } from "../src/lib/games/muscle-data.ts";
+import { MAX_SNAP_SCORE, QUESTIONS_PER_RUN, makeRun as makeMuscleRun } from "../src/lib/games/muscle-logic.ts";
+import { MAX_TEST_SCORE, ROUNDS, leaks, makeRound as makeTestRound, type SpecialTest } from "../src/lib/games/stest-logic.ts";
+import { MAX_TYCOON_SCORE, simulate as simulateClinic } from "../src/lib/games/tycoon-logic.ts";
 import { cleanNickname } from "../src/lib/mystery-score.ts";
 
 const problems: string[] = [];
@@ -151,8 +155,39 @@ for (const [id, cards] of Object.entries(mustNotBeStrong)) { const b = bd.bosses
   check(MAX_NEURO_SCORE <= MAX_SCORE["neuro-clinic"], "neuro clinic max score under cap");
   console.log(`neuro-clinic: 8 levels solvable, max score ${MAX_NEURO_SCORE}`);
 }
+// ---------- Muscle Snap, Special Test Master, Clinic Tycoon ----------
+{
+  const rig = read<{ landmarks: Record<string, unknown> }>("src/lib/virtual-patient/generated/rig.json");
+  for (const l of LANDMARKS) { check(l.id in rig.landmarks, `landmark ${l.id} exists on the Virtual Patient`); check(l.views.length > 0, `landmark ${l.id} is visible from some angle`); }
+  const ids = new Set(MUSCLES.map((m) => m.id));
+  check(ids.size === MUSCLES.length && MUSCLES.length >= 35, "muscle ids unique, at least 35 muscles");
+  for (const m of MUSCLES) {
+    for (const t of m.taps ?? []) check(LANDMARKS.some((l) => l.id === t.lm) && t.note.length > 30, `${m.id}: tap landmark and teaching note`);
+    check(m.action.length > 8 && m.group.length > 0, `${m.id}: action and group`);
+  }
+  check(MUSCLES.filter((m) => m.taps?.length).length >= 20, "at least 20 muscles can be tapped");
+  for (let sd = 1; sd <= 300; sd++) {
+    const run = makeMuscleRun(sd);
+    check(run.length === QUESTIONS_PER_RUN && new Set(run.map((q) => q.muscle)).size === run.length, "muscle run: 12 different muscles");
+    for (const q of run) { if (q.type === "action") check(new Set(q.options).size === 4 && q.answer >= 0 && q.options[q.answer] === MUSCLES.find((m) => m.id === q.muscle)!.action, "muscle action question has one right answer"); }
+  }
+  check(MAX_SNAP_SCORE <= MAX_SCORE["muscle-snap"], "muscle snap max score under cap");
+  const tests = read<SpecialTest[]>("public/msk-tests-data/tests.json");
+  check(tests.length >= 60, "special tests library loaded");
+  for (let sd = 1; sd <= 200; sd++) {
+    const round = makeTestRound(tests, sd);
+    check(round.length === ROUNDS, "special test round has 10 questions");
+    for (const q of round) { check(new Set(q.options).size === 4 && q.options[q.answer] === q.test, `special test question for ${q.test} has one right answer`); check(!leaks(q.prompt, q.test), `${q.test}: clue must not name the test`); }
+  }
+  check(MAX_TEST_SCORE <= MAX_SCORE["special-test"], "special test max score under cap");
+  const bd = read<BossData>("public/games-data/bosses.json");
+  let rnd = 0, best = 0;
+  for (let sd = 1; sd <= 100; sd++) { rnd += simulateClinic(bd, sd, "random").score; const b = simulateClinic(bd, sd, "best").score; best = Math.max(best, b); check(b <= MAX_TYCOON_SCORE, "clinic tycoon perfect play stays under cap"); }
+  check(best > rnd / 100 * 1.5, "clinic tycoon rewards good play over random play");
+  console.log(`muscle-snap: ${MUSCLES.length} muscles, max ${MAX_SNAP_SCORE}; special-test: ${tests.length} tests; clinic-tycoon: random avg ${Math.round(rnd / 100)}, best ${best}`);
+}
 check(cleanNickname("Dr Ali") === "Dr Ali" && cleanNickname("x") === null, "nickname rules shared with the games API");
-check(existsSync("supabase/migrations/20261217130000_pna_game_scores.sql") && existsSync("supabase/migrations/20261217140000_pna_game_scores_neuro_clinic.sql"), "game scores migration files exist");
+check(existsSync("supabase/migrations/20261217130000_pna_game_scores.sql") && existsSync("supabase/migrations/20261217140000_pna_game_scores_neuro_clinic.sql") && existsSync("supabase/migrations/20261218090000_pna_game_scores_arcade2.sql"), "game scores migration files exist");
 
 if (problems.length) { console.error("Games validation failed:\n- " + [...new Set(problems)].join("\n- ")); process.exit(1); }
 console.log("Games validation passed.");
