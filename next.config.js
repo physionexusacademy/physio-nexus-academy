@@ -38,6 +38,9 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // the camera exercise games moved from /games/move to their own section
+      { source: '/games/move', destination: '/rehab-games', permanent: true },
+      { source: '/games/move/:slug', destination: '/rehab-games/:slug', permanent: true },
       // The Anatomy Lens was retired (2026-12); the 3D Body Explorer covers the anatomy.
       { source: '/anatomy-lens', destination: '/anatomy-explorer', permanent: true },
       { source: '/notes-tutor', destination: '/learn', permanent: true },
@@ -137,7 +140,7 @@ const nextConfig = {
       // Camera: off everywhere except the signed-in patient pages of RehabVerse (/rehabverse/me/...), where the optional camera Form Check runs on the person's own device.
       // 'self' only: a page of another site embedded here can never use it. The microphone stays off everywhere.
       {
-        source: '/((?!rehabverse/me(?:/|$)|health-calculators/posture(?:/|$)|body-lab(?:/|$)|games/move(?:/|$)).*)',
+        source: '/((?!rehabverse/me(?:/|$)|health-calculators/posture(?:/|$)|body-lab(?:/|$)|rehab-games(?:/|$)).*)',
         headers: [{ key: 'Permissions-Policy', value: 'camera=(), microphone=()' }],
       },
       {
@@ -149,9 +152,9 @@ const nextConfig = {
         source: '/health-calculators/posture/:path*',
         headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=()' }],
       },
-      // Move games (camera exercise games) read the camera on the person's own device the same way; no video leaves the device.
+      // Rehab Games (camera exercise games) read the camera on the person's own device the same way; no video leaves the device.
       {
-        source: '/games/move/:path*',
+        source: '/rehab-games/:path*',
         headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=()' }],
       },
       // Body Lab (gait, movement, range of motion, special-test coach) reads the camera on the person's own device the same way.
