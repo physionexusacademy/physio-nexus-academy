@@ -5,7 +5,7 @@ export type QKind = "goal" | "sign" | "meaning" | "steps";
 export type TQ = { kind: QKind; test: string; region: string; prompt: string; options: string[]; answer: number; learn: string };
 
 export const ROUNDS = 15;
-export const SECONDS = 20;
+export const SECONDS = 40;
 export const LIVES = 3;
 export const RANKS = [
   { at: 0, en: "Student", ur: "Student", emoji: "🎓" },

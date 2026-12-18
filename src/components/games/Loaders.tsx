@@ -15,3 +15,7 @@ export const SpecialTestMasterLoader = dynamic(() => import("./SpecialTestMaster
 export const ClinicTycoonLoader = dynamic(() => import("./ClinicTycoon"), { ssr: false, loading: Loading });
 
 export const ChainReactionLoader = dynamic(() => import("./ChainReaction"), { ssr: false, loading: Loading });
+
+export const DermatomeDashLoader = dynamic(() => import("./GateRunner").then((m) => m.DermatomeDash), { ssr: false, loading: Loading });
+export const FractureLaneLoader = dynamic(() => import("./GateRunner").then((m) => m.FractureLane), { ssr: false, loading: Loading });
+export const RedFlagRushLoader = dynamic(() => import("./GateRunner").then((m) => m.RedFlagRush), { ssr: false, loading: Loading });

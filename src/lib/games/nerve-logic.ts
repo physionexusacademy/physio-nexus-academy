@@ -10,8 +10,8 @@ export const MAX_GATES = 60;
 export const START_LIVES = 3;
 /** Which item tiers may appear for the nth gate: easy muscles first, then branches, then clinical signs. */
 export function tiersFor(n: number): (1 | 2 | 3)[] { return n < 8 ? [1] : n < 16 ? [1, 2] : [1, 2, 3]; }
-/** Speed in tunnel lengths per second. Rises slowly so a thoughtful player can keep up. */
-export const speedFor = (n: number) => Math.min(0.2 + 0.0035 * n, 0.4);
+/** Speed in tunnel lengths per second (one and a half times more reading time than the first version). Rises slowly so a thoughtful player can keep up. */
+export const speedFor = (n: number) => Math.min(0.134 + 0.0023 * n, 0.267);
 /** Combo multiplier: x1 at start, +1 for every 3 right answers in a row, max x5. */
 export const multiplier = (combo: number) => Math.min(5, 1 + Math.floor(combo / 3));
 export const pointsFor = (combo: number) => 100 * multiplier(combo);

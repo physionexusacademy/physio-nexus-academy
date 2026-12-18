@@ -12,6 +12,7 @@ import { MAX_TEST_SCORE, ROUNDS, leaks, makeRound as makeTestRound, type Special
 import { MAX_TYCOON_SCORE, simulate as simulateClinic } from "../src/lib/games/tycoon-logic.ts";
 import { CHAINS, NORMAL, REGIONS } from "../src/lib/games/chain-data.ts";
 import { CASES_PER_RUN as CHAIN_CASES, MAX_CHAIN_SCORE, makeRun as makeChainRun } from "../src/lib/games/chain-logic.ts";
+import { GATES_PER_RUN, MAX_GATE_SCORE, makeGateDeck, simulateGates, type GateData } from "../src/lib/games/gate-logic.ts";
 import { cleanNickname } from "../src/lib/mystery-score.ts";
 
 const problems: string[] = [];
@@ -210,8 +211,26 @@ for (const [id, cards] of Object.entries(mustNotBeStrong)) { const b = bd.bosses
   check(MAX_CHAIN_SCORE <= MAX_SCORE["chain-reaction"], "chain reaction max score under cap");
   console.log(`chain-reaction: ${CHAINS.length} chains, max ${MAX_CHAIN_SCORE}`);
 }
+
+// ---------- Dermatome Dash / Fracture Fast-Lane / Red Flag Rush ----------
+for (const [id, file, minItems] of [["dermatome-dash", "dermatome", 40], ["fracture-lane", "fractures", 30], ["red-flag-rush", "redflags", 40]] as const) {
+  const gd = read<GateData>(`public/games-data/${file}.json`);
+  const ids = new Set(gd.options.map((o) => o.id));
+  check(ids.size === gd.options.length, `${id}: unique option ids`);
+  check(gd.items.length >= minItems, `${id}: at least ${minItems} items`);
+  check(new Set(gd.items.map((i) => i.id)).size === gd.items.length, `${id}: unique item ids`);
+  for (const o of gd.options) check(bi(o.name, 2), `${id}: option ${o.id} bilingual`);
+  const used = new Set<string>();
+  for (const it of gd.items) { used.add(it.answer); check(ids.has(it.answer), `${id}/${it.id}: answer exists`); check(bi(it.text, 12), `${id}/${it.id}: bilingual text`); if (id === "red-flag-rush") check(bi(it.why, 12), `${id}/${it.id}: has a bilingual explanation`); }
+  if (gd.fixed) { check(gd.fixed.length === 3 && gd.fixed.every((f) => ids.has(f)), `${id}: fixed lanes valid`); for (const f of gd.fixed) check(gd.items.filter((i) => i.answer === f).length >= 10, `${id}: lane ${f} has 10+ items`); }
+  else check(used.size >= 10, `${id}: answers cover 10+ options`);
+  for (let sd = 1; sd <= 60; sd++) { const deck = makeGateDeck(gd, sd); for (let n = 0; n < GATES_PER_RUN; n++) { const q = deck.next(n); check(q.options.length === 3 && new Set(q.options).size === 3 && q.options[q.correct] === q.item.answer, `${id}: gate has 3 distinct lanes with one right answer`); } }
+  const perfect = simulateGates(gd, 7, 1);
+  check(perfect.score <= MAX_SCORE[id] && MAX_GATE_SCORE <= MAX_SCORE[id], `${id}: scores under cap ${MAX_SCORE[id]}`);
+  console.log(`${id}: ${gd.items.length} items, ${gd.options.length} options, perfect ${perfect.score}`);
+}
 check(cleanNickname("Dr Ali") === "Dr Ali" && cleanNickname("x") === null, "nickname rules shared with the games API");
-check(existsSync("supabase/migrations/20261217130000_pna_game_scores.sql") && existsSync("supabase/migrations/20261217140000_pna_game_scores_neuro_clinic.sql") && existsSync("supabase/migrations/20261218090000_pna_game_scores_arcade2.sql"), "game scores migration files exist");
+check(existsSync("supabase/migrations/20261217130000_pna_game_scores.sql") && existsSync("supabase/migrations/20261217140000_pna_game_scores_neuro_clinic.sql") && existsSync("supabase/migrations/20261218090000_pna_game_scores_arcade2.sql") && existsSync("supabase/migrations/20261218120000_pna_game_scores_gates.sql"), "game scores migration files exist");
 
 if (problems.length) { console.error("Games validation failed:\n- " + [...new Set(problems)].join("\n- ")); process.exit(1); }
 console.log("Games validation passed.");
