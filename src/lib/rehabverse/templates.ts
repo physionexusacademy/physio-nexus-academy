@@ -22,6 +22,8 @@ export type ProgrammeTemplate = {
 const MOVE_NOTE = "Move slowly and breathe. A mild ache (up to about 3–4 out of 10) can be normal, but stop if the pain is sharp, spreading or worse the next day, and tell us in your feedback.";
 const BALANCE_NOTE = "Do these next to a counter or wall so you can steady yourself. Stop if you feel dizzy or unsteady, and tell us in your feedback.";
 
+const WOMEN_NOTE = "Breathe out as you squeeze and lift gently; never hold your breath or push down. Stop and tell your therapist or doctor about bleeding, burning with urine, a bulge or heaviness down below, or a hot swollen calf.";
+
 export const TEMPLATES: ProgrammeTemplate[] = [
   {
     id: "low-back-gentle", title: "Low back — gentle start", regions: ["lumbar", "hip"], frequency: "Once a day",
@@ -121,6 +123,29 @@ export const TEMPLATES: ProgrammeTemplate[] = [
       { title: "Heels and toes", note: BALANCE_NOTE, exercises: [{ id: "sit-to-stand", sets: 2, reps: 10 }, { id: "double-heel-raise", sets: 2, reps: 12 }, { id: "toe-raise", sets: 2, reps: 12 }] },
       { title: "Marching and balance", note: BALANCE_NOTE, exercises: [{ id: "marching", sets: 2, reps: 10 }, { id: "single-leg-stance", sets: 3, hold: 15 }, { id: "sit-to-stand", sets: 3, reps: 10 }] },
       { title: "Steadier on one leg", note: BALANCE_NOTE, exercises: [{ id: "single-leg-stance", sets: 3, hold: 25 }, { id: "single-heel-raise", sets: 2, reps: 8 }, { id: "marching", sets: 3, reps: 10 }, { id: "toe-raise", sets: 2, reps: 12 }] },
+    ],
+  },
+  {
+    id: "pelvic-floor-start", title: "Pelvic floor (Kegel) — first 4 days", regions: ["lumbar", "hip"], frequency: "Once a day",
+    goal: "Learn to find, squeeze and hold the pelvic floor, then use it when coughing or lifting (leaking urine, after delivery, before pregnancy).",
+    summary: "4 days: breathing and quick flicks, long holds, side-lying and standing, then the Knack and the pelvic floor bridge.",
+    nonStudy: true,
+    days: [
+      { title: "Breath and quick flicks", note: WOMEN_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "kegel-quick-flicks", sets: 2, reps: 8 }] },
+      { title: "Hold and count", note: WOMEN_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "kegel-quick-flicks", sets: 2, reps: 10 }, { id: "kegel-hold-and-count", sets: 2, reps: 8, hold: 5 }] },
+      { title: "Side-lying and standing", note: WOMEN_NOTE, exercises: [{ id: "kegel-side-lying", sets: 2, reps: 8, hold: 5 }, { id: "kegel-standing", sets: 2, reps: 8, hold: 5 }, { id: "pelvic-tilt", sets: 2, reps: 10 }] },
+      { title: "The Knack and the bridge", note: WOMEN_NOTE, exercises: [{ id: "kegel-hold-and-count", sets: 2, reps: 10, hold: 5 }, { id: "the-knack", sets: 2, reps: 6 }, { id: "pelvic-floor-bridge", sets: 2, reps: 8 }] },
+    ],
+  },
+  {
+    id: "postnatal-gentle", title: "After delivery — gentle core and pelvic floor", regions: ["lumbar", "hip"], frequency: "Once a day",
+    goal: "Rebuild deep core and pelvic floor control after delivery, once the doctor has allowed exercise.",
+    summary: "3 days: breathing and pelvic floor, then pelvic tilts and the pelvic floor bridge.",
+    nonStudy: true,
+    days: [
+      { title: "Breath and squeeze", note: WOMEN_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "kegel-hold-and-count", sets: 2, reps: 8, hold: 5 }] },
+      { title: "Tilts and side-lying", note: WOMEN_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "pelvic-tilt", sets: 2, reps: 10 }, { id: "kegel-side-lying", sets: 2, reps: 8, hold: 5 }] },
+      { title: "Bridge and the Knack", note: WOMEN_NOTE, exercises: [{ id: "kegel-hold-and-count", sets: 2, reps: 10, hold: 5 }, { id: "pelvic-floor-bridge", sets: 2, reps: 8 }, { id: "the-knack", sets: 2, reps: 6 }] },
     ],
   },
 ];
