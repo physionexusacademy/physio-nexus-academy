@@ -16,12 +16,13 @@ const ok = (condition: unknown, message: string) => { checks++; if (!condition) 
 const config = read("next.config.js");
 ok(!/camera=\(\*\)|camera=\*/.test(config), "the camera must never be allowed for every origin");
 ok(/camera=\(self\), microphone=\(\)/.test(config), "next.config.js: /rehabverse/me needs camera=(self), microphone=()");
-ok((config.match(/camera=\(self\)/g) ?? []).length === 4, "next.config.js: camera=(self) must appear exactly four times (the patient pages, the posture screen, Body Lab and the Rehab Games only)");
+ok((config.match(/camera=\(self\)/g) ?? []).length === 5, "next.config.js: camera=(self) must appear exactly five times (the patient pages, the posture screen, Body Lab, the Rehab Games and the HealthaCon showcase only)");
 ok(/source: '\/health-calculators\/posture\/:path\*',\s*headers: \[\{ key: 'Permissions-Policy', value: 'camera=\(self\), microphone=\(\)' \}\]/.test(config), "next.config.js: the posture screen and its scan page (and only the posture pages of the calculators) may use their own camera");
 ok(/source: '\/rehab-games\/:path\*',\s*headers: \[\{ key: 'Permissions-Policy', value: 'camera=\(self\), microphone=\(\)' \}\]/.test(config), "next.config.js: the Rehab Games may use their own camera, scoped to /rehab-games/:path*");
+ok(/source: '\/healthacon\/:path\*',\s*headers: \[\{ key: 'Permissions-Policy', value: 'camera=\(self\), microphone=\(\)' \}\]/.test(config), "next.config.js: the HealthaCon showcase may use its own camera, scoped to /healthacon/:path*");
 ok(/source: '\/body-lab\/:path\*',\s*headers: \[\{ key: 'Permissions-Policy', value: 'camera=\(self\), microphone=\(\)' \}\]/.test(config), "next.config.js: Body Lab may use its own camera, scoped to /body-lab/:path*");
 ok(/source: '\/rehabverse\/me\/:path\*'/.test(config), "next.config.js: the camera header must be scoped to /rehabverse/me/:path*");
-ok(/source: '\/\(\(\?!rehabverse\/me\(\?:\/\|\$\)\|health-calculators\/posture\(\?:\/\|\$\)\|body-lab\(\?:\/\|\$\)\|rehab-games\(\?:\/\|\$\)\)\.\*\)'/.test(config), "next.config.js: every other path must keep camera=()");
+ok(/source: '\/\(\(\?!rehabverse\/me\(\?:\/\|\$\)\|health-calculators\/posture\(\?:\/\|\$\)\|body-lab\(\?:\/\|\$\)\|rehab-games\(\?:\/\|\$\)\|healthacon\(\?:\/\|\$\)\)\.\*\)'/.test(config), "next.config.js: every other path must keep camera=()");
 ok(!/microphone=\((?!\))/.test(config), "the microphone must stay off");
 
 // 2. the day page offers the check only for AI-enabled patients and only when the day is open
