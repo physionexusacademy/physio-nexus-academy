@@ -19,3 +19,8 @@ export const ChainReactionLoader = dynamic(() => import("./ChainReaction"), { ss
 export const DermatomeDashLoader = dynamic(() => import("./GateRunner").then((m) => m.DermatomeDash), { ssr: false, loading: Loading });
 export const FractureLaneLoader = dynamic(() => import("./GateRunner").then((m) => m.FractureLane), { ssr: false, loading: Loading });
 export const RedFlagRushLoader = dynamic(() => import("./GateRunner").then((m) => m.RedFlagRush), { ssr: false, loading: Loading });
+export const StarCatcherLoader = dynamic(() => import("./MoveGame").then((m) => m.StarCatcher), { ssr: false, loading: Loading });
+export const BalloonNeckLoader = dynamic(() => import("./MoveGame").then((m) => m.BalloonNeck), { ssr: false, loading: Loading });
+export const SurfLeanLoader = dynamic(() => import("./MoveGame").then((m) => m.SurfLean), { ssr: false, loading: Loading });
+export const BeamDuckerLoader = dynamic(() => import("./MoveGame").then((m) => m.BeamDucker), { ssr: false, loading: Loading });
+export const TightropeLoader = dynamic(() => import("./MoveGame").then((m) => m.Tightrope), { ssr: false, loading: Loading });

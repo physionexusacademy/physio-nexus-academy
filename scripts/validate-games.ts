@@ -13,6 +13,7 @@ import { MAX_TYCOON_SCORE, simulate as simulateClinic } from "../src/lib/games/t
 import { CHAINS, NORMAL, REGIONS } from "../src/lib/games/chain-data.ts";
 import { CASES_PER_RUN as CHAIN_CASES, MAX_CHAIN_SCORE, makeRun as makeChainRun } from "../src/lib/games/chain-logic.ts";
 import { GATES_PER_RUN, MAX_GATE_SCORE, makeGateDeck, simulateGates, type GateData } from "../src/lib/games/gate-logic.ts";
+import { GAMES as MOVE, MOVE_IDS, LEVELS as MOVE_LEVELS, armElevation, atRest, evaluate as moveEval, footLift, maxScore as moveMax, onTarget, repPlan, squatDepth, standBase, steadiness, syntheticPose, trunkLean, upperBase, shoulderTilt } from "../src/lib/games/move-logic.ts";
 import { cleanNickname } from "../src/lib/mystery-score.ts";
 
 const problems: string[] = [];
@@ -228,6 +229,51 @@ for (const [id, file, minItems] of [["dermatome-dash", "dermatome", 40], ["fract
   const perfect = simulateGates(gd, 7, 1);
   check(perfect.score <= MAX_SCORE[id] && MAX_GATE_SCORE <= MAX_SCORE[id], `${id}: scores under cap ${MAX_SCORE[id]}`);
   console.log(`${id}: ${gd.items.length} items, ${gd.options.length} options, perfect ${perfect.score}`);
+}
+
+// ---------- Move games (camera): the geometry, the form rules and the rep plans, on synthetic poses ----------
+{
+  const near = (a: number | null | undefined, b: number, tol: number, msg: string) => check(a !== null && a !== undefined && Math.abs(a - b) <= tol, `${msg}: expected ${b}, got ${a}`);
+  const base = standBase(syntheticPose())!; check(!!base, "move: standing base found");
+  for (const a of [0, 30, 60, 90, 120, 150, 170]) { near(armElevation(syntheticPose({ armRight: a }), "right")?.angle, a, 1.5, `arm elevation right ${a}`); near(armElevation(syntheticPose({ armLeft: a }), "left")?.angle, a, 1.5, `arm elevation left ${a}`); }
+  for (const a of [0, 60, 120]) { near(armElevation(syntheticPose({ armRight: a, lean: 10 }), "right")?.angle, a, 11, `arm elevation with lean ${a}`); }
+  for (const l of [-20, -8, 0, 8, 20]) near(trunkLean(syntheticPose({ lean: l })), l, 0.6, `trunk lean ${l}`);
+  for (const d of [0, 0.1, 0.2, 0.3, 0.4]) near((squatDepth(syntheticPose({ squat: d }), base) ?? -1) * 100, d * 100, 1, `squat depth ${d}`);
+  check(footLift(syntheticPose({ footLeft: 0.2 }), base)?.foot === "left" && footLift(syntheticPose({ footRight: 0.2 }), base)?.foot === "right" && footLift(syntheticPose(), base)?.foot === null, "move: lifted foot side");
+  check(shoulderTilt(syntheticPose()) === 0 || (shoulderTilt(syntheticPose()) ?? 99) < 0.5, "move: level shoulders read 0");
+  check(!!upperBase(syntheticPose()), "move: neck base found");
+  // form rules
+  check(moveEval("star-catcher", syntheticPose({ armRight: 90 }), base, { side: "right" }).ok, "star catcher: straight arm is fine");
+  check(moveEval("star-catcher", syntheticPose({ armRight: 90, elbowBend: 60 }), base, { side: "right" }).cues.includes("elbow"), "star catcher: bent elbow is called out");
+  check(moveEval("star-catcher", syntheticPose({ armRight: 90, lean: 15 }), base, { side: "right" }).cues.includes("trunk"), "star catcher: leaning is called out");
+  check(moveEval("beam-ducker", syntheticPose({ squat: 0.25 }), base).ok, "beam ducker: clean squat is fine");
+  check(moveEval("beam-ducker", syntheticPose({ squat: 0.25, kneeIn: 1.0 }), base).cues.includes("valgus"), "beam ducker: knees collapsing in are called out");
+  check(moveEval("surf-lean", syntheticPose({ lean: 14, sway: 120 }), base).cues.includes("hips"), "surf lean: hip shift is called out");
+  check((moveEval("balloon-neck", syntheticPose({ headTurn: 40 }), base, { yaw: 40 }).value ?? 0) !== 0, "balloon neck: turning reads a value");
+  const tl = moveEval("balloon-neck", syntheticPose({ headTurn: 40 }), base, { yaw: 40 }).value ?? 0, tr = moveEval("balloon-neck", syntheticPose({ headTurn: -40 }), base, { yaw: 40 }).value ?? 0;
+  check(Math.sign(tl) === -Math.sign(tr) && Math.abs(tl) === 40, "balloon neck: left and right turn have opposite signs and the face model's size");
+  // invisible body part -> no reading, never a guess
+  const hid = syntheticPose({ armRight: 90 }); hid.lm[16] = { ...hid.lm[16], v: 0.1 };
+  check(moveEval("star-catcher", hid, base, { side: "right" }).value === null, "move: an unseen wrist gives no reading");
+  check(standBase({ ...syntheticPose(), lm: syntheticPose().lm.map((l, i) => (i === 27 ? { ...l, v: 0.1 } : l)) }) === null, "move: no baseline unless the whole body is seen");
+  // plans and targets
+  for (const id of MOVE_IDS) {
+    const g = MOVE[id]; check(bi(g.goal, 20) && bi(g.setup, 20) && bi(g.name, 4) && bi(g.tagline, 10) && bi(g.area, 3) && bi(g.muscles, 8), `${id}: bilingual texts`);
+    for (const lv of MOVE_LEVELS) { const list = g.targets[lv]; check(list.length >= 3 && list.every((v, i) => i === 0 || v > list[i - 1]), `${id}/${lv}: targets rise`); for (const side of ["left", "right"] as const) check(repPlan(id, lv, side).length === g.reps, `${id}/${lv}: plan has ${g.reps} reps`); }
+    check(MOVE.tightrope.targets.gentle[0] >= 3, "tightrope: shortest hold is 3 s");
+    check(moveMax(id) > 0, `${id}: max score`);
+  }
+  check(MOVE["star-catcher"].targets.gentle.at(-1)! < MOVE["star-catcher"].targets.full[0] + 5, "star catcher: gentle level stays below the full range");
+  check(MOVE["star-catcher"].targets.full.at(-1)! <= 170, "star catcher: never asks for more than 170 degrees");
+  check(MOVE["beam-ducker"].targets.full.at(-1)! <= 40, "beam ducker: never asks for a deep squat (max 40% leg length)");
+  check(MOVE["balloon-neck"].targets.full.at(-1)! <= 80, "balloon neck: never asks for more than 80 degrees of turn");
+  check(MOVE["surf-lean"].targets.full.at(-1)! <= 25, "surf lean: never asks for more than 25 degrees of side bend");
+  check(onTarget("star-catcher", 92, 90, 1, 9) && !onTarget("star-catcher", 70, 90, 1, 9), "move: target window");
+  check(onTarget("surf-lean", -14, 14, -1, 3) && !onTarget("surf-lean", 14, 14, -1, 3), "move: signed targets need the right side");
+  check(onTarget("beam-ducker", 26, 20, 1, 3) && !onTarget("beam-ducker", 40, 20, 1, 3) && !onTarget("beam-ducker", 10, 20, 1, 3), "move: squat window is deep enough but not far deeper");
+  check(atRest("star-catcher", 10) && !atRest("star-catcher", 60) && atRest("beam-ducker", 2) && !atRest("beam-ducker", 20), "move: rest detection");
+  check(steadiness(0.05) === 1 && steadiness(0.6) === 0, "tightrope: steadiness range");
+  console.log(`move games: ${MOVE_IDS.length} games, geometry and form rules checked on synthetic poses`);
 }
 check(cleanNickname("Dr Ali") === "Dr Ali" && cleanNickname("x") === null, "nickname rules shared with the games API");
 check(existsSync("supabase/migrations/20261217130000_pna_game_scores.sql") && existsSync("supabase/migrations/20261217140000_pna_game_scores_neuro_clinic.sql") && existsSync("supabase/migrations/20261218090000_pna_game_scores_arcade2.sql") && existsSync("supabase/migrations/20261218120000_pna_game_scores_gates.sql"), "game scores migration files exist");

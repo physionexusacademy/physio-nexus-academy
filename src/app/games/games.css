@@ -229,3 +229,47 @@
 .gm-tile[href="/games/special-test-master"]{--c:#fbbf24}
 .gm-tile[href="/games/clinic-tycoon"]{--c:#2dd4bf}
 .gm-tile[href="/games/chain-reaction"]{--c:#e879f9}
+
+/* ===== Move games (camera exercise games) ===== */
+.mv-wrap{display:grid;gap:12px;max-width:560px;margin:0 auto}
+.mv-hidden-video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.mv-card{display:grid;gap:12px;padding:clamp(16px,3vw,24px);border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--mv) 20%,#0f172a),#0b1020 70%);border:1px solid color-mix(in srgb,var(--mv) 55%,transparent);box-shadow:0 24px 60px -34px var(--mv)}
+.mv-card h2{margin:0;font-size:1.15rem;line-height:1.35}
+.mv-set{margin:0;color:#cbd5e1;line-height:1.6}
+.mv-safety{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.5);color:#fde68a}
+.mv-safety svg{flex:none;width:22px;height:22px;margin-top:2px}
+.mv-safety p{margin:0;line-height:1.55;font-size:.92rem}
+.mv-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mv-levels.two{grid-template-columns:repeat(2,1fr)}
+.mv-levels button{display:grid;gap:2px;min-height:60px;padding:8px;border-radius:14px;border:1px solid rgba(148,163,184,.4);background:#1b2a46;color:#f1f5f9;cursor:pointer;text-align:center}
+.mv-levels button small{color:#94a3b8;font-size:.72rem}
+.mv-levels button.on{border-color:var(--mv);background:color-mix(in srgb,var(--mv) 28%,#1b2a46);box-shadow:0 0 0 2px var(--mv) inset}
+.mv-actions{display:flex;flex-wrap:wrap;gap:10px}
+.mv-actions .gm-btn{flex:1 1 200px;min-height:52px}
+.mv-stop{background:#7f1d1d;border-color:#f87171;color:#fff}
+.mv-hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mv-chip{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;background:#1b2a46;border:1px solid rgba(148,163,184,.35);font-size:.9rem}
+.mv-pips{display:flex;gap:5px}
+.mv-pips i{flex:1;height:8px;border-radius:99px;background:rgba(148,163,184,.3)}
+.mv-pips i.done{background:var(--mv);box-shadow:0 0 10px var(--mv)}
+.mv-pips i.now{background:#fff}
+.mv-stage{position:relative;border-radius:22px;overflow:hidden;border:2px solid color-mix(in srgb,var(--mv) 70%,transparent);background:#050914;box-shadow:0 0 40px -12px var(--mv)}
+.mv-stage.warn{border-color:#fbbf24;box-shadow:0 0 40px -10px #fbbf24}
+.mv-stage canvas{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;margin:0 auto}
+.mv-over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:18px;text-align:center;background:rgba(5,9,20,.78);font-weight:800;font-size:1.15rem}
+.mv-over.soft{inset:auto 0 0 0;background:linear-gradient(0deg,rgba(5,9,20,.88),transparent);padding-top:40px}
+.mv-over p{margin:0}
+.mv-cue{margin:0;padding:12px 14px;border-radius:14px;text-align:center;font-weight:900;font-size:1.05rem;background:color-mix(in srgb,var(--mv) 18%,#0f172a);border:1px solid color-mix(in srgb,var(--mv) 50%,transparent)}
+.mv-cue.bad{background:rgba(251,191,36,.16);border-color:#fbbf24;color:#fde68a}
+.mv-practice{display:grid;gap:8px;padding:12px;border-radius:14px;background:#1b2a46}
+.mv-practice label{display:grid;gap:6px;font-weight:700}
+.mv-practice input{width:100%;min-height:44px}
+.mv-done{text-align:center}
+.mv-score{margin:0;font-size:3rem;font-weight:900;color:var(--mv)}
+.mv-score small{font-size:1rem;color:#cbd5e1}
+.mv-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mv-stats li{display:grid;padding:12px;border-radius:14px;background:#1b2a46;color:#94a3b8;font-size:.85rem}
+.mv-stats b{font-size:1.5rem;color:#fff}
+.mv-hub{display:grid;gap:12px;margin-top:28px}
+.mv-hub h2{margin:0;font-size:1.5rem}
+.mv-hub>p{margin:0;color:#94a3b8;line-height:1.6;max-width:44rem}
