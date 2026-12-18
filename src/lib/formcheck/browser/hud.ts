@@ -20,8 +20,8 @@ const TEAL = "45, 212, 191";
 const CYAN = "103, 232, 249";
 const AMBER = "251, 191, 36";
 
-export type HudMemo = { box: { x0: number; y0: number; x1: number; y1: number } | null; reps: number; pulseAt: number; lock: number };
-export const createHudMemo = (): HudMemo => ({ box: null, reps: 0, pulseAt: -1e9, lock: 0 });
+export type HudMemo = { box: { x0: number; y0: number; x1: number; y1: number } | null; reps: number; pulseAt: number; lock: number; repAt: number; repNo: number };
+export const createHudMemo = (): HudMemo => ({ box: null, reps: 0, pulseAt: -1e9, lock: 0, repAt: -1e9, repNo: 0 });
 export type HudOptions = { mirror: boolean; simple: boolean; reducedMotion: boolean; now: number; minVisibility?: number; /** draw the ghost of the target (default true) */ ghost?: boolean };
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
@@ -121,13 +121,14 @@ export function drawHud(canvas: HTMLCanvasElement, state: SessionState | null, l
   }
 
   /* repetition pulse: one soft brightening of the figure each time a repetition is counted */
-  if (state && state.reps > memo.reps) memo.pulseAt = options.now;
+  if (state && state.reps > memo.reps) { memo.pulseAt = options.now; memo.repAt = options.now; memo.repNo = state.reps; }
   memo.reps = state?.reps ?? 0;
   const pulse = options.reducedMotion ? 0 : clamp01(1 - (options.now - memo.pulseAt) / 600);
 
   /* the ghost: where the moving part has to go. Dashed light-line figure for the part that moves, a target ring on the part the measurement reads, a dotted link to it, and the
      ring fills while the hold is kept. Brightest for the direction the person is going (an either-way exercise has one ghost each way). */
-  if (state?.phase === "active" && state.ghost?.length && landmarks && options.ghost !== false) drawGhost(ctx, state, landmarks, options, { w, h, unit, fx, fy });
+  if (state?.phase === "active" && state.ghost?.length && landmarks && options.ghost !== false) { drawAngleWedge(ctx, state, landmarks, options, { w, h, unit, fx, fy }); drawGhost(ctx, state, landmarks, options, { w, h, unit, fx, fy }); }
+  if (state?.phase === "active") drawProgressBar(ctx, state, w, h, unit);
 
   /* the figure */
   if (!landmarks) return;
@@ -157,6 +158,73 @@ export function drawHud(canvas: HTMLCanvasElement, state: SessionState | null, l
     ctx.fillStyle = `rgba(255, 255, 255, ${0.95 * alpha})`;
     ctx.beginPath(); ctx.arc(fx(p.x), fy(p.y), r, 0, Math.PI * 2); ctx.fill();
   }
+  drawCelebration(ctx, landmarks, options, memo, { w, h, unit, fx, fy });
+}
+
+/** The thin progress bar along the top: how far the movement has come from the start position to the target. */
+function drawProgressBar(ctx: CanvasRenderingContext2D, state: SessionState, w: number, h: number, unit: number) {
+  const f = clamp01(state.progress); const bh = Math.max(5, 7 * unit); const x0 = w * 0.06, x1 = w * 0.94, y = Math.max(10, 18 * unit);
+  void h; ctx.lineCap = "round"; ctx.lineWidth = bh;
+  ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+  if (f <= 0.01) return;
+  ctx.strokeStyle = f >= 0.95 ? `rgba(${TEAL}, 1)` : `rgba(${CYAN}, 0.95)`; ctx.shadowColor = `rgba(${TEAL}, 0.9)`; ctx.shadowBlur = 10 * unit;
+  ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (x1 - x0) * f, y); ctx.stroke(); ctx.shadowBlur = 0;
+}
+
+/** The angle still to cover, drawn on the person: a wedge from the joint the part turns about, between where the part is now and where it has to be. It closes as the part arrives. No number is printed: a number needs a validated movement type (see mayShowAngle). */
+function drawAngleWedge(ctx: CanvasRenderingContext2D, state: SessionState, landmarks: Landmark[], options: HudOptions, { unit, fx, fy }: Space) {
+  const ghosts = state.ghost!;
+  const gap = (g: (typeof ghosts)[number]) => { const a = landmarks[g.main]; const b = g.lm[g.main]; return a ? Math.hypot(a.x - b.x, a.y - b.y) : Number.POSITIVE_INFINITY; };
+  const g = ghosts.reduce((best, x) => (gap(x) < gap(best) ? x : best), ghosts[0]);
+  const moved = new Set(g.moved);
+  let pivot = -1;
+  for (const [a, b] of BONES) { if (moved.has(a) && !moved.has(b)) pivot = b; else if (moved.has(b) && !moved.has(a)) pivot = a; if (pivot >= 0) break; }
+  const cur = landmarks[g.main], tgt = g.lm[g.main], pv = landmarks[pivot];
+  if (pivot < 0 || !cur || !pv || cur.v < 0.35 || pv.v < 0.35) return;
+  const P = { x: fx(pv.x), y: fy(pv.y) }, C = { x: fx(cur.x), y: fy(cur.y) }, T = { x: fx(tgt.x), y: fy(tgt.y) };
+  const r = Math.max(24 * unit, Math.hypot(C.x - P.x, C.y - P.y) * 0.75);
+  const a1 = Math.atan2(C.y - P.y, C.x - P.x), a2 = Math.atan2(T.y - P.y, T.x - P.x);
+  let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+  const reached = state.progress >= 0.95;
+  const tone = reached ? "94, 234, 212" : AMBER;
+  ctx.save();
+  if (!reached && Math.abs(d) > 0.03) {
+    ctx.fillStyle = `rgba(${tone}, 0.2)`; ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.arc(P.x, P.y, r, a1, a1 + d, d < 0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = `rgba(${tone}, 0.95)`; ctx.lineWidth = Math.max(2.4, 3.4 * unit); ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(P.x, P.y, r, a1, a1 + d, d < 0); ctx.stroke();
+  }
+  // the target line from the joint (dashed), and the joint itself
+  ctx.setLineDash([6 * unit, 6 * unit]); ctx.strokeStyle = `rgba(${tone}, 0.9)`; ctx.lineWidth = Math.max(2, 2.8 * unit); ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.lineTo(P.x + Math.cos(a2) * r * 1.25, P.y + Math.sin(a2) * r * 1.25); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = `rgba(${tone}, 0.95)`; ctx.beginPath(); ctx.arc(P.x, P.y, Math.max(4, 5.5 * unit), 0, Math.PI * 2); ctx.fill();
+  void options; ctx.restore();
+}
+
+/** One repetition counted: a soft flash, two rings and a ring of light spokes from the body, and a big "Rep N" that fades. With calm motion: only the words. */
+function drawCelebration(ctx: CanvasRenderingContext2D, landmarks: Landmark[] | null, options: HudOptions, memo: HudMemo, { w, h, unit, fx, fy }: Space) {
+  const age = options.now - memo.repAt;
+  if (memo.repNo <= 0 || age < 0 || age > 1200) return;
+  const fade = clamp01(1 - age / 1200);
+  let cx = w / 2, cy = h * 0.45;
+  if (landmarks) { const pts = [11, 12, 23, 24].map((i) => landmarks[i]).filter((p) => p && p.v >= 0.3); if (pts.length >= 2) { cx = fx(pts.reduce((a, p) => a + p.x, 0) / pts.length); cy = fy(pts.reduce((a, p) => a + p.y, 0) / pts.length); } }
+  ctx.save();
+  if (!options.reducedMotion) {
+    if (age < 380) { ctx.fillStyle = `rgba(${TEAL}, ${0.16 * (1 - age / 380)})`; ctx.fillRect(0, 0, w, h); }
+    const maxR = Math.min(w, h) * 0.55;
+    for (const delay of [0, 160]) {
+      const t = (age - delay) / 800; if (t < 0 || t > 1) continue;
+      ctx.strokeStyle = `rgba(${CYAN}, ${0.85 * (1 - t)})`; ctx.lineWidth = Math.max(2, (7 - 5 * t) * unit);
+      ctx.beginPath(); ctx.arc(cx, cy, maxR * t, 0, Math.PI * 2); ctx.stroke();
+    }
+    const t2 = clamp01(age / 900);
+    if (t2 < 1) {
+      ctx.lineCap = "round"; ctx.strokeStyle = `rgba(255,255,255, ${0.9 * (1 - t2)})`; ctx.lineWidth = Math.max(2, 3.4 * unit);
+      for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2 + 0.2; const r0 = maxR * (0.15 + 0.7 * t2), r1 = r0 + maxR * 0.1 * (1 - t2); ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke(); }
+    }
+  }
+  const rise = options.reducedMotion ? 0 : -30 * unit * clamp01(age / 600);
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = `800 ${Math.round(58 * unit)}px system-ui, -apple-system, Segoe UI, sans-serif`;
+  ctx.lineWidth = Math.max(4, 8 * unit); ctx.strokeStyle = `rgba(4, 18, 36, ${0.7 * fade})`; ctx.fillStyle = `rgba(255, 255, 255, ${fade})`;
+  const label = `✓ ${memo.repNo}`; ctx.strokeText(label, w / 2, h * 0.16 + rise); ctx.fillText(label, w / 2, h * 0.16 + rise);
+  ctx.restore();
 }
 
 
