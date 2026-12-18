@@ -11,6 +11,7 @@ import { AiNoticeList } from "./AiNoticeList";
 import { intakePrompt } from "@/lib/rehabverse/ai/chat-quick";
 import { ChatLog, ChatTop, DoneBar, HowItWorks, Progress, toChips, YourTurn } from "./ChatKit";
 import { T, useRvLang } from "./useLang";
+import { mergeWomenLine } from "@/lib/rehabverse/women-intake";
 
 type Phase = "notice" | "starting" | "chat" | "summary" | "form";
 const ONSET: Record<string, { en: string; ru: string }> = {
@@ -23,7 +24,7 @@ const ONSET: Record<string, { en: string; ru: string }> = {
  * end the patient reviews what was noted and the normal questionnaire (with its safety questions) takes over, so nothing is submitted
  * without the patient checking it. "Use the normal form" is always one tap away.
  */
-export function IntakeChat({ ageYears }: { ageYears?: number } = {}) {
+export function IntakeChat({ ageYears, womenLine: women }: { ageYears?: number; womenLine?: string } = {}) {
   const [lang] = useRvLang();
   const [phase, setPhase] = useState<Phase>("notice");
   const [conversationId, setConversationId] = useState("");
@@ -98,7 +99,7 @@ export function IntakeChat({ ageYears }: { ageYears?: number } = {}) {
         </p>
       </div>
     );
-    return <IntakeWizard initial={{ ...draft, red_flags: safety?.flags ?? [] }} startStep={formStep} aiConversationId={conversationId || undefined} notice={notice} ageYears={ageYears} />;
+    return <IntakeWizard initial={{ ...draft, medical_conditions: women ? mergeWomenLine(draft.medical_conditions, women) : draft.medical_conditions, red_flags: safety?.flags ?? [] }} startStep={formStep} aiConversationId={conversationId || undefined} notice={notice} ageYears={ageYears} />;
   }
 
   /* ───────────── the AI notice ───────────── */
