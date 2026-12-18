@@ -120,6 +120,7 @@ const groups: Group[] = [
       { title: "PNA Games", description: "Reflex grading, treatment-choice boss fights and a nerve-supply runner, built on clinical content, with leaderboards.", href: "/games", icon: "trophy" },
       { title: "3D Body Explorer", description: "Peel bones, muscles and nerves on a 3D body and show a patient exactly where the problem is.", href: "/anatomy-explorer", icon: "eye" },
       { title: "RehabVerse for Your Patients", description: "Approve a home programme your patients follow with a 3D guide.", href: "/rehabverse", icon: "rehab" },
+      { title: "RehabVerse for Women (AI demo)", description: "Pelvic floor, postnatal and pregnancy rehab at home: the therapist leads, an AI assistant only helps.", href: "/healthacon", icon: "rehab" },
       { title: "Patient Handouts", description: "Printable exercise and warning-sign sheets in English and Roman Urdu.", href: "/handouts", icon: "handout" },
       { title: "MSK Special Tests", description: "Technique, interpretation and accuracy for each test.", href: "/msk-special-tests", icon: "tests" },
       { title: "Research & Evidence Lessons", description: "Appraise papers, statistics and study designs in short lessons.", href: "/learn/subjects/research", icon: "research" },

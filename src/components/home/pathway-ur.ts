@@ -39,6 +39,7 @@ export const LINK_UR: Record<string, string> = {
   "practice|Virtual Patient": "Chhupi diagnosis wale 3D patients ka work-up — red flags samet.",
   "practice|Full Posture Scan (3D)": "3D skeleton par phone ke chaar views: client ki posture screen karein aur numbers dikhayein.",
   "practice|Daily Clinical Challenge": "Roz paanch sawal, points aur public leaderboards.",
+  "practice|RehabVerse for Women (AI demo)": "Pelvic floor, delivery ke baad aur pregnancy ki rehab ghar par: therapist rehnumai karta hai, AI assistant sirf madad karta hai.",
   "practice|RehabVerse for Your Patients": "Apne patients ke liye home programme approve karein jo wo 3D guide ke saath karein.",
   "practice|Patient Handouts": "Printable exercise aur warning-sign sheets, English aur Roman Urdu mein.",
   "practice|Clinical Calculators": "Heart-rate zones, BMI, waist-hip, one-rep max, daily energy aur outcome change (MCID), sab ek jagah.",
