@@ -25,6 +25,8 @@ import { hasFormCheck } from "@/lib/formcheck/ids";
 import { FormCheckSlot } from "./formcheck/FormCheckSlot";
 import { WarmUp } from "./WarmUp";
 import { getWarmStatus } from "@/lib/rehabverse/warmup";
+import { hasPelvic, readPelvic, pelvicSummary, PELVIC_EVENT } from "@/lib/rehabverse/pelvic-log";
+import { PelvicLog } from "./PelvicLog";
 
 const ExercisePlayer = dynamic(() => import("./ExercisePlayer"), { ssr: false, loading: () => <div className="aspect-[4/3] animate-pulse rounded-3xl bg-slate-100 sm:aspect-[16/10]" aria-hidden="true" /> });
 
@@ -101,6 +103,12 @@ function FeedbackForm({ data, exercises, secondsOn }: { data: SessionDetail; exe
   // a warm-up game stopped for pain is carried into the feedback (the patient can still change it)
   useEffect(() => { if (getWarmStatus(data.session.id) === "pain") { setUnusual(true); setUnusualText("I stopped the warm-up game early because of pain or tiredness."); } }, [data.session.id]);
   const [notes, setNotes] = useState("");
+  // the self-timed pelvic floor log is carried into the note (the patient can still edit it)
+  useEffect(() => {
+    const sync = () => { const line = pelvicSummary(readPelvic(data.session.id)); setNotes((n) => (line ? (n.includes("Pelvic floor log") ? n.replace(/Pelvic floor log[^\n]*/, line) : (n ? n + "\n" : "") + line) : n)); };
+    window.addEventListener(PELVIC_EVENT, sync);
+    return () => window.removeEventListener(PELVIC_EVENT, sync);
+  }, [data.session.id]);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ status: string; flagLevel: string; autoReleased: boolean } | null>(null);
 
@@ -424,11 +432,14 @@ export function DaySession({ data, ai = false, camera = ai, preferredLanguage }:
               <div className="hidden lg:block">{exerciseList}</div>
 
               {access === "open" ? (
+                <>
+                {hasPelvic(exercises.map((e) => e.exercise_id)) ? <PelvicLog sessionId={session.id} /> : null}
                 <section className="rv-glass p-5" aria-labelledby="fb">
                   <h2 id="fb" className="font-heading text-lg font-bold text-navy-800"><T en="After your session: feedback" ru="Session ke baad: feedback" /></h2>
                   <p className="mb-4 mt-1 flex items-start gap-2 text-[13px] leading-5 text-slate-600"><span className="min-w-0 flex-1">{GUIDE.feedback[0].say[lang]}</span><ListenLine text={GUIDE.feedback[0].say[lang]} lang={lang as Lang} /></p>
                   <FeedbackForm data={data} exercises={exercises} secondsOn={secondsOn} />
                 </section>
+                </>
               ) : null}
 
               {access === "done" && feedback ? (
