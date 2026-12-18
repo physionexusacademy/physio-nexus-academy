@@ -28,3 +28,6 @@ export const SideKickLoader = dynamic(() => import("./MoveGame").then((m) => m.S
 export const MarchParadeLoader = dynamic(() => import("./MoveGame").then((m) => m.MarchParade), { ssr: false, loading: Loading });
 export const PianoPinchLoader = dynamic(() => import("./MoveGame").then((m) => m.PianoPinch), { ssr: false, loading: Loading });
 export const FistFireworksLoader = dynamic(() => import("./MoveGame").then((m) => m.FistFireworks), { ssr: false, loading: Loading });
+
+export const KegelElevatorLoader = dynamic(() => import("./PelvicGames").then((m) => m.KegelElevator), { ssr: false, loading: Loading });
+export const FlickBeatLoader = dynamic(() => import("./PelvicGames").then((m) => m.FlickBeat), { ssr: false, loading: Loading });

@@ -61,6 +61,8 @@ const routes = [
   "/rehab-games/march-parade",
   "/rehab-games/piano-pinch",
   "/rehab-games/fist-fireworks",
+  "/rehab-games/kegel-elevator",
+  "/rehab-games/flick-beat",
   "/games/red-flag-rush",
   "/games/fracture-lane",
   "/games/dermatome-dash",

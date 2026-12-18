@@ -7,6 +7,7 @@ import type { Lang } from "@/components/rehabverse/ExercisePlayer";
 import { ExerciseDetails } from "@/components/rehabverse/ExerciseDetails";
 import { hasFormCheck } from "@/lib/formcheck/ids";
 import { warmupGame } from "@/lib/rehabverse/warmup";
+import { PELVIC_GAMES, gameForExercise } from "@/lib/healthacon/pelvic-games";
 import type { Exercise, Persona } from "@/lib/healthacon/data";
 import { CoachDemo } from "./CoachDemo";
 import { useDefs } from "./useDefs";
@@ -16,7 +17,7 @@ const ExercisePlayer = dynamic(() => import("@/components/rehabverse/ExercisePla
 const FormCheckPanel = dynamic(() => import("@/components/rehabverse/formcheck/FormCheckPanel").then((m) => m.FormCheckPanel), { ssr: false, loading: () => <div className="fc-studio" aria-hidden="true"><div className="fc-loading"><span className="fc-spin" /></div></div> });
 
 /** The patient's day at home: today's exercises (set by the physiotherapist), the 3D guide, the optional camera check and the AI coach. */
-export function PatientDay({ p, plan, approved }: { p: Persona; plan: Exercise[]; approved: boolean }) {
+export function PatientDay({ p, plan, approved, games }: { p: Persona; plan: Exercise[]; approved: boolean; games: string[] }) {
   const [lang] = useRvLang();
   const [sel, setSel] = useState(0);
   const [cam, setCam] = useState(false);
@@ -37,7 +38,10 @@ export function PatientDay({ p, plan, approved }: { p: Persona; plan: Exercise[]
             <button type="button" className="hc-camera" onClick={() => setCam(true)}><Camera aria-hidden="true" /> <span><b><T en="Check with the camera" ru="Camera se check karein" /></b><small><T en="Counts your reps and tells you if the movement is right. No video is kept." ru="Reps ginta hai aur batata hai harkat sahi hai ya nahi. Koi video save nahi hoti." /></small></span></button>
           ) : null}
           {cam && ex ? <FormCheckPanel specId={ex.id} targetReps={ex.reps} targetHoldSeconds={ex.hold} exerciseName={def?.name} onClose={() => setCam(false)} /> : null}
-          <a className="hc-game" href={`/rehab-games/${game.slug}`}><Gamepad2 aria-hidden="true" /> <span><b><T en="Warm-up game: " ru="Warm-up game: " />{game.name.en}</b><small>{game.why[lang]}</small></span></a>
+          {PELVIC_GAMES.filter((g) => games.includes(g.slug)).map((g) => (
+            <a key={g.slug} className="hc-game" href={`/rehab-games/${g.slug}`}><Gamepad2 aria-hidden="true" /> <span><b><T en="Prescribed game: " ru="Therapist ka diya game: " />{g.emoji} {g.name}</b><small>{g.what[lang]}</small></span></a>
+          ))}
+          {ex && gameForExercise(ex.id) ? null : <a className="hc-game" href={`/rehab-games/${game.slug}`}><Gamepad2 aria-hidden="true" /> <span><b><T en="Warm-up game: " ru="Warm-up game: " />{game.name.en}</b><small>{game.why[lang]}</small></span></a>}
           {def ? <div className="hc-details"><ExerciseDetails compact exercise={def} lang={lang as Lang} dose={{ sets: ex.sets, reps: ex.reps ?? null, hold: ex.hold ?? null }} /></div> : null}
         </div>
         <div>

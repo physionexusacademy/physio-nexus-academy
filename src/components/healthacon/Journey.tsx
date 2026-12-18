@@ -23,6 +23,7 @@ export default function Journey() {
   const [approved, setApproved] = useState<Record<PersonaId, boolean>>({ aisha: false, nazia: false, samina: false });
   const [next, setNext] = useState<Record<PersonaId, boolean>>({ aisha: false, nazia: false, samina: false });
   const [warn, setWarn] = useState<Record<PersonaId, boolean>>({ aisha: false, nazia: false, samina: false });
+  const [games, setGames] = useState<Record<PersonaId, string[]>>({ aisha: [], nazia: [], samina: ["kegel-elevator"] });
   const p = PERSONAS[pid];
   const pick = (id: PersonaId) => { setPid(id); };
   return (
@@ -41,8 +42,8 @@ export default function Journey() {
       </div>
       <div className="hc-step">
         {step === 0 ? <div className="hc-split"><IntakeChat p={p} onDone={() => setStep(1)} /><aside className="hc-aside"><h3><Bot aria-hidden="true" /> <T en="What the AI does here" ru="AI yahan kya karta hai" /></h3><ul><li><T en="Asks the questions a physiotherapist would, in her language." ru="Wohi sawal poochta hai jo physiotherapist poochta, unki zubaan mein." /></li><li><T en="Checks for warning signs at every answer." ru="Har jawab par khatray ki alamat dekhta hai." /></li><li><T en="Organises the answers for the therapist and keeps her exact words." ru="Jawab therapist ke liye tarteeb deta hai aur unke asli lafz mehfooz rakhta hai." /></li></ul><h3 className="no"><T en="What it never does" ru="Jo kabhi nahi karta" /></h3><ul className="no"><li><T en="Diagnose" ru="Diagnosis" /></li><li><T en="Prescribe or change exercises" ru="Exercise likhna ya badalna" /></li><li><T en="Release the next day" ru="Agla din kholna" /></li></ul></aside></div> : null}
-        {step === 1 ? <TherapistPanel p={p} plan={plans[pid]} setPlan={(e) => setPlans({ ...plans, [pid]: e })} approved={approved[pid]} setApproved={(v) => setApproved({ ...approved, [pid]: v })} warning={warn[pid]} onSelect={pick} /> : null}
-        {step === 2 ? <PatientDay p={p} plan={plans[pid]} approved={approved[pid]} /> : null}
+        {step === 1 ? <TherapistPanel p={p} plan={plans[pid]} setPlan={(e) => setPlans({ ...plans, [pid]: e })} approved={approved[pid]} setApproved={(v) => setApproved({ ...approved, [pid]: v })} warning={warn[pid]} onSelect={pick} games={games[pid]} setGames={(g) => setGames({ ...games, [pid]: g })} /> : null}
+        {step === 2 ? <PatientDay p={p} plan={plans[pid]} approved={approved[pid]} games={games[pid]} /> : null}
         {step === 3 ? <FeedbackStep p={p} warning={warn[pid]} setWarning={(v) => setWarn({ ...warn, [pid]: v })} nextApproved={next[pid]} setNextApproved={(v) => setNext({ ...next, [pid]: v })} /> : null}
       </div>
       <div className="hc-nav"><button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>←</button><button type="button" className="go" disabled={step === STEPS.length - 1} onClick={() => setStep(step + 1)}><T en="Next step" ru="Agla qadam" /> →</button></div>

@@ -3,11 +3,12 @@ import { AlertTriangle, Bot, CheckCircle2, Minus, Plus, Stethoscope, X } from "l
 import { T, useRvLang } from "@/components/rehabverse/useLang";
 import { BOARD, PERSONAS, type Exercise, type Light, type Persona, type PersonaId } from "@/lib/healthacon/data";
 import { useDefs } from "./useDefs";
+import { PELVIC_GAMES } from "@/lib/healthacon/pelvic-games";
 
 const LIGHT: Record<Light, { en: string; ru: string }> = { red: { en: "Needs you now", ru: "Abhi aap ki zaroorat" }, amber: { en: "Waiting for you", ru: "Aap ke intezar mein" }, green: { en: "On track", ru: "Theek hai" } };
 
 /** The therapist panel: the board (colours come from fixed rules, never from a model), the AI-organised history, the therapist's own assessment, and the programme the therapist writes and releases. */
-export function TherapistPanel({ p, plan, setPlan, approved, setApproved, warning, onSelect }: { p: Persona; plan: Exercise[]; setPlan: (e: Exercise[]) => void; approved: boolean; setApproved: (v: boolean) => void; warning: boolean; onSelect: (id: PersonaId) => void }) {
+export function TherapistPanel({ p, plan, setPlan, approved, setApproved, warning, onSelect, games, setGames }: { games: string[]; setGames: (g: string[]) => void; p: Persona; plan: Exercise[]; setPlan: (e: Exercise[]) => void; approved: boolean; setApproved: (v: boolean) => void; warning: boolean; onSelect: (id: PersonaId) => void }) {
   const [lang] = useRvLang();
   const defs = useDefs(plan.map((e) => e.id));
   const rows = BOARD.map((r) => (r.persona === p.id && warning ? { ...r, light: "red" as Light, reasons: [{ en: "Warning sign reported: programme paused", ru: "Khatray ki alamat batayi gayi: programme pause" }, ...r.reasons.slice(0, 1)] } : r));
@@ -61,6 +62,13 @@ export function TherapistPanel({ p, plan, setPlan, approved, setApproved, warnin
               </li>
             ))}
           </ul>
+          <div className="hc-games-rx">
+            <p className="hc-sub"><T en="Prescribe a game (pelvic floor)" ru="Game prescribe karein (pelvic floor)" /></p>
+            {PELVIC_GAMES.map((g) => { const on = games.includes(g.slug); return (
+              <button key={g.slug} type="button" aria-pressed={on} className={`hc-link${on ? " on" : ""}`} onClick={() => { setApproved(false); setGames(on ? games.filter((x) => x !== g.slug) : [...games, g.slug]); }}>{g.emoji} {g.name} {on ? "✓" : "+"}<small> {g.what[lang]}</small></button>
+            ); })}
+            <p className="hc-fine"><T en="Games guide timing and breathing only: the camera cannot see the squeeze." ru="Games sirf waqt aur saans ki rehnumai karte hain: camera squeeze ko nahi dekh sakta." /></p>
+          </div>
           {plan.length < PERSONAS[p.id].day.exercises.length ? <button type="button" className="hc-link" onClick={() => { setApproved(false); setPlan(PERSONAS[p.id].day.exercises); }}><T en="Reset to the suggested set" ru="Dobara pehla set karein" /></button> : null}
           <button type="button" className={`hc-approve${approved ? " ok" : ""}`} disabled={warning || plan.length === 0} onClick={() => setApproved(!approved)}>
             {warning ? <T en="Paused: review the warning first" ru="Pause: pehle khatray ki alamat dekhein" /> : approved ? <><CheckCircle2 aria-hidden="true" /> <T en="Released to the patient ✓" ru="Patient ko bhej diya ✓" /></> : <T en="Approve and release this day" ru="Is din ko manzoor karke bhejein" />}
