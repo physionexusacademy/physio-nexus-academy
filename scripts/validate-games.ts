@@ -5,6 +5,7 @@ import { MAX_GATES, makeDeck, simulateRun, type NerveData } from "../src/lib/gam
 import { MAX_TRIAL_SCORE, TRIALS, amplitude, gradeScore, makeTrials, timingQuality, trialScore, type ReflexData } from "../src/lib/games/reflex-logic.ts";
 import { MAX_BOSS_SCORE, PLAYER_HP, RUN_BOSSES, autoFight, bossScore, dealHand, makeRun, newFight, play, rate, type BossData } from "../src/lib/games/boss-logic.ts";
 import { ARM_LEVELS, BUDGET, CASES_PER_RUN, LEG_LEVELS, LEVEL_SUMMARY, MAX_NEURO_SCORE, MYOTOMES, POINTS, REFLEXES, caseScore, makeCases, solvable, testPower, testReflex, type Level } from "../src/lib/games/neuro-logic.ts";
+import { warmupGame, isSessionId } from "../src/lib/rehabverse/warmup.ts";
 import { LANDMARKS, MUSCLES } from "../src/lib/games/muscle-data.ts";
 import { LESIONS, NERVES, NERVE_OF } from "../src/lib/games/nerve-data.ts";
 import { MAX_SNAP_SCORE, QUESTIONS_PER_RUN, makeRun as makeMuscleRun } from "../src/lib/games/muscle-logic.ts";
@@ -298,5 +299,18 @@ for (const [id, file, minItems] of [["dermatome-dash", "dermatome", 40], ["fract
 check(cleanNickname("Dr Ali") === "Dr Ali" && cleanNickname("x") === null, "nickname rules shared with the games API");
 check(existsSync("supabase/migrations/20261217130000_pna_game_scores.sql") && existsSync("supabase/migrations/20261217140000_pna_game_scores_neuro_clinic.sql") && existsSync("supabase/migrations/20261218090000_pna_game_scores_arcade2.sql") && existsSync("supabase/migrations/20261218120000_pna_game_scores_gates.sql"), "game scores migration files exist");
 
+// RehabVerse warm-up: every region maps to a real Rehab Game page, the pick follows the first known region, and ids are checked
+{
+  const regions = ["cervical", "thoracic", "lumbar", "shoulder", "elbow_hand", "hip", "knee", "ankle_foot"] as const;
+  for (const r of regions) {
+    const g = warmupGame([r]);
+    if (!existsSync(`src/app/rehab-games/${g.slug}/page.tsx`)) check(false, `warm-up game for ${r} has no page: ${g.slug}`);
+  }
+  if (warmupGame([undefined, "cervical", "hip"]).slug !== "balloon-neck") check(false, "warm-up should follow the first known region");
+  if (warmupGame([]).slug !== "star-catcher") check(false, "warm-up fallback");
+  if (isSessionId("../../x") || !isSessionId("123e4567-e89b-12d3-a456-426614174000")) check(false, "warm-up session id check");
+}
+
 if (problems.length) { console.error("Games validation failed:\n- " + [...new Set(problems)].join("\n- ")); process.exit(1); }
+
 console.log("Games validation passed.");

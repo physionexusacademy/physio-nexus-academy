@@ -23,6 +23,8 @@ import { useDefaultLanguage } from "./useDefaultLanguage";
 import type { Lang } from "./ExercisePlayer";
 import { hasFormCheck } from "@/lib/formcheck/ids";
 import { FormCheckSlot } from "./formcheck/FormCheckSlot";
+import { WarmUp } from "./WarmUp";
+import { getWarmStatus } from "@/lib/rehabverse/warmup";
 
 const ExercisePlayer = dynamic(() => import("./ExercisePlayer"), { ssr: false, loading: () => <div className="aspect-[4/3] animate-pulse rounded-3xl bg-slate-100 sm:aspect-[16/10]" aria-hidden="true" /> });
 
@@ -96,6 +98,8 @@ function FeedbackForm({ data, exercises, secondsOn }: { data: SessionDetail; exe
   const [noFlags, setNoFlags] = useState(false);
   const [unusual, setUnusual] = useState(false);
   const [unusualText, setUnusualText] = useState("");
+  // a warm-up game stopped for pain is carried into the feedback (the patient can still change it)
+  useEffect(() => { if (getWarmStatus(data.session.id) === "pain") { setUnusual(true); setUnusualText("I stopped the warm-up game early because of pain or tiredness."); } }, [data.session.id]);
   const [notes, setNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ status: string; flagLevel: string; autoReleased: boolean } | null>(null);
@@ -380,6 +384,8 @@ export function DaySession({ data, ai = false, camera = ai, preferredLanguage }:
               <ListenLine text={GUIDE.dayOpen[1].say[lang]} lang={lang as Lang} />
             </div>
           ) : null}
+
+          {access === "open" && !feedback && exercises.length ? <WarmUp sessionId={session.id} camera={camera} regions={exercises.map((e) => defs?.get(e.exercise_id)?.regions?.[0])} /> : null}
 
           {access === "open" && exercise ? (
             <div className="rv-quick mt-4" role="group" aria-label={lang === "ru" ? "Seedhe kaam" : "Quick actions"}>

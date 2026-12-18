@@ -8,6 +8,7 @@ import type { PoseRuntime } from "@/lib/formcheck/browser/runtime";
 import { CUES, GAMES, LEVELS, SWAY_MAX, SWAY_OK, atRest, evaluate, evaluateFace, evaluateHand, faceBase, handBase, maxScore, onTarget, repPlan, repScore, standBase, steadiness, syntheticFace, syntheticHand, syntheticPose, type Base, type FacePose, type HandPose, type LevelId, type MoveId, type Pose } from "@/lib/games/move-logic";
 import type { HandRuntime, HeadRuntime } from "@/lib/games/move-runtime";
 import { shareScore, useBeep, useTx } from "./GameKit";
+import { isSessionId, setWarmStatus } from "@/lib/rehabverse/warmup";
 
 type Phase = "intro" | "loading" | "calibrate" | "play" | "done";
 type Rep = { target: number; reached: number; clean: boolean };
@@ -54,7 +55,9 @@ export function MoveGame({ id }: { id: MoveId }) {
     base: null as Base | null, calib: [] as Base[], plan: [] as ReturnType<typeof repPlan>, idx: 0, st: "rest" as "rest" | "reach" | "return" | "break", holdT: 0, streak: 0, score: 0, reps: [] as Rep[], peak: 0, dirty: false,
     breakT: 0, t0: 0, last: 0, filt: new OneEuroFilter(1.2, 0.06), bal: 0, slowC: null as number | null, particles: [] as Particle[], flash: 0, hudAt: 0, lastCue: "", armLen: 0, wobble: 0, noPerson: 0,
   });
-  useEffect(() => { setBest(bestOf(id)); }, [id]);
+  const warmRef = useRef<string | null>(null);
+  const [warm, setWarm] = useState<string | null>(null); // a RehabVerse day this game is the warm-up for (?warmup=<session id>)
+  useEffect(() => { setBest(bestOf(id)); try { const w = new URLSearchParams(window.location.search).get("warmup"); const ok = isSessionId(w) ? w : null; warmRef.current = ok; setWarm(ok); } catch { /* optional */ } }, [id]);
 
   const stop = useCallback(() => { cancelAnimationFrame(raf.current); closeCamera(video.current, stream.current); stream.current = null; rt.current?.close(); rt.current = null; head.current?.close(); head.current = null; hand.current?.close(); hand.current = null; }, []);
   useEffect(() => stop, [stop]);
@@ -63,6 +66,7 @@ export function MoveGame({ id }: { id: MoveId }) {
     const r = R.current; cancelAnimationFrame(raf.current);
     const secs = Math.round((performance.now() - r.t0) / 1000);
     setResult({ reps: r.reps.slice(), score: r.score, secs, stopped }); saveBest(id, r.score); setBest(bestOf(id));
+    if (warmRef.current && !live.current.practice) setWarmStatus(warmRef.current, stopped ? "pain" : "done");
     closeCamera(video.current, stream.current); stream.current = null; setPhase("done");
   }, [id]);
 
@@ -194,6 +198,7 @@ export function MoveGame({ id }: { id: MoveId }) {
       <video ref={video} playsInline muted className="mv-hidden-video" aria-hidden="true" />
       {phase === "intro" && (
         <div className="mv-card">
+          {warm ? <p className="gm-fine"><a href={`/rehabverse/me/day/${warm}`}>{tx("← Back to my day (skip the warm-up)", "← Apne din par wapas (warm-up chhodein)")}</a></p> : null}
           <div className="mv-safety"><ShieldAlert aria-hidden="true" /><p><b>{tx("Move gently.", "Aahista harkat karein.")}</b> {tx("Stop if pain gets worse, or you feel dizzy. This is exercise support, not a diagnosis or treatment. Follow your physiotherapist's advice.", "Dard barhe ya chakkar aaye to ruk jayein. Ye exercise mein madad hai, diagnosis ya ilaaj nahi. Apne physiotherapist ki hidayat par chalein.")}</p></div>
           <h2>{def.emoji} {ur ? def.goal.ur : def.goal.en}</h2>
           <p className="mv-set">{ur ? def.setup.ur : def.setup.en}</p>
@@ -246,7 +251,8 @@ export function MoveGame({ id }: { id: MoveId }) {
           </ul>
           <p className="gm-fine">{tx("Come back tomorrow, or when your physiotherapist advises. If any pain stays after exercise, tell them.", "Kal wapas aayein, ya jab physiotherapist kahe. Agar exercise ke baad dard rahe to unhein batayein.")}</p>
           <div className="mv-actions">
-            <button type="button" className="gm-btn hot" onClick={() => { setResult(null); setPhase("intro"); }}>{tx("Play again", "Dobara khelein")}</button>
+            {warm ? <a className="gm-btn hot" href={`/rehabverse/me/day/${warm}`}>{tx("Back to my day", "Apne din par wapas")}</a> : null}
+            <button type="button" className={warm ? "gm-btn alt" : "gm-btn hot"} onClick={() => { setResult(null); setPhase("intro"); }}>{tx("Play again", "Dobara khelein")}</button>
             <button type="button" className="gm-btn alt" onClick={share}><Share2 aria-hidden="true" style={{ width: 16, height: 16, verticalAlign: "-3px" }} /> {tx("Share", "Share")}</button>
           </div>
         </div>
