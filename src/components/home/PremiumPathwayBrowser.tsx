@@ -93,7 +93,7 @@ const groups: Group[] = [
       { title: "Licensing Exam Prep", description: "DHA, SCFHS and Gulf practice: question bank, timed mocks and a lesson for every weak concept.", href: "/exam-prep", icon: "trophy" },
       { title: "Daily Clinical Challenge", description: "Practice with five clinical questions every day.", href: "/daily-challenge", icon: "trophy" },
       { title: "Mystery Patient", description: "A new case every day: read the clues, guess the diagnosis, keep your streak and climb the board.", href: "/mystery", icon: "patient" },
-      { title: "PNA Games", description: "Nerve Runner, Neuro Exam and Disease Boss Battle: learn nerves, reflexes and treatment choices by playing, with leaderboards.", href: "/games", icon: "trophy" },
+      { title: "PNA Games", description: "Nerve Runner, Neuro Exam, Muscle Snap, Special Test Master, Clinic Tycoon and Disease Boss Battle: learn nerves, reflexes and treatment choices by playing, with leaderboards.", href: "/games", icon: "trophy" },
       { title: "Body Lab", description: "Use your phone camera to measure gait, squats and joint range, and practise special tests with live feedback.", href: "/body-lab", icon: "scan" },
       { title: "Full Posture Scan (3D)", description: "Four phone views on a 3D skeleton: learn to read posture and what the numbers mean.", href: "/health-calculators/posture/scan", icon: "scan" },
       { title: "RehabVerse", description: "See how a 3D-guided home exercise programme works and practise it with the camera form check.", href: "/rehabverse", icon: "rehab" },
