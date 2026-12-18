@@ -3,6 +3,7 @@ import { guardReply } from "./guard.ts";
 import { buildIntakeMessages, type ChatMessage, type Turn } from "./prompts.ts";
 import { CLOSING, extractFromAnswer, QUESTIONS, scriptedReply, TRY_AGAIN } from "./questions.ts";
 import { screenPatientText, type IntakeSafety } from "./safety.ts";
+import { screenWomenText } from "./women-safety.ts";
 import { LANGUAGE_REMINDER, replyLanguage, replyMatchesLanguage } from "./reply-lang.ts";
 
 /**
@@ -15,7 +16,8 @@ import { LANGUAGE_REMINDER, replyLanguage, replyMatchesLanguage } from "./reply-
  * Every reply is in the language the patient WRITES in (reply-lang.ts), not the language switch of the page.
  */
 export type ModelCall = (messages: ChatMessage[]) => Promise<{ text: string; model: string } | null>;
-export type TurnInput = { lang: Lang; history: Turn[]; draft: IntakeDraft; patientText: string; turnNumber: number };
+/** `women`: the plain line from the women's health start (only when the patient chose that pathway); it switches on the women's safety screen and the women's block of the prompt. */
+export type TurnInput = { lang: Lang; history: Turn[]; draft: IntakeDraft; patientText: string; turnNumber: number; women?: string };
 export type TurnResult = {
   reply: string;
   draft: IntakeDraft;
@@ -48,13 +50,14 @@ export async function runIntakeTurn(input: TurnInput, deps: { callModel: ModelCa
   const lang = replyLanguage(text, input.history, input.lang);
 
   // 1. Safety first: the model is not consulted.
-  const safety = screenPatientText(text);
+  const womenAlert = input.women ? screenWomenText(text) : null;
+  const safety = screenPatientText(text) ?? (womenAlert ? { level: "urgent" as const, kind: womenAlert.kind as never, message: womenAlert.message, suggestedFlags: [] } : null);
   if (safety) {
     return { reply: safety.message[lang], draft: input.draft, ready: false, status: "safety_stop", safety, model: "safety", fallback: false, focus };
   }
 
   // 2. Ask the model (one repair attempt if it does not return the JSON we asked for).
-  const messages = buildIntakeMessages({ lang, history: input.history, draft: input.draft, focus, patientText: text });
+  const messages = buildIntakeMessages({ lang, history: input.history, draft: input.draft, focus, patientText: text, women: input.women });
   let parsed: Parsed | null = null;
   let model = "script";
   for (let attempt = 0; attempt < 2 && !parsed; attempt++) {

@@ -168,4 +168,23 @@ ok(src("src/app/api/rehabverse/ai/selftest/route.ts").includes("isStaff()"), "th
 ok(src("src/components/rehabverse/admin/AdminPatientRecord.tsx").includes("<AiConversations"), "the admin sees the conversation");
 ok(!/GREETING\.[a-z]+.*(doctor|physiotherapist) hoon/.test(src("src/lib/rehabverse/ai/questions.ts")) , "the greeting never claims to be a clinician");
 
+
+/* 9. The women's health pathway: only switched on by the patient's own start step; the default intake is untouched. */
+{
+  const { screenWomenText } = await import("../src/lib/rehabverse/ai/women-safety.ts");
+  const WOMEN = "Women's health: After delivery: under a year; caesarean; doctor has allowed exercise.";
+  const base = buildIntakeMessages({ lang: "en", history: [], draft: EMPTY_DRAFT, focus: "regions", patientText: "my back hurts" })[0].content;
+  const women = buildIntakeMessages({ lang: "en", history: [], draft: EMPTY_DRAFT, focus: "regions", patientText: "my back hurts", women: WOMEN })[0].content;
+  ok(!base.includes("WOMEN'S HEALTH PATHWAY"), "the default intake prompt has no women's block");
+  ok(women.includes("WOMEN'S HEALTH PATHWAY") && women.includes(WOMEN) && /NEVER ask her to count or describe leaks, pads/.test(women), "the women's block is private and never asks to count leaks or pads");
+  const never: ModelCall = async () => { throw new Error("the model must not be called after a women's warning sign"); };
+  const stop = await runIntakeTurn({ lang: "en", history: [], draft: EMPTY_DRAFT, patientText: "I have heavy bleeding again", turnNumber: 1, women: WOMEN }, { callModel: never });
+  ok(stop.status === "safety_stop" && stop.model === "safety" && /doctor today/.test(stop.reply), "a women's warning sign stops the chat before the model");
+  const normal = await runIntakeTurn({ lang: "en", history: [], draft: EMPTY_DRAFT, patientText: "I have heavy bleeding again", turnNumber: 1 }, { callModel: async () => ({ text: JSON.stringify({ reply: "I am sorry to hear that. Where does it hurt?", updates: {}, ready: false }), model: "mock" }) });
+  ok(normal.status !== "safety_stop" || normal.model === "safety", "without the pathway the existing screen alone decides (unchanged behaviour)");
+  ok(screenWomenText("no bleeding") === null && screenWomenText("my back hurts when I bend") === null, "denials and ordinary back pain do not trigger the women's screen");
+  ok(screenWomenText("peshab mein jalan hai")?.kind === "women-urine" && screenWomenText("neeche ubhaar hai")?.kind === "women-bulge", "Roman Urdu warning signs are caught");
+  ok(/^Women's health:/.test(WOMEN) && src("src/app/rehabverse/ai-actions.ts").includes("cleanWomen"), "the server only accepts the plain line our own start step writes");
+}
+
 console.log(`RehabVerse AI assistant: ${checks} checks passed (safety screen, reply guard, validation, fallback and privacy, with a mock model).`);

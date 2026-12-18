@@ -66,6 +66,10 @@ const asMessages = (value: unknown): ChatMessageOut[] =>
 
 type OpenedConversation = { id: string; status: string; language: Lang; messages: unknown; draft: unknown; turns: number };
 
+/** The women's health line is only used if it is the plain line our own start step writes (the client cannot smuggle anything else into the prompt). */
+const cleanWomen = (value: unknown): string | undefined =>
+  typeof value === "string" && /^Women's health: [A-Za-z0-9 ,;:.'()\/-]{1,420}$/.test(value.trim()) ? value.trim() : undefined;
+
 /** Opens (or resumes) the patient's intake conversation after they have accepted the AI notice. */
 export async function startIntakeChatAction(input: { lang: Lang; accepted: boolean }): Promise<ChatResult<{ conversationId: string; messages: ChatMessageOut[]; draft: IntakeDraft; progress: { done: number; total: number }; language: Lang }>> {
   try {
@@ -87,7 +91,7 @@ export async function startIntakeChatAction(input: { lang: Lang; accepted: boole
 }
 
 /** One patient message in, one reply out (and the form filled so far). */
-export async function intakeChatTurnAction(input: { conversationId: string; text: string }): Promise<
+export async function intakeChatTurnAction(input: { conversationId: string; text: string; women?: string }): Promise<
   ChatResult<{ reply: string; draft: IntakeDraft; ready: boolean; status: "open" | "completed" | "safety_stop"; safety: { kind: string; flags: string[] } | null; progress: { done: number; total: number } }>
 > {
   try {
@@ -106,7 +110,7 @@ export async function intakeChatTurnAction(input: { conversationId: string; text
     const draft = applyUpdates(EMPTY_DRAFT, conversation.draft).draft;
     const call = frozenCall("intake");
     const result = await runIntakeTurn(
-      { lang, history: asMessages(conversation.messages), draft, patientText: text, turnNumber: Number(conversation.turns ?? 0) + 1 },
+      { lang, history: asMessages(conversation.messages), draft, patientText: text, turnNumber: Number(conversation.turns ?? 0) + 1, women: cleanWomen(input.women) },
       { callModel: call.callModel },
     );
     const trace = await aiConfigTrace();

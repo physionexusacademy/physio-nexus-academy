@@ -242,4 +242,18 @@ const turn = (text: string, over: Partial<Parameters<typeof runCoachTurn>[0]> = 
   for (const file of ["coach-spec", "coach-safety", "coach-guard", "coach-prompts", "coach-turn"]) ok(!/server-only|getCloudflareContext|fetch\(/.test(src(`src/lib/rehabverse/ai/${file}.ts`)), `${file} is plain code: no server imports, no network`);
 }
 
+
+/* Women's health: a plan with a pelvic floor exercise switches on the women's screen and block; a plan without one is exactly as before. */
+{
+  const pf = ctxOf(["kegel-hold-and-count"].filter((id) => defs.has(id)));
+  if (pf.exercises.length) {
+    const spy = noModel();
+    const r = await runCoachTurn({ lang: "en", history: [], patientText: "I have burning when I pass urine", ctx: pf, focus: 0, turnNumber: 1, catalogue }, { callModel: spy.call });
+    ok(r.status === "safety_stop" && r.how === "safety" && r.notify === "safety" && spy.calls === 0, "a women's warning sign in a pelvic floor plan stops the coach and tells the physiotherapist, without the model");
+    const plain = await runCoachTurn({ lang: "en", history: [], patientText: "I have burning when I pass urine", ctx, focus: 0, turnNumber: 1, catalogue }, { callModel: noModel().call });
+    ok(plain.how !== "safety" || plain.safety?.kind !== "women-urine", "a plan without a pelvic floor exercise is unchanged: the women's screen is not applied");
+    ok(coachSystemPrompt("en", pf, 0).includes("PELVIC FLOOR EXERCISES IN TODAY'S PLAN") && !coachSystemPrompt("en", ctx, 0).includes("PELVIC FLOOR EXERCISES"), "the women's coach block appears only for a pelvic floor plan");
+  }
+}
+
 console.log(`RehabVerse exercise coach: ${checks} checks passed (safety screen, plan-grounded answers, physiotherapist routing, guard, fallback, privacy; every library exercise x 2 languages x 5 quick questions).`);
