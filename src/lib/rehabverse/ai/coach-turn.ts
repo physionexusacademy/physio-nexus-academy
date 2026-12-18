@@ -1,6 +1,7 @@
 import type { Bi } from "../types.ts";
 import { guardCoachReply } from "./coach-guard.ts";
-import { buildCoachMessages } from "./coach-prompts.ts";
+import { buildCoachMessages, hasPelvicPlan } from "./coach-prompts.ts";
+import { screenWomenText } from "./women-safety.ts";
 import { screenCoachText, type CoachSafety } from "./coach-safety.ts";
 import { answerFor, COACH_LIMIT, COACH_MENU, conversational, detectIntent, MAX_COACH_MESSAGE, MAX_COACH_TURNS, maskExerciseNames, NOTED_FOR_PHYSIO, pickExercise, type CoachContext, type Intent } from "./coach-spec.ts";
 import { parseModelJson, type ModelCall } from "./intake-turn.ts";
@@ -41,7 +42,8 @@ export async function runCoachTurn(input: CoachTurnInput, deps: { callModel: Mod
   if (input.turnNumber > MAX_COACH_TURNS) return { ...base, reply: COACH_LIMIT[lang], status: "completed", how: "limit" };
 
   // 1. safety first: the model is not consulted
-  const safety = screenCoachText(maskExerciseNames(text, input.ctx));
+  const womenAlert = hasPelvicPlan(input.ctx) ? screenWomenText(text) : null;
+  const safety: CoachSafety | null = screenCoachText(maskExerciseNames(text, input.ctx)) ?? (womenAlert ? { level: "urgent", kind: womenAlert.kind, message: womenAlert.message } : null);
   if (safety) return { ...base, reply: safety.message[lang], status: "safety_stop", safety, model: "safety", notify: "safety", how: "safety" };
 
   // 2 and 3. answers made from the plan and the library

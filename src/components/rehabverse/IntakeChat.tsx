@@ -67,7 +67,7 @@ export function IntakeChat({ ageYears, womenLine: women }: { ageYears?: number; 
     setSending(true);
     setMessages((m) => [...m, { role: "patient", text }]);
     setInput("");
-    const r = await intakeChatTurnAction({ conversationId, text });
+    const r = await intakeChatTurnAction({ conversationId, text, women });
     setSending(false);
     if (!r.ok) {
       if (r.error === "ai_off") return toForm("area");

@@ -8,7 +8,20 @@ export type Turn = { role: "assistant" | "patient"; text: string };
 const ids = (options: { id: string; label: { en: string } }[]) => options.map((o) => `${o.id} (${o.label.en})`).join(", ");
 
 /** What the model is told. It never receives the patient's name, contact details or any identifier, only the clinical conversation. */
-export function systemPrompt(lang: Lang, draft: IntakeDraft, focus: FieldKey | null): string {
+/** Added to the intake prompt ONLY for a patient who started the women's health pathway; for everyone else this is empty and the prompt is exactly as before. */
+export function womenIntakeBlock(women: string | undefined): string {
+  if (!women) return "";
+  return `
+WOMEN'S HEALTH PATHWAY (the patient chose this herself by tapping; her taps: "${women}")
+- She may be pregnant, planning a pregnancy, or recovering after delivery. Be especially gentle and private. Many women in Pakistan feel shy about these topics: never rush, never judge, and tell her she may skip anything she prefers to tell her physiotherapist herself.
+- Note, in the medical_conditions field, the useful facts she volunteers: pregnancy stage or weeks since delivery, type of delivery (normal or caesarean), whether her doctor allowed exercise, back, pelvic or tummy-muscle problems, bladder or bowel control as she describes it herself, and any pelvic heaviness. Keep the line that starts with "Women's health:" unchanged and add to it.
+- NEVER ask her to count or describe leaks, pads or other intimate details. If she raises bladder control herself, acknowledge it kindly in one sentence, note it, and say her physiotherapist will talk with her about it in private.
+- Ask whether she would prefer a female physiotherapist only if she raises it; otherwise do not ask.
+- Do not give any exercise, pelvic floor or breathing instruction, and do not say what is safe in pregnancy: that is for her physiotherapist and doctor.
+`;
+}
+
+export function systemPrompt(lang: Lang, draft: IntakeDraft, focus: FieldKey | null, women?: string): string {
   const known = Object.fromEntries(Object.entries(draft).filter(([key]) => isAnswered(draft, key as FieldKey)));
   const missing = ASK_ORDER.filter((key) => !isAnswered(draft, key));
   return `You are the RehabVerse Assistant: a warm, calm, highly attentive clinical interviewer working alongside a patient's physiotherapist at Physio Nexus Academy in Pakistan. You are an AI assistant. Never claim to be a human, a doctor or a physiotherapist; if the patient sincerely asks, say plainly that you are an AI assistant and that their physiotherapist reads everything. Your job is to help the patient tell their story so the physiotherapist has a clear, organised history before they meet.
@@ -40,16 +53,17 @@ WHAT IS KNOWN SO FAR: ${JSON.stringify(known)}
 STILL NEEDED, in the natural order: ${missing.join(", ") || "nothing"}
 NEXT, ask naturally about: ${focus ?? "nothing"} (unless their last message needs a clarifying question first). If they answered several things at once, record them all and move on to the next thing still needed.
 
+${womenIntakeBlock(women)}
 OUTPUT: reply with ONLY one JSON object, no markdown, no text around it:
 {"reply":"<what you say to the patient>","updates":{<only what you learned from their LAST message, or corrections to earlier notes>},"ready":false}
 Rules for updates: use only the field names and allowed values above; regions and symptoms are arrays of ids; pain values are integers; text fields are short factual summaries written from the patient's words and combine earlier and new details; if the patient says there is none, write "None reported"; never invent anything. Set "ready" to true only when these are all known: regions, pain_now, duration, aggravating, relieving, functional_limitations, medical_conditions, medications, own_words. When ready, your reply thanks them warmly and says you will now show them what you have noted so they can check it, and asks nothing else.`;
 }
 
 /** The conversation as chat messages: the system prompt, the last turns, then the patient's newest message. */
-export function buildIntakeMessages(input: { lang: Lang; history: Turn[]; draft: IntakeDraft; focus: FieldKey | null; patientText: string }): ChatMessage[] {
+export function buildIntakeMessages(input: { lang: Lang; history: Turn[]; draft: IntakeDraft; focus: FieldKey | null; patientText: string; women?: string }): ChatMessage[] {
   const recent = input.history.slice(-14).map((turn): ChatMessage => ({ role: turn.role === "assistant" ? "assistant" : "user", content: scrubPII(turn.text).slice(0, 900) }));
   return [
-    { role: "system", content: systemPrompt(input.lang, input.draft, input.focus) },
+    { role: "system", content: systemPrompt(input.lang, input.draft, input.focus, input.women) },
     ...recent,
     { role: "user", content: withLanguageReminder(scrubPII(input.patientText).slice(0, 900), input.lang) },
   ];
