@@ -78,8 +78,35 @@ export const MUSCLES: Muscle[] = [
   { id: "latissimus", name: "Latissimus dorsi", action: "Shoulder extension, adduction and internal rotation (a pull-up or crutch push-down)", group: "lat", demo: { joints: { shoulder: { flex: -30, rot: 20 } } }, side: true },
   { id: "serratus", name: "Serratus anterior", action: "Scapular protraction and upward rotation; holds the scapula flat on the ribs", group: "serratus", side: true },
   { id: "popliteus", name: "Popliteus", action: "Unlocks the knee at the start of flexion (rotates the femur laterally on a fixed tibia)", group: "popliteus", side: true },
+  { id: "pectineus", name: "Pectineus", action: "Hip flexion and adduction", group: "hip-add", demo: { joints: { hip: { flex: 35, abd: -8 } } }, side: true },
+  { id: "gluteus-minimus", name: "Gluteus minimus", taps: [{ kind: "insertion", lm: "greater-trochanter", note: "Gluteus minimus inserts on the anterior surface of the greater trochanter." }], action: "Hip abduction and internal rotation; helps hold the pelvis level", group: "hip-abd", demo: { joints: { hip: { abd: 30, rot: 12 } } }, side: true },
+  { id: "semimembranosus", name: "Semimembranosus", taps: [{ kind: "origin", lm: "ischial-tuberosity", note: "Semimembranosus arises from the ischial tuberosity and inserts on the posterior medial tibial condyle." }], action: "Knee flexion, hip extension and medial rotation of the flexed knee", group: "hams-m", demo: { joints: { knee: { flex: 85 } } }, side: true },
+  { id: "gracilis", name: "Gracilis", action: "Hip adduction and knee flexion; part of the pes anserinus", group: "hip-add", demo: { joints: { hip: { abd: -12 }, knee: { flex: 25 } } }, side: true },
+  { id: "adductor-longus", name: "Adductor longus", action: "Hip adduction; a common site of groin strain in kickers", group: "hip-add", demo: { joints: { hip: { abd: -12 } } }, side: true },
+  { id: "peroneus-brevis", name: "Fibularis (peroneus) brevis", action: "Ankle eversion; protects the lateral ligaments against inversion sprains", group: "evert", demo: { joints: { ankle: { rot: -18 } } }, side: true },
+  { id: "extensor-hallucis-longus", name: "Extensor hallucis longus", action: "Big toe extension and ankle dorsiflexion (the L5 key muscle)", group: "toe-ext", side: true },
+  { id: "flexor-hallucis-longus", name: "Flexor hallucis longus", action: "Big toe flexion and push-off in walking", group: "toe-flex", side: true },
+  { id: "abductor-hallucis", name: "Abductor hallucis", taps: [{ kind: "origin", lm: "calcaneus", note: "Abductor hallucis arises from the medial process of the calcaneal tuberosity." }], action: "Big toe abduction; supports the medial longitudinal arch", group: "arch", side: true },
+  { id: "ant-deltoid", name: "Deltoid (anterior fibres)", action: "Shoulder flexion and internal rotation", group: "sh-flex", demo: { joints: { shoulder: { flex: 70 } } }, side: true },
+  { id: "levator-scapulae", name: "Levator scapulae", action: "Elevates the scapula and rotates it downward", group: "retract-r", side: true },
+  { id: "upper-trapezius", name: "Trapezius (upper fibres)", taps: [{ kind: "insertion", lm: "ac-joint", note: "Upper trapezius inserts on the lateral third of the clavicle and the acromion (felt around the AC joint)." }], action: "Scapular elevation (shrug) and upward rotation; extends and side-flexes the neck", group: "shrug", side: true },
+  { id: "brachialis", name: "Brachialis", action: "Elbow flexion in every forearm position (the 'workhorse' flexor)", group: "elbow-flex", demo: { joints: { elbow: { flex: 110 } } }, side: true },
+  { id: "pronator-teres", name: "Pronator teres", taps: [{ kind: "origin", lm: "medial-epicondyle", note: "Pronator teres arises from the medial epicondyle (common flexor origin) and the coronoid process." }], action: "Forearm pronation and weak elbow flexion", group: "pron", side: true },
+  { id: "supinator", name: "Supinator", action: "Forearm supination (the biceps adds power with the elbow bent)", group: "supin", side: true },
+  { id: "flexor-carpi-ulnaris", name: "Flexor carpi ulnaris", taps: [{ kind: "origin", lm: "medial-epicondyle", note: "Flexor carpi ulnaris arises from the medial epicondyle and the olecranon." }], action: "Wrist flexion with ulnar deviation", group: "wrist-flex", demo: { joints: { wrist: { flex: 45 } } }, side: true },
+  { id: "abd-pollicis-longus", name: "Abductor pollicis longus", action: "Thumb abduction and extension; the tendon is the one irritated in de Quervain's", group: "thumb-ab", side: true },
+  { id: "ext-pollicis-longus", name: "Extensor pollicis longus", action: "Thumb interphalangeal extension (the 'thumbs-up' muscle)", group: "thumb-ext", side: true },
+  { id: "flex-pollicis-longus", name: "Flexor pollicis longus", action: "Thumb interphalangeal flexion (pinch)", group: "thumb-flex", side: true },
+  { id: "abd-pollicis-brevis", name: "Abductor pollicis brevis", action: "Palmar abduction of the thumb; wasted in carpal tunnel syndrome", group: "thumb-pab", side: true },
+  { id: "adductor-pollicis", name: "Adductor pollicis", action: "Thumb adduction (grip on paper): Froment sign tests it", group: "thumb-add", side: true },
+  { id: "first-dorsal-interosseous", name: "First dorsal interosseous", action: "Index finger abduction away from the middle finger", group: "finger-ab", side: true },
+  { id: "internal-oblique", name: "Internal oblique", taps: [{ kind: "origin", lm: "iliac-crest", note: "Internal oblique arises from the thoracolumbar fascia, the intermediate line of the iliac crest and the lateral inguinal ligament." }], action: "Trunk rotation to the same side and trunk flexion (both sides)", group: "oblique-i", demo: { trunk: { rot: -30 } }, side: true },
+  { id: "transversus-abdominis", name: "Transversus abdominis", taps: [{ kind: "origin", lm: "iliac-crest", note: "Transversus abdominis arises from the inner lip of the anterior iliac crest, the thoracolumbar fascia, the inguinal ligament and the lower six costal cartilages." }], action: "Compresses the abdomen and stabilises the lumbar spine and pelvis (the 'corset' muscle)", group: "tva", side: true },
+  { id: "multifidus", name: "Multifidus", action: "Segmental stabilisation of the spine; extension and rotation to the opposite side", group: "multifidus", side: true },
+  { id: "diaphragm", name: "Diaphragm", action: "Main muscle of inspiration; its dome flattens and the lower ribs lift", group: "breath" },
 ];
 
 export type Q =
   | { type: "tap"; muscle: string; kind: "origin" | "insertion"; lm: string; side: "left" | "right" | "mid"; note: string; name: string }
-  | { type: "action"; muscle: string; name: string; options: string[]; answer: number; side: "left" | "right"; demo?: Demo };
+  | { type: "action"; muscle: string; name: string; options: string[]; answer: number; side: "left" | "right"; demo?: Demo }
+  | { type: "quiz"; kind: "nerve" | "lesion"; muscle: string; name: string; ask: string; prompt: string; options: string[]; answer: number; note: string };

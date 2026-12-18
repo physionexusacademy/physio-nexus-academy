@@ -210,3 +210,5 @@
 .cr-grid button.on,.ms-opts button.on{border-color:#fbbf24;background:#3b2f10}
 .cr-res h3{margin:.8em 0 .3em}
 @media (prefers-reduced-motion:reduce){.cr-dot.chain i{animation:none}}
+
+.ms-case{margin:.5rem 0}.ms-case p{margin:0;font-size:1rem;line-height:1.5}

@@ -6,6 +6,7 @@ import { MAX_TRIAL_SCORE, TRIALS, amplitude, gradeScore, makeTrials, timingQuali
 import { MAX_BOSS_SCORE, PLAYER_HP, RUN_BOSSES, autoFight, bossScore, dealHand, makeRun, newFight, play, rate, type BossData } from "../src/lib/games/boss-logic.ts";
 import { ARM_LEVELS, BUDGET, CASES_PER_RUN, LEG_LEVELS, LEVEL_SUMMARY, MAX_NEURO_SCORE, MYOTOMES, POINTS, REFLEXES, caseScore, makeCases, solvable, testPower, testReflex, type Level } from "../src/lib/games/neuro-logic.ts";
 import { LANDMARKS, MUSCLES } from "../src/lib/games/muscle-data.ts";
+import { LESIONS, NERVES, NERVE_OF } from "../src/lib/games/nerve-data.ts";
 import { MAX_SNAP_SCORE, QUESTIONS_PER_RUN, makeRun as makeMuscleRun } from "../src/lib/games/muscle-logic.ts";
 import { MAX_TEST_SCORE, ROUNDS, leaks, makeRound as makeTestRound, type SpecialTest } from "../src/lib/games/stest-logic.ts";
 import { MAX_TYCOON_SCORE, simulate as simulateClinic } from "../src/lib/games/tycoon-logic.ts";
@@ -140,7 +141,7 @@ for (const [id, cards] of Object.entries(mustNotBeStrong)) { const b = bd.bosses
 // ---------- Neuro Clinic ----------
 {
   const all = [...ARM_LEVELS, ...LEG_LEVELS] as Level[];
-  const ASIA_MUSCLE: Record<string, RegExp> = { C5: /elbow flexion/i, C6: /wrist extension/i, C7: /elbow extension/i, C8: /finger flexion/i, L3: /knee extension/i, L4: /dorsiflexion/i, L5: /toe extension/i, S1: /plantarflexion/i };
+  const ASIA_MUSCLE: Record<string, RegExp> = { C5: /elbow flexion/i, C6: /wrist extension/i, C7: /elbow extension/i, C8: /finger flexion/i, T1: /finger abduction/i, L2: /hip flexion/i, L3: /knee extension/i, L4: /dorsiflexion/i, L5: /toe extension/i, S1: /plantarflexion/i };
   for (const l of all) {
     check(solvable(l), `${l}: a lesion must show weakness and numbness at its own level only`);
     check(MYOTOMES.filter((m) => m.level === l).length === 1 && ASIA_MUSCLE[l].test(MYOTOMES.find((m) => m.level === l)!.name.en), `${l}: key muscle follows ASIA`);
@@ -149,20 +150,23 @@ for (const [id, cards] of Object.entries(mustNotBeStrong)) { const b = bd.bosses
   }
   // reflex roots: no reflex for C8 or L5 (teaching point), others reduce at their own roots
   const probe = (level: Level) => REFLEXES.filter((r) => testReflex({ level, story: { en: "", ur: "" }, weakGrade: 3, sensory: "reduced", side: "right" }, r).reduced).map((r) => r.id).join();
-  check(probe("C8") === "" && probe("L5") === "", "C8 and L5 have no reflex change");
+  check(probe("C8") === "" && probe("L5") === "" && probe("T1") === "" && probe("L2") === "", "C8, T1, L2 and L5 have no reflex change");
   check(probe("C6") === "biceps,brachioradialis" && probe("C7") === "triceps" && probe("L4") === "patellar" && probe("S1") === "achilles" && probe("L3") === "patellar" && probe("C5") === "biceps", "reflex roots");
   check(testPower({ level: "C6", story: { en: "", ur: "" }, weakGrade: 2, sensory: "absent", side: "left" }, MYOTOMES[0]).weak === false, "other myotomes stay normal");
-  for (let s = 1; s <= 200; s++) { const cs = makeCases(s); check(cs.length === CASES_PER_RUN && new Set(cs.map((c) => c.level)).size === CASES_PER_RUN, "six different levels per run"); check(cs.filter((c) => c.level.startsWith("C")).length === 3, "three arm and three leg patients"); }
+  for (let s = 1; s <= 200; s++) { const cs = makeCases(s); check(cs.length === CASES_PER_RUN && new Set(cs.map((c) => c.level)).size === CASES_PER_RUN, "eight different levels per run"); check(cs.filter((c) => c.level.startsWith("C") || c.level === "T1").length === 4, "four arm and four leg patients"); }
   check(caseScore(true, 3) === 100 + (BUDGET - 3) * 10 && caseScore(true, 7) === 100 && caseScore(false, 3) === 0, "case scoring");
   check(MAX_NEURO_SCORE <= MAX_SCORE["neuro-clinic"], "neuro clinic max score under cap");
-  console.log(`neuro-clinic: 8 levels solvable, max score ${MAX_NEURO_SCORE}`);
+  console.log(`neuro-clinic: ${all.length} levels solvable, max score ${MAX_NEURO_SCORE}`);
 }
 // ---------- Muscle Snap, Special Test Master, Clinic Tycoon ----------
 {
   const rig = read<{ landmarks: Record<string, unknown> }>("src/lib/virtual-patient/generated/rig.json");
   for (const l of LANDMARKS) { check(l.id in rig.landmarks, `landmark ${l.id} exists on the Virtual Patient`); check(l.views.length > 0, `landmark ${l.id} is visible from some angle`); }
   const ids = new Set(MUSCLES.map((m) => m.id));
-  check(ids.size === MUSCLES.length && MUSCLES.length >= 35, "muscle ids unique, at least 35 muscles");
+  check(ids.size === MUSCLES.length && MUSCLES.length >= 60, "muscle ids unique, at least 60 muscles");
+  for (const k of Object.keys(NERVE_OF)) check(ids.has(k), `nerve map: unknown muscle ${k}`);
+  for (const v of Object.values(NERVE_OF)) check(NERVES.some((n) => n.name === v), `nerve map: unknown nerve ${v}`);
+  for (const l of LESIONS) check(NERVES.some((n) => n.name === l.nerve), `lesion ${l.id} nerve exists`);
   for (const m of MUSCLES) {
     for (const t of m.taps ?? []) check(LANDMARKS.some((l) => l.id === t.lm) && t.note.length > 30, `${m.id}: tap landmark and teaching note`);
     check(m.action.length > 8 && m.group.length > 0, `${m.id}: action and group`);
@@ -170,19 +174,20 @@ for (const [id, cards] of Object.entries(mustNotBeStrong)) { const b = bd.bosses
   check(MUSCLES.filter((m) => m.taps?.length).length >= 20, "at least 20 muscles can be tapped");
   for (let sd = 1; sd <= 300; sd++) {
     const run = makeMuscleRun(sd);
-    check(run.length === QUESTIONS_PER_RUN && new Set(run.map((q) => q.muscle)).size === run.length, "muscle run: 12 different muscles");
-    for (const q of run) { if (q.type === "action") check(new Set(q.options).size === 4 && q.answer >= 0 && q.options[q.answer] === MUSCLES.find((m) => m.id === q.muscle)!.action, "muscle action question has one right answer"); }
+    check(run.length === QUESTIONS_PER_RUN && new Set(run.map((q) => q.muscle)).size === run.length, "muscle run: 12 different questions");
+    for (const q of run) { if (q.type === "quiz") check(new Set(q.options).size === 4 && q.options[q.answer] !== undefined && q.note.length > 10, "muscle quiz question has 4 options and a right answer"); if (q.type === "action") check(new Set(q.options).size === 4 && q.answer >= 0 && q.options[q.answer] === MUSCLES.find((m) => m.id === q.muscle)!.action, "muscle action question has one right answer"); }
   }
   check(MAX_SNAP_SCORE <= MAX_SCORE["muscle-snap"], "muscle snap max score under cap");
   const tests = read<SpecialTest[]>("public/msk-tests-data/tests.json");
   check(tests.length >= 60, "special tests library loaded");
   for (let sd = 1; sd <= 200; sd++) {
     const round = makeTestRound(tests, sd);
-    check(round.length === ROUNDS, "special test round has 10 questions");
+    check(round.length === ROUNDS, "special test round has 15 questions");
     for (const q of round) { check(new Set(q.options).size === 4 && q.options[q.answer] === q.test, `special test question for ${q.test} has one right answer`); check(!leaks(q.prompt, q.test), `${q.test}: clue must not name the test`); }
   }
   check(MAX_TEST_SCORE <= MAX_SCORE["special-test"], "special test max score under cap");
-  const bd = read<BossData>("public/games-data/bosses.json");
+  const bd = read<BossData>("public/games-data/bosses.json"); bd.bosses.push(...read<{ bosses: BossData["bosses"] }>("public/games-data/clinic-extra.json").bosses);
+  check(bd.bosses.length >= 50 && new Set(bd.bosses.map((b) => b.id)).size === bd.bosses.length, "clinic tycoon: at least 50 patients, ids unique");
   let rnd = 0, best = 0;
   for (let sd = 1; sd <= 100; sd++) { rnd += simulateClinic(bd, sd, "random").score; const b = simulateClinic(bd, sd, "best").score; best = Math.max(best, b); check(b <= MAX_TYCOON_SCORE, "clinic tycoon perfect play stays under cap"); }
   check(best > rnd / 100 * 1.5, "clinic tycoon rewards good play over random play");
@@ -192,7 +197,7 @@ for (const [id, cards] of Object.entries(mustNotBeStrong)) { const b = bd.bosses
 {
   const rig = read<{ landmarks: Record<string, unknown> }>("src/lib/virtual-patient/generated/rig.json");
   for (const r of REGIONS) check(r.lm in rig.landmarks, `chain region ${r.id}: landmark exists`);
-  check(CHAINS.length >= 9 && new Set(CHAINS.map((c) => c.id)).size === CHAINS.length, "at least 9 chains, ids unique");
+  check(CHAINS.length >= 28 && new Set(CHAINS.map((c) => c.id)).size === CHAINS.length, "at least 28 chains, ids unique");
   for (const c of CHAINS) {
     const abn = Object.entries(c.abn);
     check(abn.every(([k]) => k in NORMAL), `${c.id}: finding keys valid`);
@@ -201,7 +206,7 @@ for (const [id, cards] of Object.entries(mustNotBeStrong)) { const b = bd.bosses
     check(c.steps.length >= 3 && c.steps[0].region === c.root, `${c.id}: chain starts at the root`);
     check(c.mech.length > 40 && c.learn.length > 40 && c.complaint.en.length > 30 && c.complaint.ur.length > 30, `${c.id}: texts`);
   }
-  for (let sd = 1; sd <= 100; sd++) { const run = makeChainRun(sd); check(run.length === CHAIN_CASES && new Set(run.map((q) => q.chain.id)).size === CHAIN_CASES, "chain run: 6 different patients"); for (const q of run) check(new Set(q.mechOptions).size === 4 && q.mechOptions[q.mechAnswer] === q.chain.mech, "chain mechanism question has one right answer"); }
+  for (let sd = 1; sd <= 100; sd++) { const run = makeChainRun(sd); check(run.length === CHAIN_CASES && new Set(run.map((q) => q.chain.id)).size === CHAIN_CASES, "chain run: 10 different patients"); for (const q of run) check(new Set(q.mechOptions).size === 4 && q.mechOptions[q.mechAnswer] === q.chain.mech, "chain mechanism question has one right answer"); }
   check(MAX_CHAIN_SCORE <= MAX_SCORE["chain-reaction"], "chain reaction max score under cap");
   console.log(`chain-reaction: ${CHAINS.length} chains, max ${MAX_CHAIN_SCORE}`);
 }

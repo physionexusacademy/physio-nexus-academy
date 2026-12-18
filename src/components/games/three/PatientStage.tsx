@@ -71,6 +71,8 @@ export default function PatientStage({ side, region, action, label }: Props) {
           case "c6": return exam.boneEnd("finger1-3", s);
           case "c7": return exam.boneEnd("finger3-3", s);
           case "c8": return exam.boneEnd("finger5-3", s);
+          case "t1": return exam.boneOffset("lowerarm01", s, [-0.035, 0.01, 0.045]);
+          case "l2": return exam.boneOffset("upperleg02", s, [0, -0.17, 0.085]);
           case "l3": return exam.boneOffset("lowerleg01", s, [-0.05, 0.02, 0.06]);
           case "l4": return exam.boneOffset("foot", s, [-0.03, 0, 0.012]);
           case "l5": return exam.boneOffset("toe3-1", s, [0, 0.012, 0]);
@@ -92,6 +94,8 @@ export default function PatientStage({ side, region, action, label }: Props) {
         switch (id) {
           case "elbow-flex": case "elbow-ext": return exam.jointWorld(`wrist.${k}`);
           case "wrist-ext": case "finger-flex": return exam.boneEnd("metacarpal2", s);
+          case "finger-abd": return exam.boneEnd("finger5-3", s);
+          case "hip-flex": return exam.jointWorld(`lowerleg01.${k}`).add(new THREE.Vector3(0, 0.06, 0));
           case "knee-ext": return exam.jointWorld(`foot.${k}`).add(new THREE.Vector3(0, 0.05, 0));
           case "ankle-df": case "ankle-pf": return exam.boneEnd("toe3-1", s);
           default: return exam.boneEnd("toe1-2", s);
@@ -104,9 +108,9 @@ export default function PatientStage({ side, region, action, label }: Props) {
         hammer.visible = false; hand.visible = false; dot.visible = false; exam.highlightZone(null);
         put({}); exam.placeOnSupport();
         const o = s === "left" ? 1 : -1; const { lat, front } = frame(); const k = s === "left" ? "L" : "R";
-        const focus = r === "arm" ? exam.jointWorld(`lowerarm01.${k}`).lerp(exam.jointWorld(`wrist.${k}`), 0.5) : exam.jointWorld(`lowerleg01.${k}`).lerp(exam.jointWorld(`foot.${k}`), 0.45);
-        const from = front.clone().multiplyScalar(0.8).addScaledVector(lat, o * 0.75).add(new THREE.Vector3(0, r === "arm" ? 0.45 : 0.3, 0));
-        exam.frameCamera(true, focus, r === "arm" ? 1.25 : 1.6, from);
+        const focus = r === "arm" ? exam.jointWorld(`lowerarm01.${k}`).lerp(exam.jointWorld(`wrist.${k}`), 0.5) : exam.jointWorld(`lowerleg01.${k}`).lerp(exam.jointWorld(`foot.${k}`), 0.15);
+        const from = front.clone().multiplyScalar(0.8).addScaledVector(lat, o * 0.75).add(new THREE.Vector3(0, r === "arm" ? 0.45 : 0.8, 0));
+        exam.frameCamera(true, focus, r === "arm" ? 1.25 : 1.85, from);
       };
       const run = (a: NonNullable<Action>) => { cur = a; t0 = t; zoneSet = false; hammer.visible = false; hand.visible = false; dot.visible = false; exam.highlightZone(null); };
       api.current = { run, look };
@@ -145,6 +149,8 @@ export default function PatientStage({ side, region, action, label }: Props) {
               case "elbow-ext": ov[`elbow.${k}`] = { flex: REST.elbow - h * 45 + tr }; break;
               case "wrist-ext": ov[`wrist.${k}`] = { flex: -h * 45 + tr }; break;
               case "finger-flex": ov[`hand.${k}`] = { flex: h * 100 }; break;
+              case "finger-abd": ov[`hand.${k}`] = { flex: 10 + h * 10 }; break;
+              case "hip-flex": ov[`hip.${k}`] = { flex: 88 + h * 18 + tr }; break;
               case "knee-ext": ov[`knee.${k}`] = { flex: REST.knee - h * 50 + tr }; break;
               case "ankle-df": ov[`ankle.${k}`] = { flex: h * 25 + tr }; break;
               case "toe-ext": ov[`toe.${k}`] = { flex: h * 40 + tr }; break;

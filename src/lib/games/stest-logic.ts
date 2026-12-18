@@ -4,15 +4,15 @@ export type SpecialTest = { id: string; name: string; region: string; purpose: s
 export type QKind = "goal" | "sign" | "meaning" | "steps";
 export type TQ = { kind: QKind; test: string; region: string; prompt: string; options: string[]; answer: number; learn: string };
 
-export const ROUNDS = 10;
+export const ROUNDS = 15;
 export const SECONDS = 20;
 export const LIVES = 3;
 export const RANKS = [
   { at: 0, en: "Student", ur: "Student", emoji: "🎓" },
-  { at: 600, en: "Intern", ur: "Intern", emoji: "🩺" },
-  { at: 1400, en: "Resident", ur: "Resident", emoji: "🏥" },
-  { at: 2300, en: "Specialist", ur: "Specialist", emoji: "⭐" },
-  { at: 3200, en: "Master", ur: "Master", emoji: "👑" },
+  { at: 900, en: "Intern", ur: "Intern", emoji: "🩺" },
+  { at: 2100, en: "Resident", ur: "Resident", emoji: "🏥" },
+  { at: 3450, en: "Specialist", ur: "Specialist", emoji: "⭐" },
+  { at: 4800, en: "Master", ur: "Master", emoji: "👑" },
 ] as const;
 export const rankFor = (score: number) => [...RANKS].reverse().find((r) => score >= r.at) ?? RANKS[0];
 export const MAX_TEST_SCORE = ROUNDS * 400;
