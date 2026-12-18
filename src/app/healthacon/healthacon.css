@@ -93,3 +93,7 @@
 .hc-journey .hc-aside h3{color:#0a1f3d!important}
 .hc-hero h1{color:#fff!important}
 .hc-details{background:#0b1630;border-color:#1e2a4a;color:#e2e8f0}
+.hc-games-rx{display:grid;gap:6px;margin:10px 0}
+.hc-games-rx .hc-link{text-align:left;min-height:44px}
+.hc-games-rx .hc-link.on{font-weight:700}
+.hc-games-rx small{display:block;font-weight:400}
