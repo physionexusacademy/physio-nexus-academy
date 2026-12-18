@@ -29,7 +29,7 @@ export default function Page() {
           <li><b>Warning signs</b> stop the programme and alert the therapist first.</li>
         </ul>
         <ol className="hc-rules">
-          <li><b>1. She joins:</b> makes a free account on <Link href="/rehabverse/register">RehabVerse</Link> with a few simple details.</li>
+          <li><b>1. She joins:</b> makes a free account on <Link href="/rehabverse/register">RehabVerse</Link>, then opens the <Link href="/rehabverse/start?pathway=women">women's health start</Link>: a few private taps (stage, doctor's permission, warning signs), nothing embarrassing is counted.</li>
           <li><b>2. AI asks the history</b> in simple Roman Urdu or English and hands a short summary to the therapist. It never diagnoses.</li>
           <li><b>3. The therapist assesses</b>, writes the impression and chooses the Kegel and core exercises (or a pelvic floor game).</li>
           <li><b>4. She sees her day</b> with a 3D guide, voice in simple Urdu and camera form-check where the camera can help.</li>
