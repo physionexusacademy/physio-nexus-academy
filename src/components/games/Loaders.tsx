@@ -13,3 +13,5 @@ export const MuscleSnapLoader = dynamic(() => import("./MuscleSnap"), { ssr: fal
 export const SpecialTestMasterLoader = dynamic(() => import("./SpecialTestMaster"), { ssr: false, loading: Loading });
 
 export const ClinicTycoonLoader = dynamic(() => import("./ClinicTycoon"), { ssr: false, loading: Loading });
+
+export const ChainReactionLoader = dynamic(() => import("./ChainReaction"), { ssr: false, loading: Loading });

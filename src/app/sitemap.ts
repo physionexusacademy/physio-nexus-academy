@@ -55,6 +55,7 @@ const routes = [
   "/games/muscle-snap",
   "/games/special-test-master",
   "/games/clinic-tycoon",
+  "/games/chain-reaction",
   "/body-lab",
   "/body-lab/gait",
   "/body-lab/movement",
