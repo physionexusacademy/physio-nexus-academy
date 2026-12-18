@@ -44,7 +44,7 @@ export const PERSONAS: Record<PersonaId, Persona> = {
         { en: "Own words: “pet bilkul dheela lagta hai”.", ru: "Apne lafz: “pet bilkul dheela lagta hai”." },
       ],
       ask: [
-        { en: "Ask about the leaking: how often, any pad needed?", ru: "Peshab nikalne ke bare mein poochein: kitni baar, pad ki zaroorat?" },
+        { en: "Ask gently, in private, about bladder control at the first visit.", ru: "Pehli visit par akeli mein narmi se peshab ke control ke bare mein poochein." },
         { en: "Check the caesarean scar and the gap in the tummy muscles.", ru: "Caesarean ke zakhm aur pet ke muscles ke gap ka muaina karein." },
       ],
       mentioned: { en: "Caesarean delivery 8 weeks ago", ru: "8 hafte pehle caesarean delivery" },
@@ -55,7 +55,7 @@ export const PERSONAS: Record<PersonaId, Persona> = {
       precautions: { en: "Stop with bleeding, scar pain, or a bulge down below.", ru: "Bleeding, zakhm mein dard, ya neeche ubhaar ho to ruk jayein." },
     },
     day: { n: 3, title: { en: "Breathing, pelvic floor, gentle core", ru: "Saans, pelvic floor, halka core" }, exercises: [
-      { id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "kegel-side-lying", sets: 2, reps: 8, hold: 5 }, { id: "pelvic-tilt", sets: 2, reps: 10 }, { id: "pelvic-floor-bridge", sets: 2, reps: 8 },
+      { id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "kegel-side-lying", sets: 2, reps: 8, hold: 5 }, { id: "pelvic-tilt", sets: 2, reps: 10 }, { id: "pelvic-floor-bridge", sets: 2, reps: 8, camera: true },
     ] },
     feedback: { words: "Aaj pet thora tight laga, bridge mein kamar mein halka khichaao tha, baki theek. Bachi ne beech mein rula diya to ek set chhoot gaya.", pain: [5, 4, 3], difficulty: 5, done: "Kuch (3 mein se 4)", structured: [
       { en: "Did most exercises; one set missed because the baby woke.", ru: "Zyada tar exercises ki; ek set bachi ke jaagne par chhoot gaya." },
@@ -109,14 +109,14 @@ export const PERSONAS: Record<PersonaId, Persona> = {
     chat: [
       { q: { en: "Assalam o alaikum Samina. I am the RehabVerse assistant. Everything you tell me goes only to your physiotherapist. What is bothering you?", ru: "Assalam o alaikum Samina. Main RehabVerse assistant hoon. Jo aap batayengi sirf aap ki physiotherapist ko jayega. Kya takleef hai?" }, a: "Khansne ya hansne par peshab nikal jata hai. Bohat sharam aati hai." },
       { q: { en: "Since when, and how many children? Was there any difficult delivery?", ru: "Kab se, aur kitne bachay hain? Koi mushkil delivery hui?" }, a: "3 saal se. Teen bachay hain, aakhri delivery 4 saal pehle thi." },
-      { q: { en: "How many pads a day? Any burning when passing urine, blood in the urine, or a bulge down below?", ru: "Din mein kitne pad? Peshab mein jalan, peshab mein khoon, ya neeche ubhaar?" }, a: "Din mein 2 pad. Jalan nahi hai, khoon nahi hai, ubhaar nahi hai." },
+      { q: { en: "You can answer in private and skip anything you prefer to tell the therapist yourself. Any burning when passing urine, blood in the urine, or a bulge down below?", ru: "Aap akeli mein jawab dein, aur jo baat khud therapist ko batana chahein wo chhor sakti hain. Peshab mein jalan, peshab mein khoon, ya neeche ubhaar?" }, a: "Jalan nahi hai, khoon nahi hai, ubhaar nahi hai." },
       { q: { en: "Any back pain, fever, or trouble emptying the bladder?", ru: "Kamar dard, bukhar, ya peshab poora na hona?" }, a: "Nahi, bas thori kamar dukhti hai." },
     ],
     brief: {
       safety: { en: "No red flag ticked: no burning, no blood, no bulge, no fever.", ru: "Koi red flag tick nahi: jalan nahi, khoon nahi, ubhaar nahi, bukhar nahi." },
       story: [
         { en: "38 years old, three children; leaks urine on coughing, laughing and lifting for 3 years.", ru: "38 saal, teen bachay; 3 saal se khansne, hansne aur wazan uthaane par peshab nikalta hai." },
-        { en: "Uses about 2 pads a day. Mild low back ache.", ru: "Din mein takreeban 2 pad. Halki kamar dard." },
+        { en: "Mild low back ache.", ru: "Halki kamar dard." },
         { en: "Own words: “bohat sharam aati hai”.", ru: "Apne lafz: “bohat sharam aati hai”." },
       ],
       ask: [{ en: "Ask about fluid intake, constipation and caffeine.", ru: "Pani, qabz aur chai ke bare mein poochein." }, { en: "Assess the pelvic floor (strength and endurance) at the first visit.", ru: "Pehli visit par pelvic floor ki quwwat aur dum dekhein." }],
@@ -124,7 +124,7 @@ export const PERSONAS: Record<PersonaId, Persona> = {
     },
     therapist: {
       impression: { en: "Stress urinary incontinence with weak pelvic floor; good chance of improving with a daily pelvic floor programme.", ru: "Stress incontinence, pelvic floor kamzor; roz ke pelvic floor programme se behtari ki achhi umeed." },
-      goals: [{ en: "Cough and laugh without leaking", ru: "Khansne aur hansne par peshab na nikle" }, { en: "Use fewer pads within 6 weeks", ru: "6 hafton mein kam pad" }],
+      goals: [{ en: "Cough and laugh without leaking", ru: "Khansne aur hansne par peshab na nikle" }, { en: "Feel more in control within 6 weeks", ru: "6 hafton mein behtar control mehsoos karna" }],
       precautions: { en: "Stop and tell the therapist with burning, blood in the urine, bulge or fever.", ru: "Jalan, peshab mein khoon, ubhaar ya bukhar ho to ruk kar therapist ko batayein." },
     },
     day: { n: 4, title: { en: "Squeeze, hold, and the Knack", ru: "Dabana, hold karna, aur The Knack" }, exercises: [

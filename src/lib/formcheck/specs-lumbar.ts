@@ -488,3 +488,19 @@ export const LUMBAR_SPECS: CameraSpec[] = [
     },
   },
 ];
+
+/**
+ * The pelvic floor bridge reuses the glute bridge's camera reading: the camera counts the bridge, times the hold and watches that the hips rise together and the
+ * knees stay apart. It cannot see the pelvic floor squeeze, so the patient notes that herself in the pelvic floor log.
+ */
+const GLUTE_BRIDGE = LUMBAR_SPECS.find((spec) => spec.id === "glute-bridge")!;
+LUMBAR_SPECS.splice(LUMBAR_SPECS.findIndex((spec) => spec.id === "standing-flexion") + 1, 0, {
+  ...GLUTE_BRIDGE,
+  id: "pelvic-floor-bridge",
+  cues: GLUTE_BRIDGE.cues.map((cue) => ({ ...cue, id: cue.id.replace("bridge-", "pf-bridge-") })),
+  limits: {
+    en: "Counts the bridge, times the hold and watches that the hips rise together and the knees stay apart. It cannot see the pelvic floor squeeze or a tilting pelvis: note the squeeze in your own pelvic floor log.",
+    ru: "Bridge ki ginti, hold ka waqt, aur dono kulhe barabar uthna aur ghutne alag rehna dekhta hai. Pelvic floor ka squeeze ya pelvis ka tilt nahi dekh sakta: squeeze apne pelvic floor log mein khud likhein.",
+  },
+});
+

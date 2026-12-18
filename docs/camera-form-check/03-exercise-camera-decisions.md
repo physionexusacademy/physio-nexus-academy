@@ -46,11 +46,12 @@
 | 24 | Double knees to chest (repeated flexion in lying) (`double-knees-to-chest`) | lumbar, B | Lying on the back | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: hip_angle | 4 / 0 / 4 |  |
 | 25 | Standing back extension (`standing-extension`) | lumbar, A | Standing | side, portrait, 2 to 3 m, 90 to 110 cm | no | reps: trunk_lean | 1 / 1 / 2 |  |
 | 26 | Standing forward bend (repeated flexion in standing) (`standing-flexion`) | lumbar, A | Standing | side, portrait, 2 to 3 m, 90 to 110 cm | no | reps: trunk_lean | 2 / 1 / 5 |  |
-| 27 | Supine marching (core control) (`supine-marching`) | lumbar, B | Lying on the back, one side at a time | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: hip_angle | 2 / 0 / 0 | feet end |
-| 28 | Curl-up (abdominal control) (`mcgill-curl-up`) | lumbar, B | Lying on the back, one side at a time | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: trunk_incline | 2 / 0 / 0 |  |
-| 29 | Glute bridge with ball squeeze (`bridge-with-ball`) | lumbar, B | Lying on the back | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: hip_angle | 3 / 3 / 2 | feet end |
-| 30 | Standing side bend (`standing-side-bend`) | lumbar, A | Standing, one side at a time | front, portrait, 2 to 3 m, 90 to 110 cm | no | reps: trunk_tilt | 3 / 0 / 0 |  |
-| 31 | Lying on elbows (gentle back extension) (`prone-on-elbows`) | lumbar, B | Lying face down or in a plank | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | timer (reach): trunk_lift | 0 / 0 / 0 |  |
+| 27 | Bridge with pelvic floor squeeze (`pelvic-floor-bridge`) | lumbar, B | Lying on the back | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: hip_angle | 3 / 3 / 2 | feet end |
+| 28 | Supine marching (core control) (`supine-marching`) | lumbar, B | Lying on the back, one side at a time | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: hip_angle | 2 / 0 / 0 | feet end |
+| 29 | Curl-up (abdominal control) (`mcgill-curl-up`) | lumbar, B | Lying on the back, one side at a time | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: trunk_incline | 2 / 0 / 0 |  |
+| 30 | Glute bridge with ball squeeze (`bridge-with-ball`) | lumbar, B | Lying on the back | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | reps: hip_angle | 3 / 3 / 2 | feet end |
+| 31 | Standing side bend (`standing-side-bend`) | lumbar, A | Standing, one side at a time | front, portrait, 2 to 3 m, 90 to 110 cm | no | reps: trunk_tilt | 3 / 0 / 0 |  |
+| 32 | Lying on elbows (gentle back extension) (`prone-on-elbows`) | lumbar, B | Lying face down or in a plank | side, landscape, 1.8 to 2.8 m, 30 to 60 cm | no | timer (reach): trunk_lift | 0 / 0 / 0 |  |
 
 ## Movement types and the validation battery
 
@@ -79,7 +80,7 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 | Trunk inclination while lying, prone or on all fours, side view from a low phone (`trunk-incline-low-side`) | not in the battery | Digital inclinometer on the sternum | cat-camel, prone-thoracic-extension, bird-dog, prone-press-up, mcgill-curl-up, prone-on-elbows |
 | Limb joint angle, front view of a standing person (`limb-joint-front-upright`) | not in the battery | Goniometer | standing-side-bend |
 | Limb joint angle, side view of a seated person (`limb-joint-upright-side`) | not in the battery | Goniometer | shoulder-blade-squeeze, standing-extension, standing-flexion |
-| Limb joint angle while lying, side view from a low phone (`limb-joint-lying-side`) | 7 | Goniometer | prone-thoracic-extension, knee-to-chest, glute-bridge, single-leg-bridge, dead-bug, prone-press-up, double-knees-to-chest, supine-marching, bridge-with-ball, prone-on-elbows |
+| Limb joint angle while lying, side view from a low phone (`limb-joint-lying-side`) | 7 | Goniometer | prone-thoracic-extension, knee-to-chest, glute-bridge, single-leg-bridge, dead-bug, prone-press-up, double-knees-to-chest, pelvic-floor-bridge, supine-marching, bridge-with-ball, prone-on-elbows |
 | Limb joint angle on all fours or in a plank, side view from a low phone (`limb-joint-quadruped-side`) | 8 | Goniometer and a level | cat-camel, bird-dog, front-plank |
 | Limb joint angle on all fours, front view from a low phone (`limb-joint-quadruped-front`) | not in the battery | Goniometer | quadruped-thoracic-rotation |
 | Elbow height above the shoulder on all fours, front view (`elbow-height-quadruped-front`) | not in the battery | Ruler | (only watched or tracked) |
@@ -89,9 +90,9 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 ## What one camera cannot see, across all 27
 
 - The far arm is hidden behind the near one in a side view; it is assumed to move like the near arm. — 6 cases: prone-thoracic-extension (shoulder:o flex); prone-press-up (shoulder:o flex/abd/rot); prone-press-up (elbow:o flex); double-knees-to-chest (shoulder:o flex); double-knees-to-chest (elbow:o flex); standing-flexion (shoulder:o flex)
+- Pelvic tilt about the horizontal axis cannot be seen in a picture; the hip angle includes it, it is not separated. — 4 cases: glute-bridge (pelvis flex); single-leg-bridge (pelvis flex); pelvic-floor-bridge (pelvis flex); bridge-with-ball (pelvis flex)
+- The far arm is hidden behind the near one; it rests on the mat and is assumed to match. — 4 cases: glute-bridge (shoulder:o flex); single-leg-bridge (shoulder:o flex); pelvic-floor-bridge (shoulder:o flex); bridge-with-ball (shoulder:o flex)
 - The far leg is hidden behind the near one in a side view; it is assumed to move like the near leg. — 4 cases: double-knees-to-chest (hip:o flex); double-knees-to-chest (knee:o flex); standing-extension (hip:o flex); standing-flexion (knee:o flex)
-- Pelvic tilt about the horizontal axis cannot be seen in a picture; the hip angle includes it, it is not separated. — 3 cases: glute-bridge (pelvis flex); single-leg-bridge (pelvis flex); bridge-with-ball (pelvis flex)
-- The far arm is hidden behind the near one; it rests on the mat and is assumed to match. — 3 cases: glute-bridge (shoulder:o flex); single-leg-bridge (shoulder:o flex); bridge-with-ball (shoulder:o flex)
 - The head follows the trunk; the neck's own angle is not read here. — 3 cases: prone-press-up (neck flex); standing-extension (neck flex); standing-flexion (neck flex)
 - The far arm is hidden behind the near one in a side view. — 3 cases: standing-extension (shoulder:o flex/abd/rot); standing-extension (elbow:o flex); standing-flexion (elbow:o flex)
 - The elbow bends in the direction pointing away from a front camera. — 2 cases: levator-scapulae-stretch (elbow flex); scalene-stretch (elbow flex)
@@ -1165,7 +1166,55 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 
 *Poora dhad kitna aage jhuka yeh naapta aur hold ka waqt deta hai; kamar ka apna flexion hip ke jhukao se alag nahi hota. Taang mein phailta dard ya alamat khud batani hoti hai.*
 
-### 27. Supine marching (core control) — `supine-marching`
+### 27. Bridge with pelvic floor squeeze — `pelvic-floor-bridge`
+
+*lumbar, tier B, lying on the back, feasibility: to-confirm. The library's own demonstration is shown from the side (supine).*
+
+**Phone.** side view, landscape, 1.8 to 2.8 m away, lens 30 to 60 cm above the floor, framing: full body lying.
+
+> Lay the phone on its long side on a low stand or the floor, about 2 metres from the mat and level with your hips, on the side you are exercising. Your whole body should be in view.
+> *Phone ko lete hue side par, taqreeban 2 meter door, mat se kulhon ki unchai par, jis taraf exercise kar rahe hon us taraf rakhein. Poora jism nazar aaye.*
+
+**Must be visible:** near-side ear, nose, near-side shoulder, near-side elbow, near-side hip, near-side knee, near-side ankle.
+
+**Second pass (feet end view, landscape, 1.5 to 2.5 m, lens 30 to 50 cm):** A short second pass from your feet: do both hips rise together, and do the knees stay apart? Must be visible: left hip, right hip, left knee, right knee.
+
+**Counts or times:** repetitions of `hip_angle` = angle at the near-side hip between the near-side shoulder and the near-side knee. Zero is the person's own neutral position; the target is the change from it: 0 to 30 (degrees), hold 3 s. Library dosage: 2 sets, 8 reps, 3 s hold.
+
+**Metrics**
+
+- `hip_angle`: angle at the near-side hip between the near-side shoulder and the near-side knee
+- `knee_angle`: angle at the near-side knee between the near-side hip and the near-side ankle
+- `shoulder_angle`: angle at the near-side shoulder between the near-side hip and the near-side elbow
+- `head_line`: line from the near-side ear to the nose against the horizontal, positive towards the way the person faces
+- `pelvis_level` (second pass): line from the left hip to the right hip against the horizontal (size only, either way)
+- `knee_gap` (second pass): distance left knee to right knee, as a fraction of the length left hip to right hip
+
+**Joints.** Every joint that moves in the demonstration (marked ●) and the joints watched for a compensation (○).
+
+| | Joint | Axes | Coverage | Metric (movement type) | How / why |
+|---|---|---|---|---|---|
+| ● | hip | flex | measured | `hip_angle` (`limb-joint-lying-side`) | The angle between the trunk and the thigh on the near side: the hip rising towards a straight line. |
+| ● | knee | flex | measured | `knee_angle` (`limb-joint-lying-side`) | Hip-knee-ankle angle on the near side (a change of about 8 degrees, at the limit of what is read). |
+| ● | shoulder | flex | measured | `shoulder_angle` (`limb-joint-lying-side`) | The angle between the trunk and the upper arm resting on the mat. |
+| ● | neck | flex | tracked | `head_line` (`head-line-lying`) | The head resting on the mat is followed through the ear-to-nose line; about 12 degrees, not read as an angle. |
+| ● | pelvis | flex | not measurable |  | Pelvic tilt about the horizontal axis cannot be seen in a picture; the hip angle includes it, it is not separated. |
+| ● | hip:o | flex | tracked (2nd pass) | `pelvis_level` (`pelvis-level-end-on`) | The far hip is hidden behind the near one in a side view; the second pass from the feet shows whether both hips rise together. |
+| ● | knee:o | flex | tracked (2nd pass) | `knee_gap` (`knee-gap-end-on`) | The far knee is hidden in a side view; the second pass shows whether the knees stay apart. |
+| ● | shoulder:o | flex | not measurable |  | The far arm is hidden behind the near one; it rests on the mat and is assumed to match. |
+
+**Cues** (each is checked by the wording rules: never more range or effort, never over pain, no medical judgement)
+
+| Id | When | English | Roman Urdu |
+|---|---|---|---|
+| `pf-bridge-hips-level` | `pelvis_level` changes by more than 5 for 500 ms (2nd pass) | Keep your hips level. | Kulhe barabar rakhein. |
+| `pf-bridge-knees-apart` | `knee_gap` changes by more than 0.2 for 600 ms (2nd pass) | Keep your knees hip-width apart. | Ghutne kulhon ki chaurai jitne door rakhein. |
+
+**Limits.** Counts the bridge, times the hold and watches that the hips rise together and the knees stay apart. It cannot see the pelvic floor squeeze or a tilting pelvis: note the squeeze in your own pelvic floor log.
+
+*Bridge ki ginti, hold ka waqt, aur dono kulhe barabar uthna aur ghutne alag rehna dekhta hai. Pelvic floor ka squeeze ya pelvis ka tilt nahi dekh sakta: squeeze apne pelvic floor log mein khud likhein.*
+
+### 28. Supine marching (core control) — `supine-marching`
 
 *lumbar, tier B, lying on the back, one side at a time, feasibility: to-confirm. The library's own demonstration is shown from the side (supine).*
 
@@ -1205,7 +1254,7 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 
 *Marching ki ginti aur pelvis ki nigrani; yeh nahi dekh sakta ke kamar ya gehre pait ke muscles use control kar rahe hain ya nahi.*
 
-### 28. Curl-up (abdominal control) — `mcgill-curl-up`
+### 29. Curl-up (abdominal control) — `mcgill-curl-up`
 
 *lumbar, tier B, lying on the back, one side at a time, feasibility: to-confirm. The library's own demonstration is shown from the side (supine).*
 
@@ -1241,7 +1290,7 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 
 *Uthne ka waqt naapta aur dekhta hai ke sar seene ki seedh mein raha; yeh pait ke muscles ya kamar ki position nahi dekh sakta.*
 
-### 29. Glute bridge with ball squeeze — `bridge-with-ball`
+### 30. Glute bridge with ball squeeze — `bridge-with-ball`
 
 *lumbar, tier B, lying on the back, feasibility: to-confirm. The library's own demonstration is shown from the side (supine).*
 
@@ -1289,7 +1338,7 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 
 *Bridge ki ginti, hold ka waqt aur kulhon-ghutno ki nigrani; yeh nahi dekh sakta ke ball kitni dabayi gayi.*
 
-### 30. Standing side bend — `standing-side-bend`
+### 31. Standing side bend — `standing-side-bend`
 
 *lumbar, tier A, standing, one side at a time, feasibility: standard. The library's own demonstration is shown from the front (standing).*
 
@@ -1329,7 +1378,7 @@ A number is shown to a patient only for a *movement type* that has passed the pr
 
 *Poore dhad ka jhukao naapa jata hai; kamar ka apna hissa seene ke hisse se alag nahi kiya ja sakta.*
 
-### 31. Lying on elbows (gentle back extension) — `prone-on-elbows`
+### 32. Lying on elbows (gentle back extension) — `prone-on-elbows`
 
 *lumbar, tier B, lying face down or in a plank, feasibility: to-confirm. The library's own demonstration is shown from the side (quadruped).*
 
@@ -1377,8 +1426,8 @@ Every cue sentence, once each, for the English and Roman Urdu recordings (the sa
 | Keep your shoulders level and relaxed. | Kandhe barabar aur dheele rakhein. | neck-side-bend-level, upper-trapezius-level, blade-squeeze-level, levator-level, scalene-level |
 | Keep your hips facing the phone. | Kulhe phone ki taraf seedhe rakhein. | seated-rotation-hips |
 | Keep both shoulders resting on the mat. | Dono kandhe mat par tikay rakhein. | knee-rock-shoulders |
-| Keep your hips level. | Kulhe barabar rakhein. | bridge-hips-level, single-bridge-hips-level, bird-dog-hips, marching-hips-level, ball-bridge-hips-level |
-| Keep your knees hip-width apart. | Ghutne kulhon ki chaurai jitne door rakhein. | bridge-knees-apart |
+| Keep your hips level. | Kulhe barabar rakhein. | bridge-hips-level, single-bridge-hips-level, bird-dog-hips, pf-bridge-hips-level, marching-hips-level, ball-bridge-hips-level |
+| Keep your knees hip-width apart. | Ghutne kulhon ki chaurai jitne door rakhein. | bridge-knees-apart, pf-bridge-knees-apart |
 | Keep your back level. | Peeth ko barabar rakhein. | bird-dog-back |
 | Keep your body in one line. | Jism ek seedhi line mein rakhein. | plank-line |
 | Keep your knees straight. | Ghutne seedhe rakhein. | standing-extension-knees, standing-flexion-knees |

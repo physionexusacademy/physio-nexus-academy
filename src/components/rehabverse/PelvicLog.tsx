@@ -9,8 +9,6 @@ const FIELDS: { k: keyof PelvicLogData; en: string; ru: string; max: number }[] 
   { k: "reps", en: "Holds you finished", ru: "Kitne hold poore kiye", max: 30 },
   { k: "flicks", en: "Quick flicks you did", ru: "Kitne quick flick kiye", max: 60 },
   { k: "effort", en: "How hard was the squeeze? (0–10)", ru: "Squeeze kitna mushkil tha? (0–10)", max: 10 },
-  { k: "leaks", en: "Leaks today (times)", ru: "Aaj peshab kitni baar nikla", max: 20 },
-  { k: "pads", en: "Pads used today", ru: "Aaj kitne pad", max: 20 },
 ];
 
 /** Self-timed log for the pelvic floor, because no camera can see the squeeze. It goes into the feedback note. */
@@ -34,6 +32,14 @@ export function PelvicLog({ sessionId }: { sessionId: string }) {
           </label>
         ))}
       </div>
+      <label className="mt-3 grid gap-1 text-[13.5px] font-semibold text-slate-700">{lang === "ru" ? "Aap ko apna control kaisa lag raha hai? (zaroori nahi, chhor sakti hain)" : "How does your control feel? (optional, you can skip this)"}
+        <select className="rv-input !min-h-[44px]" value={d.comfort ?? ""} onChange={(e) => { const next = { ...d, comfort: (e.target.value || undefined) as PelvicLogData["comfort"] }; setD(next); writePelvic(sessionId, next); }}>
+          <option value="">{lang === "ru" ? "Batana nahi chahti" : "I would rather not say"}</option>
+          <option value="better">{lang === "ru" ? "Pehle se behtar" : "Better than before"}</option>
+          <option value="same">{lang === "ru" ? "Pehle jaisa" : "About the same"}</option>
+          <option value="worse">{lang === "ru" ? "Pehle se kharab" : "Worse than before"}</option>
+        </select>
+      </label>
     </section>
   );
 }
