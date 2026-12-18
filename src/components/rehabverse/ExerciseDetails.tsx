@@ -39,10 +39,13 @@ export function dosageChips(d: Dosage, lang: Lang, over?: { sets?: number | null
   return chips;
 }
 
+import { gameForExercise } from "@/lib/healthacon/pelvic-games";
+
 export function ExerciseDetails({ exercise, lang, clinical = false, dose, compact = false }: { exercise: ExerciseDef; lang: Lang; clinical?: boolean; dose?: Parameters<typeof dosageChips>[2]; compact?: boolean }) {
   const chips = dosageChips(exercise.dosage, lang, dose);
   return (
     <div className="space-y-4">
+      {!compact && gameForExercise(exercise.id) ? <a className="inline-flex min-h-[44px] items-center rounded-xl bg-pink-50 px-3 text-[13px] font-bold text-pink-700 underline" href={`/rehab-games/${gameForExercise(exercise.id)!.slug}`}>{gameForExercise(exercise.id)!.emoji} {lang === "ru" ? "Game ke taur par practise karein: " : "Practise as a game: "}{gameForExercise(exercise.id)!.name}</a> : null}
       {compact ? (
         <p className="text-[15px] leading-7 text-slate-700">{t(lang, exercise.summary)}</p>
       ) : (
