@@ -212,3 +212,20 @@
 @media (prefers-reduced-motion:reduce){.cr-dot.chain i{animation:none}}
 
 .ms-case{margin:.5rem 0}.ms-case p{margin:0;font-size:1rem;line-height:1.5}
+
+/* Game tiles: each game has its own colour, glow and lift */
+.gm-tile{--c:#2dd4bf;position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 24%,#0f172a),#0b1020 72%);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);transition:transform .2s,box-shadow .2s}
+.gm-tile::before{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:var(--c);opacity:.22;filter:blur(10px)}
+.gm-tile:hover,.gm-tile:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 20px 44px -20px var(--c)}
+.gm-tile .em{display:grid;place-items:center;width:60px;height:60px;border-radius:18px;font-size:1.9rem;background:color-mix(in srgb,var(--c) 30%,#0b1020);border:1px solid var(--c)}
+.gm-tile .go{color:var(--c)}
+.gm-tile[href="/games/nerve-runner"]{--c:#facc15}
+.gm-tile[href="/games/red-flag-rush"]{--c:#fb7185}
+.gm-tile[href="/games/fracture-lane"]{--c:#fb923c}
+.gm-tile[href="/games/dermatome-dash"]{--c:#a78bfa}
+.gm-tile[href="/games/boss-battle"]{--c:#f87171}
+.gm-tile[href="/games/neuro-clinic"]{--c:#38bdf8}
+.gm-tile[href="/games/muscle-snap"]{--c:#4ade80}
+.gm-tile[href="/games/special-test-master"]{--c:#fbbf24}
+.gm-tile[href="/games/clinic-tycoon"]{--c:#2dd4bf}
+.gm-tile[href="/games/chain-reaction"]{--c:#e879f9}
