@@ -73,6 +73,7 @@ export const academyWings: AcademyWing[] = [
     intro: "Physiotherapy appointments, home visits and simple guidance to understand your condition.",
     places: [
       { label: "RehabVerse", href: "/rehabverse", description: "Guided 3D rehab: approved programme, daily feedback, virtual physio guide", icon: "patient", keywords: "rehabverse rehab rehabilitation home exercise programme 3d exercises virtual physio guide daily feedback roman urdu physiotherapy recovery" },
+      { label: "RehabVerse for Women", href: "/healthacon", description: "Pelvic floor, postnatal and pregnancy rehab at home, therapist-led with AI help", icon: "patient", keywords: "women female pelvic floor kegel postnatal pregnancy ai telerehab healthacon" },
       { label: "Patient Services", href: "/patient-services", description: "What we treat and how", icon: "care", keywords: "physiotherapy treatment patient" },
       { label: "Patient Handouts", href: "/handouts", description: "Printable advice sheets in English and Roman Urdu", icon: "care", keywords: "handouts leaflets printable exercises patient advice pdf urdu back pain knee replacement falls pelvic floor" },
       { label: "Book Appointment", href: "/appointment", description: "Request a consultation", icon: "calendar", keywords: "booking consult session appointment" },

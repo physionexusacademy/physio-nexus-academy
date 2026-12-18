@@ -5,7 +5,7 @@
  */
 import type { Region } from "./types";
 
-export const REGION_COUNTS: Record<Region, number> = { cervical: 11, thoracic: 18, lumbar: 34, shoulder: 19, elbow_hand: 13, hip: 40, knee: 20, ankle_foot: 17 };
+export const REGION_COUNTS: Record<Region, number> = { cervical: 11, thoracic: 18, lumbar: 40, shoulder: 19, elbow_hand: 13, hip: 46, knee: 20, ankle_foot: 17 };
 
 /** Plain words for each region, for a button or a heading ("Neck exercises"). */
 export const REGION_PLAIN: Record<Region, string> = {

@@ -19,10 +19,10 @@ export default function Journey() {
   const [lang] = useRvLang();
   const [pid, setPid] = useState<PersonaId>("aisha");
   const [step, setStep] = useState(0);
-  const [plans, setPlans] = useState<Record<PersonaId, Exercise[]>>({ aisha: PERSONAS.aisha.day.exercises, nazia: PERSONAS.nazia.day.exercises, rehman: PERSONAS.rehman.day.exercises });
-  const [approved, setApproved] = useState<Record<PersonaId, boolean>>({ aisha: false, nazia: false, rehman: false });
-  const [next, setNext] = useState<Record<PersonaId, boolean>>({ aisha: false, nazia: false, rehman: false });
-  const [warn, setWarn] = useState<Record<PersonaId, boolean>>({ aisha: false, nazia: false, rehman: false });
+  const [plans, setPlans] = useState<Record<PersonaId, Exercise[]>>({ aisha: PERSONAS.aisha.day.exercises, nazia: PERSONAS.nazia.day.exercises, samina: PERSONAS.samina.day.exercises });
+  const [approved, setApproved] = useState<Record<PersonaId, boolean>>({ aisha: false, nazia: false, samina: false });
+  const [next, setNext] = useState<Record<PersonaId, boolean>>({ aisha: false, nazia: false, samina: false });
+  const [warn, setWarn] = useState<Record<PersonaId, boolean>>({ aisha: false, nazia: false, samina: false });
   const p = PERSONAS[pid];
   const pick = (id: PersonaId) => { setPid(id); };
   return (

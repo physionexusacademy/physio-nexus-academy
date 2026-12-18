@@ -49,6 +49,7 @@ export const PLACE_UR: Record<string, { label?: string; description: string }> =
   "/daily-challenge": { description: "5 timed sawal + leaderboard" },
   "/leagues": { description: "XP kamayein, Bronze se Diamond tak saat tiers chadhein" },
   "/learn/review": { description: "Har lesson ke liye spaced repetition" },
+  "/healthacon": { description: "Pelvic floor, delivery ke baad aur pregnancy ki rehab ghar par, therapist ke saath aur AI ki madad se" },
   "/rehabverse": { description: "Guided 3D rehab: approved programme, rozana feedback, virtual physio guide" },
   "/patient-services": { description: "Hum kis ka ilaaj karte hain aur kaise" },
   "/appointment": { label: "Appointment book karein", description: "Consultation ki request karein" },

@@ -16,13 +16,14 @@ import { moreExercises } from "./more.ts";
 import { groupExercises } from "./groups.ts";
 import { mckenzieExercises } from "./mckenzie.ts";
 import { advancedExercises } from "./advanced.ts";
+import { womenExercises } from "./women.ts";
 
 const plus = (region: Region, list: ExerciseDef[]) => [...list, ...(moreExercises[region] ?? []), ...(groupExercises[region] ?? []), ...(advancedExercises[region] ?? [])];
 
 export const SOURCE: Record<Region, ExerciseDef[]> = {
   cervical: plus("cervical", cervicalExercises),
   thoracic: plus("thoracic", thoracicExercises),
-  lumbar: plus("lumbar", [...lumbarExercises, ...mckenzieExercises]),
+  lumbar: plus("lumbar", [...lumbarExercises, ...mckenzieExercises, ...womenExercises]),
   shoulder: plus("shoulder", shoulderExercises),
   elbow_hand: plus("elbow_hand", elbowHandExercises),
   hip: plus("hip", hipExercises),
