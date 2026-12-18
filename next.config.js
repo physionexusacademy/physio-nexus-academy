@@ -137,7 +137,7 @@ const nextConfig = {
       // Camera: off everywhere except the signed-in patient pages of RehabVerse (/rehabverse/me/...), where the optional camera Form Check runs on the person's own device.
       // 'self' only: a page of another site embedded here can never use it. The microphone stays off everywhere.
       {
-        source: '/((?!rehabverse/me(?:/|$)|health-calculators/posture(?:/|$)|body-lab(?:/|$)).*)',
+        source: '/((?!rehabverse/me(?:/|$)|health-calculators/posture(?:/|$)|body-lab(?:/|$)|games/move(?:/|$)).*)',
         headers: [{ key: 'Permissions-Policy', value: 'camera=(), microphone=()' }],
       },
       {
@@ -147,6 +147,11 @@ const nextConfig = {
       // The posture screen (public) uses the camera on the person's own device, the same way: 'self' only, the microphone stays off.
       {
         source: '/health-calculators/posture/:path*',
+        headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=()' }],
+      },
+      // Move games (camera exercise games) read the camera on the person's own device the same way; no video leaves the device.
+      {
+        source: '/games/move/:path*',
         headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=()' }],
       },
       // Body Lab (gait, movement, range of motion, special-test coach) reads the camera on the person's own device the same way.
