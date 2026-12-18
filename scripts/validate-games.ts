@@ -9,6 +9,8 @@ import { LANDMARKS, MUSCLES } from "../src/lib/games/muscle-data.ts";
 import { MAX_SNAP_SCORE, QUESTIONS_PER_RUN, makeRun as makeMuscleRun } from "../src/lib/games/muscle-logic.ts";
 import { MAX_TEST_SCORE, ROUNDS, leaks, makeRound as makeTestRound, type SpecialTest } from "../src/lib/games/stest-logic.ts";
 import { MAX_TYCOON_SCORE, simulate as simulateClinic } from "../src/lib/games/tycoon-logic.ts";
+import { CHAINS, NORMAL, REGIONS } from "../src/lib/games/chain-data.ts";
+import { CASES_PER_RUN as CHAIN_CASES, MAX_CHAIN_SCORE, makeRun as makeChainRun } from "../src/lib/games/chain-logic.ts";
 import { cleanNickname } from "../src/lib/mystery-score.ts";
 
 const problems: string[] = [];
@@ -185,6 +187,23 @@ for (const [id, cards] of Object.entries(mustNotBeStrong)) { const b = bd.bosses
   for (let sd = 1; sd <= 100; sd++) { rnd += simulateClinic(bd, sd, "random").score; const b = simulateClinic(bd, sd, "best").score; best = Math.max(best, b); check(b <= MAX_TYCOON_SCORE, "clinic tycoon perfect play stays under cap"); }
   check(best > rnd / 100 * 1.5, "clinic tycoon rewards good play over random play");
   console.log(`muscle-snap: ${MUSCLES.length} muscles, max ${MAX_SNAP_SCORE}; special-test: ${tests.length} tests; clinic-tycoon: random avg ${Math.round(rnd / 100)}, best ${best}`);
+}
+// ---------- Chain Reaction ----------
+{
+  const rig = read<{ landmarks: Record<string, unknown> }>("src/lib/virtual-patient/generated/rig.json");
+  for (const r of REGIONS) check(r.lm in rig.landmarks, `chain region ${r.id}: landmark exists`);
+  check(CHAINS.length >= 9 && new Set(CHAINS.map((c) => c.id)).size === CHAINS.length, "at least 9 chains, ids unique");
+  for (const c of CHAINS) {
+    const abn = Object.entries(c.abn);
+    check(abn.every(([k]) => k in NORMAL), `${c.id}: finding keys valid`);
+    check(abn.some(([k, f]) => k.startsWith(c.root + ".") && f!.kind === "cause"), `${c.id}: the root region has a 'cause' finding`);
+    check(abn.filter(([, f]) => f!.kind === "cause").every(([k]) => k.startsWith(c.root + ".")), `${c.id}: causes only in the root region`);
+    check(c.steps.length >= 3 && c.steps[0].region === c.root, `${c.id}: chain starts at the root`);
+    check(c.mech.length > 40 && c.learn.length > 40 && c.complaint.en.length > 30 && c.complaint.ur.length > 30, `${c.id}: texts`);
+  }
+  for (let sd = 1; sd <= 100; sd++) { const run = makeChainRun(sd); check(run.length === CHAIN_CASES && new Set(run.map((q) => q.chain.id)).size === CHAIN_CASES, "chain run: 6 different patients"); for (const q of run) check(new Set(q.mechOptions).size === 4 && q.mechOptions[q.mechAnswer] === q.chain.mech, "chain mechanism question has one right answer"); }
+  check(MAX_CHAIN_SCORE <= MAX_SCORE["chain-reaction"], "chain reaction max score under cap");
+  console.log(`chain-reaction: ${CHAINS.length} chains, max ${MAX_CHAIN_SCORE}`);
 }
 check(cleanNickname("Dr Ali") === "Dr Ali" && cleanNickname("x") === null, "nickname rules shared with the games API");
 check(existsSync("supabase/migrations/20261217130000_pna_game_scores.sql") && existsSync("supabase/migrations/20261217140000_pna_game_scores_neuro_clinic.sql") && existsSync("supabase/migrations/20261218090000_pna_game_scores_arcade2.sql"), "game scores migration files exist");

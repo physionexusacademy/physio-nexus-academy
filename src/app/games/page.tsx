@@ -9,7 +9,7 @@ const url = "https://physionexusacademy.com/games";
 
 export const metadata: Metadata = {
   title: "PNA Games | Physiotherapy Learning Games with Leaderboards",
-  description: "Nerve Runner, Neuro Exam, Disease Boss Battle, Muscle Snap, Special Test Master and Clinic Tycoon: free arcade games that teach nerve supply, reflex grading and evidence-based treatment choices to physiotherapy students.",
+  description: "Nerve Runner, Neuro Exam, Disease Boss Battle, Muscle Snap, Special Test Master, Clinic Tycoon and Chain Reaction: free arcade games that teach nerve supply, reflex grading and evidence-based treatment choices to physiotherapy students.",
   keywords: ["physiotherapy games", "nerve supply game", "reflex grading game", "physiotherapy treatment cards", "learn by playing", "Physio Nexus Academy"],
   alternates: { canonical: url },
   openGraph: { title: "PNA Games | Physio Nexus Academy", description: "Three free arcade games that teach nerves, reflexes and treatment choices.", url, siteName: "Physio Nexus Academy", type: "website", images: DEFAULT_OG_IMAGES },
@@ -33,6 +33,7 @@ export default function Page() {
           <Link className="gm-tile" href="/games/muscle-snap"><span className="em" aria-hidden="true">💪</span><h2>Muscle Snap</h2><p><Ur en="Beat the clock on a 3D patient: tap where each muscle starts and ends, or name its action. Combos and three lives." ur="Waqt se pehle 3D mareez par tap karein ke muscle kahan se shuru aur kahan khatam hota hai, ya uska action batayein. Combo aur teen lives." /></p></Link>
           <Link className="gm-tile" href="/games/special-test-master"><span className="em" aria-hidden="true">🏆</span><h2>Special Test Master</h2><p><Ur en="Name the special test from a clinical clue, a positive sign or the technique. Climb from Student to Master." ur="Clinical clue, positive nishani ya tareeqe se special test ka naam batayein. Student se Master tak pohanchein." /></p></Link>
           <Link className="gm-tile" href="/games/clinic-tycoon"><span className="em" aria-hidden="true">🏥</span><h2>Clinic Tycoon</h2><p><Ur en="Run your own clinic for 14 days. Choose evidence-based treatments, refer red flags, earn reputation and upgrade." ur="14 din apna clinic chalayein. Saboot par mabni ilaaj chunein, red flags refer karein, reputation kamayein aur upgrade karein." /></p></Link>
+          <Link className="gm-tile" href="/games/chain-reaction"><span className="em" aria-hidden="true">🔗</span><h2>Chain Reaction</h2><p><Ur en="Find where the problem really starts. Test the joints of a 3D patient and follow the kinetic chain from the root to the symptom." ur="Dekhein masla asal mein kahan se shuru hota hai. 3D mareez ke joints test karein aur kinetic chain ko root se symptom tak follow karein." /></p></Link>
         </div>
         <p className="gm-card"><Ur en="Looking for something calmer?" ur="Kuch sukoon wala chahiye?" /> <Link className="gm-back" href="/mystery"><Ur en="Try today's Mystery Patient" ur="Aaj ka Mystery Patient khelein" /></Link></p>
       </div>
