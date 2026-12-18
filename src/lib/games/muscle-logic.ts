@@ -3,7 +3,7 @@ import { LANDMARKS, MUSCLES, type Q } from "./muscle-data.ts";
 import { LESIONS, NERVES, NERVE_OF, nerveFam } from "./nerve-data.ts";
 
 export const QUESTIONS_PER_RUN = 15;
-export const SECONDS_PER_QUESTION = 15;
+export const SECONDS_PER_QUESTION = 30;
 export const LIVES = 3;
 export const HINT_COST = 40;
 
