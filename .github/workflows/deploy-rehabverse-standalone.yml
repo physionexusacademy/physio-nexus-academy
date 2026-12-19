@@ -1,0 +1,112 @@
+name: Deploy RehabVerse standalone
+
+# The standalone RehabVerse product: the same code built with REHABVERSE_ONLY=1 and deployed to its OWN Cloudflare account and its OWN Supabase project.
+# It never touches the PNA site: separate Worker name ("rehabverse"), separate secrets (RV_*), separate concurrency group, and it does not run
+# at all until those secrets exist (it then only prints a notice and finishes green). See docs/rehabverse-standalone/PLAN.md.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cloudflare-deploy
+    paths:
+      - "src/app/rehabverse/**"
+      - "src/app/admin/(dashboard)/rehabverse/**"
+      - "src/app/healthacon/**"
+      - "src/app/rehab-games/**"
+      - "src/components/rehabverse/**"
+      - "src/lib/rehabverse/**"
+      - "public/rehabverse-data/**"
+      - "scripts/rehabverse-only.mjs"
+      - "scripts/rehabverse-only/**"
+      - "wrangler.rehabverse.jsonc"
+      - "custom-worker-rehabverse.ts"
+      - ".github/workflows/deploy-rehabverse-standalone.yml"
+
+concurrency:
+  group: rehabverse-standalone-cloudflare
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check the standalone secrets
+        id: auth
+        env:
+          TOKEN: ${{ secrets.RV_CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.RV_CLOUDFLARE_ACCOUNT_ID }}
+          SB_URL: ${{ secrets.RV_SUPABASE_URL }}
+          SB_ANON: ${{ secrets.RV_SUPABASE_ANON_KEY }}
+          SB_SERVICE: ${{ secrets.RV_SUPABASE_SERVICE_ROLE_KEY }}
+        shell: bash
+        run: |
+          if [ -n "$TOKEN" ] && [ -n "$ACCOUNT" ] && [ -n "$SB_URL" ] && [ -n "$SB_ANON" ] && [ -n "$SB_SERVICE" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Standalone RehabVerse is not set up yet (RV_* secrets missing). Nothing was deployed; this is expected until the new accounts exist."
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.auth.outputs.ready == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.auth.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        if: steps.auth.outputs.ready == 'true'
+        run: npm ci
+
+      - name: Checks (types, camera rules, RehabVerse rules and database tests)
+        if: steps.auth.outputs.ready == 'true'
+        run: |
+          npm run typecheck
+          npm run validate:formcheck
+          npm run validate:camera-design
+          npm run validate:rehabverse-rules
+          npm run validate:rehabverse-library
+          npm run validate:rehabverse-approval
+
+      - name: Build the RehabVerse-only Worker
+        if: steps.auth.outputs.ready == 'true'
+        env:
+          REHABVERSE_ONLY: "1"
+          REHABVERSE_INDEXABLE: ${{ vars.RV_INDEXABLE }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.RV_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.RV_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.RV_SITE_URL }}
+        run: |
+          npx opennextjs-cloudflare build
+          node scripts/rehabverse-only.mjs prune-assets
+
+      - name: Deploy to the standalone Cloudflare account
+        if: steps.auth.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.RV_CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.RV_CLOUDFLARE_ACCOUNT_ID }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.RV_SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RV_RESEND_API_KEY }}
+          RESEND_FROM_EMAIL: ${{ secrets.RV_RESEND_FROM_EMAIL }}
+          ANTHROPIC_API_KEY: ${{ secrets.RV_ANTHROPIC_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.RV_GROQ_API_KEY }}
+          WHATSAPP_TOKEN: ${{ secrets.RV_WHATSAPP_TOKEN }}
+          WHATSAPP_PHONE_NUMBER_ID: ${{ secrets.RV_WHATSAPP_PHONE_NUMBER_ID }}
+          WHATSAPP_APP_SECRET: ${{ secrets.RV_WHATSAPP_APP_SECRET }}
+          WHATSAPP_VERIFY_TOKEN: ${{ secrets.RV_WHATSAPP_VERIFY_TOKEN }}
+        run: |
+          set -e
+          # Secrets live in the Worker runtime, never in the browser. Optional ones are only set when they exist.
+          for name in SUPABASE_SERVICE_ROLE_KEY RESEND_API_KEY RESEND_FROM_EMAIL ANTHROPIC_API_KEY GROQ_API_KEY WHATSAPP_TOKEN WHATSAPP_PHONE_NUMBER_ID WHATSAPP_APP_SECRET WHATSAPP_VERIFY_TOKEN; do
+            value="${!name}"
+            if [ -n "$value" ]; then printf '%s' "$value" | npx wrangler secret put "$name" --config wrangler.rehabverse.jsonc; fi
+          done
+          npx opennextjs-cloudflare deploy -- --config wrangler.rehabverse.jsonc \
+            --var NEXT_PUBLIC_SUPABASE_URL:"${{ secrets.RV_SUPABASE_URL }}" \
+            --var NEXT_PUBLIC_SITE_URL:"${{ vars.RV_SITE_URL }}" \
+            --var REHABVERSE_INDEXABLE:"${{ vars.RV_INDEXABLE }}"

@@ -1,0 +1,58 @@
+// Generated for the RehabVerse-only build (scripts/rehabverse-only.mjs). The real file is restored right after the build.
+import type { Metadata } from "next";
+import localFont from "next/font/local";
+import "./globals.css";
+import "./nexus.css";
+import "./motion.css";
+import "./dark-zone.scoped.generated.css";
+import "./light-zone.css";
+import "./easy-touch.css";
+import { ZoneMain } from "@/components/ZoneMain";
+import { PerfGovernor } from "@/components/PerfGovernor";
+import { NavProgress } from "@/components/NavProgress";
+import { FX_INIT_SCRIPT } from "@/lib/perf-mode";
+import { MOTION_INIT_SCRIPT } from "@/lib/motion";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { MotionGovernor } from "@/components/MotionGovernor";
+
+const display = localFont({
+  src: "./fonts/sora-latin-wght.woff2",
+  variable: "--font-display",
+  weight: "100 800",
+  display: "swap",
+  fallback: ["Segoe UI", "system-ui", "sans-serif"],
+});
+
+const indexable = process.env.REHABVERSE_INDEXABLE === "1";
+
+export const metadata: Metadata = {
+  title: { default: "RehabVerse — guided 3D rehabilitation", template: "%s | RehabVerse" },
+  description: "Guided digital rehabilitation: a physiotherapist-approved programme, a 3D virtual physio guide and day-by-day progress.",
+  applicationName: "RehabVerse",
+  robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
+  icons: {
+    icon: [{ url: "/icons/pna-48.png", sizes: "48x48", type: "image/png" }, { url: "/icons/pna-192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/icons/pna-180.png", sizes: "180x180", type: "image/png" }],
+  },
+};
+
+export const viewport = { width: "device-width", initialScale: 1, minimumScale: 1, userScalable: true, themeColor: "#030a17" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`overflow-x-clip ${display.variable}`} data-fx="full" data-motion="full" data-theme="dark" suppressHydrationWarning>
+      <body className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip">
+        <script dangerouslySetInnerHTML={{ __html: FX_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: MOTION_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-teal-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
+          Skip to main content
+        </a>
+        <PerfGovernor />
+        <MotionGovernor />
+        <NavProgress />
+        <ZoneMain>{children}</ZoneMain>
+      </body>
+    </html>
+  );
+}
