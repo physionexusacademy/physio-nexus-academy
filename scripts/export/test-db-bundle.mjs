@@ -8,6 +8,14 @@ for (const v of ["validate-rehabverse-db", "validate-research-mode-db", "validat
   console.log(`${r.status === 0 ? "ok  " : "FAIL"} ${v}`);
   if (r.status !== 0) { failed++; console.log((r.stdout + r.stderr).split("\n").filter((l) => !/^\s+at /.test(l)).slice(-8).join("\n")); }
 }
+import fs from "node:fs";
+{
+  const dir = "supabase/rehabverse-standalone/parts";
+  const joined = fs.readdirSync(dir).sort().map((f) => fs.readFileSync(`${dir}/${f}`, "utf8")).join("\n\n");
+  const same = joined === fs.readFileSync("supabase/rehabverse-standalone/bundle.sql", "utf8");
+  console.log(`${same ? "ok  " : "FAIL"} the parts, run in order, are exactly the bundle`);
+  if (!same) failed++;
+}
 const { createDb } = await import("../rehabverse-local/db.mjs");
 process.env.REHABVERSE_BUNDLE = env.REHABVERSE_BUNDLE;
 delete process.env.REHABVERSE_BUNDLE_RESEARCH;

@@ -70,4 +70,15 @@ update public.rehab_research_mode set is_on = false, changed_at = now() where si
 const out = path.join(root, "supabase/rehabverse-standalone/bundle.sql");
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, parts.join("\n\n"));
+// The same SQL in a few smaller files (in order), for SQL editors that struggle with one big paste. Boundaries fall between whole migrations.
+const partsDir = path.join(path.dirname(out), "parts");
+fs.rmSync(partsDir, { recursive: true, force: true });
+fs.mkdirSync(partsDir, { recursive: true });
+const groups = [[]];
+let size = 0;
+for (const p of parts) {
+  if (size + p.length > 130_000 && groups[groups.length - 1].length) { groups.push([]); size = 0; }
+  groups[groups.length - 1].push(p); size += p.length;
+}
+groups.forEach((g, i) => fs.writeFileSync(path.join(partsDir, `part-${i + 1}-of-${groups.length}.sql`), g.join("\n\n")));
 console.log(`db bundle: ${parts.length - 1} parts, ${fs.statSync(out).size} bytes -> ${path.relative(root, out)}`);

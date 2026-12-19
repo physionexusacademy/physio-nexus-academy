@@ -20,7 +20,9 @@ Optional: `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `ANTHROPIC_API_KEY`, `GROQ_API_
 Variables: `SITE_URL` (the workers.dev address, later your domain), `INDEXABLE` (empty = hidden from search engines; `1` = visible).
 
 ## Database
-`supabase/bundle.sql` creates everything in an empty Supabase project (SQL editor > paste > run). Then make the first admin: register in the site, then run in the SQL editor
+`supabase/bundle.sql` creates everything in an empty Supabase project (SQL editor > New query > paste > Run). If the editor struggles with the size, run the four files in `supabase/parts/` instead, in order (`part-1-of-4.sql` first). Run it once only.
+Supabase settings (Authentication): **Providers > Email > turn "Confirm email" OFF** (accounts are approved by the clinic instead); **URL Configuration**: Site URL = your site address, Redirect URLs = that address followed by `/**`; turn on leaked-password protection.
+Then make the first admin: register in the site, then run in the SQL editor
 `update public.profiles set role = 'owner' where id = (select id from auth.users where email = 'YOU@EXAMPLE.COM');`
 
 ## First checks after deploy
