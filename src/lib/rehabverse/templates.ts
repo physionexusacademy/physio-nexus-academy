@@ -162,4 +162,15 @@ export const TEMPLATES: ProgrammeTemplate[] = [
       { title: "Pelvic tilt, if your surgeon allows", note: HYST_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "pelvic-tilt", sets: 2, reps: 8 }, { id: "seated-marching", sets: 2, reps: 10 }] },
     ],
   },
+  {
+    id: "women-movement-screen", title: "Women's movement screen (camera)", regions: ["lumbar", "hip"], frequency: "Day 1 and 3 are the screen; day 2 is practice",
+    goal: "A short camera-checked screen of trunk and hip control for women: bridge, bird-dog and curl-up. Measures limb angles, hold time and compensation; compare day 1 with day 3.",
+    summary: "3 days with the same three movements. The camera reads limb angles, hold time and compensation from the side or feet; it cannot see the pelvic floor or the deep abdominal muscles, so use it together with your hands-on assessment.",
+    nonStudy: true,
+    days: [
+      { title: "Baseline screen", note: WOMEN_NOTE, exercises: [{ id: "glute-bridge", sets: 2, reps: 8 }, { id: "bird-dog", sets: 2, reps: 6 }, { id: "mcgill-curl-up", sets: 2, reps: 6, hold: 5 }] },
+      { title: "Practise gently", note: WOMEN_NOTE, exercises: [{ id: "glute-bridge", sets: 2, reps: 8 }, { id: "bird-dog", sets: 2, reps: 6 }] },
+      { title: "Re-screen", note: WOMEN_NOTE, exercises: [{ id: "glute-bridge", sets: 2, reps: 8 }, { id: "bird-dog", sets: 2, reps: 6 }, { id: "mcgill-curl-up", sets: 2, reps: 6, hold: 5 }] },
+    ],
+  },
 ];
