@@ -13,6 +13,17 @@ const root = path.resolve(here, "../..");
 export async function createDb({ dataDir } = {}) {
   const db = dataDir ? new PGlite(dataDir) : new PGlite();
   await db.waitReady;
+  // Test the standalone product's single database bundle instead of the migration list (REHABVERSE_BUNDLE=supabase/rehabverse-standalone/bundle.sql).
+  if (process.env.REHABVERSE_BUNDLE) {
+    const done = await db.query("select to_regclass('public.rehab_patients') as t").then((r) => r.rows[0].t);
+    if (!done) {
+      await db.exec(fs.readFileSync(path.join(here, "stub-supabase.sql"), "utf8"));
+      await db.exec(fs.readFileSync(path.resolve(root, process.env.REHABVERSE_BUNDLE), "utf8"));
+      // The shipped bundle starts with research OFF; the study validators assume the switch is on (REHABVERSE_BUNDLE_RESEARCH=on).
+      if (process.env.REHABVERSE_BUNDLE_RESEARCH === "on") await db.exec("update public.rehab_research_mode set is_on = true where singleton");
+    }
+    return db;
+  }
   const already = await db.query("select to_regclass('public.rehab_patients') as t").then((r) => r.rows[0].t);
   if (!already) {
     await db.exec(fs.readFileSync(path.join(here, "stub-supabase.sql"), "utf8"));

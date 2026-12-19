@@ -1,0 +1,8 @@
+node_modules
+.next
+.open-next
+.wrangler
+.dev.vars
+public/formcheck
+tsconfig.tsbuildinfo
+.env*

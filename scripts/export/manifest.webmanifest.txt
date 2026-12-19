@@ -1,0 +1,13 @@
+{
+  "name": "{{name}}",
+  "short_name": "{{name}}",
+  "description": "{{tagline}}",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030a17",
+  "theme_color": "#030a17",
+  "icons": [
+    { "src": "/icons/wr-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/wr-logo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
