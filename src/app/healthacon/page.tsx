@@ -5,7 +5,7 @@ import { JourneyLoader } from "@/components/healthacon/JourneyLoader";
 
 const url = "https://physionexusacademy.com/healthacon";
 const title = "RehabVerse Home | AI-assisted telerehabilitation for women in Pakistan";
-const description = "A demo of RehabVerse Home: women with pelvic floor problems, after delivery or before pregnancy get therapist-led rehab at home, with an AI assistant that only helps. The physiotherapist diagnoses, writes the programme and releases each day.";
+const description = "A demo of RehabVerse Home: women with pelvic floor problems, before pregnancy, after delivery or after a hysterectomy get therapist-led rehab at home, with an AI assistant that only helps. The physiotherapist diagnoses, writes the programme and releases each day.";
 
 export const metadata: Metadata = {
   title, description,
@@ -29,7 +29,7 @@ export default function Page() {
           <li><b>Warning signs</b> stop the programme and alert the therapist first.</li>
         </ul>
         <ol className="hc-rules">
-          <li><b>1. She joins:</b> makes a free account on <Link href="/rehabverse/register">RehabVerse</Link>, then opens the <Link href="/rehabverse/start?pathway=women">women's health start</Link>: a few private taps (stage, doctor's permission, warning signs), nothing embarrassing is counted.</li>
+          <li><b>1. She joins:</b> makes a free account on <Link href="/rehabverse/register">RehabVerse</Link>, then opens the <Link href="/rehabverse/start?pathway=women">women's health start</Link>: a few private taps (stage including after a hysterectomy, doctor's or surgeon's permission, warning signs), nothing embarrassing is counted.</li>
           <li><b>2. AI asks the history</b> in simple Roman Urdu or English and hands a short summary to the therapist. It never diagnoses.</li>
           <li><b>3. The therapist assesses</b>, writes the impression and chooses the Kegel and core exercises (or a pelvic floor game).</li>
           <li><b>4. She sees her day</b> with a 3D guide, voice in simple Urdu and camera form-check where the camera can help.</li>

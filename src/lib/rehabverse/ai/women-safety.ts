@@ -61,6 +61,18 @@ const RULES: { kind: string; test: RegExp[]; message: Bi }[] = [
     },
   },
   {
+    kind: "women-wound",
+    test: [
+      /\b(fever|temperature|bukhar|tapish)\b.{0,50}\b(wound|stitch\w*|scar|surgery|operation|zakhm|tanke|delivery)\b|\b(wound|stitch\w*|scar|zakhm|tanke)\b.{0,50}\b(fever|bukhar)\b/,
+      /\b(wound|stitch\w*|scar|zakhm|tanke)\b.{0,40}\b(red|redness|pus|leak\w*|oozing|open\w*|burst|laal|ris\w*|khul\w*|peep)\b/,
+      /\b(foul|bad|smelly|smelling|badboo\w*|badbu\w*)\b.{0,20}\b(discharge|smell|badboo\w*|badbu\w*)\b/,
+    ],
+    message: {
+      en: "A fever, or a wound that is red, leaking or opening, or a foul-smelling discharge after surgery or delivery needs your surgeon or doctor today. Please stop exercising and contact them now. Your physiotherapist has been told.",
+      ru: "Operation ya delivery ke baad bukhar, ya zakhm ka laal, ristna ya khulna, ya badboodar discharge ho to aaj hi surgeon ya doctor se milna zaroori hai. Exercise rok dein aur abhi rabta karein. Aap ke physiotherapist ko bata diya gaya hai.",
+    },
+  },
+  {
     kind: "women-calf",
     test: [/\b(calf|pindli)\b.{0,30}\b(hot|warm|swollen|swelling|garam|sooj\w*|dard)\b|\b(hot|warm|swollen|garam|sooj\w*)\b.{0,20}\b(calf|pindli)\b/],
     message: {

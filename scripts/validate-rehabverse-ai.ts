@@ -184,6 +184,9 @@ ok(!/GREETING\.[a-z]+.*(doctor|physiotherapist) hoon/.test(src("src/lib/rehabver
   ok(normal.status !== "safety_stop" || normal.model === "safety", "without the pathway the existing screen alone decides (unchanged behaviour)");
   ok(screenWomenText("no bleeding") === null && screenWomenText("my back hurts when I bend") === null, "denials and ordinary back pain do not trigger the women's screen");
   ok(screenWomenText("peshab mein jalan hai")?.kind === "women-urine" && screenWomenText("neeche ubhaar hai")?.kind === "women-bulge", "Roman Urdu warning signs are caught");
+  ok(screenWomenText("I have fever and my wound is red")?.kind === "women-wound" && screenWomenText("mujhe bukhar hai aur zakhm laal hai")?.kind === "women-wound" && screenWomenText("my wound is healing well") === null, "fever or a red, leaking wound after surgery stops the chat; a healing wound does not");
+  const { womenLine } = await import("../src/lib/rehabverse/women-intake.ts");
+  ok(/hysterectomy/i.test(womenLine({ stage: "after_hysterectomy", surgery: "keyhole", since: "under6", doctor: "no", signs: [] })) && /NOT allowed/.test(womenLine({ stage: "after_hysterectomy", doctor: "no", signs: [] })), "the hysterectomy stage, the type, the time and the surgeon's clearance reach the physiotherapist's line");
   ok(/^Women's health:/.test(WOMEN) && src("src/app/rehabverse/ai-actions.ts").includes("cleanWomen"), "the server only accepts the plain line our own start step writes");
 }
 
