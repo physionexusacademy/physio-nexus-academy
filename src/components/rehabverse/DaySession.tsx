@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { AlertTriangle, ArrowLeft, CheckCircle2, ChevronRight, Clock, Lock, Play, Send, ShieldAlert, Sparkles, Stethoscope } from "lucide-react";
-import { logEngagementAction, submitFeedbackAction, submitFollowupAction } from "@/app/rehabverse/actions";
+import { logEngagementAction, saveWomenLogAction, submitFeedbackAction, submitFollowupAction } from "@/app/rehabverse/actions";
 import { closeCheckinChatAction } from "@/app/rehabverse/ai-actions";
 import { checkinPending } from "@/lib/rehabverse/ai/checkin-shared";
 import type { FollowupPoint, SessionDetail, SessionExercise } from "@/lib/rehabverse/api-types";
@@ -27,6 +27,7 @@ import { WarmUp } from "./WarmUp";
 import { getWarmStatus } from "@/lib/rehabverse/warmup";
 import { hasPelvic, readPelvic, pelvicSummary, PELVIC_EVENT } from "@/lib/rehabverse/pelvic-log";
 import { PelvicLog } from "./PelvicLog";
+import { MyWomenTrend } from "./MyWomenTrend";
 
 const ExercisePlayer = dynamic(() => import("./ExercisePlayer"), { ssr: false, loading: () => <div className="aspect-[4/3] animate-pulse rounded-3xl bg-slate-100 sm:aspect-[16/10]" aria-hidden="true" /> });
 
@@ -135,6 +136,11 @@ function FeedbackForm({ data, exercises, secondsOn }: { data: SessionDetail; exe
       });
       if (!r.ok) return setError(r.code ?? "failed");
       // research record, the same for every patient: each exercise ticked as done, with the time its guide was on screen
+      if (!r.duplicate) {
+        const pf = readPelvic(data.session.id);
+        const pe = exercises.find((e) => hasPelvic([e.exercise_id]));
+        if (pe && (pf.hold != null || pf.reps != null || pf.flicks != null || pf.effort != null || pf.comfort)) void saveWomenLogAction(data.session.id, { exercise_id: pe.exercise_id, hold: pf.hold, reps: pf.reps, flicks: pf.flicks, effort: pf.effort, comfort: pf.comfort });
+      }
       if (!r.duplicate) for (const e of exercises) if (done[e.id]) void logEngagementAction("exercise_done", data.session.id, e.exercise_id, secondsOn(e.exercise_id));
       setResult({ status: r.status, flagLevel: r.flagLevel, autoReleased: r.autoReleased });
       router.refresh();
@@ -144,6 +150,7 @@ function FeedbackForm({ data, exercises, secondsOn }: { data: SessionDetail; exe
   if (result) {
     return (
       <div className="space-y-3 rv-fade-up" role="status">
+        {hasPelvic(exercises.map((e) => e.exercise_id)) ? <MyWomenTrend /> : null}
         {result.flagLevel !== "none" ? <Urgent level={result.flagLevel} /> : (
           <div className="rounded-2xl border border-teal-200 bg-teal-50 p-4 text-[14px] leading-6 text-teal-950">
             <p className="flex items-center gap-2 font-bold"><CheckCircle2 className="h-5 w-5" aria-hidden="true" /> <T en="Feedback sent — well done!" ru="Feedback bhej diya — shabash!" /></p>

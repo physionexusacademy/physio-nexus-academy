@@ -490,3 +490,27 @@ export async function setWhatsappUpdatesAction(enabled: boolean): Promise<Action
     return fail(e);
   }
 }
+
+/* ─────────────────────────────── women's recovery log (own table, own rows only) ─────────────────────────────── */
+export type WomenLogInput = { exercise_id: string; hold?: number; reps?: number; flicks?: number; effort?: number; comfort?: "better" | "same" | "worse" | "prefer_not" };
+
+export async function saveWomenLogAction(sessionId: string, input: WomenLogInput): Promise<ActionResult> {
+  try {
+    await rpc("rehab_log_women", { p_session_id: sessionId, p_payload: input });
+    return { ok: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+/** The signed-in patient's own saved logs (row level security returns only hers). */
+export async function myWomenLogsAction(): Promise<ActionResult<{ rows: import("@/lib/rehabverse/women-monitor").WomenLogRow[] }>> {
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.from("rehab_women_logs").select("session_id, exercise_id, hold_seconds, reps, flicks, effort, comfort, logged_at").order("logged_at", { ascending: true }).limit(200);
+    if (error) return { ok: false, error: "failed" };
+    return { ok: true, rows: (data ?? []) as import("@/lib/rehabverse/women-monitor").WomenLogRow[] };
+  } catch (e) {
+    return fail(e);
+  }
+}

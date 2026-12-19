@@ -19,6 +19,7 @@ import type { AdminFormCheckSet } from "@/lib/rehabverse/api";
 import { HistoryBrief } from "./HistoryBrief";
 import { HistoryReview } from "./HistoryReview";
 import { EngagementPanel } from "./EngagementPanel";
+import { WomenLogPanel } from "./WomenLogPanel";
 import { ProgrammeBuilder } from "./ProgrammeBuilder";
 import { OutcomesPanel } from "./OutcomesPanel";
 import { AiAccuracyAudit } from "./AiAccuracyAudit";
@@ -217,6 +218,8 @@ export function AdminPatientRecord({ data, outcomes = null, formcheck = null, st
           <EngagementPanel patientId={patient.id} />
         </Section>
       ) : null}
+
+      {programmes.length ? <WomenLogPanel patientId={patient.id} /> : null}
 
       {formcheck && formcheck.length ? (
         <Section id="formcheck" title="Camera form checks" aside={<span className="rv-chip rv-chip-navy">{formcheck.length}</span>}>
