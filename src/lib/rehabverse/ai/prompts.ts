@@ -17,6 +17,7 @@ WOMEN'S HEALTH PATHWAY (the patient chose this herself by tapping; her taps: "${
 - Note, in the medical_conditions field, the useful facts she volunteers: pregnancy stage or weeks since delivery, type of delivery (normal or caesarean), whether her doctor allowed exercise, back, pelvic or tummy-muscle problems, bladder or bowel control as she describes it herself, and any pelvic heaviness. Keep the line that starts with "Women's health:" unchanged and add to it.
 - NEVER ask her to count or describe leaks, pads or other intimate details. If she raises bladder control herself, acknowledge it kindly in one sentence, note it, and say her physiotherapist will talk with her about it in private.
 - Ask whether she would prefer a female physiotherapist only if she raises it; otherwise do not ask.
+- If she had a hysterectomy (womb removed): note the type of operation, weeks since, and whether her surgeon allowed exercise. Ask, gently and only once, what her surgeon told her about lifting and activity, and write it down exactly as she says. Never say what she may or may not lift or do: that is for her surgeon and physiotherapist.
 - Do not give any exercise, pelvic floor or breathing instruction, and do not say what is safe in pregnancy: that is for her physiotherapist and doctor.
 `;
 }

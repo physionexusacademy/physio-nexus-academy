@@ -24,6 +24,8 @@ const BALANCE_NOTE = "Do these next to a counter or wall so you can steady yours
 
 const WOMEN_NOTE = "Breathe out as you squeeze and lift gently; never hold your breath or push down. Stop and tell your therapist or doctor about bleeding, burning with urine, a bulge or heaviness down below, or a hot swollen calf.";
 
+const HYST_NOTE = "After a hysterectomy your surgeon decides when each step may start. Do not lift, strain or push down, and breathe out as you move. Stop and contact your surgeon or doctor today for fever, a wound that is red, leaking or opening, foul-smelling discharge, heavy bleeding, a hot swollen calf, chest pain or breathlessness.";
+
 export const TEMPLATES: ProgrammeTemplate[] = [
   {
     id: "low-back-gentle", title: "Low back — gentle start", regions: ["lumbar", "hip"], frequency: "Once a day",
@@ -146,6 +148,18 @@ export const TEMPLATES: ProgrammeTemplate[] = [
       { title: "Breath and squeeze", note: WOMEN_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "kegel-hold-and-count", sets: 2, reps: 8, hold: 5 }] },
       { title: "Tilts and side-lying", note: WOMEN_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "pelvic-tilt", sets: 2, reps: 10 }, { id: "kegel-side-lying", sets: 2, reps: 8, hold: 5 }] },
       { title: "Bridge and the Knack", note: WOMEN_NOTE, exercises: [{ id: "kegel-hold-and-count", sets: 2, reps: 10, hold: 5 }, { id: "pelvic-floor-bridge", sets: 2, reps: 8 }, { id: "the-knack", sets: 2, reps: 6 }] },
+    ],
+  },
+  {
+    id: "hysterectomy-early", title: "After hysterectomy — early recovery", regions: ["lumbar", "hip"], frequency: "Once or twice a day",
+    goal: "Move safely after a hysterectomy: breathing, circulation, gentle hip and trunk movement, then core and pelvic floor only when the surgeon allows.",
+    summary: "4 days: breathing and ankle pumps first, then heel slides, seated marching and pelvic tilts. No lifting or straining; every step follows the surgeon's clearance.",
+    nonStudy: true,
+    days: [
+      { title: "Breathing and circulation", note: HYST_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "ankle-pumps", sets: 2, reps: 15 }] },
+      { title: "Gentle leg movement", note: HYST_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "ankle-pumps", sets: 2, reps: 15 }, { id: "heel-slide", sets: 2, reps: 8 }] },
+      { title: "Sitting and moving", note: HYST_NOTE, exercises: [{ id: "seated-marching", sets: 2, reps: 10 }, { id: "heel-slide", sets: 2, reps: 10 }, { id: "ankle-pumps", sets: 2, reps: 15 }] },
+      { title: "Pelvic tilt, if your surgeon allows", note: HYST_NOTE, exercises: [{ id: "diaphragmatic-breathing", sets: 2, reps: 8 }, { id: "pelvic-tilt", sets: 2, reps: 8 }, { id: "seated-marching", sets: 2, reps: 10 }] },
     ],
   },
 ];

@@ -69,7 +69,7 @@ export const TRIAL_AI_CONFIG: TrialAiConfig = {
   version: 1,
   ...AI_PROFILES[ACTIVE_AI_PROFILE],
   prompts: [
-    { file: "src/lib/rehabverse/ai/prompts.ts", sha256: "05140297e735abab0d44f4e341237aef97075aa6bd5e6a92e7165b02919ba50a" },
+    { file: "src/lib/rehabverse/ai/prompts.ts", sha256: "0e2248d5461f2020bec05dbf41db3b4d0b855206675103d33d1f9379ff02eaf5" },
     { file: "src/lib/rehabverse/ai/coach-prompts.ts", sha256: "249ea69360f79a2a007cd91209406ebf367c3452422a404073f03bd06c20d278" },
     { file: "src/lib/rehabverse/ai/checkin-prompts.ts", sha256: "c8dee816361fb875082ac88ea7c7624eecff554f31df0c1bc08656535d272e83" },
     { file: "src/lib/rehabverse/ai/questions.ts", sha256: "6d7be20c88e5515d44a74169f2956aed93cb6fece06205d0947e57e9e7d7fa21" },
@@ -81,7 +81,7 @@ export const TRIAL_AI_CONFIG: TrialAiConfig = {
     { file: "src/lib/rehabverse/ai/checkin-guard.ts", sha256: "169305fd40a1f72016e1bf069828cf00fecada89784a9b88c7617ef7c51a44a5" },
     { file: "src/lib/rehabverse/ai/safety.ts", sha256: "aca938a059b6c4d3d794c715f611dd06316118f8136850308f125c104129f4a7" },
     { file: "src/lib/rehabverse/ai/coach-safety.ts", sha256: "e53f05c93c039e474e398af68ea60a443d4fbe288fcfd0d9c3751c5025766bc2" },
-    { file: "src/lib/rehabverse/ai/women-safety.ts", sha256: "c6ce3e564e12d74f43a8341e9c7de84d52105edc2b9ad2c78ae6d1272c4cebb9" },
+    { file: "src/lib/rehabverse/ai/women-safety.ts", sha256: "597b75f901b0d9e3396bbf638f1ff5675880f82b86e1f2fb7952e4d1a9f3ffbf" },
     { file: "src/lib/rehabverse/ai/checkin-safety.ts", sha256: "356b16384e36070b436b1fb431f03f5e414650f323e199cf8b0b4e028bd53156" },
   ],
 };

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import { WOMEN_ADVICE, WOMEN_SIGNS, WOMEN_STAGES, womenLine, type WomenState } from "@/lib/rehabverse/women-intake";
+import { SURGERY_SINCE, SURGERY_TYPES, WOMEN_ADVICE, WOMEN_SIGNS, WOMEN_STAGES, womenLine, type WomenState } from "@/lib/rehabverse/women-intake";
 import { IntakeChat } from "./IntakeChat";
 import { IntakeWizard } from "./IntakeWizard";
 import { T, useRvLang } from "./useLang";
@@ -26,7 +26,12 @@ export default function WomenIntake({ assistant, ageYears }: { assistant: boolea
         <div className="flex flex-wrap gap-2">{WOMEN_STAGES.map((o) => pick(s.stage === o.id, () => setS({ ...s, stage: o.id }), o.label[lang], o.id))}</div></div>
       {s.stage === "after_delivery" ? <div><p className="rv-label"><T en="Type of delivery" ru="Delivery ki qisam" /></p><div className="flex flex-wrap gap-2">
         {pick(s.delivery === "normal", () => setS({ ...s, delivery: "normal" }), lang === "ru" ? "Normal" : "Normal", "n")}{pick(s.delivery === "caesarean", () => setS({ ...s, delivery: "caesarean" }), "Caesarean", "c")}</div></div> : null}
-      {showMore ? <div><p className="rv-label"><T en="Has your doctor said exercise is fine?" ru="Kya doctor ne kaha hai ke exercise theek hai?" /></p><div className="flex flex-wrap gap-2">
+      {s.stage === "after_hysterectomy" ? <><div><p className="rv-label"><T en="Type of operation" ru="Operation ki qisam" /></p><div className="flex flex-wrap gap-2">
+        {SURGERY_TYPES.map((o) => pick(s.surgery === o.id, () => setS({ ...s, surgery: o.id }), o.label[lang], o.id))}</div></div>
+        <div><p className="rv-label"><T en="When was the operation?" ru="Operation kab hua?" /></p><div className="flex flex-wrap gap-2">
+        {SURGERY_SINCE.map((o) => pick(s.since === o.id, () => setS({ ...s, since: o.id }), o.label[lang], o.id))}</div></div>
+        <p className="text-[13.5px] leading-6 text-slate-600"><T en="After this operation your surgeon decides when exercise, lifting and anything pelvic may start. Your physiotherapist will plan around what your surgeon allows." ru="Is operation ke baad exercise, wazan uthaane aur pelvic cheezein kab shuru hon, ye aap ki surgeon tay karti hain. Aap ki physiotherapist surgeon ki ijazat ke mutabiq plan banayengi." /></p></> : null}
+      {showMore ? <div><p className="rv-label"><T en="Has your doctor or surgeon said exercise is fine?" ru="Kya doctor ya surgeon ne kaha hai ke exercise theek hai?" /></p><div className="flex flex-wrap gap-2">
         {([["yes", "Yes", "Haan"], ["no", "Not yet", "Abhi nahi"], ["unsure", "Not sure", "Pata nahi"]] as const).map(([id, en, ru]) => pick(s.doctor === id, () => setS({ ...s, doctor: id }), lang === "ru" ? ru : en, id))}</div></div> : null}
       <div><p className="rv-label"><T en="Do you have any of these right now? (tap if yes)" ru="Kya abhi inmein se koi hai? (haan ho to tap karein)" /></p>
         <div className="flex flex-wrap gap-2">{WOMEN_SIGNS.map((o) => pick(s.signs.includes(o.id), () => setS({ ...s, signs: s.signs.includes(o.id) ? s.signs.filter((x) => x !== o.id) : [...s.signs, o.id] }), o.label[lang], o.id))}</div></div>

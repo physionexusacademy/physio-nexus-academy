@@ -151,6 +151,7 @@ export const BOARD: BoardRow[] = [
   { id: "p5", name: "Farah", age: 44, area: { en: "Pelvic floor, after menopause", ru: "Pelvic floor, menopause ke baad" }, day: "Day 12/21", light: "green", done: 91, reasons: [{ en: "On track", ru: "Theek chal rahi hain" }], last: { en: "Today", ru: "Aaj" } },
   { id: "p6", name: "Rubina", age: 41, area: { en: "Neck and shoulder", ru: "Gardan aur kandha" }, day: "Day 8/14", light: "amber", done: 55, reasons: [{ en: "No activity for 5 days", ru: "5 din se koi activity nahi" }], last: { en: "5 days ago", ru: "5 din pehle" } },
   { id: "p7", name: "Sadia", age: 27, area: { en: "Pregnancy back pain (2nd trimester)", ru: "Pregnancy mein kamar dard (2nd trimester)" }, day: "Day 9/14", light: "green", done: 88, reasons: [{ en: "On track", ru: "Theek chal rahi hain" }], last: { en: "Yesterday", ru: "Kal" } },
+  { id: "p9", name: "Rukhsana", age: 47, area: { en: "After hysterectomy (5 weeks)", ru: "Hysterectomy ke baad (5 hafte)" }, day: "Day 5/14", light: "amber", done: 70, reasons: [{ en: "Waiting for her surgeon's clearance before core work", ru: "Core exercise se pehle surgeon ki ijazat ka intezar" }], last: { en: "Yesterday", ru: "Kal" } },
   { id: "p8", name: "Hajra", age: 33, area: { en: "Pelvic girdle pain, 3rd trimester", ru: "Pelvic girdle dard, 3rd trimester" }, day: "Day 2/14", light: "green", done: 100, reasons: [{ en: "Just started", ru: "Abhi shuru kiya" }], last: { en: "Today", ru: "Aaj" } },
 ];
 
