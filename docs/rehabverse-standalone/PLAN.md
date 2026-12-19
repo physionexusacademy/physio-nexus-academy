@@ -53,3 +53,13 @@ The original RehabVerse stays on physionexusacademy.com. The standalone copy wou
 4. **Research:** her own ethics approval and consent text. Research room switch OFF/unregistered by default; PNA's trial registration, Group A/B config and TRIAL_CONFIG are not carried over; she registers her own AI config and supervisor.
 5. **Kept rules:** AI is only an assistant; the therapist diagnoses and writes the next-day programme; patients are never asked to count leaks or pads; the product says women's content is **not yet clinician-reviewed** until her reviewer signs off.
 6. **Everything separate and free:** her own Cloudflare account, Supabase project, domain, AI keys and admin account. Nothing from PNA's data; PNA's production Supabase is never touched; no migration without the owner's approval in chat.
+
+## Confirmed by the owner (2026-12-19): separate repo, women-first, merge allowed
+Export design (next work, in order):
+1. `scripts/export-rehabverse-standalone.mjs <target-dir>`: copies only the RehabVerse folders (list in `scripts/rehabverse-only.mjs`) plus the shared libs they import, rewrites branding from one `product.config.ts` (name, short name, support e-mail, site URL), writes a clean `package.json`, `wrangler.jsonc`, workflow and README. PNA repo is never changed by it.
+2. Women-first front: `/` -> women's pathway (`WomenIntake`), `/healthacon` kept as the learn area; the other body regions stay as a supporting library (owner/friend decides which).
+3. Research room OFF by default, no PNA trial registration / Group A-B / TRIAL_CONFIG; notice "women's content not yet clinician-reviewed" until her reviewer signs off.
+4. Clean database bundle for HER Supabase project (applied only after the owner approves in chat).
+5. New **private** GitHub repo under the owner's account, created only after the export is tested locally.
+Branding audit: `BRANDING_AUDIT.md` (every file that mentions PNA).
+Needed from the owner/friend: the placeholder product name, and which non-women regions stay.
