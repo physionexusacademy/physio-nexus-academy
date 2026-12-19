@@ -160,6 +160,7 @@ put("src/components/ProductNotice.tsx", T("ProductNotice.tsx.txt"));
     fs.writeFileSync(f, (t.slice(0, a) + t.slice(b)).replace("  let participantNote = \"\";\n", "").replace("  if (participantNote) note = note ? `${note}; ${participantNote}` : participantNote;\n", ""));
   }
   patch("src/lib/speech/recorded.ts", 'export const VOICE_BASE = "/voice/george/";', 'export const VOICE_BASE = "/voice/female/";');
+  patch("public/_headers", "/voice/george/*.mp3", "/voice/female/*.mp3");
   patch("src/lib/speech/recorded.ts", 'export const VOICE_NAME = "George";', 'export const VOICE_NAME = "Female voice";');
 }
 put("product.config.json", JSON.stringify(product, null, 2) + "\n");
