@@ -51,6 +51,7 @@ const routes = [
   "/games",
   "/games/nerve-runner",
   "/healthacon",
+  "/healthacon/learn",
   "/rehab-games",
   "/rehab-games/star-catcher",
   "/rehab-games/balloon-neck",
