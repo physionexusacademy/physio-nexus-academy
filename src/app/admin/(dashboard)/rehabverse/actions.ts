@@ -304,3 +304,14 @@ export async function saveHistoryReviewAction(assessmentId: string, input: { sec
 export async function engagementAction(patientId: string): Promise<Result<{ summary: EngagementSummary }>> {
   try { return { ok: true, summary: await rpc<EngagementSummary>("rehab_admin_engagement", { p_patient_id: patientId }) }; } catch (e) { return fail(e); }
 }
+
+/** A patient's own pelvic floor log for the therapist (the policy lets only staff read other patients' rows). */
+export async function womenLogsAction(patientId: string): Promise<Result<{ rows: import("@/lib/rehabverse/women-monitor").WomenLogRow[] }>> {
+  try {
+    if (!(await isStaff())) return { ok: false, error: "not_staff" };
+    const admin = createAdminClient();
+    const { data, error } = await admin.from("rehab_women_logs").select("session_id, exercise_id, hold_seconds, reps, flicks, effort, comfort, logged_at").eq("patient_id", patientId).order("logged_at", { ascending: true }).limit(200);
+    if (error) return { ok: false, error: "failed" };
+    return { ok: true, rows: (data ?? []) as import("@/lib/rehabverse/women-monitor").WomenLogRow[] };
+  } catch (e) { return fail(e); }
+}
