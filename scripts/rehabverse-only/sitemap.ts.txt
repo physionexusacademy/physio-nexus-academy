@@ -1,0 +1,7 @@
+// Generated for the RehabVerse-only build: public RehabVerse pages only.
+import type { MetadataRoute } from "next";
+export default function sitemap(): MetadataRoute.Sitemap {
+  const origin = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
+  if (!origin || process.env.REHABVERSE_INDEXABLE !== "1") return [];
+  return ["", "/rehabverse", "/rehabverse/library", "/rehab-games", "/healthacon"].map((path) => ({ url: `${origin}${path}` }));
+}

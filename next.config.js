@@ -9,6 +9,10 @@ const SEARCH_AND_AI_BOTS = 'Googlebot|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBo
 
 const path = require('path');
 
+/** The standalone RehabVerse product: built from this same code with REHABVERSE_ONLY=1 (see scripts/rehabverse-only.mjs and docs/rehabverse-standalone/PLAN.md). The PNA build never sets it. */
+const REHABVERSE_ONLY = process.env.REHABVERSE_ONLY === '1';
+const REHABVERSE_NOINDEX = REHABVERSE_ONLY && process.env.REHABVERSE_INDEXABLE !== '1';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /**
@@ -36,7 +40,13 @@ const nextConfig = {
   env: {
     PNA_PREVIEW_BUILD: process.env.PNA_PREVIEW_BUILD === 'true' ? 'true' : 'false',
   },
+  // Standalone RehabVerse: its home page is the RehabVerse home (the address stays "/").
+  async rewrites() {
+    return REHABVERSE_ONLY ? { beforeFiles: [{ source: '/', destination: '/rehabverse' }], afterFiles: [], fallback: [] } : [];
+  },
   async redirects() {
+    // Standalone RehabVerse has none of the PNA pages the PNA redirects point at.
+    if (REHABVERSE_ONLY) return [{ source: '/health-calculators/posture', destination: '/health-calculators/posture/scan', permanent: true }];
     return [
       // the camera exercise games moved from /games/move to their own section
       { source: '/games/move', destination: '/rehab-games', permanent: true },
@@ -127,7 +137,7 @@ const nextConfig = {
             key: 'Referrer-Policy',
             value: 'strict-origin-when-cross-origin',
           },
-          ...(process.env.PNA_PREVIEW_BUILD === 'true'
+          ...(process.env.PNA_PREVIEW_BUILD === 'true' || REHABVERSE_NOINDEX
             ? [
                 {
                   key: 'X-Robots-Tag',
@@ -190,6 +200,8 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  // The RehabVerse-only build has moved the PNA pages out; a few PNA files that nothing in it imports would fail the type check. The full type check (npm run typecheck) runs on the whole repository in CI.
+  ...(REHABVERSE_ONLY ? { typescript: { ignoreBuildErrors: true } } : {}),
 };
 
 module.exports = nextConfig;

@@ -1,0 +1,24 @@
+{
+  // The STANDALONE RehabVerse Worker. Own Cloudflare account (its own API token), own Supabase project, free workers.dev address first.
+  // Build + deploy: see .github/workflows/deploy-rehabverse-standalone.yml and docs/rehabverse-standalone/PLAN.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": "custom-worker-rehabverse.ts",
+  "name": "rehabverse",
+  "keep_vars": true,
+  "workers_dev": true,
+  "preview_urls": false,
+  // No "routes": the free https://rehabverse.<account>.workers.dev address is used until the real domain is bought
+  // (then add: "routes": [{ "pattern": "yourdomain.com", "custom_domain": true }]).
+  "compatibility_date": "2026-09-19",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "rehabverse" }],
+  "ai": { "binding": "AI" },
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true },
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "triggers": { "crons": ["5 * * * *"] }
+}

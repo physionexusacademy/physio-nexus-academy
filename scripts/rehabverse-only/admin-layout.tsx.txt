@@ -1,0 +1,38 @@
+// Generated for the RehabVerse-only build: a lean clinician area (the PNA admin sections do not exist here).
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+
+async function signOut() {
+  "use server";
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/admin/login");
+}
+
+const links = [
+  ["/admin/rehabverse", "Patients & requests"],
+  ["/admin/rehabverse/board", "Board"],
+  ["/admin/rehabverse/research-room", "Research Room"],
+  ["/admin/rehabverse/ai-pilot", "AI pilot"],
+] as const;
+
+export default async function RehabVerseAdminLayout({ children }: { children: React.ReactNode }) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/admin/login");
+  const { data: isAdmin, error } = await supabase.rpc("is_admin");
+  if (error || !isAdmin) redirect("/admin/login?error=not-authorized");
+  return (
+    <div style={{ minHeight: "100vh" }}>
+      <header style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", padding: "12px 20px", borderBottom: "1px solid rgba(128,128,128,.3)" }}>
+        <strong>RehabVerse clinic</strong>
+        <nav style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+          {links.map(([href, label]) => <Link key={href} href={href} prefetch={false}>{label}</Link>)}
+        </nav>
+        <form action={signOut} style={{ marginLeft: "auto" }}><button type="submit">Sign out ({user.email})</button></form>
+      </header>
+      <div id="ad-content">{children}</div>
+    </div>
+  );
+}

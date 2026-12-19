@@ -20,4 +20,8 @@ export default {
 	 * A file that does not match its locked SHA-256 fails the build: nothing is deployed with a wrong file.
 	 */
 	buildCommand: "node scripts/fetch-formcheck-assets.mjs && node scripts/disabled-features.mjs apply && (npm run build; code=$?; node scripts/disabled-features.mjs restore; exit $code) && node scripts/slim-route-manifests.mjs",
+	// Standalone RehabVerse (REHABVERSE_ONLY=1): the same build with every non-RehabVerse page moved out for the build only (scripts/rehabverse-only.mjs), then put back.
+	...(process.env.REHABVERSE_ONLY === "1"
+		? { buildCommand: "node scripts/fetch-formcheck-assets.mjs && node scripts/rehabverse-only.mjs apply && (npm run build; code=$?; node scripts/rehabverse-only.mjs restore; exit $code) && node scripts/slim-route-manifests.mjs" }
+		: {}),
 };
