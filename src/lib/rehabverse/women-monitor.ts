@@ -30,3 +30,19 @@ export function womenTrend(rows: WomenLogRow[]): WomenTrend {
   }
   return { days: r.length, hold, holdChange, lastComfort, comfortWorseTwice, effortHigh, summary: { en, ur } };
 }
+
+export type WomenSuggestion = { id: string; suggests: "reassess" | "regress" | "progress" | "maintain"; en: string };
+
+/** Rules only (no AI), for the therapist: what the patient's own log hints at. The therapist decides; the next day's programme is always hers. Hysterectomy limits come from the surgeon. */
+export function womenSuggestions(rows: WomenLogRow[], opts: { hysterectomy?: boolean } = {}): WomenSuggestion[] {
+  const t = womenTrend(rows);
+  const out: WomenSuggestion[] = [];
+  if (t.days < 3) return [{ id: "w-few", suggests: "maintain", en: "Fewer than 3 logged days: keep the plan and wait for more data." }];
+  if (t.comfortWorseTwice) out.push({ id: "w-worse", suggests: "reassess", en: "Bladder control reported worse twice in a row: reassess hands-on and check for infection, constipation or over-effort." });
+  if (t.effortHigh) out.push({ id: "w-effort", suggests: "regress", en: "Effort 8+ twice: consider shorter holds or fewer reps, and check she is not bearing down or holding her breath." });
+  const last3 = t.hold.slice(-3);
+  const rising = last3.length === 3 && last3[2] > last3[0] && !t.comfortWorseTwice && !t.effortHigh;
+  if (rising) out.push({ id: "w-progress", suggests: "progress", en: opts.hysterectomy ? "Holds are rising: if the surgeon has cleared it, consider a slightly longer hold. Surgeon sets lifting and pelvic limits." : "Holds are rising comfortably: consider a slightly longer hold or one more rep." });
+  if (!out.length) out.push({ id: "w-steady", suggests: "maintain", en: "Steady: keep the current plan." });
+  return out;
+}

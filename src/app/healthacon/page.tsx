@@ -35,7 +35,7 @@ export default function Page() {
           <li><b>4. She sees her day</b> with a 3D guide, voice in simple Urdu and camera form-check where the camera can help.</li>
           <li><b>5. Daily feedback</b> reaches the therapist with pain, difficulty and a colour: green, amber or red. The therapist then releases the next day.</li>
         </ol>
-        <div className="hc-cta"><a href="#demo" className="go">Try it in 3 minutes</a><Link href="/rehabverse" className="alt">About RehabVerse</Link></div>
+        <div className="hc-cta"><a href="#demo" className="go">Try it in 3 minutes</a><Link href="/healthacon/learn" className="alt">Women&apos;s health in simple words</Link><Link href="/rehabverse" className="alt">About RehabVerse</Link></div>
         <p className="hc-fine">Demo patients are invented and nothing here is saved. Exercise content is original and has not been clinician-reviewed. Camera angles are estimates, not measurements. This is exercise support, not a diagnosis or treatment.</p>
       </header>
       <JourneyLoader />
