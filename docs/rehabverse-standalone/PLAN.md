@@ -43,3 +43,13 @@ Repository variables (not secret): `RV_SITE_URL` (the workers.dev link, later th
 
 ## Switching to the real domain later
 Buy the domain in Cloudflare (or add it to the account) -> add `"routes": [{ "pattern": "yourdomain.com", "custom_domain": true }]` to `wrangler.rehabverse.jsonc` -> set variables `RV_SITE_URL=https://yourdomain.com` and `RV_INDEXABLE=1` -> in Supabase Auth set Site URL and redirect URLs to the domain -> redeploy.
+
+## Revision (relayed from another session, NOT yet confirmed by the owner in this chat)
+The original RehabVerse stays on physionexusacademy.com. The standalone copy would be a **duplicate handed to another physiotherapist** for her own, independent research on **women's health**. If the owner confirms, the plan changes like this:
+
+1. **Hand-over form — recommendation: a separate repository she owns**, made by an export script (`scripts/export-rehabverse-standalone.mjs`) that copies only RehabVerse files from this repo into a clean folder. She then never sees PNA's other content, and this repo stays unchanged. The `REHABVERSE_ONLY` switch built in PR #534 is the engine the export reuses; it stays harmless for PNA.
+2. **Women's-health-first front:** home and start flow = the women's pathway (`women-intake.ts`, `WomenIntake`, `/healthacon` and its learn cards, pelvic-floor games, women templates, `rehab_women_logs` + `rehab_log_women`, women AI safety blocks). To decide with the owner: which non-women regions (neck, back ...) stay as a supporting library.
+3. **Neutral branding:** one config file for the product name; no PNA name, logo or links. Every place PNA branding appears will be listed first (audit step).
+4. **Research:** her own ethics approval and consent text. Research room switch OFF/unregistered by default; PNA's trial registration, Group A/B config and TRIAL_CONFIG are not carried over; she registers her own AI config and supervisor.
+5. **Kept rules:** AI is only an assistant; the therapist diagnoses and writes the next-day programme; patients are never asked to count leaks or pads; the product says women's content is **not yet clinician-reviewed** until her reviewer signs off.
+6. **Everything separate and free:** her own Cloudflare account, Supabase project, domain, AI keys and admin account. Nothing from PNA's data; PNA's production Supabase is never touched; no migration without the owner's approval in chat.
